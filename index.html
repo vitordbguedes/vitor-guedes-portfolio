@@ -1,696 +1,442 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-i18n="meta.title">Vitor Guedes — Marca, Negócio e Produto</title>
-<meta name="description" data-i18n-attr="content|meta.desc" content="Portfólio de Vitor Guedes.">
+<title data-i18n="meta.title">Vitor Guedes · Communications, MarTech &amp; Operations</title>
+<meta name="description" data-i18n-attr="content|meta.desc" content="Portfólio de Vitor Guedes: comunicação, brand strategy, MarTech, dados, IA e produto, com foco em negócio e management. Cases Smart Fit × Olimpíadas de Paris 2024, McDonald&#x27;s × GRAMMYs, FlightS e Projeto ANT.">
 <meta name="author" content="Vitor Mateus de Britto Guedes">
-<meta name="theme-color" content="#EAE7E0">
+<meta name="theme-color" content="#F3F1EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vitor Guedes — Marca, Negócio e Produto">
-<meta property="og:description" content="Estratégia de marca, desenvolvimento de negócios, dados e produtos próprios de apoio à decisão.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101319'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='17' font-weight='700' fill='%23EAE7E0' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://vitordbguedes.github.io/vitor-guedes-portfolio/">
+<meta property="og:title" data-i18n-attr="content|meta.title" content="Vitor Guedes · Communications, MarTech &amp; Operations">
+<meta property="og:description" data-i18n-attr="content|meta.desc" content="Portfólio de Vitor Guedes: comunicação, brand strategy, MarTech, dados, IA e produto, com foco em negócio e management. Cases Smart Fit × Olimpíadas de Paris 2024, McDonald&#x27;s × GRAMMYs, FlightS e Projeto ANT.">
+<meta property="og:image" content="https://vitordbguedes.github.io/vitor-guedes-portfolio/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0F0F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%23F3F1EC'%3EV%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-me.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261130">
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="nav.skip">Pular para o conteúdo</a>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
-<header class="topbar" id="topbar">
-  <a href="#inicio" class="brand">
-    <span class="brand-id">VITOR GUEDES</span>
-    <span class="brand-sub" data-i18n="brand.sub">Portfólio</span>
-  </a>
-
-  <nav class="nav" aria-label="Seções">
-    <a href="#sobre" data-i18n="nav.about">Sobre</a>
-    <a href="#areas" data-i18n="nav.areas">O que eu faço</a>
-    <a href="#resultados" data-i18n="nav.kpi">Resultados</a>
+<!-- =================== NAV =================== -->
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="Vitor"><span class="brand-v">Vitor</span><sup>✦</sup></a>
+  <nav class="pill-nav" aria-label="Menu">
+    <a href="#about" data-i18n="nav.about">Sobre</a>
+    <a href="#experience" data-i18n="nav.exp">Experiência</a>
     <a href="#cases" data-i18n="nav.cases">Cases</a>
-    <a href="#ant" data-i18n="nav.ant">Projeto ANT</a>
-    <a href="#trajetoria" data-i18n="nav.path">Trajetória</a>
-    <a href="#contato" data-i18n="nav.contact">Contato</a>
+    <a href="#projects" data-i18n="nav.projects">Projetos</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#education" data-i18n="nav.edu">Formação</a>
   </nav>
-
-  <div class="bar-right">
-    <div class="lang" role="group" aria-label="Idioma">
-      <button type="button" data-lang="pt" class="on">PT</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-    </div>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" data-i18n-attr="aria-label|menu.open"><span></span></button>
+  <div class="top-r">
+    <div class="lang" role="group" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <a class="btn btn-ink btn-sm top-cta" href="#contact"><span data-i18n="nav.contact">Contato</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="sheet" data-i18n-attr="aria-label|nav.menu" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
 </header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div class="lang" role="group"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <button class="sheet-x" type="button" id="sheetX" data-i18n-attr="aria-label|nav.close" aria-label="Fechar menu"><span></span><span></span></button>
+  </div>
+  <ol class="sheet-links">
+    <li><a href="#about"><i>01</i><span data-i18n="nav.about">Sobre</span></a></li>
+    <li><a href="#experience"><i>02</i><span data-i18n="nav.exp">Experiência</span></a></li>
+    <li><a href="#cases"><i>03</i><span data-i18n="nav.cases">Cases</span></a></li>
+    <li><a href="#projects"><i>04</i><span data-i18n="nav.projects">Projetos</span></a></li>
+    <li><a href="#how"><i>05</i><span data-i18n="nav.how">Como trabalho</span></a></li>
+    <li><a href="#skills"><i>06</i><span data-i18n="nav.skills">Skills</span></a></li>
+    <li><a href="#leadership"><i>07</i><span data-i18n="nav.lead">Liderança</span></a></li>
+    <li><a href="#education"><i>08</i><span data-i18n="nav.edu">Formação</span></a></li>
+    <li><a href="#contact"><i>09</i><span data-i18n="nav.contact">Contato</span></a></li>
+  </ol>
+  <div class="sheet-foot">
+    <a class="btn btn-ink" href="https://wa.me/5571981937734" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="hero.wa">WhatsApp</span></a>
+    <button class="btn btn-line" type="button" data-mailform><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="hero.mail">E-mail</span></button>
+  </div>
+</nav>
 
-<div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet">
-  <a href="#sobre"><span data-i18n="nav.about">Sobre</span><i>01</i></a>
-  <a href="#areas"><span data-i18n="nav.areas">O que eu faço</span><i>02</i></a>
-  <a href="#resultados"><span data-i18n="nav.kpi">Resultados</span><i>03</i></a>
-  <a href="#cases"><span data-i18n="nav.cases">Cases</span><i>04</i></a>
-  <a href="#ant"><span data-i18n="nav.ant">Projeto ANT</span><i>05</i></a>
-  <a href="#trajetoria"><span data-i18n="nav.path">Trajetória</span><i>06</i></a>
-  <a href="#lideranca"><span data-i18n="nav.lead">Liderança</span><i>07</i></a>
-  <a href="#formacao"><span data-i18n="nav.edu">Formação</span><i>08</i></a>
-  <a href="#competencias"><span data-i18n="nav.skills">Competências</span><i>09</i></a>
-  <a href="#contato"><span data-i18n="nav.contact">Contato</span><i>10</i></a>
-</div>
-<div class="progress" id="progress"></div>
+<main id="main">
 
-<main>
+<!-- =================== HERO =================== -->
+<section class="hero" id="home">
+  <div class="nameblock" id="nameblock">
+    <span class="tag tag-a" data-i18n="hero.tagA">Brand Strategist</span>
+    <span class="tag tag-b" data-i18n="hero.tagB">AI Product Builder</span>
+    <svg class="arrow arrow-a" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34C18 30 34 22 52 6M52 6l-12 2M52 6l-2 12"/></svg>
+    <svg class="arrow arrow-b" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 34C42 30 26 22 8 6M8 6l12 2M8 6l2 12"/></svg>
+    <div class="frame-sel" id="frameSel">
+      <h1 class="name" aria-label="Vitor"><span class="nm" aria-hidden="true"><i>V</i><i>i</i><i>t</i><i>o</i><i>r</i></span></h1>
+      <b class="hd tl"></b><b class="hd tr"></b><b class="hd bl"></b><b class="hd br"></b>
+      <span class="dims mono" id="dims">640 × 220</span>
+      <span class="fig-cursor" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 1l15 8-7 1.6L7 18z"/></svg><em data-i18n="hero.cursor">Guedes</em></span>
+    </div>
+  </div>
+  <div class="hero-copy" id="heroCopy">
+  <p class="hero-sub serif" data-i18n="hero.sub">Communications, MarTech<br><i>&amp;</i> Operations.</p>
+  <p class="hero-desc" data-i18n="hero.desc">Trabalho onde comunicação, brand strategy, dados e IA viram resultado de negócio. Construo marcas, operações e produtos com ownership do diagnóstico ao número.</p>
+  <div class="cta-row">
+    <a class="btn btn-ink" href="#experience"><span data-i18n="hero.work">Ver meu trabalho</span><svg class="ic"><use href="#i-right"/></svg></a>
+    <a class="btn btn-line btn-icon" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg><span data-i18n="hero.li">LinkedIn</span></a>
+    <a class="btn btn-line btn-icon" href="https://wa.me/5571981937734" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="hero.wa">WhatsApp</span></a>
+    <button class="btn btn-line btn-icon" type="button" data-mailform><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="hero.mail">E-mail</span></button>
+  </div>
+  </div>
 
-<!-- ───────────────────────── HERO ───────────────────────── -->
-<section class="hero" id="inicio">
-  <svg class="hero-bg" preserveAspectRatio="none" viewBox="0 0 1000 620" aria-hidden="true">
-    <defs><pattern id="g" width="52" height="52" patternUnits="userSpaceOnUse">
-      <path d="M52 0H0v52" fill="none" stroke="#C8C3B7" stroke-width=".6"/></pattern></defs>
-    <rect width="1000" height="620" fill="url(#g)"/>
-    <polyline id="heroLine" fill="none" stroke="#1C39D4" stroke-width="2" points=""/>
-  </svg>
-
-  <div class="wrap">
-    <h1 class="h1"><span class="ln"><i>VITOR</i></span><span class="ln"><i>GUEDES</i></span></h1>
-    <p class="hero-tags" data-i18n-html="hero.tags"></p>
-    <p class="hero-thesis" data-i18n="hero.thesis"></p>
-    <p class="lede hero-sub" data-i18n="hero.sub"></p>
-
-    <div class="btn-row">
-      <a class="btn btn--fill" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 22 11 22 14.4V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.25 1.53-2.25 3.1V21H9z"/></svg>
-        <span data-i18n="hero.cta1">LinkedIn</span></a>
-      <a class="btn" href="https://wa.me/5571981937734" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.33A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-3 .78.8-2.92-.2-.31A8 8 0 0 1 12 4zm4.3 10.35c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.62-1.18-1.4-1.32-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.4-.57 1.6-1.13.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28z"/></svg>
-        <span data-i18n="hero.cta3">WhatsApp</span></a>
-      <a class="btn" href="tel:+5571981937734">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-        <span data-i18n="hero.cta4">Ligar</span></a>
-<div class="mailcta">
-      <button class="btn btn--mail" data-mail-toggle aria-expanded="false" aria-haspopup="true">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1zm9 7.2L4.5 7.2V17h15V7.2L12 12.2zM12 10.4l7.2-4.4H4.8L12 10.4z"/></svg>
-        <span data-i18n="ct.mail">Escrever e-mail</span>
-      </button>
-      <div class="mailmenu" role="menu">
-        <a role="menuitem" href="mailto:vitordbguedes@gmail.com?subject=Contato%20via%20portf%C3%B3lio" data-i18n="ct.mdefault">App de e-mail padrão</a>
-        <a role="menuitem" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vitordbguedes@gmail.com&amp;su=Contato%20via%20portf%C3%B3lio">Gmail</a>
-        <a role="menuitem" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=vitordbguedes@gmail.com&amp;subject=Contato%20via%20portf%C3%B3lio">Outlook</a>
-        <a role="menuitem" target="_blank" rel="noopener" href="https://compose.mail.yahoo.com/?to=vitordbguedes@gmail.com&amp;subject=Contato%20via%20portf%C3%B3lio">Yahoo</a>
-          <a role="menuitem" target="_blank" rel="noopener" href="https://www.icloud.com/mail">iCloud Mail</a>
-        <button role="menuitem" data-copy="vitordbguedes@gmail.com" data-i18n="ct.mcopy">Copiar endereço</button>
+  <div class="stage" id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg class="links" id="links" aria-hidden="true"></svg>
+      <div class="me" id="me"><img src="assets/img/hero-me.webp" width="630" height="607" data-i18n-attr="alt|alt.hero" alt="Vitor em movimento na praia, foto tremida" fetchpriority="high" draggable="false"></div>
+      <div class="ring" id="ring">
+        <div class="rc" data-k="0"><div class="rf"><b class="ri" data-c="lime"><svg><use href="#g-target"/></svg></b><span><strong data-ix="ring|0|0">Strategy</strong><small data-ix="ring|0|1">posicionamento e business case</small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="1"><div class="rf"><b class="ri" data-c="sky"><svg><use href="#g-bars"/></svg></b><span><strong data-ix="ring|1|0">Data</strong><small data-ix="ring|1|1">KPIs com fonte e escopo</small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="2"><div class="rf"><b class="ri" data-c="pink"><svg><use href="#g-spark"/></svg></b><span><strong data-ix="ring|2|0">AI Products</strong><small data-ix="ring|2|1">agentes e MVPs, da spec ao deploy</small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="3"><div class="rf"><b class="ri" data-c="yellow"><svg><use href="#g-people"/></svg></b><span><strong data-ix="ring|3|0">Management</strong><small data-ix="ring|3|1">stakeholders, times e prazos</small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="4"><div class="rf"><b class="ri" data-c="lilac"><svg><use href="#g-mega"/></svg></b><span><strong data-ix="ring|4|0">Marketing</strong><small data-ix="ring|4|1">brand, CRM e performance</small></span></div><div class="rb"></div></div>
       </div>
-      </div>
-            <a class="btn" href="#cases"><span data-i18n="hero.cta2">Ver os cases</span></a>
     </div>
-
-    <div class="hero-stats stagger">
-      <div><p class="stat-v num"><span data-count data-i18n="hero.s1v">762</span><u data-i18n="hero.s1x"></u></p><p class="stat-k" data-i18n="hero.s1u"></p><p class="stat-l" data-i18n="hero.s1l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="hero.s2v">60</span><u data-i18n="hero.s2x"></u></p><p class="stat-k" data-i18n="hero.s2u"></p><p class="stat-l" data-i18n="hero.s2l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="hero.s3v">2</span><u data-i18n="hero.s3x"></u></p><p class="stat-k" data-i18n="hero.s3u"></p><p class="stat-l" data-i18n="hero.s3l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="hero.s4v">3</span><u data-i18n="hero.s4x"></u></p><p class="stat-k" data-i18n="hero.s4u"></p><p class="stat-l" data-i18n="hero.s4l"></p><p class="stat-bar"><i></i></p></div>
-    </div>
-    </div>
+    <div class="side side-l" id="sideL"><b class="si"><svg><use href="#g-wave"/></svg></b><p class="st" data-ix="hero.sideL|0">Insight em decisão.</p><p class="ss" data-ix="hero.sideL|1">Eu diagnostico, monto o business case e levo até o rollout.</p></div>
+    <div class="side side-r" id="sideR"><div class="avs" aria-hidden="true"><b class="av" data-c="sky">SF</b><b class="av" data-c="pink">Mc</b><b class="av" data-c="lime">Ca</b><i>+</i></div><p class="st" data-ix="hero.sideR|0">Marcas, contas e produtos.</p><p class="ss" data-ix="hero.sideR|1">8 marcas · 3 contas · 3 MVPs</p></div>
   </div>
 </section>
 
-<!-- ───────────────────────── SOBRE ───────────────────────── -->
-<section class="section" id="sobre">
+<!-- =================== MARCAS =================== -->
+<section class="brandbar" aria-label="Brands">
+  <p class="mono bb-label" data-i18n="brands.label">Marcas e times nos meus trabalhos e cases</p>
+  <div class="bb-track-wrap"><div class="bb-track" id="bbTrack"></div></div>
+</section>
+
+<!-- =================== ABOUT =================== -->
+<section class="sec" id="about">
   <div class="wrap about">
-    <div class="rv">
-      <p class="eyebrow" data-i18n="about.eyebrow">Sobre</p>
-      <h2 class="h2" style="margin-bottom:22px" data-i18n="about.title"></h2>
-      <p class="opening" data-i18n="about.p1"></p>
-      <p data-i18n="about.p2"></p>
-      <p data-i18n="about.p3"></p>
-      <p data-i18n="about.p4"></p>
+    <div class="about-vis rv">
+      <div class="about-blob" aria-hidden="true"></div>
+      <img class="about-me" src="assets/img/vitor-sobre.webp" width="1100" height="1399" loading="lazy" data-i18n-attr="alt|alt.sobre" alt="Vitor Guedes de camiseta branca, foto no espelho do elevador">
+      <div class="toolbar" id="toolbar" aria-label="Stack"></div>
     </div>
-    <dl class="facts rv d2">
-      <div class="fact"><dt data-i18n="about.f1k"></dt><dd data-i18n="about.f1v"></dd></div>
-      <div class="fact"><dt data-i18n="about.f2k"></dt><dd data-i18n="about.f2v"></dd></div>
-      <div class="fact"><dt data-i18n="about.f3k"></dt><dd data-i18n="about.f3v"></dd></div>
-      <div class="fact"><dt data-i18n="about.f4k"></dt><dd data-i18n="about.f4v"></dd></div>
-    </dl>
+    <div class="about-txt">
+      <h2 class="ttl rv" data-peek="peek-praia"><span class="sel"><span data-i18n="t.about">sobre mim</span><b class="k1"></b><b class="k2"></b></span></h2>
+      <div class="prose rv">
+        <p data-i18n="about.p1">Sou profissional de comunicação e brand strategy, com base em MarTech, dados e IA. Começo sempre pelo negócio: entendo o problema, desenho a estratégia de marca e de operação e provo o resultado com dado.</p>
+        <p data-i18n="about.p2">Conduzi, do diagnóstico à aprovação de lideranças sêniores, o <b>rollout nacional de um projeto de customer experience em 762 academias Smart Fit</b>, sem investimento incremental. Hoje respondo pelo ciclo end-to-end de <b>3 contas simultâneas</b> em branding, planejamento e performance, e construo agentes e MVPs com Claude Code, Python e LLMs via API.</p>
+        <p data-i18n="about.p3">Atuo como brand strategist e AI product builder. Meu próximo passo é <b>management</b>: liderar times, operações e decisões de negócio com marca, dado e produto.</p>
+      </div>
+      <blockquote class="quote serif rv" data-i18n="about.quote">Eu penso o negócio, provo com dado e construo o produto que faz a decisão acontecer.</blockquote>
+      <div class="bubbles rv">
+        <p class="mono lbl" data-i18n="about.langs.h">Idiomas</p>
+        <div id="bubbles"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- desktop collage -->
+  <div class="wrap desk rv" id="desk">
+    <div class="win" id="win">
+      <div class="win-bar"><i></i><i></i><i></i><span class="mono">vitor_em_movimento.mov</span></div>
+      <img src="assets/img/ring-movimento.jpg" alt="" width="400" height="500" loading="lazy">
+      <div class="win-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+    <figure class="pola beta" style="--r:-7deg"><i class="tape"></i><img src="assets/img/beta.jpg" alt="" width="700" height="700" loading="lazy"><figcaption class="mono" data-i18n="about.beta">versão beta</figcaption></figure>
+    <a class="folder fd-1 f-sky" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|0">linkedin</span></a>
+    <a class="folder fd-2 f-pink" href="#cases"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|1">cases</span></a>
+    <a class="folder fd-3 f-lime" href="#projects"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|2">projetos</span></a>
+    <a class="folder fd-4 f-yellow" href="#contact"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|3">contato</span></a>
+    <div class="ctx" aria-hidden="true"><span data-ix="about.menu|0">Diagnosticar</span><span data-ix="about.menu|1">Decidir</span><span class="on" data-ix="about.menu|2">Construir</span><span data-ix="about.menu|3">Medir</span><svg class="cur" viewBox="0 0 20 20"><path d="M2 1l15 8-7 1.6L7 18z"/></svg></div>
+  </div>
+
+  <!-- table of content -->
+  <div class="wrap toc">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.toc">sumário</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <div class="toc-grid" id="toc"></div>
   </div>
 </section>
 
-<!-- ───────────────────────── ÁREAS ───────────────────────── -->
-<section class="section ink" id="areas">
+<!-- =================== IMPACT =================== -->
+<section class="sec lined" id="impact">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="areas.eyebrow">O que eu faço</p>
-      <h2 class="h2" data-i18n="areas.title"></h2>
-      <p class="lede" data-i18n="areas.lede"></p>
-    </div>
-    <div class="areas stagger">
-      <article class="area rv"><p class="area-k num">01</p><h3 data-i18n="a1t"></h3><p data-i18n="a1d"></p><div class="chips" data-chips="a1c"></div></article>
-      <article class="area rv d1"><p class="area-k num">02</p><h3 data-i18n="a2t"></h3><p data-i18n="a2d"></p><div class="chips" data-chips="a2c"></div></article>
-      <article class="area rv d2"><p class="area-k num">03</p><h3 data-i18n="a3t"></h3><p data-i18n="a3d"></p><div class="chips" data-chips="a3c"></div></article>
-      <article class="area rv d3"><p class="area-k num">04</p><h3 data-i18n="a4t"></h3><p data-i18n="a4d"></p><div class="chips" data-chips="a4c"></div></article>
-      <article class="area rv d4"><p class="area-k num">05</p><h3 data-i18n="a5t"></h3><p data-i18n="a5d"></p><div class="chips" data-chips="a5c"></div></article>
-      <article class="area rv d5"><p class="area-k num">06</p><h3 data-i18n="a6t"></h3><p data-i18n="a6d"></p><div class="chips" data-chips="a6c"></div></article>
-    </div>
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.impact">impacto</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="num.lede">Os números que eu entreguei, com fonte e escopo declarados em cada case.</p>
+    <div class="kpis" id="kpis"></div>
+    <p class="note mono" data-i18n="num.note">Aproximações aparecem com “~”. Dados simulados aparecem marcados como simulados.</p>
   </div>
 </section>
 
-<!-- ───────────────────────── RESULTADOS ───────────────────────── -->
-<section class="section" id="resultados">
+<!-- =================== EXPERIENCE =================== -->
+<section class="sec" id="experience">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="kpi.eyebrow">Resultados</p>
-      <h2 class="h2" data-i18n="kpi.title"></h2>
-      <p class="lede" data-i18n="kpi.lede"></p>
-    </div>
-    <div class="kpis stagger">
-      <div class="kpi" style="--k:var(--blue)"><p class="kpi-v num"><span data-count data-i18n="k1v"></span><u data-i18n="k1x"></u></p><p class="kpi-k" data-i18n="k1u"></p><p class="kpi-l" data-i18n="k1l"></p><p class="kpi-s" data-i18n="k1s"></p></div>
-      <div class="kpi" style="--k:var(--red)"><p class="kpi-v num"><span data-count data-i18n="k2v"></span><u data-i18n="k2x"></u></p><p class="kpi-k" data-i18n="k2u"></p><p class="kpi-l" data-i18n="k2l"></p><p class="kpi-s" data-i18n="k2s"></p></div>
-      <div class="kpi" style="--k:var(--green)"><p class="kpi-v num"><span data-count data-i18n="k3v"></span><u data-i18n="k3x"></u></p><p class="kpi-k" data-i18n="k3u"></p><p class="kpi-l" data-i18n="k3l"></p><p class="kpi-s" data-i18n="k3s"></p></div>
-      <div class="kpi" style="--k:var(--green)"><p class="kpi-v num"><span data-count data-i18n="k4v"></span><u data-i18n="k4x"></u></p><p class="kpi-k" data-i18n="k4u"></p><p class="kpi-l" data-i18n="k4l"></p><p class="kpi-s" data-i18n="k4s"></p></div>
-      <div class="kpi" style="--k:var(--blue)"><p class="kpi-v num"><span data-count data-i18n="k5v"></span><u data-i18n="k5x"></u></p><p class="kpi-k" data-i18n="k5u"></p><p class="kpi-l" data-i18n="k5l"></p><p class="kpi-s" data-i18n="k5s"></p></div>
-      <div class="kpi" style="--k:var(--blue)"><p class="kpi-v num"><span data-count data-i18n="k6v"></span><u data-i18n="k6x"></u></p><p class="kpi-k" data-i18n="k6u"></p><p class="kpi-l" data-i18n="k6l"></p><p class="kpi-s" data-i18n="k6s"></p></div>
-      <div class="kpi" style="--k:var(--amber)"><p class="kpi-v num"><span data-count data-i18n="k7v"></span><u data-i18n="k7x"></u></p><p class="kpi-k" data-i18n="k7u"></p><p class="kpi-l" data-i18n="k7l"></p><p class="kpi-s" data-i18n="k7s"></p></div>
-      <div class="kpi" style="--k:var(--amber)"><p class="kpi-v num"><span data-count data-i18n="k8v"></span><u data-i18n="k8x"></u></p><p class="kpi-k" data-i18n="k8u"></p><p class="kpi-l" data-i18n="k8l"></p><p class="kpi-s" data-i18n="k8s"></p></div>
-      <div class="kpi" style="--k:var(--green)"><p class="kpi-v num"><span data-count data-i18n="k9v"></span><u data-i18n="k9x"></u></p><p class="kpi-k" data-i18n="k9u"></p><p class="kpi-l" data-i18n="k9l"></p><p class="kpi-s" data-i18n="k9s"></p></div>
-    </div>
-    <div class="kpi-note rv">
-      <h4 data-i18n="kpi.noteh"></h4>
-      <p data-i18n="kpi.note"></p>
-    </div>
+    <h2 class="ttl ttl-c rv" data-peek="peek-solo"><span class="sel"><span data-i18n="t.exp">experiência</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="exp.lede">Três operações em que respondi por escopo, decisão e resultado. Em cada uma, mostro o que fiz, o principal desafio e o número.</p>
+    <div class="stack" id="stack"></div>
   </div>
 </section>
 
-<!-- ───────────────────────── CASES ───────────────────────── -->
-<section class="section" id="cases" style="padding-bottom:0">
-  <div class="wrap sec-head rv">
-    <p class="eyebrow" data-i18n="cases.eyebrow">Cases</p>
-    <h2 class="h2" data-i18n="cases.title"></h2>
-    <p class="lede" data-i18n="cases.lede"></p>
-    <p class="lede" style="font-size:14.5px;color:var(--tx-mute);margin-top:-4px" data-i18n="cases.verify"></p>
+<!-- =================== CASES =================== -->
+<section class="sec sec-dark" id="cases">
+  <div class="wrap">
+    <h2 class="ttl ttl-c ttl-dark rv" data-peek="peek-preto"><span class="sel"><span data-i18n="t.cases">cases</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="cases.lede">Os cases que melhor mostram como eu penso negócio: a situação, o que eu fiz e o resultado, com a fonte de cada número.</p>
+    <div class="cards" id="caseCards"></div>
   </div>
 </section>
 
-<!-- CASE 01 · Smart Fit -->
-<article class="case case--sf">
+<!-- =================== PROJECTS =================== -->
+<section class="sec" id="projects">
   <div class="wrap">
-    <header class="case-head rv">
-      <p class="case-idx" data-i18n="c1.idx"></p>
-      <h3 data-i18n="c1.title"></h3>
-      <p class="case-kicker" data-i18n="c1.kicker"></p>
-    </header>
-
-    <dl class="factsheet stagger">
-      <div><dt data-i18n="sheet.per"></dt><dd data-i18n="c1.per"></dd></div>
-      <div><dt data-i18n="sheet.org"></dt><dd data-i18n="c1.org"></dd></div>
-      <div><dt data-i18n="sheet.role"></dt><dd data-i18n-html="c1.role"></dd></div>
-      <div><dt data-i18n="sheet.base"></dt><dd data-i18n="c1.base"></dd></div>
-    </dl>
-
-    <div class="case-stats stagger">
-      <div><p class="stat-v num"><span data-count data-i18n="c1.s1v"></span><u data-i18n="c1.s1x"></u></p><p class="stat-k" data-i18n="c1.s1u"></p><p class="stat-l" data-i18n="c1.s1l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c1.s2v"></span><u data-i18n="c1.s2x"></u></p><p class="stat-k" data-i18n="c1.s2u"></p><p class="stat-l" data-i18n="c1.s2l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c1.s3v"></span><u data-i18n="c1.s3x"></u></p><p class="stat-k" data-i18n="c1.s3u"></p><p class="stat-l" data-i18n="c1.s3l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c1.s4v"></span><u data-i18n="c1.s4x"></u></p><p class="stat-k" data-i18n="c1.s4u"></p><p class="stat-l" data-i18n="c1.s4l"></p><p class="stat-bar"><i></i></p></div>
+    <h2 class="ttl ttl-c rv" data-peek="peek-elev"><span class="sel"><span data-i18n="t.projects">projetos</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="pr.lede">Construo produtos digitais de ponta a ponta com IA generativa: especifico requisitos e regras de negócio, desenvolvo com Claude Code e Python, integro LLMs via API e publico em nuvem. A IA acelera a engenharia; a decisão de produto, a lógica de negócio e a validação ficam comigo.</p>
+    <div class="ptabs rv" role="tablist" id="ptabs">
+      <button class="ptab on" type="button" role="tab" aria-selected="true" data-p="fs" data-c="blue"><i>✦</i> <span class="mono" data-i18n="pr.tab">PROJETO</span> 01 · FlightS</button>
+      <button class="ptab" type="button" role="tab" aria-selected="false" data-p="ant" data-c="ink"><i>✦</i> <span class="mono" data-i18n="pr.tab">PROJETO</span> 02 · ANT</button>
+      <button class="ptab" type="button" role="tab" aria-selected="false" data-p="qz" data-c="yellow"><i>✦</i> <span class="mono" data-i18n="pr.tab">PROJETO</span> 03 · Quiz</button>
+      <button class="ptab" type="button" role="tab" aria-selected="false" data-p="rf" data-c="pink"><i>✦</i> <span class="mono" data-i18n="pr.tab">PROJETO</span> 04 · Refs</button>
     </div>
-
-    <div class="cmp rv" id="cmp1">
-      <p class="cmp-h" data-i18n="cmp.h"></p>
-      <p class="cmp-sub"><span data-i18n="cmp.before"></span> · <span data-i18n="cmp.after"></span></p>
-      <div class="cmp-row">
-        <div class="cmp-lab"><span class="cmp-name" data-i18n="cmp.neg"></span><span class="cmp-delta num">80% → menos de 20%</span></div>
-        <div class="cmp-track"><span class="cmp-b" data-w="80"></span><span class="cmp-a" data-w="19"></span></div>
-        <div class="cmp-ends"><span>0%</span><span>100%</span></div>
-      </div>
-      <div class="cmp-row">
-        <div class="cmp-lab"><span class="cmp-name" data-i18n="cmp.prod"></span><span class="cmp-delta num">60 → 120</span></div>
-        <div class="cmp-track"><span class="cmp-b" data-w="50"></span><span class="cmp-a" data-w="100"></span></div>
-        <div class="cmp-ends"><span>0</span><span>120</span></div>
-      </div>
-    </div>
-
-    <figure class="case-visual rv" style="margin:0 0 32px">
-      <svg class="case-art" id="art-c1" viewBox="0 0 760 300" role="img" aria-label="Smart Fit"></svg>
-      <figcaption class="figcap" data-i18n="c1.cap"></figcaption>
-      <div class="shots shots--doc" style="margin-top:14px">
-        <figure class="shot" data-shot="assets/img/smartfit-1.jpg"><img alt=""><figcaption class="figcap" data-i18n="c1.shot1"></figcaption></figure>
-        <figure class="shot" data-shot="assets/img/smartfit-2.jpg"><img alt=""><figcaption class="figcap" data-i18n="c1.shot2"></figcaption></figure>
-      </div>
-    </figure>
-
-    <div class="steps stagger">
-      <div class="step"><p class="step-n num">01</p><h4 data-i18n="step.sit"></h4><p data-i18n-html="c1.sit"></p></div>
-      <div class="step"><p class="step-n num">02</p><h4 data-i18n="step.ins"></h4><p data-i18n-html="c1.ins"></p></div>
-      <div class="step"><p class="step-n num">03</p><h4 data-i18n="step.est"></h4><p data-i18n-html="c1.est"></p></div>
-      <div class="step"><p class="step-n num">04</p><h4 data-i18n="step.exe"></h4><ul data-list="c1.exe"></ul></div>
-      <div class="step"><p class="step-n num">05</p><h4 data-i18n="step.res"></h4><ul data-list="c1.res"></ul></div>
-      <div class="step"><p class="step-n num">06</p><h4 data-i18n="case.chal"></h4><p data-i18n="c1.chal"></p></div>
-    </div>
-
-    <div class="proof stagger">
-      <blockquote class="pcard"><p data-i18n="c1.p1"></p><span data-i18n="c1.p1s"></span></blockquote>
-      <blockquote class="pcard"><p data-i18n="c1.p2"></p><span data-i18n="c1.p2s"></span></blockquote>
-      <blockquote class="pcard"><p data-i18n="c1.p3"></p><span data-i18n="c1.p3s"></span></blockquote>
-    </div>
-
-    <div class="case-close rv">
-      <h4 data-i18n="case.tools"></h4>
-      <div class="chips" data-chips="c1.tools"></div>
-    </div>
-    <p class="case-note rv" data-i18n="c1.note"></p>
-  </div>
-</article>
-
-<!-- CASE 02 · McDonald's -->
-<article class="case case--mc">
-  <div class="wrap">
-    <header class="case-head rv">
-      <p class="case-idx" data-i18n="c2.idx"></p>
-      <h3 data-i18n="c2.title"></h3>
-      <p class="case-kicker" data-i18n="c2.kicker"></p>
-    </header>
-
-    <dl class="factsheet stagger">
-      <div><dt data-i18n="sheet.per"></dt><dd data-i18n="c2.per"></dd></div>
-      <div><dt data-i18n="sheet.org"></dt><dd data-i18n="c2.org"></dd></div>
-      <div><dt data-i18n="sheet.role"></dt><dd data-i18n-html="c2.role"></dd></div>
-      <div><dt data-i18n="sheet.base"></dt><dd data-i18n="c2.base"></dd></div>
-    </dl>
-
-    <div class="case-stats stagger">
-      <div><p class="stat-v num"><span data-count data-i18n="c2.s1v"></span><u data-i18n="c2.s1x"></u></p><p class="stat-k" data-i18n="c2.s1u"></p><p class="stat-l" data-i18n="c2.s1l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c2.s2v"></span><u data-i18n="c2.s2x"></u></p><p class="stat-k" data-i18n="c2.s2u"></p><p class="stat-l" data-i18n="c2.s2l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c2.s3v"></span><u data-i18n="c2.s3x"></u></p><p class="stat-k" data-i18n="c2.s3u"></p><p class="stat-l" data-i18n="c2.s3l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c2.s4v"></span><u data-i18n="c2.s4x"></u></p><p class="stat-k" data-i18n="c2.s4u"></p><p class="stat-l" data-i18n="c2.s4l"></p><p class="stat-bar"><i></i></p></div>
-    </div>
-
-    <figure class="case-visual rv" style="margin:0 0 32px">
-      <svg class="case-art" id="art-c2" viewBox="0 0 760 320" role="img" aria-label="McDonald's"></svg>
-      <figcaption class="figcap" data-i18n="c2.cap"></figcaption>
-      <svg class="case-art" id="art-c2b" viewBox="0 0 760 240" style="margin-top:14px" role="img" aria-label="Momento cultural"></svg>
-      <figcaption class="figcap" data-i18n="c2.cap2"></figcaption>
-    </figure>
-
-    <div class="steps stagger">
-      <div class="step"><p class="step-n num">01</p><h4 data-i18n="step.sit"></h4><p data-i18n-html="c2.sit"></p></div>
-      <div class="step"><p class="step-n num">02</p><h4 data-i18n="step.ins"></h4><p data-i18n-html="c2.ins"></p></div>
-      <div class="step"><p class="step-n num">03</p><h4 data-i18n="step.est"></h4><ul data-list="c2.est"></ul></div>
-      <div class="step"><p class="step-n num">04</p><h4 data-i18n="step.role"></h4><p data-i18n-html="c2.role"></p></div>
-      <div class="step"><p class="step-n num">05</p><h4 data-i18n="step.res"></h4><ul data-list="c2.res"></ul></div>
-      <div class="step"><p class="step-n num">06</p><h4 data-i18n="case.chal"></h4><p data-i18n="c2.chal"></p></div>
-    </div>
-
-    <div class="proof stagger">
-      <blockquote class="pcard"><p data-i18n="c2.p1"></p><span data-i18n="c2.ps"></span></blockquote>
-      <blockquote class="pcard"><p data-i18n="c2.p2"></p><span data-i18n="c2.ps"></span></blockquote>
-      <blockquote class="pcard"><p data-i18n="c2.p3"></p><span data-i18n="c2.ps"></span></blockquote>
-    </div>
-
-    <div class="case-close rv">
-      <h4 data-i18n="case.tools"></h4>
-      <div class="chips" data-chips="c2.tools"></div>
-    </div>
-    <p class="case-note rv" data-i18n="c2.note"></p>
-  </div>
-</article>
-
-<!-- CASE 03 · Prisma -->
-<article class="case case--pr">
-  <div class="wrap">
-    <header class="case-head rv">
-      <p class="case-idx" data-i18n="c3.idx"></p>
-      <h3 data-i18n="c3.title"></h3>
-      <p class="case-kicker" data-i18n="c3.kicker"></p>
-    </header>
-
-    <dl class="factsheet stagger">
-      <div><dt data-i18n="sheet.per"></dt><dd data-i18n="c3.per"></dd></div>
-      <div><dt data-i18n="sheet.org"></dt><dd data-i18n="c3.org"></dd></div>
-      <div><dt data-i18n="sheet.role"></dt><dd data-i18n-html="c3.role"></dd></div>
-      <div><dt data-i18n="sheet.base"></dt><dd data-i18n="c3.base"></dd></div>
-    </dl>
-
-    <div class="case-stats three stagger">
-      <div><p class="stat-v num"><span data-count data-i18n="c3.s1v"></span><u data-i18n="c3.s1x"></u></p><p class="stat-k" data-i18n="c3.s1u"></p><p class="stat-l" data-i18n="c3.s1l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c3.s2v"></span><u data-i18n="c3.s2x"></u></p><p class="stat-k" data-i18n="c3.s2u"></p><p class="stat-l" data-i18n="c3.s2l"></p><p class="stat-bar"><i></i></p></div>
-      <div><p class="stat-v num"><span data-count data-i18n="c3.s3v"></span><u data-i18n="c3.s3x"></u></p><p class="stat-k" data-i18n="c3.s3u"></p><p class="stat-l" data-i18n="c3.s3l"></p><p class="stat-bar"><i></i></p></div>
-    </div>
-
-    <figure class="case-visual rv" style="margin:0 0 32px">
-      <svg class="case-art" id="art-c3" viewBox="0 0 760 340" role="img" aria-label="Prêmio Prisma"></svg>
-      <figcaption class="figcap" data-i18n="c3.cap"></figcaption>
-      <div class="shots shots--3" style="margin-top:14px">
-        <figure class="shot" data-shot="assets/img/prisma-1.jpg"><img alt=""><figcaption class="figcap" data-i18n="c3.shot1"></figcaption></figure>
-        <figure class="shot" data-shot="assets/img/prisma-2.jpg"><img alt=""><figcaption class="figcap" data-i18n="c3.shot2"></figcaption></figure>
-        <figure class="shot" data-shot="assets/img/prisma-3.jpg"><img alt=""><figcaption class="figcap" data-i18n="c3.shot3"></figcaption></figure>
-      </div>
-    </figure>
-
-    <div class="steps stagger">
-      <div class="step"><p class="step-n num">01</p><h4 data-i18n="step.sit"></h4><p data-i18n-html="c3.sit"></p></div>
-      <div class="step"><p class="step-n num">02</p><h4 data-i18n="step.role"></h4><p data-i18n-html="c3.role"></p></div>
-      <div class="step"><p class="step-n num">03</p><h4 data-i18n="step.est"></h4><ul data-list="c3.est"></ul></div>
-      <div class="step"><p class="step-n num">04</p><h4 data-i18n="step.res"></h4><ul data-list="c3.res"></ul></div>
-      <div class="step"><p class="step-n num">05</p><h4 data-i18n="case.chal"></h4><p data-i18n="c3.chal"></p></div>
-      <div class="step"><p class="step-n num">06</p><h4 data-i18n="step.learn"></h4><p data-i18n="c3.learn"></p></div>
-    </div>
-
-    <div class="proof stagger">
-      <blockquote class="pcard"><p data-i18n="c3.p1"></p><span data-i18n="c3.p1s"></span></blockquote>
-      <blockquote class="pcard"><p data-i18n="c3.p2"></p><span data-i18n="c3.p2s"></span></blockquote>
-      <blockquote class="pcard"><p data-i18n="c3.p3"></p><span data-i18n="c3.p3s"></span></blockquote>
-    </div>
-
-    <div class="case-close rv">
-      <h4 data-i18n="case.tools"></h4>
-      <div class="chips" data-chips="c3.tools"></div>
-    </div>
-    <p class="case-note rv" data-i18n="c3.note"></p>
-  </div>
-</article>
-
-<!-- ───────────────────────── PROJETO ANT ───────────────────────── -->
-<section class="section" id="ant">
-  <div class="wrap">
-    <div class="ant-top">
-      <div class="rv">
-        <p class="eyebrow" data-i18n="ant.eyebrow">Projeto ANT</p>
-        <h2 class="h2" style="margin-bottom:16px" data-i18n="ant.title"></h2>
-        <p class="lede" data-i18n="ant.lede"></p>
-      </div>
-      <div class="ant-why rv d2">
-        <p class="eyebrow" style="margin-bottom:10px" data-i18n="ant.whyh"></p>
-        <p data-i18n="ant.why"></p>
-      </div>
-    </div>
-
-    <div class="rv">
-      <div class="tabs" role="tablist">
-        <button class="tab on" role="tab" aria-selected="true" data-panel="align">
-          <span class="tab-k" data-i18n="t1k"></span><span class="tab-n" data-i18n="t1n">ALIGN</span><span class="tab-d" data-i18n="t1d"></span></button>
-        <button class="tab" role="tab" aria-selected="false" data-panel="nest">
-          <span class="tab-k" data-i18n="t2k"></span><span class="tab-n" data-i18n="t2n">NEST</span><span class="tab-d" data-i18n="t2d"></span></button>
-        <button class="tab" role="tab" aria-selected="false" data-panel="trust">
-          <span class="tab-k" data-i18n="t3k"></span><span class="tab-n" data-i18n="t3n">TRUST</span><span class="tab-d" data-i18n="t3d"></span></button>
-      </div>
-
-      <!-- ALIGN -->
-      <div class="panel on" id="panel-align" role="tabpanel">
-        <div class="panel-grid">
-          <div>
-            <h3 data-i18n="al.t">ALIGN</h3>
-            <p class="panel-tag" data-i18n="al.tag"></p>
-            <p data-i18n="al.p1"></p>
-            <p data-i18n="al.p2"></p>
-            <ul class="feat" data-list="al.f"></ul>
-            <div class="stack">
-              <p class="eyebrow" style="margin-bottom:10px" data-i18n="ant.stack">Stack</p>
-              <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">APIs REST</span></div>
-            </div>
+    <div class="ppanes">
+      <!-- FlightS -->
+      <article class="pp pp-dark on" id="pp-fs" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span class="dot"></span><span data-i18n="fs.status">Implantado em nuvem · 2026</span> · <span data-i18n="fs.repo">Repositório privado (em ajustes)</span> <span class="chip chip-new" data-i18n="pr.new">Novo</span></p>
+          <h3 class="pp-name">FlightS</h3>
+          <p class="pp-tag serif" data-i18n="fs.tag">Agente autônomo de inteligência tarifária</p>
+        </div>
+        <div class="pipe" id="pipe"></div>
+        <div class="pp-grid">
+          <p class="pp-what" data-i18n="fs.what">Criei um agente que monitora as tarifas aéreas de qualquer rota definida pelo usuário, calcula o custo total da viagem (tarifa, bagagem, assento e abatimento com pontos) e <b>decide sozinho quando disparar o alerta</b>, que chega pelo Telegram.</p>
+          <ul class="ticks ticks-dark" data-list="fs.arch"><li>Montei um pipeline serverless em <b>GitHub Actions</b>: cron jobs nas janelas de virada tarifária, execução sob demanda e credenciais em GitHub Secrets</li><li>Estruturei a coleta via <b>SerpApi (Google Flights)</b>: voos diretos, classes tarifárias, companhias e links de reserva</li><li>Coloquei o raciocínio no <b>Gemini</b> (Google GenAI SDK), com descoberta dinâmica de modelos e fallback automático entre eles</li><li>Validei as saídas com <b>structured outputs em Pydantic</b>: decisão de alerta, extração numérica e mensagem em HTML</li><li>Criei uma memória de preços em JSON, versionada pelo próprio pipeline, que evita alertas duplicados e guarda as mínimas históricas por data</li><li>Desenhei para <b>resiliência e FinOps</b>: fallback determinístico em Python e frequência calibrada à cota gratuita da API de voos</li></ul>
+        </div>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack">Stack</span><div class="chips" data-chips="fs.stack"><span class="chip">Python 3.11</span><span class="chip">GitHub Actions</span><span class="chip">SerpApi</span><span class="chip">Gemini · google-genai</span><span class="chip">Pydantic</span><span class="chip">Telegram Bot API</span><span class="chip">JSON</span></div></div>
+      </article>
+      <!-- ANT -->
+      <article class="pp" id="pp-ant" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span class="dot dot-amber"></span><span data-i18n="ant.status">MVPs em desenvolvimento · desde 01/2025</span> <span class="chip chip-sim" data-i18n="ant.sim">Dados simulados</span></p>
+          <h3 class="pp-name" data-i18n="ant.name">Projeto ANT</h3>
+          <p class="pp-tag serif" data-i18n="ant.tag">Plataformas de apoio à decisão</p>
+        </div>
+        <p class="pp-lede" data-i18n="ant.lede">Três MVPs que especifiquei e construí com Claude Code, cada um endereçando uma falha de decisão observada na operação. Métricas em fórmulas auditáveis; LLMs (Claude, GPT e Gemini) via API ficam isolados na camada de linguagem, com fallback determinístico.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="al"><b>A</b><span><strong data-ix="ant.tabs|0|0">Align</strong><small data-ix="ant.tabs|0|1">Risco de execução de campanha e caminho crítico entre times</small></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="ne"><b>N</b><span><strong data-ix="ant.tabs|1|0">Nest</strong><small data-ix="ant.tabs|1|1">Índice de detração e causa raiz</small></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tr"><b>T</b><span><strong data-ix="ant.tabs|2|0">Trust</strong><small data-ix="ant.tabs|2|1">Auditoria de recomendações por fonte e taxa de acerto</small></span></button>
+        </div>
+        <div class="panes">
+          <div class="pane on" id="pane-al" role="tabpanel">
+            <p class="pane-h mono" data-i18n="al.h">Mexa nos três fatores e veja o score recalcular</p>
+            <div class="align"><div id="alSliders"></div><div class="gauge-box"><svg id="gauge" viewBox="0 0 220 130"></svg><p class="g-val"><b id="alScore">0</b><span id="alLevel"></span></p><p class="mono tiny" data-i18n="al.score">Score de risco</p></div></div>
+            <ol class="chain" id="alChain"></ol>
+            <p class="formula" data-i18n="al.formula">Score = atraso × <b>0,40</b> + criticidade do canal × <b>0,35</b> + proximidade do prazo × <b>0,25</b> · cada fator normalizado de 0 a 100</p>
           </div>
-          <div class="demo">
-            <div class="demo-bar"><span class="demo-name" data-i18n="ant.demo">Demonstração</span><span class="demo-hint" data-i18n="ant.hint"></span></div>
-            <label class="demo-lab" for="alignSlider"><span data-i18n="al.sl"></span>: <b class="num" id="alignDays">0</b> <span data-i18n="al.days"></span></label>
-            <input class="slider" type="range" id="alignSlider" min="0" max="15" value="0" step="1">
-            <div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span></div>
-            <div class="risk">
-              <svg id="gauge" viewBox="0 0 130 76" style="width:130px;flex:none" aria-hidden="true"></svg>
-              <div><span class="demo-lab" data-i18n="al.risk"></span><span class="risk-v num" id="alignRisk">27</span></div>
-              <span class="badge num" id="alignBadge" data-i18n="al.low"></span>
-            </div>
-            <span class="demo-lab" data-i18n="al.chain"></span>
-            <div class="chain" id="chain">
-              <span class="node" data-i18n="al.n1"></span><span class="node" data-i18n="al.n2"></span>
-              <span class="node" data-i18n="al.n3"></span><span class="node" data-i18n="al.n4"></span>
-              <span class="node" data-i18n="al.n5"></span>
-            </div>
-            <p class="formula" data-i18n-html="al.formula"></p>
+          <div class="pane" id="pane-ne" role="tabpanel">
+            <p class="pane-h mono" data-i18n="ne.h">Clique em uma semana para abrir a causa raiz</p>
+            <div class="nest"><svg id="nestChart" viewBox="0 0 560 230"></svg><div class="roots"><p class="mono tiny"><span data-i18n="ne.root">Causa raiz das menções negativas</span> · <span id="neWeek"></span></p><div id="neRoots"></div></div></div>
+          </div>
+          <div class="pane" id="pane-tr" role="tabpanel">
+            <p class="pane-h mono" data-i18n="tr.h">Registre o resultado de uma recomendação e veja o placar mudar</p>
+            <div class="trust-demo"><div id="trRecs"></div><div class="score-box"><p class="mono tiny" data-i18n="tr.acc">Taxa de acerto</p><p class="acc"><b id="trAcc">0</b>%</p><p class="tiny" data-i18n="tr.accs">recomendações implementadas que entregaram o impacto estimado</p><p class="mono tiny src-h" data-i18n="tr.src">Acerto por fonte</p><div id="trSrc"></div><button class="btn btn-line btn-sm" type="button" id="trReset" data-i18n="tr.reset">Reiniciar</button></div></div>
           </div>
         </div>
-      </div>
-
-      <!-- NEST -->
-      <div class="panel" id="panel-nest" role="tabpanel">
-        <div class="panel-grid">
-          <div>
-            <h3 data-i18n="ne.t">NEST</h3>
-            <p class="panel-tag" data-i18n="ne.tag"></p>
-            <p data-i18n="ne.p1"></p>
-            <p data-i18n="ne.p2"></p>
-            <ul class="feat" data-list="ne.f"></ul>
-            <div class="stack">
-              <p class="eyebrow" style="margin-bottom:10px" data-i18n="ant.stack">Stack</p>
-              <div class="chips"><span class="chip">React</span><span class="chip">Recharts</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">LLMs</span></div>
-            </div>
-          </div>
-          <div class="demo">
-            <div class="demo-bar"><span class="demo-name" data-i18n="ant.demo">Demonstração</span><span class="demo-hint" data-i18n="ant.hint"></span></div>
-            <span class="demo-lab" data-i18n="ne.lab"></span>
-            <div class="seg" id="nestSeg">
-              <button class="on" data-line="all" data-i18n="ne.seg1"></button>
-              <button data-line="a" data-i18n="ne.seg2"></button>
-              <button data-line="b" data-i18n="ne.seg3"></button>
-            </div>
-            <div class="legend">
-              <span class="lg"><i style="background:var(--red-lt)"></i><span data-i18n="ne.idx"></span></span>
-              <span class="lg"><i style="background:var(--blue-lt)"></i><span data-i18n="ne.camp"></span></span>
-            </div>
-            <svg id="chart-nest" viewBox="0 0 540 210" style="width:100%" role="img" aria-label="NEST"></svg>
-            <div class="root">
-              <span class="demo-lab"><span data-i18n="ne.root"></span> <b class="num" id="nestWeek">7</b></span>
-              <div id="nestRoot"></div>
-            </div>
-            <p class="formula" data-i18n="ne.note"></p>
-          </div>
+        <p class="ant-why serif" data-i18n="ant.why">ANT são as iniciais das três ferramentas. E também formiga: estrutura pequena, que carrega mais que o próprio peso e só funciona em rede.</p>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack">Stack</span><div class="chips" data-chips="ant.stack"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">Claude</span><span class="chip">GPT</span><span class="chip">Gemini</span></div></div>
+      </article>
+      <!-- Quiz -->
+      <article class="pp pp-yellow" id="pp-qz" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span data-i18n="qz.status">Protótipo autoral · 08/2026</span> <span class="chip" data-i18n="qz.disc">Conceito Dolce Gusto · sem vínculo com a marca</span></p>
+          <h3 class="pp-name" data-i18n="qz.name">Quiz de Cápsulas</h3>
+          <p class="pp-tag serif" data-i18n="qz.tag">Motor de recomendação para reduzir o risco de escolha</p>
         </div>
-      </div>
-
-      <!-- TRUST -->
-      <div class="panel" id="panel-trust" role="tabpanel">
-        <div class="panel-grid">
-          <div>
-            <h3 data-i18n="tr.t">TRUST</h3>
-            <p class="panel-tag" data-i18n="tr.tag"></p>
-            <p data-i18n="tr.p1"></p>
-            <p data-i18n="tr.p2"></p>
-            <ul class="feat" data-list="tr.f"></ul>
-            <div class="stack">
-              <p class="eyebrow" style="margin-bottom:10px" data-i18n="ant.stack">Stack</p>
-              <div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">LLMs</span><span class="chip">Engenharia de Prompt</span></div>
-            </div>
-          </div>
-          <div class="demo">
-            <div class="demo-bar"><span class="demo-name" data-i18n="ant.demo">Demonstração</span><span class="demo-hint" data-i18n="ant.hint"></span></div>
-            <span class="demo-lab" data-i18n="tr.lab"></span>
-            <div class="ring-row">
-              <svg id="ring" viewBox="0 0 96 96" style="width:96px;flex:none" aria-hidden="true"></svg>
-              <div><span class="ring-v num" id="trustAcc">72%</span><span class="ring-l" data-i18n="tr.acc"></span></div>
-            </div>
-            <div id="trustList">
-              <article class="reco" data-hit="1">
-                <div class="reco-top"><p class="reco-t" data-i18n="tr.r1"></p><span class="conf num" style="color:var(--green-lt)">88 <span data-i18n="tr.conf"></span></span></div>
-                <p class="reco-m" data-i18n-html="tr.r1m"></p>
-                <div class="act"><button class="mini" data-impl data-i18n="tr.impl"></button></div>
-              </article>
-              <article class="reco" data-hit="1">
-                <div class="reco-top"><p class="reco-t" data-i18n="tr.r2"></p><span class="conf num" style="color:var(--amber-lt)">74 <span data-i18n="tr.conf"></span></span></div>
-                <p class="reco-m" data-i18n-html="tr.r2m"></p>
-                <div class="act"><button class="mini" data-impl data-i18n="tr.impl"></button></div>
-              </article>
-              <article class="reco" data-hit="0">
-                <div class="reco-top"><p class="reco-t" data-i18n="tr.r3"></p><span class="conf num" style="color:var(--red-lt)">51 <span data-i18n="tr.conf"></span></span></div>
-                <p class="reco-m" data-i18n-html="tr.r3m"></p>
-                <div class="act"><button class="mini" data-impl data-i18n="tr.impl"></button></div>
-              </article>
-            </div>
-            <button class="mini" id="trustReset" data-i18n="tr.reset"></button>
-            <p class="formula" data-i18n="tr.accs"></p>
-          </div>
+        <div class="pp-grid">
+          <div><p class="pp-lede" data-i18n="qz.what">Construí do zero, com o Claude como agente de desenvolvimento, um produto funcional para <b>reduzir o risco de escolha do consumidor</b>.</p><ul class="ticks" data-list="qz.list"><li>Desenhei um motor <b>determinístico</b> por distância euclidiana ponderada: sem IA em tempo de execução e sem backend</li><li>Montei o catálogo de 25 SKUs com dados extraídos das embalagens por visão computacional e preço calculado por xícara</li><li>Propus uma ativação física: “O Provador”</li></ul><div class="minis" id="qzStats"></div></div>
+          <div class="qz-vis"><svg id="qzChart" viewBox="0 0 360 200"></svg><p class="mono tiny" data-i18n="qz.ill">Ilustração do método · posições fictícias</p></div>
         </div>
-      </div>
-    </div>
-
-    <div class="ant-next rv">
-      <h4 data-i18n="ant.nexth"></h4>
-      <p data-i18n="ant.next"></p>
-    </div>
-
-    <article class="np rv">
-      <div class="np-grid">
-        <div>
-          <p class="eyebrow" data-i18n="np.eyebrow"></p>
-          <h3 class="h3" data-i18n="np.t"></h3>
-          <p class="panel-tag" data-i18n="np.tag"></p>
-          <p data-i18n="np.p1"></p>
-          <p data-i18n="np.p2"></p>
-          <p class="np-for" data-i18n="np.for"></p>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack">Stack</span><div class="chips" data-chips="qz.stack"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Framer Motion</span><span class="chip">React Router</span></div></div>
+      </article>
+      <!-- Refs -->
+      <article class="pp pp-pink" id="pp-rf" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span class="dot"></span><span data-i18n="rf.status">Uso próprio · no dia a dia</span></p>
+          <h3 class="pp-name" data-i18n="rf.name">Plataforma de Referências Criativas</h3>
         </div>
-        <div>
-          <svg id="art-np" viewBox="0 0 460 250" style="width:100%" role="img" aria-label="Fluxo"></svg>
-          <ul class="feat" data-list="np.f"></ul>
+        <div class="pp-grid">
+          <p class="pp-lede" data-i18n="rf.what">Criei para o meu dia a dia: transforma direcionamento criativo em referências visuais, com o racional de cada uma, e reduz o retrabalho entre atendimento e criação.</p>
+          <div class="ref-stack" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ───────────────────────── TRAJETÓRIA ───────────────────────── -->
-<section class="section" id="trajetoria" style="background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="path.eyebrow">Trajetória</p>
-      <h2 class="h2" data-i18n="path.title"></h2>
-      <p class="lede" data-i18n="path.lede"></p>
-    </div>
-    <div class="tl"><span class="tl-fill" id="tlFill"></span>
-      <article class="job rv"><p class="job-when" data-i18n="j1w"></p><h3 data-i18n="j1o"></h3><p class="job-role" data-i18n="j1r"></p><ul data-list="j1l"></ul><div class="job-note"><span data-i18n="path.note"></span><p data-i18n="j1n"></p></div></article>
-      <article class="job rv"><p class="job-when" data-i18n="j2w"></p><h3 data-i18n="j2o"></h3><p class="job-role" data-i18n="j2r"></p><ul data-list="j2l"></ul><div class="job-note"><span data-i18n="path.note"></span><p data-i18n="j2n"></p></div></article>
-      <article class="job rv"><p class="job-when" data-i18n="j3w"></p><h3 data-i18n="j3o"></h3><p class="job-role" data-i18n="j3r"></p><ul data-list="j3l"></ul><div class="job-note"><span data-i18n="path.note"></span><p data-i18n="j3n"></p></div></article>
-      <article class="job rv"><p class="job-when" data-i18n="j4w"></p><h3 data-i18n="j4o"></h3><p class="job-role" data-i18n="j4r"></p><ul data-list="j4l"></ul><div class="job-note"><span data-i18n="path.note"></span><p data-i18n="j4n"></p></div></article>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack">Stack</span><div class="chips" data-chips="rf.stack"><span class="chip">LLMs via API</span><span class="chip">Python</span><span class="chip">APIs REST</span><span class="chip">Engenharia de prompt</span></div></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ───────────────────────── LIDERANÇA ───────────────────────── -->
-<section class="section" id="lideranca">
+<!-- =================== HOW I WORK =================== -->
+<section class="sec lined" id="how">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="lead.eyebrow">Liderança</p>
-      <h2 class="h2" data-i18n="lead.title"></h2>
-      <p class="lede" data-i18n="lead.lede"></p>
-    </div>
-    <div class="lead stagger">
-      <article class="lcard"><h3 data-i18n="l1n"></h3><p class="lrole" data-i18n="l1r"></p><p data-i18n="l1d"></p><p class="lmetric"><b class="num" data-count data-i18n="l1v"></b><span data-i18n="l1u"></span></p></article>
-      <article class="lcard"><h3 data-i18n="l2n"></h3><p class="lrole" data-i18n="l2r"></p><p data-i18n="l2d"></p><p class="lmetric"><b class="num" data-count data-i18n="l2v"></b><span data-i18n="l2u"></span></p></article>
-      <article class="lcard"><h3 data-i18n="l3n"></h3><p class="lrole" data-i18n="l3r"></p><p data-i18n="l3d"></p><p class="lmetric"><b class="num" data-count data-i18n="l3v"></b><span data-i18n="l3u"></span></p></article>
-      <article class="lcard"><h3 data-i18n="l4n"></h3><p class="lrole" data-i18n="l4r"></p><p data-i18n="l4d"></p><p class="lmetric"><b class="num" data-count data-i18n="l4v"></b><span data-i18n="l4u"></span></p></article>
-    </div>
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.how">como eu trabalho</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="how.lede">Seis princípios que guiam como eu trabalho, cada um com uma prova concreta.</p>
+    <div class="flips" id="flips"></div>
   </div>
 </section>
 
-
-<!-- ───────────────────────── FORMAÇÃO ───────────────────────── -->
-<section class="section" id="formacao" style="background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+<!-- =================== SKILLS =================== -->
+<section class="sec" id="skills">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="edu.eyebrow">Formação</p>
-      <h2 class="h2" data-i18n="edu.title"></h2>
-      <p class="lede" data-i18n="edu.lede"></p>
-    </div>
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.skills">skills</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="sk.lede">As ferramentas e os métodos que eu uso no dia a dia em comunicação, marca, dados, IA e operação. Cada um aparece em algum case ou projeto.</p>
+    <div class="skills" id="skillsBox"></div>
+  </div>
+</section>
 
+<!-- =================== LEADERSHIP =================== -->
+<section class="sec lined" id="leadership">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.lead">liderança</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="lead.lede">Liderança que construí em paralelo à faculdade e ao trabalho, sempre com escopo claro e crédito ao time.</p>
+    <div class="leads" id="leads"></div>
+  </div>
+</section>
+
+<!-- =================== EDUCATION =================== -->
+<section class="sec" id="education">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.edu">formação</span><b class="k1"></b><b class="k2"></b></span></h2>
     <div class="edu">
-      <div class="edu-list stagger">
-        <article class="edu-card edu-card--hi">
-          <p class="edu-flag num">US</p>
-          <h3 data-i18n="edu.c1n"></h3>
-          <p class="edu-place" data-i18n="edu.c1p"></p>
-          <p class="edu-role" data-i18n="edu.c1r"></p>
-          <p class="edu-schol" data-i18n="edu.c1s"></p>
-        </article>
-        <article class="edu-card edu-card--hi">
-          <p class="edu-flag num">US</p>
-          <h3 data-i18n="edu.c2n"></h3>
-          <p class="edu-place" data-i18n="edu.c2p"></p>
-          <p class="edu-role" data-i18n="edu.c2r"></p>
-          <p class="edu-schol" data-i18n="edu.c2s"></p>
-        </article>
-        <article class="edu-card">
-          <p class="edu-flag num">BR</p>
-          <h3 data-i18n="edu.c3n"></h3>
-          <p class="edu-place" data-i18n="edu.c3p"></p>
-          <p class="edu-role" data-i18n="edu.c3r"></p>
-          <p class="edu-schol" data-i18n="edu.c3s"></p>
-        </article>
-      </div>
-
-      <figure class="edu-doc rv d2">
-        <span class="edu-badge" data-i18n="edu.badge"></span>
-        <div class="shot" data-shot="assets/img/admissao-stac.jpg"><img alt=""></div>
-        <figcaption class="figcap" data-i18n="edu.cap"></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── COMPETÊNCIAS ───────────────────────── -->
-<section class="section ink" id="competencias">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="sk.eyebrow">Competências</p>
-      <h2 class="h2" data-i18n="sk.title"></h2>
-      <p class="lede" data-i18n="sk.lede"></p>
-    </div>
-    <div class="grid-skills">
-      <div class="sk rv"><h3 data-i18n="sk.g1"></h3><div class="chips" data-chips="sk.c1"></div></div>
-      <div class="sk rv d1"><h3 data-i18n="sk.g2"></h3><div class="chips" data-chips="sk.c2"></div></div>
-      <div class="sk rv d2"><h3 data-i18n="sk.g3"></h3><div class="chips" data-chips="sk.c3"></div></div>
-      <div class="sk rv d3"><h3 data-i18n="sk.g4"></h3><div class="chips" data-chips="sk.c4"></div></div>
-      <div class="sk rv d4"><h3 data-i18n="sk.g5"></h3><div class="chips" data-chips="sk.c5"></div></div>
-      <div class="sk rv d5"><h3 data-i18n="sk.g6"></h3><div class="chips" data-chips="sk.c6"></div></div>
-      <div class="sk rv"><h3 data-i18n="sk.g7">Idiomas</h3>
-        <div class="lrow"><span class="lname" data-i18n="sk.n1"></span><span class="llevel"><span data-i18n="sk.n1l"></span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
-        <div class="lrow"><span class="lname" data-i18n="sk.n2"></span><span class="llevel"><span data-i18n="sk.n2l"></span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
-        <div class="lrow"><span class="lname" data-i18n="sk.n3"></span><span class="llevel"><span data-i18n="sk.n3l"></span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span></div>
-        <div class="lrow"><span class="lname" data-i18n="sk.n4"></span><span class="llevel"><span data-i18n="sk.n4l"></span><span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span></span></div>
-        <div class="lrow"><span class="lname" data-i18n="sk.n5"></span><span class="llevel"><span data-i18n="sk.n5l"></span><span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── CONTATO ───────────────────────── -->
-<section class="section" id="contato">
-  <div class="wrap">
-    <div class="contact">
-      <div class="rv">
-        <p class="eyebrow" data-i18n="ct.eyebrow">Contato</p>
-        <h2 class="h2" style="margin-bottom:16px" data-i18n="ct.title"></h2>
-        <p class="lede" data-i18n="ct.lede"></p>
-      </div>
-      <div class="rv d2">
-        <div class="cline">
-          <span class="ckey" data-i18n="ct.k1">E-mail</span>
-          <a class="cval" href="mailto:vitordbguedes@gmail.com?subject=Contato%20via%20portf%C3%B3lio">vitordbguedes@gmail.com</a>
-          <div class="btn-row"><div class="mailcta">
-        <button class="btn btn--mail" data-mail-toggle aria-expanded="false" aria-haspopup="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1zm9 7.2L4.5 7.2V17h15V7.2L12 12.2zM12 10.4l7.2-4.4H4.8L12 10.4z"/></svg>
-          <span data-i18n="ct.mail">Escrever e-mail</span>
-        </button>
-        <div class="mailmenu" role="menu">
-          <a role="menuitem" href="mailto:vitordbguedes@gmail.com?subject=Contato%20via%20portf%C3%B3lio" data-i18n="ct.mdefault">App de e-mail padrão</a>
-          <a role="menuitem" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vitordbguedes@gmail.com&amp;su=Contato%20via%20portf%C3%B3lio">Gmail</a>
-          <a role="menuitem" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=vitordbguedes@gmail.com&amp;subject=Contato%20via%20portf%C3%B3lio">Outlook</a>
-          <a role="menuitem" target="_blank" rel="noopener" href="https://compose.mail.yahoo.com/?to=vitordbguedes@gmail.com&amp;subject=Contato%20via%20portf%C3%B3lio">Yahoo</a>
-          <a role="menuitem" target="_blank" rel="noopener" href="https://www.icloud.com/mail">iCloud Mail</a>
-          <button role="menuitem" data-copy="vitordbguedes@gmail.com" data-i18n="ct.mcopy">Copiar endereço</button>
-        </div>
-      </div></div>
-        </div>
-        <div class="cline">
-          <span class="ckey" data-i18n="ct.k2">Telefone</span>
-          <span class="cval">+55 (71) 98193-7734</span>
-          <div class="btn-row">
-            <a class="btn" href="https://wa.me/5571981937734" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.33A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-3 .78.8-2.92-.2-.31A8 8 0 0 1 12 4zm4.3 10.35c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.62-1.18-1.4-1.32-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.4-.57 1.6-1.13.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28z"/></svg>
-              <span data-i18n="ct.wa">WhatsApp</span></a>
-            <a class="btn" href="tel:+5571981937734">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-              <span data-i18n="ct.call">Ligar</span></a>
+      <article class="edu-card rv">
+        <p class="mono tiny" data-i18n="edu.when">2023 — 2026 · formado em novembro de 2026</p>
+        <h3 class="edu-deg" data-i18n="edu.deg">Bacharel em Comunicação Social — Publicidade e Propaganda</h3>
+        <p class="edu-inst" data-i18n="edu.inst">Centro Universitário Jorge Amado (UNIJORGE)</p>
+        <div class="tcc">
+          <div class="tcc-head"><div class="ten"><b>10</b><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8c30 0 52 22 52 52s-22 52-52 52S8 90 8 60 30 6 62 8"/></svg></div><div><p class="tcc-h" data-i18n="edu.tcc.h">TCC · nota 10 com distinção</p><p class="tcc-p" data-i18n="edu.tcc.p">Planejamento de Comunicação: Barraca do Lôro. Construí com a Agência Farol o planejamento estratégico de comunicação e marketing para posicionar o beach club, fundado em 1995, como primeira escolha de turistas em Salvador. Foi a <b>primeira distinção concedida a um TCC do curso desde 2022</b>.</p></div></div>
+          <ul class="ticks" data-list="c4.act"><li>Liderei <b>4 das 5 frentes</b> de planejamento: pesquisa de mercado, comunicação e campanha, mídia e promoção de vendas</li><li>Fui autor das seções de <b>branding, marketing de experiência e neuromarketing</b></li><li>Trabalho em grupo de 8 pessoas, estruturado como a agência experimental <b>Agência Farol</b></li></ul>
+          <div class="tcc-pics">
+            <figure class="pola" style="--r:-2deg"><i class="tape"></i><img src="assets/img/tcc-farol.jpg" width="1500" height="1239" loading="lazy" data-i18n-attr="alt|c4.ph1" alt="Dia da aprovação, com a equipe da Agência Farol"><figcaption data-i18n="c4.ph1">Dia da aprovação, com a equipe da Agência Farol</figcaption></figure>
+            <figure class="pola" style="--r:2.5deg"><i class="tape"></i><img src="assets/img/tcc-loro.jpg" width="880" height="1100" loading="lazy" data-i18n-attr="alt|c4.ph2" alt="Na apresentação do planejamento"><figcaption data-i18n="c4.ph2">Na apresentação do planejamento</figcaption></figure>
           </div>
+          <p class="mono tiny adv" data-i18n="edu.tcc.adv">Orientação: Prof. Dr. Leonardo Assunção Bião Almeida</p>
         </div>
-        <div class="cline">
-          <span class="ckey" data-i18n="ct.k3">LinkedIn</span>
-          <a class="cval" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener">linkedin.com/in/vitormbguedes</a>
-        </div>
+      </article>
+      <div class="edu-side">
+        <article class="edu-card edu-adm rv">
+          <p class="mono lbl" data-i18n="edu.adm.h">Admissões internacionais</p>
+          <p data-i18n="edu.adm.p">Fui aprovado com <b>bolsa por mérito acadêmico</b> para Major em Marketing em duas instituições dos Estados Unidos.</p>
+          <ul class="schools" id="schools"></ul>
+          <figure class="pola pola-letter" style="--r:2deg"><i class="tape"></i><img src="assets/img/admissao-stac.jpg" width="1100" height="1551" loading="lazy" data-i18n-attr="alt|edu.adm.cap" alt="Carta de admissão da St. Thomas Aquinas College · dados pessoais ocultados"><figcaption data-i18n="edu.adm.cap">Carta de admissão da St. Thomas Aquinas College · dados pessoais ocultados</figcaption></figure>
+        </article>
+        <article class="edu-card rv">
+          <p class="mono lbl" data-i18n="edu.cert.h">Certificações</p>
+          <ul class="certs" id="certs"></ul>
+        </article>
       </div>
-    </div>
-    <div class="foot">
-      <p data-i18n="ct.rights"></p>
-      <p data-i18n="ct.built"></p>
     </div>
   </div>
 </section>
 
+<!-- =================== CONTACT =================== -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <h2 class="ttl ttl-c ttl-dark rv"><span class="sel"><span data-i18n="t.contact">contato</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="ct.lede">Me chama para conversar sobre marca, dados, IA, produto ou operação. Respondo rápido em português, inglês ou espanhol.</p>
+    <div class="ct-rows">
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|0">E-mail</p>
+        <button class="ct-main" type="button" data-mailform>vitordbguedes@gmail.com<svg class="ic"><use href="#i-mail"/></svg></button>
+        <div class="ct-btns">
+          <button class="btn btn-lime btn-sm" type="button" data-mailform><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.write">Escrever e-mail</span></button>
+        </div>
+      </div>
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|1">WhatsApp</p>
+        <a class="ct-main" href="https://wa.me/5571981937734" target="_blank" rel="noopener">+55 (71) 98193-7734<svg class="ic"><use href="#i-chat"/></svg></a>
+        <div class="ct-btns">
+          <a class="btn btn-lime btn-sm" href="https://wa.me/5571981937734" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="ct.wa">WhatsApp</span></a>
+        </div>
+      </div>
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|2">LinkedIn</p>
+        <a class="ct-main" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener">linkedin.com/in/vitormbguedes<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|3">Portfólio</p>
+        <a class="ct-main" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">vitordbguedes.github.io/vitor-guedes-portfolio<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="giant serif" aria-hidden="true" data-peek="peek-praia">Vitor<sup>✦</sup></p>
+  </div>
+</section>
 </main>
 
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/app.js"></script>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p data-i18n="ct.rights">Vitor Mateus de Britto Guedes · 2026</p>
+    <p class="mono" data-i18n="ct.built">Feito à mão em HTML, CSS e JavaScript, sem bibliotecas.</p>
+    <a href="#home" class="totop"><span data-i18n="ct.top">Voltar ao topo</span><svg class="ic"><use href="#i-up"/></svg></a>
+  </div>
+</footer>
+
+<!-- FORMULÁRIO DE E-MAIL -->
+<div class="mf" id="mf" hidden>
+  <div class="mf-bg" data-mfclose></div>
+  <div class="mf-box" role="dialog" aria-modal="true" aria-labelledby="mfTitle" tabindex="-1" id="mfBox">
+    <button class="modal-x" type="button" data-mfclose data-i18n-attr="aria-label|mf.close" aria-label="Fechar"><span></span><span></span></button>
+    <p class="mono mf-to"><svg class="ic"><use href="#i-mail"/></svg>vitordbguedes@gmail.com</p>
+    <h2 class="mf-title serif" id="mfTitle" data-i18n="mf.title">Me manda um e-mail</h2>
+    <p class="mf-lede" data-i18n="mf.lede">Escreve aqui e a mensagem chega direto na minha caixa de entrada.</p>
+    <form class="mf-form" id="mfForm" novalidate>
+      <label class="fld"><span class="mono" data-i18n="mf.from">Seu e-mail</span><input type="email" name="email" id="mfFrom" required autocomplete="email" inputmode="email" maxlength="160" data-i18n-attr="placeholder|mf.fromPh" placeholder="voce@empresa.com"></label>
+      <label class="fld"><span class="mono" data-i18n="mf.subject">Assunto</span><input type="text" name="subject" id="mfSubject" required maxlength="140" data-i18n-attr="placeholder|mf.subjectPh" placeholder="Sobre o que vamos conversar?"></label>
+      <label class="fld"><span class="mono" data-i18n="mf.msg">Mensagem</span><textarea name="message" id="mfMsg" rows="7" required maxlength="5000" data-i18n-attr="placeholder|mf.msgPh" placeholder="Conta o contexto, o desafio e o prazo."></textarea></label>
+      <input class="hp" type="text" name="_honey" id="mfHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="mf-foot">
+        <button class="btn btn-ink" type="submit" id="mfSend"><span data-i18n="mf.send">Enviar</span><svg class="ic"><use href="#i-right"/></svg></button>
+        <button class="mf-copy mono" type="button" id="copyMail" data-i18n="mf.copy">Copiar endereço</button>
+      </div>
+      <p class="mf-status" id="mfStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- foto que acompanha o mouse -->
+<div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
+
+<!-- MODAL DE CASE -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" id="modalBox">
+    <button class="modal-x" type="button" id="modalX" data-i18n-attr="aria-label|cases.close" aria-label="Fechar"><span></span><span></span></button>
+    <div class="modal-in" id="modalIn"></div>
+  </div>
+</div>
+
+<!-- ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="folder" viewBox="0 0 80 64"><path style="fill:var(--fb,#7FB3DA)" d="M4 12c0-4 3-7 7-7h18c3 0 5 1 7 4l3 4h30c4 0 7 3 7 7v34c0 4-3 7-7 7H11c-4 0-7-3-7-7z"/><path style="fill:var(--ff,#A9D2F1)" d="M4 24c0-4 3-7 7-7h58c4 0 7 3 7 7v29c0 4-3 7-7 7H11c-4 0-7-3-7-7z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="g-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+    <symbol id="g-bars" viewBox="0 0 24 24"><path d="M5 19V11M10 19V6M15 19v-9M20 19V4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="g-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z" fill="currentColor"/></symbol>
+    <symbol id="g-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15c2.6-.6 4.6.8 5.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="g-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10zM17.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<script src="assets/js/i18n.js?v=20261130"></script>
+<script src="assets/js/app.js?v=20261130"></script>
 </body>
 </html>
