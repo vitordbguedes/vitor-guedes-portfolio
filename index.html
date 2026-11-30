@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-me.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261130">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261130b">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="nav.skip">Pular para o conteúdo</a>
@@ -40,7 +40,7 @@
     <a href="#education" data-i18n="nav.edu">Formação</a>
   </nav>
   <div class="top-r">
-    <div class="lang" role="group" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <div class="lang" role="group" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="fr">FR</button></div>
     <a class="btn btn-ink btn-sm top-cta" href="#contact"><span data-i18n="nav.contact">Contato</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="sheet" data-i18n-attr="aria-label|nav.menu" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
@@ -48,7 +48,7 @@
 <div class="scrim" id="scrim" hidden></div>
 <nav class="sheet" id="sheet" aria-hidden="true">
   <div class="sheet-head">
-    <div class="lang" role="group"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <div class="lang" role="group"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="fr">FR</button></div>
     <button class="sheet-x" type="button" id="sheetX" data-i18n-attr="aria-label|nav.close" aria-label="Fechar menu"><span></span><span></span></button>
   </div>
   <ol class="sheet-links">
@@ -122,18 +122,16 @@
 <section class="sec" id="about">
   <div class="wrap about">
     <div class="about-vis rv">
-      <div class="about-blob" aria-hidden="true"></div>
-      <img class="about-me" src="assets/img/vitor-sobre.webp" width="1100" height="1399" loading="lazy" data-i18n-attr="alt|alt.sobre" alt="Vitor Guedes de camiseta branca, foto no espelho do elevador">
+      <canvas class="rain" id="rain" aria-hidden="true"></canvas>
       <div class="toolbar" id="toolbar" aria-label="Stack"></div>
     </div>
     <div class="about-txt">
-      <h2 class="ttl rv" data-peek="peek-praia"><span class="sel"><span data-i18n="t.about">sobre mim</span><b class="k1"></b><b class="k2"></b></span></h2>
+      <h2 class="ttl rv"><span class="sel"><span data-i18n="t.about">sobre mim</span><b class="k1"></b><b class="k2"></b></span></h2>
       <div class="prose rv">
-        <p data-i18n="about.p1">Sou profissional de comunicação e brand strategy, com base em MarTech, dados e IA. Começo sempre pelo negócio: entendo o problema, desenho a estratégia de marca e de operação e provo o resultado com dado.</p>
-        <p data-i18n="about.p2">Conduzi, do diagnóstico à aprovação de lideranças sêniores, o <b>rollout nacional de um projeto de customer experience em 762 academias Smart Fit</b>, sem investimento incremental. Hoje respondo pelo ciclo end-to-end de <b>3 contas simultâneas</b> em branding, planejamento e performance, e construo agentes e MVPs com Claude Code, Python e LLMs via API.</p>
-        <p data-i18n="about.p3">Atuo como brand strategist e AI product builder. Meu próximo passo é <b>management</b>: liderar times, operações e decisões de negócio com marca, dado e produto.</p>
+        <p data-i18n="about.p1">Sou profissional de comunicação e brand strategy, com base em MarTech, dados e IA. Começo sempre pelo negócio: entendo o problema, desenho a estratégia e provo o resultado com dado.</p>
+        <p data-i18n="about.p2">Sou o clássico gen Z que já nasceu no digital: ligava o computador antes mesmo de falar e escrever, e hoje sou heavy user de redes sociais. Sou uma enciclopédia do mundo automotivo, vivo imerso em cultura pop e sou apaixonado pela sétima arte.</p>
+        <p data-i18n="about.p3">Audiófilo amador e music lover, tento reproduzir no teclado e no GarageBand tudo o que ouço. Amo encarar desafios que me levem para áreas que ainda não domino, e liderar sempre foi natural para mim.</p>
       </div>
-      <blockquote class="quote serif rv" data-i18n="about.quote">Eu penso o negócio, provo com dado e construo o produto que faz a decisão acontecer.</blockquote>
       <div class="bubbles rv">
         <p class="mono lbl" data-i18n="about.langs.h">Idiomas</p>
         <div id="bubbles"></div>
@@ -144,9 +142,8 @@
   <!-- desktop collage -->
   <div class="wrap desk rv" id="desk">
     <div class="win" id="win">
-      <div class="win-bar"><i></i><i></i><i></i><span class="mono">vitor_em_movimento.mov</span></div>
+      <div class="win-bar"><i></i><i></i><i></i><span class="mono" data-i18n="win.title">@vitorrrguedesss</span></div>
       <img src="assets/img/ring-movimento.jpg" alt="" width="400" height="500" loading="lazy">
-      <div class="win-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </div>
     <figure class="pola beta" style="--r:-7deg"><i class="tape"></i><img src="assets/img/beta.jpg" alt="" width="700" height="700" loading="lazy"><figcaption class="mono" data-i18n="about.beta">versão beta</figcaption></figure>
     <a class="folder fd-1 f-sky" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|0">linkedin</span></a>
@@ -176,7 +173,7 @@
 <!-- =================== EXPERIENCE =================== -->
 <section class="sec" id="experience">
   <div class="wrap">
-    <h2 class="ttl ttl-c rv" data-peek="peek-solo"><span class="sel"><span data-i18n="t.exp">experiência</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.exp">experiência</span><b class="k1"></b><b class="k2"></b></span></h2>
     <p class="lede rv" data-i18n="exp.lede">Três operações em que respondi por escopo, decisão e resultado. Em cada uma, mostro o que fiz, o principal desafio e o número.</p>
     <div class="stack" id="stack"></div>
   </div>
@@ -185,7 +182,7 @@
 <!-- =================== CASES =================== -->
 <section class="sec sec-dark" id="cases">
   <div class="wrap">
-    <h2 class="ttl ttl-c ttl-dark rv" data-peek="peek-preto"><span class="sel"><span data-i18n="t.cases">cases</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <h2 class="ttl ttl-c ttl-dark rv"><span class="sel"><span data-i18n="t.cases">cases</span><b class="k1"></b><b class="k2"></b></span></h2>
     <p class="lede rv" data-i18n="cases.lede">Os cases que melhor mostram como eu penso negócio: a situação, o que eu fiz e o resultado, com a fonte de cada número.</p>
     <div class="cards" id="caseCards"></div>
   </div>
@@ -194,7 +191,7 @@
 <!-- =================== PROJECTS =================== -->
 <section class="sec" id="projects">
   <div class="wrap">
-    <h2 class="ttl ttl-c rv" data-peek="peek-elev"><span class="sel"><span data-i18n="t.projects">projetos</span><b class="k1"></b><b class="k2"></b></span></h2>
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.projects">projetos</span><b class="k1"></b><b class="k2"></b></span></h2>
     <p class="lede rv" data-i18n="pr.lede">Construo produtos digitais de ponta a ponta com IA generativa: especifico requisitos e regras de negócio, desenvolvo com Claude Code e Python, integro LLMs via API e publico em nuvem. A IA acelera a engenharia; a decisão de produto, a lógica de negócio e a validação ficam comigo.</p>
     <div class="ptabs rv" role="tablist" id="ptabs">
       <button class="ptab on" type="button" role="tab" aria-selected="true" data-p="fs" data-c="blue"><i>✦</i> <span class="mono" data-i18n="pr.tab">PROJETO</span> 01 · FlightS</button>
@@ -204,7 +201,7 @@
     </div>
     <div class="ppanes">
       <!-- FlightS -->
-      <article class="pp pp-dark on" id="pp-fs" role="tabpanel">
+      <article class="pp pp-sky on" id="pp-fs" role="tabpanel">
         <div class="pp-head">
           <p class="pp-meta mono"><span class="dot"></span><span data-i18n="fs.status">Implantado em nuvem · 2026</span> · <span data-i18n="fs.repo">Repositório privado (em ajustes)</span> <span class="chip chip-new" data-i18n="pr.new">Novo</span></p>
           <h3 class="pp-name">FlightS</h3>
@@ -213,7 +210,7 @@
         <div class="pipe" id="pipe"></div>
         <div class="pp-grid">
           <p class="pp-what" data-i18n="fs.what">Criei um agente que monitora as tarifas aéreas de qualquer rota definida pelo usuário, calcula o custo total da viagem (tarifa, bagagem, assento e abatimento com pontos) e <b>decide sozinho quando disparar o alerta</b>, que chega pelo Telegram.</p>
-          <ul class="ticks ticks-dark" data-list="fs.arch"><li>Montei um pipeline serverless em <b>GitHub Actions</b>: cron jobs nas janelas de virada tarifária, execução sob demanda e credenciais em GitHub Secrets</li><li>Estruturei a coleta via <b>SerpApi (Google Flights)</b>: voos diretos, classes tarifárias, companhias e links de reserva</li><li>Coloquei o raciocínio no <b>Gemini</b> (Google GenAI SDK), com descoberta dinâmica de modelos e fallback automático entre eles</li><li>Validei as saídas com <b>structured outputs em Pydantic</b>: decisão de alerta, extração numérica e mensagem em HTML</li><li>Criei uma memória de preços em JSON, versionada pelo próprio pipeline, que evita alertas duplicados e guarda as mínimas históricas por data</li><li>Desenhei para <b>resiliência e FinOps</b>: fallback determinístico em Python e frequência calibrada à cota gratuita da API de voos</li></ul>
+          <ul class="ticks" data-list="fs.arch"><li>Montei um pipeline serverless em <b>GitHub Actions</b>: cron jobs nas janelas de virada tarifária, execução sob demanda e credenciais em GitHub Secrets</li><li>Estruturei a coleta via <b>SerpApi (Google Flights)</b>: voos diretos, classes tarifárias, companhias e links de reserva</li><li>Coloquei o raciocínio no <b>Gemini</b> (Google GenAI SDK), com descoberta dinâmica de modelos e fallback automático entre eles</li><li>Validei as saídas com <b>structured outputs em Pydantic</b>: decisão de alerta, extração numérica e mensagem em HTML</li><li>Criei uma memória de preços em JSON, versionada pelo próprio pipeline, que evita alertas duplicados e guarda as mínimas históricas por data</li><li>Desenhei para <b>resiliência e FinOps</b>: fallback determinístico em Python e frequência calibrada à cota gratuita da API de voos</li></ul>
         </div>
         <div class="pp-stack"><span class="mono" data-i18n="pr.stack">Stack</span><div class="chips" data-chips="fs.stack"><span class="chip">Python 3.11</span><span class="chip">GitHub Actions</span><span class="chip">SerpApi</span><span class="chip">Gemini · google-genai</span><span class="chip">Pydantic</span><span class="chip">Telegram Bot API</span><span class="chip">JSON</span></div></div>
       </article>
@@ -321,7 +318,6 @@
             <figure class="pola" style="--r:-2deg"><i class="tape"></i><img src="assets/img/tcc-farol.jpg" width="1500" height="1239" loading="lazy" data-i18n-attr="alt|c4.ph1" alt="Dia da aprovação, com a equipe da Agência Farol"><figcaption data-i18n="c4.ph1">Dia da aprovação, com a equipe da Agência Farol</figcaption></figure>
             <figure class="pola" style="--r:2.5deg"><i class="tape"></i><img src="assets/img/tcc-loro.jpg" width="880" height="1100" loading="lazy" data-i18n-attr="alt|c4.ph2" alt="Na apresentação do planejamento"><figcaption data-i18n="c4.ph2">Na apresentação do planejamento</figcaption></figure>
           </div>
-          <p class="mono tiny adv" data-i18n="edu.tcc.adv">Orientação: Prof. Dr. Leonardo Assunção Bião Almeida</p>
         </div>
       </article>
       <div class="edu-side">
@@ -369,14 +365,14 @@
         <a class="ct-main" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">vitordbguedes.github.io/vitor-guedes-portfolio<svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <p class="giant serif" aria-hidden="true" data-peek="peek-praia">Vitor<sup>✦</sup></p>
+    <p class="giant serif" aria-hidden="true">Vitor<sup>✦</sup></p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p data-i18n="ct.rights">Vitor Mateus de Britto Guedes · 2026</p>
+    <p data-i18n="ct.rights">Vitor Guedes · 2026</p>
     <p class="mono" data-i18n="ct.built">Feito à mão em HTML, CSS e JavaScript, sem bibliotecas.</p>
     <a href="#home" class="totop"><span data-i18n="ct.top">Voltar ao topo</span><svg class="ic"><use href="#i-up"/></svg></a>
   </div>
@@ -404,8 +400,6 @@
   </div>
 </div>
 
-<!-- foto que acompanha o mouse -->
-<div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
 
 <!-- MODAL DE CASE -->
 <div class="modal" id="modal" hidden>
@@ -436,7 +430,7 @@
   </defs>
 </svg>
 
-<script src="assets/js/i18n.js?v=20261130"></script>
-<script src="assets/js/app.js?v=20261130"></script>
+<script src="assets/js/i18n.js?v=20261130b"></script>
+<script src="assets/js/app.js?v=20261130b"></script>
 </body>
 </html>
