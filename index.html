@@ -432,92 +432,36 @@
 
 <!-- VESPER · a pantera do site -->
 <div class="vp" id="vp" data-i18n-attr="aria-label|pet.aria" aria-label="Vesper, a pantera do site" role="complementary">
-  <div class="vp-spot" aria-hidden="true"></div>
   <div class="vp-cat" id="vpCat">
     <div class="vp-in">
-      <div class="vp-glow" aria-hidden="true"></div>
-      <svg class="vp-svg" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+      <div class="vp-halo" aria-hidden="true"></div>
+      <div class="vp-shadow" aria-hidden="true"></div>
+      <div class="vp-body" id="vpBody">
+        <div class="vp-breath" id="vpBreath">
+          <img class="vp-pose on" data-pose="sit" src="assets/img/vesper-sit.webp?v=20261130c" width="600" height="600" alt="" decoding="async" fetchpriority="low" draggable="false">
+          <img class="vp-pose" data-pose="lie" src="assets/img/vesper-lie.webp?v=20261130c" width="600" height="600" alt="" decoding="async" fetchpriority="low" draggable="false">
+          <img class="vp-pose" data-pose="belly" src="assets/img/vesper-belly.webp?v=20261130c" width="600" height="600" alt="" decoding="async" fetchpriority="low" draggable="false">
+          <img class="vp-pose" data-pose="stalk" src="assets/img/vesper-stalk.webp?v=20261130c" width="600" height="600" alt="" decoding="async" fetchpriority="low" draggable="false">
+          <i class="vp-glint g1" aria-hidden="true"></i><i class="vp-glint g2" aria-hidden="true"></i><i class="vp-glint g3" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="vp-hit" id="vpHit"></div>
+      <svg class="vp-mic" viewBox="0 0 80 300" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="vpFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B31"/><stop offset=".55" stop-color="#151518"/><stop offset="1" stop-color="#0A0A0C"/></linearGradient>
-          <radialGradient id="vpHeadG" cx=".46" cy=".3" r=".78"><stop offset="0" stop-color="#34343B"/><stop offset=".55" stop-color="#18181C"/><stop offset="1" stop-color="#0B0B0D"/></radialGradient>
-          <radialGradient id="vpIris" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#FFF6A0"/><stop offset=".45" stop-color="#E6E24A"/><stop offset="1" stop-color="#78B23A"/></radialGradient>
-          <linearGradient id="vpShim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C7BFF"/><stop offset=".55" stop-color="#E58BFF"/><stop offset="1" stop-color="#FF9BCB"/></linearGradient>
-          <linearGradient id="vpShimR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#9C7BFF"/><stop offset=".55" stop-color="#E58BFF"/><stop offset="1" stop-color="#FF9BCB"/></linearGradient>
-          <linearGradient id="vpChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D3D8E2"/><stop offset="1" stop-color="#8A92A2"/></linearGradient>
-          <clipPath id="vpEyeL"><path d="M83 73 Q98 60 115 75 Q100 88 83 73Z"/></clipPath>
-          <clipPath id="vpEyeR"><path d="M157 73 Q142 60 125 75 Q140 88 157 73Z"/></clipPath>
+          <linearGradient id="vpChr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E95A3"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7B8292"/></linearGradient>
+          <radialGradient id="vpMicP" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFE3F1"/><stop offset=".45" stop-color="#FF6FB5"/><stop offset="1" stop-color="#B8126A"/></radialGradient>
+          <clipPath id="vpMicC"><ellipse cx="40" cy="34" rx="22" ry="26"/></clipPath>
         </defs>
-        <ellipse class="vp-shadow" cx="120" cy="208" rx="82" ry="7"/>
-        <g class="vp-all">
-          <path class="vp-tail" id="vpTail" d="M172 198 C210 202 222 172 208 150"/>
-          <path class="vp-tail-hl" id="vpTailHl" d="M172 198 C210 202 222 172 208 150"/>
-          <g class="vp-breath">
-            <g class="vp-bodyg">
-              <path class="vp-fur" d="M80 206 C58 206 50 188 54 166 C58 142 74 120 96 110 L144 110 C166 120 182 142 186 166 C190 188 182 206 160 206Z"/>
-              <ellipse class="vp-fur vp-rim" cx="73" cy="183" rx="29" ry="25"/>
-              <ellipse class="vp-fur vp-rim" cx="167" cy="183" rx="29" ry="25"/>
-              <path class="vp-hl" d="M54 176 C56 164 64 158 74 157"/>
-              <path class="vp-hl" d="M186 176 C184 164 176 158 166 157"/>
-              <ellipse class="vp-chest" cx="120" cy="152" rx="23" ry="32"/>
-              <g class="vp-ros">
-                <circle cx="64" cy="177" r="5"/><circle cx="79" cy="168" r="4"/><circle cx="70" cy="193" r="4.5"/><circle cx="86" cy="188" r="3.5"/>
-                <circle cx="176" cy="177" r="5"/><circle cx="161" cy="168" r="4"/><circle cx="170" cy="193" r="4.5"/><circle cx="154" cy="188" r="3.5"/>
-                <circle cx="92" cy="134" r="3.5"/><circle cx="148" cy="134" r="3.5"/><circle cx="120" cy="170" r="3"/>
-              </g>
-              <ellipse class="vp-fur" cx="57" cy="203.5" rx="17" ry="6.5"/>
-              <ellipse class="vp-fur" cx="183" cy="203.5" rx="17" ry="6.5"/>
-            </g>
-            <g class="vp-legL"><g class="vp-legLs">
-              <rect class="vp-fur" x="94" y="126" width="22" height="76" rx="11"/>
-              <ellipse class="vp-paw" cx="104" cy="201" rx="14.5" ry="7.5"/>
-              <path class="vp-toe" d="M99.5 197.5v6M108.5 197.5v6"/>
-            </g></g>
-            <g class="vp-legR"><g class="vp-legRs">
-              <rect class="vp-fur" x="124" y="126" width="22" height="76" rx="11"/>
-              <ellipse class="vp-paw" cx="136" cy="201" rx="14.5" ry="7.5"/>
-              <path class="vp-toe" d="M131.5 197.5v6M140.5 197.5v6"/>
-            </g></g>
-            <g class="vp-headpose">
-              <g class="vp-collar">
-                <circle cx="91" cy="115.5" r="2.7"/><circle cx="96.6" cy="118.6" r="2.8"/><circle cx="102.4" cy="121" r="2.9"/><circle cx="108.4" cy="122.7" r="3"/><circle cx="114.4" cy="123.7" r="3"/>
-                <circle cx="125.6" cy="123.7" r="3"/><circle cx="131.6" cy="122.7" r="3"/><circle cx="137.6" cy="121" r="2.9"/><circle cx="143.4" cy="118.6" r="2.8"/><circle cx="149" cy="115.5" r="2.7"/>
-                <g class="vp-charm"><path d="M120 120.5v4" stroke="#C9CED8" stroke-width="1.4"/><path class="vp-heart" d="M120 139 C110.5 132.5 111 125 116 125 C118.4 125 119.6 126.6 120 128 C120.4 126.6 121.6 125 124 125 C129 125 129.5 132.5 120 139Z"/><path d="M115.6 128.4 Q116.8 126.8 118.4 127.2" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/></g>
-              </g>
-              <g class="vp-head" id="vpHead">
-                <g class="vp-earL"><path class="vp-fur" d="M82 62 C75 46 73 31 77 20 C79 15 85 15 88 18 C97 27 105 35 111 43Z"/><path class="vp-inner" d="M86 55 C82.5 45 82 35 84 27.5 C90 33 96 39 101.5 44.5Z"/></g>
-                <g class="vp-earR"><path class="vp-fur" d="M158 62 C165 46 167 31 163 20 C161 15 155 15 152 18 C143 27 135 35 129 43Z"/><path class="vp-inner" d="M154 55 C157.5 45 158 35 156 27.5 C150 33 144 39 138.5 44.5Z"/>
-                  <circle class="vp-hoop" cx="166.5" cy="44" r="3.6"/><circle class="vp-hoop" cx="168" cy="33.5" r="2.8"/></g>
-                <path class="vp-headf" d="M70 84 C68 56 90 36 120 36 C150 36 172 56 170 84 C170 106 150 118 120 118 C90 118 70 106 70 84Z"/>
-                <path class="vp-headf" d="M72 89 Q61 97 69 106 Q70 99 76 98Z"/><path class="vp-headf" d="M168 89 Q179 97 171 106 Q170 99 164 98Z"/>
-                <ellipse class="vp-gloss" cx="110" cy="47" rx="17" ry="5" transform="rotate(-8 110 47)"/>
-                <ellipse class="vp-muzzle" cx="120" cy="100" rx="23" ry="13.5"/>
-                <ellipse class="vp-blush" cx="87" cy="99" rx="8.5" ry="4.2"/><ellipse class="vp-blush" cx="153" cy="99" rx="8.5" ry="4.2"/>
-                <path class="vp-shim" d="M82 72 Q98 54 116 73 Q99 62.5 82 72Z" fill="url(#vpShim)"/>
-                <path class="vp-shim" d="M158 72 Q142 54 124 73 Q141 62.5 158 72Z" fill="url(#vpShimR)"/>
-                <g class="vp-eyes">
-                  <g clip-path="url(#vpEyeL)"><rect x="80" y="58" width="38" height="32" fill="#060607"/>
-                    <g id="vpIrisL"><circle cx="99" cy="74.5" r="10" fill="url(#vpIris)"/><ellipse class="vp-pupil" cx="99" cy="74.5" rx="2.4" ry="7.4"/><circle cx="102.8" cy="70.6" r="2.2" fill="#fff"/><circle cx="95.8" cy="78.4" r="1" fill="#fff" opacity=".85"/></g>
-                    <rect class="vp-lid vp-lidL" x="80" y="58" width="38" height="32"/></g>
-                  <g clip-path="url(#vpEyeR)"><rect x="122" y="58" width="38" height="32" fill="#060607"/>
-                    <g id="vpIrisR"><circle cx="141" cy="74.5" r="10" fill="url(#vpIris)"/><ellipse class="vp-pupil" cx="141" cy="74.5" rx="2.4" ry="7.4"/><circle cx="144.8" cy="70.6" r="2.2" fill="#fff"/><circle cx="137.8" cy="78.4" r="1" fill="#fff" opacity=".85"/></g>
-                    <rect class="vp-lid vp-lidR" x="122" y="58" width="38" height="32"/></g>
-                  <path class="vp-liner" d="M83 73 Q98 60 115 75M83 73 Q78.5 70 74.5 63.5M89 68.6 L85.6 63.6M93.6 66.2 L91.4 60.8"/>
-                  <path class="vp-liner" d="M157 73 Q142 60 125 75M157 73 Q161.5 70 165.5 63.5M151 68.6 L154.4 63.6M146.4 66.2 L148.6 60.8"/>
-                </g>
-                <g class="vp-happy"><path d="M85 76 Q99 65 113 76"/><path d="M155 76 Q141 65 127 76"/></g>
-                <path class="vp-gem" d="M80.5 82 L82 86.5 L86.5 88 L82 89.5 L80.5 94 L79 89.5 L74.5 88 L79 86.5Z"/>
-                <path class="vp-nose" d="M113 91 Q120 87.5 127 91 Q125 97 120 98 Q115 97 113 91Z"/>
-                <ellipse cx="117.6" cy="91" rx="2.3" ry="1.1" fill="#72727C"/>
-                <path class="vp-mouthc" d="M120 98 L120 102 M120 102 Q115 107 110 103 M120 102 Q125 107 130 103"/>
-                <g class="vp-moutho"><path d="M110 102 Q120 99.5 130 102 Q128.5 115 120 116 Q111.5 115 110 102Z" fill="#4A1220"/><ellipse cx="120" cy="111.6" rx="5.2" ry="3.3" fill="#F07E9B"/><path d="M112.6 102.2 l2 4.4 l2-4.2Z M123.4 102.2 l2 4.2 l2-4.4Z" fill="#F4F1EA"/></g>
-                <g class="vp-wh vp-whL"><path d="M101 101 Q86 96.5 69 95.5M101 104 Q86 103.5 67 106M102 107 Q88 110 73 116"/></g>
-                <g class="vp-wh vp-whR"><path d="M139 101 Q154 96.5 171 95.5M139 104 Q154 103.5 173 106M138 107 Q152 110 167 116"/></g>
-                <g class="vp-mic"><path d="M79 54 Q64 72 71 93 Q76 105 99 107" fill="none" stroke="url(#vpChrome)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="74.5" cy="68" rx="4.6" ry="8" fill="#1C1C22" stroke="#D3D8E2" stroke-width="1.2"/><ellipse cx="102.6" cy="107" rx="4.4" ry="3.3" fill="#1C1C22" stroke="#D3D8E2" stroke-width="1.2"/></g>
-                <g class="vp-gpaw"><path class="vp-garm" d="M98 160 C96 140 100 124 110 113"/><ellipse class="vp-paw" cx="112" cy="111" rx="11" ry="9" transform="rotate(-20 112 111)"/><path class="vp-toe" d="M106 106.5l2.6 5M111.6 103.6l2.4 5"/></g>
-              </g>
-            </g>
-          </g>
+        <ellipse cx="40" cy="294" rx="30" ry="5" fill="rgba(15,15,15,.25)"/>
+        <path d="M14 292 L40 268 L66 292" fill="none" stroke="url(#vpChr)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="37" y="60" width="6" height="212" rx="3" fill="url(#vpChr)"/>
+        <rect x="31" y="56" width="18" height="12" rx="4" fill="#E8E9EE" stroke="#8E95A3" stroke-width="1"/>
+        <ellipse cx="40" cy="34" rx="22" ry="26" fill="url(#vpMicP)" stroke="#fff" stroke-width="2"/>
+        <g clip-path="url(#vpMicC)" fill="rgba(255,255,255,.75)">
+          <circle cx="30" cy="20" r="2.2"/><circle cx="40" cy="16" r="2.2"/><circle cx="50" cy="20" r="2.2"/><circle cx="25" cy="30" r="2.2"/><circle cx="35" cy="28" r="2.2"/><circle cx="45" cy="28" r="2.2"/><circle cx="55" cy="30" r="2.2"/>
+          <circle cx="30" cy="40" r="2.2"/><circle cx="40" cy="38" r="2.2"/><circle cx="50" cy="40" r="2.2"/><circle cx="35" cy="50" r="2.2"/><circle cx="45" cy="50" r="2.2"/>
         </g>
+        <path d="M30 14 Q36 9 44 10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
       </svg>
       <p class="vp-say" id="vpSay" aria-live="polite"></p>
       <div class="vp-ui" id="vpUi">
