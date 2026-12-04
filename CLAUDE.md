@@ -50,6 +50,15 @@ Toda mudança de texto vale para as 5 línguas, inclusive nos produtos (FlightS,
 - Nunca commitar chaves de API, tokens ou senhas. Segredos ficam nos Secrets do GitHub / do provedor do back-end.
 - Formulário de e-mail: FormSubmit (`https://formsubmit.co/ajax/vitordbguedes@gmail.com`), precisa de ativação no Gmail do Vitor.
 
+## FlightS (plataforma) e API
+
+- `flights/` é um site estático à parte (não passa pelo build): `index.html`, `style.css`, `app.js` (textos nas 5 línguas dentro do próprio `app.js`), `airports.json` (OurAirports filtrado), `vendor/qrcode.min.js`. Lê o idioma de `?lang=` ou `localStorage vg-lang` (o mesmo do portfólio).
+- `api/` é o Worker `vitor-api` na Cloudflare (`api/src/index.js`, `api/wrangler.toml`). Rotas: `/health`, `POST /flights/alerts`, `GET /flights/alerts/:id`, `POST /flights/search`, `/flights/budget`, `POST /tg/webhook`, `/tg/setup?key=`. Cron 2x/dia. KV `KV` (alertas `al:` 40 dias, `chat:` 60 dias, cache `sc:` 6 h).
+- Telegram não permite bot puxar conversa por @: o alerta é ativado pelo link `t.me/<bot>?start=<código>` (ou QR).
+- Cota SerpApi grátis (250/mês): `DAILY_SEARCH_BUDGET` 8 e `MONTHLY_SEARCH_BUDGET` 240 no `wrangler.toml`.
+- Deploy: `.github/workflows/api.yml` roda `api/ci-deploy.mjs` em push que toque `api/**`, ou manualmente (Actions → api → Run workflow). Ele cria o KV, publica, sobe os Secrets, liga o webhook do bot e grava a URL em `assets/js/api-config.js` (`window.VG_API`). Sem `CLOUDFLARE_API_TOKEN` nos Secrets, o job só avisa e termina.
+- Secrets esperados: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TELEGRAM_BOT_TOKEN`, `SERPAPI_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY`.
+
 ## Roadmap "Parte 1" (pedido de 04/12/2026)
 
 1. FlightS funcionando de verdade: formulário (origem, destino, datas, horários, cias, faixa de preço, @ do Telegram) e alertas no Telegram. Pode ser site independente.
