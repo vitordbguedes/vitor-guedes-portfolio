@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FlightS · alertas de passagem no Telegram</title>
+<meta name="description" content="Defina a rota, as datas e o preço que você quer pagar. O FlightS vigia o Google Flights e avisa no seu Telegram quando a tarifa aparece.">
+<meta name="theme-color" content="#CFE5FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232E6BFF'/%3E%3Cpath d='M14 36l36-14-8 26-9-8-6 9-2-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+  <svg class="jet j1" viewBox="0 0 64 64"><path d="M6 36l50-20-11 34-12-11-8 12-3-15z"/></svg>
+  <svg class="jet j2" viewBox="0 0 64 64"><path d="M6 36l50-20-11 34-12-11-8 12-3-15z"/></svg>
+</div>
+
+<header class="top">
+  <a class="logo" href="./" aria-label="FlightS"><span class="logo-mk"><svg viewBox="0 0 64 64"><path d="M10 36l44-17-10 30-11-10-7 11-3-13z" fill="currentColor"/></svg></span><span>Flight<b>S</b></span></a>
+  <nav class="top-r">
+    <a class="top-a" href="#how" data-t="nav.how"></a>
+    <a class="top-a" href="../" data-t="nav.port"></a>
+    <div class="lang" role="group" aria-label="Idioma"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="it">IT</button><button data-l="fr">FR</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker"><span class="dot"></span><span data-t="hero.kicker"></span></p>
+    <h1 data-t="hero.title"></h1>
+    <p class="sub" data-t="hero.sub"></p>
+  </section>
+
+  <section class="card" id="card" aria-labelledby="cardTitle">
+    <h2 id="cardTitle" class="sr" data-t="form.title"></h2>
+    <div class="off" id="offline" hidden><b data-t="off.t"></b> <span data-t="off.d"></span></div>
+
+    <div class="row r1">
+      <div class="seg" role="radiogroup" aria-label="Tipo de viagem">
+        <button type="button" role="radio" data-trip="rt" aria-checked="true" data-t="trip.rt"></button>
+        <button type="button" role="radio" data-trip="ow" aria-checked="false" data-t="trip.ow"></button>
+      </div>
+      <div class="pill-sel">
+        <button type="button" class="pill" id="paxBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="paxLbl"></span></button>
+        <div class="pop pax" id="paxPop" hidden>
+          <div class="step"><span data-t="pax.adults"></span><div><button type="button" data-pax="-1" aria-label="-">−</button><b id="paxN">1</b><button type="button" data-pax="1" aria-label="+">+</button></div></div>
+          <label class="cls"><span data-t="cls.t"></span><select id="cls"><option value="1" data-t="cls.1"></option><option value="2" data-t="cls.2"></option><option value="3" data-t="cls.3"></option><option value="4" data-t="cls.4"></option></select></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row r2">
+      <div class="field ap" id="fFrom">
+        <label for="from" data-t="f.from"></label>
+        <div class="in"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><input id="from" autocomplete="off" spellcheck="false" data-tp="f.fromPh" role="combobox" aria-expanded="false" aria-controls="lFrom"><span class="code" id="cFrom"></span></div>
+        <ul class="list" id="lFrom" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="swap" id="swap" data-ta="f.swap"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="field ap" id="fTo">
+        <label for="to" data-t="f.to"></label>
+        <div class="in"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg><input id="to" autocomplete="off" spellcheck="false" data-tp="f.toPh" role="combobox" aria-expanded="false" aria-controls="lTo"><span class="code" id="cTo"></span></div>
+        <ul class="list" id="lTo" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <div class="route" id="route" aria-hidden="true">
+      <span class="rc" id="rA">···</span>
+      <svg viewBox="0 0 300 56"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2E6BFF" stop-opacity=".15"/><stop offset=".5" stop-color="#2E6BFF"/><stop offset="1" stop-color="#2E6BFF" stop-opacity=".15"/></linearGradient></defs><path id="rPath" d="M6 54 Q150 -18 294 54" fill="none" stroke="url(#rg)" stroke-width="2.5" stroke-linecap="round"/><g id="rPlane"><path d="M-9 4l18-7-4 12-4-4-3 4-1-5z" fill="#0F0F0F"/></g></svg>
+      <span class="rc" id="rB">···</span>
+    </div>
+
+    <div class="row r3">
+      <div class="field dt">
+        <span class="lbl" data-t="f.dep"></span>
+        <button type="button" class="dbtn" id="depBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="depLbl"></span></button>
+        <p class="hint" data-t="f.depHint"></p>
+      </div>
+      <div class="field dt" id="retWrap">
+        <span class="lbl" data-t="f.ret"></span>
+        <button type="button" class="dbtn" id="retBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="retLbl"></span></button>
+        <p class="hint" data-t="f.retHint"></p>
+      </div>
+    </div>
+    <div class="cal" id="cal" hidden role="dialog" aria-modal="false">
+      <div class="cal-h"><button type="button" class="cal-nav" data-nav="-1" aria-label="‹">‹</button><b id="calTitle"></b><button type="button" class="cal-nav" data-nav="1" aria-label="›">›</button></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-f"><span id="calInfo"></span><button type="button" class="btn sm" id="calOk" data-t="cal.ok"></button></div>
+    </div>
+
+    <details class="pref" open>
+      <summary><span data-t="p.title"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <div class="pgrid">
+        <div class="pg"><span class="lbl" data-t="p.times"></span><div class="chips" id="times"></div></div>
+        <div class="pg"><span class="lbl" data-t="p.stops"></span><div class="chips" id="stops"></div></div>
+        <div class="pg wide"><span class="lbl" data-t="p.air"></span><div class="chips" id="airs"></div></div>
+        <div class="pg wide price">
+          <span class="lbl" data-t="p.price"></span>
+          <div class="pr">
+            <label><span data-t="p.min"></span><span class="cur">R$</span><input id="pMin" inputmode="numeric" placeholder="—"></label>
+            <input type="range" id="pRange" min="150" max="8000" step="50" value="900" aria-label="max">
+            <label><span data-t="p.max"></span><span class="cur">R$</span><input id="pMax" inputmode="numeric" value="900"></label>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="row tgrow">
+      <div class="field tgf">
+        <label for="tg" data-t="f.tg"></label>
+        <div class="in"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><input id="tg" autocomplete="off" spellcheck="false" data-tp="f.tgPh"></div>
+        <p class="hint" data-t="f.tgHint"></p>
+      </div>
+      <div class="acts">
+        <button type="button" class="btn ghost" id="peek" data-t="b.peek"></button>
+        <button type="button" class="btn" id="go"><span data-t="b.go"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="panel" id="act" hidden aria-live="polite">
+    <div class="act-steps">
+      <div class="as on"><span>1</span><p data-t="a.s1"></p></div>
+      <div class="as" id="as2"><span>2</span><p data-t="a.s2"></p></div>
+      <div class="as" id="as3"><span>3</span><p data-t="a.s3"></p></div>
+    </div>
+    <div class="act-body">
+      <div>
+        <h3 data-t="a.title"></h3>
+        <p data-t="a.desc"></p>
+        <a class="btn tgbtn" id="tgLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" fill="currentColor"/></svg><span data-t="a.open"></span></a>
+        <p class="status" id="actStatus"><i></i><span data-t="a.wait"></span></p>
+      </div>
+      <div class="qr"><div id="qr"></div><p data-t="a.qr"></p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="res" hidden aria-live="polite">
+    <div class="res-h"><h3 id="resTitle"></h3><a class="gf" id="gfLink" target="_blank" rel="noopener" data-t="r.gf"></a></div>
+    <div class="ins" id="ins"></div>
+    <div class="fl" id="fl"></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2 data-t="h.title"></h2>
+    <div class="how-g">
+      <article><span>01</span><h3 data-t="h.1t"></h3><p data-t="h.1d"></p></article>
+      <article><span>02</span><h3 data-t="h.2t"></h3><p data-t="h.2d"></p></article>
+      <article><span>03</span><h3 data-t="h.3t"></h3><p data-t="h.3d"></p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span data-t="ft.by"></span> <a href="../">Vitor Guedes</a></p>
+  <p class="mono" data-t="ft.note"></p>
+</footer>
+
+<script src="../assets/js/api-config.js?v=1"></script>
+<script src="vendor/qrcode.min.js" defer></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

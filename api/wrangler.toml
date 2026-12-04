@@ -1,0 +1,17 @@
+name = "vitor-api"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+# 08h e 20h no horário de Brasília
+[triggers]
+crons = ["0 11,23 * * *"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "__KV_ID__"
+
+[vars]
+ALLOWED_ORIGINS = "https://vitordbguedes.github.io,http://localhost:8766"
+DAILY_SEARCH_BUDGET = "8"
+MONTHLY_SEARCH_BUDGET = "240"

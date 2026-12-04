@@ -53,6 +53,14 @@ QZ = {
 }
 
 
+FS_OPEN = {
+    "pt": "Acessar a plataforma",
+    "en": "Open the platform",
+    "es": "Acceder a la plataforma",
+    "it": "Apri la piattaforma",
+    "fr": "Accéder à la plateforme",
+}
+
 def apply_v6(d, lang):
     d = dict(d)
     lead = copy.deepcopy(d["lead"])
@@ -67,4 +75,5 @@ def apply_v6(d, lang):
     q = QZ[lang]
     d.update({k: v for k, v in q.items() if k != "qz.new"})
     d["qz.list"] = list(d["qz.list"]) + [q["qz.new"]]
+    d["fs.open"] = FS_OPEN[lang]
     return d

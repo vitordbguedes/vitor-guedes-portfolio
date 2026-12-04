@@ -3,7 +3,7 @@
 Uso: python3 src/build.py"""
 import re, json, shutil, os, html as H
 from content import PT, EN, ES, IT, FR
-SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204a'
+SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204b'
 for d in ('css', 'js', 'img', 'fonts'): os.makedirs(OUT + '/assets/' + d, exist_ok=True)
 
 def val(key):

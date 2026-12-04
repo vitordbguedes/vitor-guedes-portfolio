@@ -948,3 +948,4 @@ html.cq-open{overflow:hidden}
 }
 @media (max-width:420px){.cq-opts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cq-opt{animation:none;opacity:1;transform:none}.cq-shell{transition:none}}
+.fs-open{text-decoration:none;margin-top:20px}
