@@ -201,12 +201,12 @@
     var cards = $$(".xp", stackEl);
     stackEl.classList.remove("sticky");
     cards.forEach(function (c) { c.style.top = ""; var bd = $(".xp-body", c); bd.style.transform = ""; bd.style.filter = ""; });
-    stackOn = W.innerWidth >= 701 && !reduce;
+    stackOn = !reduce;
     stackEl.classList.toggle("sticky", stackOn);
     if (stackOn) {
       var topH = (top && top.offsetHeight) || 64;
       cards.forEach(function (c, i) {
-        var want = topH + 48 + i * 46, fit = W.innerHeight - c.offsetHeight - 18;
+        var small = W.innerWidth < 701, want = topH + (small ? 40 : 48) + i * (small ? 30 : 46), fit = W.innerHeight - c.offsetHeight - 18;
         c.style.top = Math.min(want, fit) + "px";
       });
     }
@@ -854,6 +854,33 @@
     }, { passive: true });
   }
 
+  /* ---------------------------------------------------------- celular e tablet: o mesmo 3D do desktop, guiado pela rolagem */
+  /* No mouse, os cards inclinam com o cursor. No toque, eles inclinam com a rolagem; as pastas sobem quando a mesa entra na tela;
+     os cases viram um carrossel em 3D (coverflow) enquanto você desliza. */
+  function touchFX() {
+    if (fine || reduce) return;
+    html.classList.add("touch");
+    var vis = new Set(), sel = ".kpi, .flip, .lead, .toc-card, .poster, .edu-card, .pp-grid, .how-g article";
+    var tio = "IntersectionObserver" in W ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else { vis.delete(e.target); e.target.style.removeProperty("--sp"); } }); }, { rootMargin: "80px 0px" }) : null;
+    function track() { $$(sel).forEach(function (n) { if (n.__sp) return; n.__sp = 1; if (tio) tio.observe(n); }); }
+    track(); setTimeout(track, 1500); W.addEventListener("vg:lang", function () { setTimeout(track, 60); });
+    var desk = $(".desk"), folders = $$(".desk .folder"), busy = false;
+    function frame() {
+      busy = false; var vh = W.innerHeight;
+      vis.forEach(function (n) { var r = n.getBoundingClientRect(), c = r.top + r.height / 2, p = clamp((c - vh * 0.5) / (vh * 0.62), -1, 1); n.style.setProperty("--sp", p.toFixed(3)); });
+      if (desk) { var dr = desk.getBoundingClientRect(), dp = clamp((vh * 0.95 - dr.top) / (vh * 0.55), 0, 1); folders.forEach(function (f, i) { var q = clamp(dp * 1.6 - i * 0.18, 0, 1); f.style.setProperty("--rise", (1 - q * q * (3 - 2 * q)).toFixed(3)); }); }
+    }
+    function req() { if (!busy) { busy = true; requestAnimationFrame(frame); } }
+    W.addEventListener("scroll", req, { passive: true }); W.addEventListener("resize", req); frame();
+    /* carrossel dos cases em 3D */
+    var cards = $("#caseCards");
+    if (cards) {
+      var cf = function () { var cr = cards.getBoundingClientRect(), mid = cr.left + cr.width / 2; $$(".ccard", cards).forEach(function (c) { var r = c.getBoundingClientRect(), p = clamp((r.left + r.width / 2 - mid) / (cr.width * 0.7), -1, 1); c.style.setProperty("--cx", p.toFixed(3)); c.style.setProperty("--cxa", Math.abs(p).toFixed(3)); }); };
+      var cb = false; cards.addEventListener("scroll", function () { if (!cb) { cb = true; requestAnimationFrame(function () { cb = false; cf(); }); } }, { passive: true });
+      W.addEventListener("resize", cf); setTimeout(cf, 300); W.addEventListener("vg:lang", function () { setTimeout(cf, 80); });
+    }
+  }
+
   /* ---------------------------------------------------------- seleção dos títulos acompanha a rolagem */
   /* Como arrastar o cursor no Docs: a cada rolagem a seleção avança ou recua letra por letra. */
   function selScroll() {
@@ -904,6 +931,7 @@
   W.I18N = W.I18N || { pt: {} };
   applyLang();
   selScroll();
+  touchFX();
   drawPipe(false);
   $$(".rv").forEach(watch);
   $$(".edu-card").forEach(watch);
