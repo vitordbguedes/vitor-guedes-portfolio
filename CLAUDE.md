@@ -61,6 +61,13 @@ Toda mudança de texto vale para as 5 línguas, inclusive nos produtos (FlightS,
 - Deploy: `.github/workflows/api.yml` roda `api/ci-deploy.mjs` em push que toque `api/**`, ou manualmente (Actions → api → Run workflow). Ele cria o KV, publica, sobe os Secrets, liga o webhook do bot e grava a URL em `assets/js/api-config.js` (`window.VG_API`). Sem `CLOUDFLARE_API_TOKEN` nos Secrets, o job só avisa e termina.
 - Secrets esperados: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TELEGRAM_BOT_TOKEN`, `SERPAPI_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY`.
 
+## Referências Criativas (plataforma)
+
+- `refs/` é outro site estático à parte (`index.html`, `style.css`, `app.js` com as 5 línguas). Nome da marca provisório: "Refs".
+- Back-end: `POST /refs/plan` (Claude lê o briefing e devolve direção, paleta, palavras-chave e buscas; Pexels → Unsplash → Openverse trazem as imagens, cache de 7 dias no KV), `POST /refs/ask` (pergunta de refinamento estilo Akinator), `POST /refs/used` (aviso de uso exigido pelo Unsplash). Modelo em `CLAUDE_MODEL` no `wrangler.toml`.
+- Sem `ANTHROPIC_API_KEY`, o site mostra "em ativação" e oferece atalhos para Pinterest, Behance, Savee e Dribbble.
+- Crédito ao autor é obrigatório em cada imagem (Pexels/Unsplash) e a licença aparece nas do Openverse.
+
 ## Roadmap "Parte 1" (pedido de 04/12/2026)
 
 1. FlightS funcionando de verdade: formulário (origem, destino, datas, horários, cias, faixa de preço, @ do Telegram) e alertas no Telegram. Pode ser site independente.

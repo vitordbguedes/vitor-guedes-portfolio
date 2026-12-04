@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Refs · Referências Criativas</title>
+<meta name="description" content="Cole o briefing e receba referências visuais com o racional de cada uma. Vote, refine com perguntas e monte o painel em minutos.">
+<meta name="theme-color" content="#EFEDE6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0F0F'/%3E%3Crect x='14' y='14' width='16' height='22' rx='4' fill='%23DDF25B'/%3E%3Crect x='34' y='14' width='16' height='14' rx='4' fill='%23fff'/%3E%3Crect x='14' y='40' width='16' height='10' rx='4' fill='%23fff'/%3E%3Crect x='34' y='32' width='16' height='18' rx='4' fill='%23F6B5D1'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="Refs"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Refs</span></a>
+  <nav class="top-r">
+    <a class="top-a" href="#how" data-t="nav.how"></a>
+    <a class="top-a" href="../" data-t="nav.port"></a>
+    <div class="lang" role="group" aria-label="Idioma"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="it">IT</button><button data-l="fr">FR</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-t">
+      <p class="kicker"><span class="dot"></span><span data-t="hero.kicker"></span></p>
+      <h1><span data-t="hero.t1"></span> <em data-t="hero.t2"></em></h1>
+      <p class="sub" data-t="hero.sub"></p>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <i class="cc c1"></i><i class="cc c2"></i><i class="cc c3"></i><i class="cc c4"></i><i class="cc c5"></i><i class="cc c6"></i>
+      <span class="stamp s1" data-t="v.yes"></span><span class="stamp s2" data-t="v.no"></span>
+    </div>
+  </section>
+
+  <section class="brief" id="brief">
+    <div class="off" id="offline" hidden><b data-t="off.t"></b> <span data-t="off.d"></span></div>
+    <label class="lbl" for="bf" data-t="b.label"></label>
+    <div class="ta"><textarea id="bf" rows="5" maxlength="2400" data-tp="b.ph"></textarea><span class="count" id="cnt">0/2400</span></div>
+    <div class="ex"><span data-t="b.ex"></span><div class="exs" id="exs"></div></div>
+    <div class="fmt"><span class="lbl" data-t="b.fmt"></span><div class="chips" id="fmts"></div></div>
+    <div class="go-row">
+      <div class="nsel"><span data-t="b.n"></span><div class="seg" id="nseg"><button type="button" data-n="5">5</button><button type="button" data-n="8" class="on">8</button><button type="button" data-n="10">10</button></div></div>
+      <button type="button" class="btn" id="go"><span data-t="b.go"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="load" id="load" hidden aria-live="polite">
+    <div class="ld-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <ol class="ld-steps" id="steps"><li data-t="l.1"></li><li data-t="l.2"></li><li data-t="l.3"></li><li data-t="l.4"></li></ol>
+  </section>
+
+  <section class="board" id="board" hidden>
+    <div class="dir" id="dir">
+      <div class="dir-a">
+        <p class="lbl" data-t="d.read"></p>
+        <p class="sum" id="sum"></p>
+        <p class="lbl" data-t="d.dir"></p>
+        <blockquote id="direction"></blockquote>
+      </div>
+      <div class="dir-b">
+        <p class="lbl" data-t="d.pal"></p>
+        <div class="pal" id="pal"></div>
+        <p class="lbl" data-t="d.kw"></p>
+        <div class="kws" id="kws"></div>
+        <p class="lbl" data-t="d.more"></p>
+        <div class="ext" id="ext"></div>
+      </div>
+    </div>
+
+    <div class="bar" id="bar">
+      <p class="tally"><b id="nYes">0</b> <span data-t="t.yes"></span> · <b id="nNo">0</b> <span data-t="t.no"></span></p>
+      <div class="bar-a">
+        <button type="button" class="btn ghost sm" id="refine"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="t.refine"></span></button>
+        <button type="button" class="btn ghost sm" id="more"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t="t.more"></span></button>
+        <button type="button" class="btn sm" id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="t.copy"></span></button>
+      </div>
+    </div>
+
+    <div class="aki" id="aki" hidden aria-live="polite">
+      <div class="aki-eye" aria-hidden="true"><i></i></div>
+      <div class="aki-b">
+        <p class="lbl"><span data-t="a.k"></span> <span id="akiN"></span></p>
+        <h3 id="akiQ"></h3>
+        <div class="aki-o" id="akiO"></div>
+      </div>
+      <button type="button" class="aki-x" id="akiX" data-ta="a.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2 data-t="h.title"></h2>
+    <div class="how-g">
+      <article><span>01</span><h3 data-t="h.1t"></h3><p data-t="h.1d"></p></article>
+      <article><span>02</span><h3 data-t="h.2t"></h3><p data-t="h.2d"></p></article>
+      <article><span>03</span><h3 data-t="h.3t"></h3><p data-t="h.3d"></p></article>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true">
+  <button type="button" class="lb-x" id="lbX" data-ta="a.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="foot">
+  <p><span data-t="ft.by"></span> <a href="../">Vitor Guedes</a></p>
+  <p class="mono" data-t="ft.note"></p>
+</footer>
+
+<script src="../assets/js/api-config.js?v=1"></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

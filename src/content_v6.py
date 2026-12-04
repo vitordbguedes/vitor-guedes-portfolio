@@ -61,6 +61,14 @@ FS_OPEN = {
     "fr": "Accéder à la plateforme",
 }
 
+RF_OPEN = {
+    "pt": "Testar a plataforma",
+    "en": "Try the platform",
+    "es": "Probar la plataforma",
+    "it": "Prova la piattaforma",
+    "fr": "Essayer la plateforme",
+}
+
 def apply_v6(d, lang):
     d = dict(d)
     lead = copy.deepcopy(d["lead"])
@@ -76,4 +84,5 @@ def apply_v6(d, lang):
     d.update({k: v for k, v in q.items() if k != "qz.new"})
     d["qz.list"] = list(d["qz.list"]) + [q["qz.new"]]
     d["fs.open"] = FS_OPEN[lang]
+    d["rf.open"] = RF_OPEN[lang]
     return d

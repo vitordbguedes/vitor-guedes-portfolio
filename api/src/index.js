@@ -2,7 +2,9 @@
    - /flights/*  FlightS: alertas de passagem com aviso no Telegram (preços do Google Flights via SerpApi)
    - /tg/*       webhook do bot do Telegram
    - /chat       Bit, o assistente do portfólio (Gemini), que só fala sobre o Vitor
-   Segredos (configurados pelo GitHub Actions): TELEGRAM_BOT_TOKEN, SERPAPI_KEY, GEMINI_API_KEY, TG_WEBHOOK_SECRET
+   - /refs/*     Referências Criativas: Claude lê o briefing, bancos grátis (Pexels, Unsplash, Openverse) trazem as imagens
+   Segredos (configurados pelo GitHub Actions): TELEGRAM_BOT_TOKEN, SERPAPI_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY,
+   UNSPLASH_ACCESS_KEY, PEXELS_API_KEY, TG_WEBHOOK_SECRET
    KV: binding "KV" */
 import { KB } from "./kb.js";
 
@@ -235,7 +237,7 @@ FACTS
 
 STYLE
 - Reply in ${L}. If the visitor clearly writes in another language, reply in that language.
-- Talk about Vitor in the third person, warm and direct, like a sharp colleague. Never use em dashes. No headings and no bullet lists unless asked; plain sentences. Use **bold** for at most 3 key facts. Links as [text](url); the FlightS platform is at flights/ and the Contact section is #contact.
+- Talk about Vitor in the third person, warm and direct, like a sharp colleague. Never use em dashes. No headings and no bullet lists unless asked; plain sentences. Use **bold** for at most 3 key facts. Links as [text](url); the FlightS platform is at flights/, the Creative References platform is at refs/ and the Contact section is #contact.
 - Keep it short: 2 to 4 sentences (about 90 words max) unless the visitor asks for more detail.
 
 KNOWLEDGE (${L})
@@ -293,6 +295,139 @@ async function chatRoute(req, env, ip) {
   text = tidy(text.replace(/\[OFF\]/gi, ""), lang);
   if (/\b(monitor|tutor|trainee)s?\b|cold crew|\b(cursor|replit|zapier)\b/i.test(text)) text = BIT_FALLBACK[lang];
   return json({ ok: true, text: text.slice(0, 1600), off });
+}
+
+/* ---------------------------------------------------------------- Referências Criativas (Claude + bancos de imagem grátis) */
+async function claude(env, system, user, max = 1500) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model: env.CLAUDE_MODEL || "claude-haiku-5-5", max_tokens: max, system, messages: [{ role: "user", content: user }] })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 429) { const e = new Error("rate"); e.code = 429; throw e; }
+  if (!r.ok) throw new Error("claude " + r.status + " " + (j.error?.message || "").slice(0, 120));
+  return (j.content || []).filter(c => c.type === "text").map(c => c.text).join("");
+}
+function parseJSON(s) { const a = s.indexOf("{"), b = s.lastIndexOf("}"); if (a < 0 || b < a) throw new Error("json"); return JSON.parse(s.slice(a, b + 1)); }
+const cut = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
+function refInput(b) {
+  const lang = LANGS.includes(b.lang) ? b.lang : "pt";
+  const briefing = cut(b.briefing, 2400);
+  const fmt = (Array.isArray(b.formats) ? b.formats : []).map(x => cut(x, 40)).filter(Boolean).slice(0, 6);
+  const pick = a => (Array.isArray(a) ? a : []).slice(-24).map(x => ({ q: cut(x && x.q, 90), why: cut(x && x.why, 200) })).filter(x => x.q);
+  const answers = (Array.isArray(b.answers) ? b.answers : []).slice(-8).map(x => ({ q: cut(x && x.q, 200), a: cut(x && x.a, 120) })).filter(x => x.q && x.a);
+  const seen = (Array.isArray(b.seen) ? b.seen : []).map(x => cut(x, 40)).slice(-300);
+  return { lang, briefing, fmt, liked: pick(b.liked), disliked: pick(b.disliked), answers, seen, n: Math.max(3, Math.min(10, +b.n || 8)) };
+}
+function refContext(a) {
+  let s = `BRIEFING:\n${a.briefing}\n`;
+  if (a.fmt.length) s += `\nDELIVERABLE FORMAT(S): ${a.fmt.join(", ")}\n`;
+  if (a.liked.length) s += `\nREFERENCES THE USER MARKED "THIS IS IT":\n${a.liked.map(x => `- ${x.q}${x.why ? ` (${x.why})` : ""}`).join("\n")}\n`;
+  if (a.disliked.length) s += `\nREFERENCES THE USER MARKED "NOT THIS":\n${a.disliked.map(x => `- ${x.q}`).join("\n")}\n`;
+  if (a.answers.length) s += `\nREFINEMENT ANSWERS:\n${a.answers.map(x => `- ${x.q} -> ${x.a}`).join("\n")}\n`;
+  return s;
+}
+const REF_SYS = `You are a senior art director at a top advertising agency. You read any creative briefing (social post, carousel, video, campaign, OOH, packaging, branding, editorial, UI, event) and turn it into a precise visual direction plus concrete search queries for free stock photo libraries (Pexels, Unsplash, Openverse).
+Rules:
+- Queries are in English, 2 to 6 words, describing what is literally visible in a photo: subject, setting, light, color, composition, texture or style (e.g. "warm backlit coffee steam closeup", "minimal pastel product flat lay", "brutalist concrete stairs shadows").
+- Never put brand names, logos, celebrities, real people's names or copyrighted characters in queries.
+- Make the queries diverse: different angles on the same direction (mood, subject, color, composition, texture, typography-friendly negative space), never near-duplicates.
+- Learn from feedback: move toward what the user marked "this is it" and away from what they marked "not this"; respect refinement answers.
+- Output only valid JSON, no markdown fences.`;
+const LN = { pt: "Brazilian Portuguese", en: "English", es: "Spanish", it: "Italian", fr: "French" };
+
+/* bancos de imagem: resultado de cada busca fica 7 dias no KV para poupar cota */
+async function cached(env, key, fn) {
+  const c = await env.KV.get(key); if (c) return JSON.parse(c);
+  const v = await fn(); if (v && v.length) await env.KV.put(key, JSON.stringify(v), { expirationTtl: 7 * DAY }); return v || [];
+}
+const utm = u => u ? u + (u.includes("?") ? "&" : "?") + "utm_source=vitor_refs&utm_medium=referral" : u;
+async function fromPexels(env, q) {
+  if (!env.PEXELS_API_KEY) return [];
+  return cached(env, "img:p:" + q.toLowerCase(), async () => {
+    const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=8`, { headers: { Authorization: env.PEXELS_API_KEY } });
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.photos || []).map(p => ({ id: "p" + p.id, src: p.src?.large2x || p.src?.large, thumb: p.src?.large || p.src?.medium, w: p.width, h: p.height, alt: p.alt || "", author: p.photographer, authorUrl: p.photographer_url, link: p.url, source: "Pexels", color: p.avg_color || null }));
+  });
+}
+async function fromUnsplash(env, q) {
+  if (!env.UNSPLASH_ACCESS_KEY) return [];
+  return cached(env, "img:u:" + q.toLowerCase(), async () => {
+    const r = await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&per_page=8&content_filter=high`, { headers: { Authorization: "Client-ID " + env.UNSPLASH_ACCESS_KEY, "Accept-Version": "v1" } });
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.results || []).map(p => ({ id: "u" + p.id, src: p.urls?.regular, thumb: p.urls?.small, w: p.width, h: p.height, alt: p.alt_description || "", author: p.user?.name, authorUrl: utm(p.user?.links?.html), link: utm(p.links?.html), source: "Unsplash", color: p.color || null, dl: p.links?.download_location || null }));
+  });
+}
+async function fromOpenverse(env, q) {
+  return cached(env, "img:o:" + q.toLowerCase(), async () => {
+    const r = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=8&mature=false`, { headers: { "user-agent": "vitor-refs/1.0 (portfolio)" } });
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.results || []).filter(p => p.thumbnail || p.url).map(p => ({ id: "o" + p.id, src: p.url, thumb: p.thumbnail || p.url, w: p.width || 0, h: p.height || 0, alt: p.title || "", author: p.creator || "", authorUrl: p.creator_url || "", link: p.foreign_landing_url || p.url, source: "Openverse", license: p.license ? (p.license.toUpperCase() + (p.license_version ? " " + p.license_version : "")) : "" }));
+  });
+}
+async function findImages(env, queries, seen) {
+  const used = new Set(seen);
+  const lists = await Promise.all(queries.map(async (q, i) => {
+    const order = i % 2 ? [fromUnsplash, fromPexels, fromOpenverse] : [fromPexels, fromUnsplash, fromOpenverse];
+    for (const f of order) { try { const l = await f(env, q.q); if (l.length) return l; } catch (e) {} }
+    return [];
+  }));
+  const out = [];
+  queries.forEach((q, i) => { const p = lists[i].find(x => !used.has(x.id) && x.thumb); if (p) { used.add(p.id); out.push({ ...p, q: q.q, why: q.why }); } });
+  return out;
+}
+async function refsGuard(env, ip) {
+  if ((await bump(env, "rl:r:" + ip + ":" + today(), DAY)) > 30) return "rate";
+  if ((await bump(env, "rq:" + today(), 2 * DAY)) > (+env.REFS_DAILY_CAP || 400)) return "rate";
+  return null;
+}
+async function refsPlan(req, env, ip) {
+  if (!env.ANTHROPIC_API_KEY) return json({ ok: false, errors: ["off"] }, 503);
+  const a = refInput(await req.json().catch(() => ({})));
+  if (a.briefing.length < 12) return json({ ok: false, errors: ["brief"] }, 400);
+  const g = await refsGuard(env, ip); if (g) return json({ ok: false, errors: [g] }, 429);
+  const more = a.liked.length + a.disliked.length > 0;
+  const prompt = refContext(a) + `
+TASK: ${more ? `Propose ${a.n} NEW references that fit better, given the feedback.` : `Interpret the briefing and propose ${a.n} references.`}
+Return JSON exactly like:
+{"summary":"2 sentences in ${LN[a.lang]}: what this piece needs to communicate visually","direction":"1 short sentence in ${LN[a.lang]}: the visual direction, like an art director would brief a designer","palette":["#RRGGBB","#RRGGBB","#RRGGBB","#RRGGBB","#RRGGBB"],"keywords":["5 short keywords in ${LN[a.lang]}"],"search":"3 to 5 English words for searching Pinterest, Behance and Savee","queries":[{"q":"English stock photo query","why":"1 sentence in ${LN[a.lang]} on why this reference fits the briefing"}]}
+The queries array must have exactly ${a.n + 2} items.`;
+  let plan;
+  try { plan = parseJSON(await claude(env, REF_SYS, prompt)); }
+  catch (e) { return json({ ok: false, errors: [e.code === 429 ? "rate" : "ai"] }, e.code === 429 ? 429 : 502); }
+  const queries = (Array.isArray(plan.queries) ? plan.queries : []).map(x => ({ q: cut(x && x.q, 80), why: cut(x && x.why, 220) })).filter(x => x.q).slice(0, a.n + 2);
+  let refs = await findImages(env, queries, a.seen);
+  refs = refs.slice(0, a.n);
+  const hex = c => /^#[0-9a-f]{6}$/i.test(String(c)) ? c : null;
+  return json({
+    ok: true, summary: cut(plan.summary, 400), direction: cut(plan.direction, 220),
+    palette: (Array.isArray(plan.palette) ? plan.palette : []).map(hex).filter(Boolean).slice(0, 6),
+    keywords: (Array.isArray(plan.keywords) ? plan.keywords : []).map(x => cut(x, 30)).filter(Boolean).slice(0, 6),
+    search: cut(plan.search, 60), refs, sources: { pexels: !!env.PEXELS_API_KEY, unsplash: !!env.UNSPLASH_ACCESS_KEY, openverse: true }
+  });
+}
+async function refsAsk(req, env, ip) {
+  if (!env.ANTHROPIC_API_KEY) return json({ ok: false, errors: ["off"] }, 503);
+  const a = refInput(await req.json().catch(() => ({})));
+  if (a.briefing.length < 12) return json({ ok: false, errors: ["brief"] }, 400);
+  const g = await refsGuard(env, ip); if (g) return json({ ok: false, errors: [g] }, 429);
+  const prompt = refContext(a) + `
+TASK: Like Akinator, ask ONE multiple-choice question that best splits the visual directions still possible, so the next batch of references gets closer to what the user wants. Base it on what they liked and rejected. Do not repeat a refinement question already answered. Questions are about visual choices (mood, light, color temperature, composition, realism vs illustration, minimal vs maximal, people vs objects, texture, era/style), in simple words.
+Return JSON exactly like: {"question":"in ${LN[a.lang]}","options":["4 short options in ${LN[a.lang]}"]}`;
+  try {
+    const j = parseJSON(await claude(env, REF_SYS, prompt, 500));
+    const options = (Array.isArray(j.options) ? j.options : []).map(x => cut(x, 60)).filter(Boolean).slice(0, 4);
+    if (!j.question || options.length < 2) throw new Error("ai");
+    return json({ ok: true, question: cut(j.question, 200), options });
+  } catch (e) { return json({ ok: false, errors: [e.code === 429 ? "rate" : "ai"] }, e.code === 429 ? 429 : 502); }
+}
+async function refsUsed(req, env) { /* exigência do Unsplash: avisar quando uma foto é usada */
+  const b = await req.json().catch(() => ({})), dl = String(b.dl || "");
+  if (env.UNSPLASH_ACCESS_KEY && /^https:\/\/api\.unsplash\.com\/photos\/[\w-]+\/download/.test(dl)) await fetch(dl, { headers: { Authorization: "Client-ID " + env.UNSPLASH_ACCESS_KEY } }).catch(() => {});
+  return json({ ok: true });
 }
 
 /* ---------------------------------------------------------------- rotas */
@@ -368,11 +503,14 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: H });
     try {
       let r;
-      if (u.pathname === "/" || u.pathname === "/health") r = json({ ok: true, service: "vitor-api", flights: !!env.SERPAPI_KEY, telegram: !!env.TELEGRAM_BOT_TOKEN, chat: !!env.GEMINI_API_KEY });
+      if (u.pathname === "/" || u.pathname === "/health") r = json({ ok: true, service: "vitor-api", flights: !!env.SERPAPI_KEY, telegram: !!env.TELEGRAM_BOT_TOKEN, chat: !!env.GEMINI_API_KEY, refs: !!env.ANTHROPIC_API_KEY, images: { pexels: !!env.PEXELS_API_KEY, unsplash: !!env.UNSPLASH_ACCESS_KEY, openverse: true } });
       else if (u.pathname === "/flights/alerts" && req.method === "POST") r = await createAlert(req, env, ip);
       else if (u.pathname.startsWith("/flights/alerts/") && req.method === "GET") { const a = await getAlert(env, u.pathname.split("/").pop()); r = a ? json({ ok: true, status: a.status, best: a.best || null, checks: a.checks || 0 }) : json({ ok: false }, 404); }
       else if (u.pathname === "/flights/search" && req.method === "POST") r = await previewSearch(req, env, ip);
       else if (u.pathname === "/chat" && req.method === "POST") r = await chatRoute(req, env, ip);
+      else if (u.pathname === "/refs/plan" && req.method === "POST") r = await refsPlan(req, env, ip);
+      else if (u.pathname === "/refs/ask" && req.method === "POST") r = await refsAsk(req, env, ip);
+      else if (u.pathname === "/refs/used" && req.method === "POST") r = await refsUsed(req, env);
       else if (u.pathname === "/flights/budget") r = json({ ok: true, left: await budgetLeft(env) });
       else if (u.pathname === "/tg/webhook" && req.method === "POST") return await webhook(req, env, ctx);
       else if (u.pathname === "/tg/setup") r = await setup(req, env);

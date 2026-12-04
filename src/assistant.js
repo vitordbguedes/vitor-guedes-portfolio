@@ -102,7 +102,7 @@
     h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, t, u) {
       if (u === "#quiz") return '<a href="#projects" data-act="quiz">' + t + "</a>";
       if (u.charAt(0) === "#") return '<a href="' + u + '" data-act="go">' + t + "</a>";
-      var ext = /^(https?:|mailto:)/.test(u) || /^flights\//.test(u);
+      var ext = /^(https?:|mailto:)/.test(u) || /^(flights|refs)\//.test(u);
       return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + t + "</a>";
     });
     h = h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (m, p, u) { return p + '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 38) + "</a>"; });
