@@ -3,7 +3,7 @@
 Uso: python3 src/build.py"""
 import re, json, shutil, os, html as H
 from content import PT, EN, ES, IT, FR
-SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204b'
+SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204c'
 for d in ('css', 'js', 'img', 'fonts'): os.makedirs(OUT + '/assets/' + d, exist_ok=True)
 
 def val(key):
@@ -34,7 +34,7 @@ missing += sorted({k.split('|')[1] for k in re.findall(r'data-i18n-attr="([^"]+)
 print('filled', n1, n2, n3, n4, n5, '| missing keys:', missing)
 open(OUT + '/index.html', 'w', encoding='utf-8').write(tpl)
 
-open(OUT + '/assets/css/styles.css', 'w', encoding='utf-8').write(open(SRC + '/styles.css', encoding='utf-8').read() + open(SRC + '/quiz.css', encoding='utf-8').read())
+open(OUT + '/assets/css/styles.css', 'w', encoding='utf-8').write(open(SRC + '/styles.css', encoding='utf-8').read() + open(SRC + '/quiz.css', encoding='utf-8').read() + open(SRC + '/assistant.css', encoding='utf-8').read())
 js = '/* VITOR · conteúdo do site em PT (padrão), EN, ES, IT e FR */\nwindow.I18N = ' + json.dumps({'pt': PT, 'en': EN, 'es': ES, 'it': IT, 'fr': FR}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(OUT + '/assets/js/i18n.js', 'w', encoding='utf-8').write(js)
 shutil.copy(SRC + '/app.js', OUT + '/assets/js/app.js')
@@ -42,6 +42,23 @@ shutil.copy(SRC + '/app.js', OUT + '/assets/js/app.js')
 from quiz_data import build as quiz_build
 open(OUT + '/assets/js/quiz-data.js', 'w', encoding='utf-8').write('/* Quiz de Cápsulas · textos */\nwindow.QZD = ' + json.dumps(quiz_build(), ensure_ascii=False, separators=(',', ':')) + ';\n')
 for f in ('quiz.js', 'quiz3d.js'): shutil.copy(SRC + '/' + f, OUT + '/assets/js/' + f)
+# assistente (Bit): banco de perguntas nas 5 línguas e base de conhecimento do servidor (api/src/kb.js)
+import assistant_data as AD
+open(OUT + '/assets/js/assistant-data.js', 'w', encoding='utf-8').write('/* Bit · perguntas prontas */\nwindow.ASD = ' + json.dumps(AD.build(), ensure_ascii=False, separators=(',', ':')) + ';\n')
+shutil.copy(SRC + '/assistant.js', OUT + '/assets/js/assistant.js')
+SKIP = ('nav.', 'mf.', 'ch.', 'lab.', 't.', 'toc', 'al.', 'ne.', 'tr.', 'html.', 'ct.copied', 'ct.top', 'cases.close', 'cases.open', 'case.tab', 'alt.', 'pz.', 'qz.you', 'qz.ill', 'fs.sign', 'fs.dec', 'fs.fb', 'hero.cursor', 'win.', 'about.beta', 'about.folders', 'about.menu', 'exp.now', 'pr.tab', 'pr.new', 'pr.stack', 'meta.')
+def flat(v):
+    if isinstance(v, dict): return ' · '.join(f'{k}: {flat(x)}' for k, x in v.items() if k not in ('case',))
+    if isinstance(v, (list, tuple)): return ' | '.join(flat(x) for x in v)
+    return H.unescape(strip(v)).replace('\n', ' ')
+def kb(d, lang):
+    rows = [f'[{k}] {flat(d[k])}' for k in sorted(d) if not k.startswith(SKIP)]
+    return 'SITE TEXT\n' + '\n'.join(rows) + '\n\nREADY ANSWERS\n' + AD.kb_text(lang)
+KB = {'pt': kb(PT, 'pt'), 'en': kb(EN, 'en'), 'es': kb(ES, 'es'), 'it': kb(IT, 'it'), 'fr': kb(FR, 'fr')}
+api_src = os.path.join(os.path.dirname(SRC), 'api', 'src')
+if os.path.isdir(api_src):
+    open(api_src + '/kb.js', 'w', encoding='utf-8').write('/* Gerado por src/build.py a partir do conteúdo do portfólio. Não editar à mão. */\nexport const KB = ' + json.dumps(KB, ensure_ascii=False) + ';\n')
+print('kb', {k: len(v) for k, v in KB.items()})
 open(OUT + '/.nojekyll', 'w').write('')
 # fontes e imagens que o novo design não usa mais
 for f in ('fonts/anton.woff2', 'fonts/caveat-600.woff2', 'img/tcc-apresentacao.jpg', 'img/peek-praia.webp', 'img/peek-solo.webp', 'img/peek-elev.webp', 'img/peek-preto.webp', 'img/vitor-sobre.webp', 'js/pet.js', 'img/vesper-sit.webp', 'img/vesper-lie.webp', 'img/vesper-belly.webp', 'img/vesper-stalk.webp'):

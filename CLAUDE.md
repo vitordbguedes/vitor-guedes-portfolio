@@ -6,8 +6,8 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 ## Como o site é gerado
 
 - Fontes em `src/`. O site publicado (`index.html`, `assets/`) é gerado por `python3 src/build.py`, que escreve na raiz do repositório.
-- Nunca edite `index.html`, `assets/css/styles.css`, `assets/js/app.js`, `assets/js/pet.js` ou `assets/js/i18n.js` à mão: edite em `src/` e rode o build.
-- Imagens e fontes ficam direto em `assets/img` e `assets/fonts` (o build não mexe nelas, só copia as `vesper-*.webp`).
+- Nunca edite `index.html`, `assets/css/styles.css`, `assets/js/app.js`, `assets/js/i18n.js`, `assets/js/quiz*.js`, `assets/js/assistant*.js` ou `api/src/kb.js` à mão: edite em `src/` e rode o build.
+- Imagens e fontes ficam direto em `assets/img` e `assets/fonts` (o build não mexe nelas).
 - Cache-bust: constante `V` em `src/build.py`. Troque a cada publicação.
 
 ### Arquivos de `src/`
@@ -15,13 +15,15 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 | Arquivo | O que é |
 |---|---|
 | `index.tpl.html` | Template. Textos entram por `data-i18n`, `data-ix`, `data-list`, `data-chips`, `data-i18n-attr="atributo|chave"`. O build preenche em PT. |
-| `styles.css` | CSS do site. `pet.css` é concatenado no fim. |
+| `styles.css` | CSS do site. `quiz.css` e `assistant.css` são concatenados no fim. |
 | `app.js` | Toda a interação (hero 3D, cases, FlightS animado, formulário de e-mail, troca de idioma). Expõe `window.__T(chave)`. |
-| `pet.html` / `pet.css` / `pet.js` | A pet Vesper (será substituída pelo assistente de IA). |
+| `quiz.js`, `quiz3d.js`, `quiz.css`, `quiz_data.py` | Quiz de Cápsulas (minigame sem marca, three.js em `assets/js/vendor/`). Abre com `window.__openQuiz(modo)` ou qualquer `[data-quiz]`. |
+| `assistant.js`, `assistant.css`, `assistant_data.py` | Bit, o assistente (robô no canto). Perguntas prontas respondem local; perguntas livres vão para `POST /chat` (Gemini) quando a API está no ar. O build gera `assets/js/assistant-data.js` e `api/src/kb.js` (base de conhecimento = textos do site + respostas prontas). |
 | `old_pt.py`, `old_en.py`, `old_es.py` | Base de conteúdo antiga. |
 | `content_v3.py` | Camada v3/v4 (textos atuais PT/EN/ES). |
 | `content_it.py`, `content_fr.py` | Italiano e francês, construídos a partir do EN. |
-| `content_v5.py` | Última camada (sobre mim, cursos por país, textos da pet). |
+| `content_v5.py` | Camada v5 (sobre mim, cursos por país). |
+| `content_v6.py` | Camada v6 (Agência Farol, atos dos números, quiz, botão do FlightS). |
 | `content.py` | Junta as camadas e exporta `PT, EN, ES, IT, FR`. |
 
 O build confere se as 5 línguas têm exatamente as mesmas chaves (`diff set()` no fim). Toda chave nova entra nas 5.
@@ -53,7 +55,7 @@ Toda mudança de texto vale para as 5 línguas, inclusive nos produtos (FlightS,
 ## FlightS (plataforma) e API
 
 - `flights/` é um site estático à parte (não passa pelo build): `index.html`, `style.css`, `app.js` (textos nas 5 línguas dentro do próprio `app.js`), `airports.json` (OurAirports filtrado), `vendor/qrcode.min.js`. Lê o idioma de `?lang=` ou `localStorage vg-lang` (o mesmo do portfólio).
-- `api/` é o Worker `vitor-api` na Cloudflare (`api/src/index.js`, `api/wrangler.toml`). Rotas: `/health`, `POST /flights/alerts`, `GET /flights/alerts/:id`, `POST /flights/search`, `/flights/budget`, `POST /tg/webhook`, `/tg/setup?key=`. Cron 2x/dia. KV `KV` (alertas `al:` 40 dias, `chat:` 60 dias, cache `sc:` 6 h).
+- `api/` é o Worker `vitor-api` na Cloudflare (`api/src/index.js`, `api/wrangler.toml`). Rotas: `/health`, `POST /chat` (Bit; acha sozinho o modelo Gemini Flash mais novo, ou use a var `GEMINI_MODEL`; 30 msgs/IP/dia e `CHAT_DAILY_CAP`), `POST /flights/alerts`, `GET /flights/alerts/:id`, `POST /flights/search`, `/flights/budget`, `POST /tg/webhook`, `/tg/setup?key=`. Cron 2x/dia. KV `KV` (alertas `al:` 40 dias, `chat:` 60 dias, cache `sc:` 6 h).
 - Telegram não permite bot puxar conversa por @: o alerta é ativado pelo link `t.me/<bot>?start=<código>` (ou QR).
 - Cota SerpApi grátis (250/mês): `DAILY_SEARCH_BUDGET` 8 e `MONTHLY_SEARCH_BUDGET` 240 no `wrangler.toml`.
 - Deploy: `.github/workflows/api.yml` roda `api/ci-deploy.mjs` em push que toque `api/**`, ou manualmente (Actions → api → Run workflow). Ele cria o KV, publica, sobe os Secrets, liga o webhook do bot e grava a URL em `assets/js/api-config.js` (`window.VG_API`). Sem `CLOUDFLARE_API_TOKEN` nos Secrets, o job só avisa e termina.
