@@ -34,6 +34,24 @@ ACTS = {
            ["Croissance et produit", "Des contenus qui ont accéléré un compte, et un produit qui personnalise le choix."]],
 }
 
+QZ = {
+    "pt": {"qz.disc": "Minigame autoral · sem marca", "qz.play": "Jogar agora",
+           "qz.what": "Nasceu como conceito de produto para uma marca de cápsulas: um motor que <b>reduz o risco de escolha do consumidor</b>. Aqui virou um minigame autoral, sem marca nenhuma: você responde e vê o seu café ser feito em 3D.",
+           "qz.new": "Nesta versão: 3 ritmos (7, 13 e 20 perguntas), 12 sabores genéricos e a jornada do café em 3D, da plantação à xícara"},
+    "en": {"qz.disc": "Original minigame · no brand", "qz.play": "Play now",
+           "qz.what": "It started as a product concept for a capsule brand: an engine that <b>lowers the consumer's risk of choosing wrong</b>. Here it became an original minigame with no brand at all: you answer and watch your coffee being made in 3D.",
+           "qz.new": "In this version: 3 paces (7, 13 and 20 questions), 12 generic flavors and the coffee journey in 3D, from farm to cup"},
+    "es": {"qz.disc": "Minijuego propio · sin marca", "qz.play": "Jugar ahora",
+           "qz.what": "Nació como concepto de producto para una marca de cápsulas: un motor que <b>reduce el riesgo de elección del consumidor</b>. Aquí se convirtió en un minijuego propio, sin ninguna marca: respondes y ves tu café prepararse en 3D.",
+           "qz.new": "En esta versión: 3 ritmos (7, 13 y 20 preguntas), 12 sabores genéricos y el viaje del café en 3D, de la plantación a la taza"},
+    "it": {"qz.disc": "Minigioco originale · senza marchio", "qz.play": "Gioca ora",
+           "qz.what": "È nato come concept di prodotto per un brand di capsule: un motore che <b>riduce il rischio di scelta del consumatore</b>. Qui è diventato un minigioco originale, senza alcun marchio: rispondi e guardi il tuo caffè prendere forma in 3D.",
+           "qz.new": "In questa versione: 3 ritmi (7, 13 e 20 domande), 12 gusti generici e il viaggio del caffè in 3D, dalla piantagione alla tazza"},
+    "fr": {"qz.disc": "Mini-jeu original · sans marque", "qz.play": "Jouer maintenant",
+           "qz.what": "Il est né comme concept produit pour une marque de capsules : un moteur qui <b>réduit le risque de choix du consommateur</b>. Ici, il est devenu un mini-jeu original, sans aucune marque : vous répondez et regardez votre café se préparer en 3D.",
+           "qz.new": "Dans cette version : 3 rythmes (7, 13 et 20 questions), 12 saveurs génériques et le parcours du café en 3D, de la plantation à la tasse"},
+}
+
 
 def apply_v6(d, lang):
     d = dict(d)
@@ -46,4 +64,7 @@ def apply_v6(d, lang):
     act[2] = FAROL_TCC[lang]
     d["c4.act"] = act
     d["num.acts"] = ACTS[lang]
+    q = QZ[lang]
+    d.update({k: v for k, v in q.items() if k != "qz.new"})
+    d["qz.list"] = list(d["qz.list"]) + [q["qz.new"]]
     return d

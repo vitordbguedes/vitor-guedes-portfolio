@@ -249,12 +249,12 @@
       <!-- Quiz -->
       <article class="pp pp-yellow" id="pp-qz" role="tabpanel">
         <div class="pp-head">
-          <p class="pp-meta mono"><span data-i18n="qz.status">Protótipo autoral · 08/2026</span> <span class="chip" data-i18n="qz.disc">Conceito Dolce Gusto · sem vínculo com a marca</span></p>
+          <p class="pp-meta mono"><span data-i18n="qz.status">Protótipo autoral · 08/2026</span> <span class="chip" data-i18n="qz.disc">Minigame autoral · sem marca</span></p>
           <h3 class="pp-name" data-i18n="qz.name">Quiz de Cápsulas</h3>
           <p class="pp-tag serif" data-i18n="qz.tag">Motor de recomendação para reduzir o risco de escolha</p>
         </div>
         <div class="pp-grid">
-          <div><p class="pp-lede" data-i18n="qz.what">Construí do zero, com o Claude como agente de desenvolvimento, um produto funcional para <b>reduzir o risco de escolha do consumidor</b>.</p><ul class="ticks" data-list="qz.list"><li>Desenhei um motor <b>determinístico</b> por distância euclidiana ponderada: sem IA em tempo de execução e sem backend</li><li>Montei o catálogo de 25 SKUs com dados extraídos das embalagens por visão computacional e preço calculado por xícara</li><li>Propus uma ativação física: “O Provador”</li></ul><div class="minis" id="qzStats"></div></div>
+          <div><p class="pp-lede" data-i18n="qz.what">Nasceu como conceito de produto para uma marca de cápsulas: um motor que <b>reduz o risco de escolha do consumidor</b>. Aqui virou um minigame autoral, sem marca nenhuma: você responde e vê o seu café ser feito em 3D.</p><ul class="ticks" data-list="qz.list"><li>Desenhei um motor <b>determinístico</b> por distância euclidiana ponderada: sem IA em tempo de execução e sem backend</li><li>Montei o catálogo de 25 SKUs com dados extraídos das embalagens por visão computacional e preço calculado por xícara</li><li>Propus uma ativação física: “O Provador”</li><li>Nesta versão: 3 ritmos (7, 13 e 20 perguntas), 12 sabores genéricos e a jornada do café em 3D, da plantação à xícara</li></ul><div class="minis" id="qzStats"></div><button type="button" class="qz-play" data-quiz><i aria-hidden="true">▶</i><span data-i18n="qz.play">Jogar agora</span></button></div>
           <div class="qz-vis"><svg id="qzChart" viewBox="0 0 360 200"></svg><p class="mono tiny" data-i18n="qz.ill">Ilustração do método · posições fictícias</p></div>
         </div>
         <div class="pp-stack"><span class="mono" data-i18n="pr.stack">Stack</span><div class="chips" data-chips="qz.stack"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Framer Motion</span><span class="chip">React Router</span></div></div>
@@ -434,5 +434,6 @@
 
 <script src="assets/js/i18n.js?v=20261204a"></script>
 <script src="assets/js/app.js?v=20261204a"></script>
+<script src="assets/js/quiz.js?v=20261204a" defer></script>
 </body>
 </html>

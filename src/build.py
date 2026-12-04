@@ -34,10 +34,14 @@ missing += sorted({k.split('|')[1] for k in re.findall(r'data-i18n-attr="([^"]+)
 print('filled', n1, n2, n3, n4, n5, '| missing keys:', missing)
 open(OUT + '/index.html', 'w', encoding='utf-8').write(tpl)
 
-open(OUT + '/assets/css/styles.css', 'w', encoding='utf-8').write(open(SRC + '/styles.css', encoding='utf-8').read())
+open(OUT + '/assets/css/styles.css', 'w', encoding='utf-8').write(open(SRC + '/styles.css', encoding='utf-8').read() + open(SRC + '/quiz.css', encoding='utf-8').read())
 js = '/* VITOR · conteúdo do site em PT (padrão), EN, ES, IT e FR */\nwindow.I18N = ' + json.dumps({'pt': PT, 'en': EN, 'es': ES, 'it': IT, 'fr': FR}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(OUT + '/assets/js/i18n.js', 'w', encoding='utf-8').write(js)
 shutil.copy(SRC + '/app.js', OUT + '/assets/js/app.js')
+# quiz de cápsulas: dados nas 5 línguas, interface e cena 3D (carregados só quando o jogo abre)
+from quiz_data import build as quiz_build
+open(OUT + '/assets/js/quiz-data.js', 'w', encoding='utf-8').write('/* Quiz de Cápsulas · textos */\nwindow.QZD = ' + json.dumps(quiz_build(), ensure_ascii=False, separators=(',', ':')) + ';\n')
+for f in ('quiz.js', 'quiz3d.js'): shutil.copy(SRC + '/' + f, OUT + '/assets/js/' + f)
 open(OUT + '/.nojekyll', 'w').write('')
 # fontes e imagens que o novo design não usa mais
 for f in ('fonts/anton.woff2', 'fonts/caveat-600.woff2', 'img/tcc-apresentacao.jpg', 'img/peek-praia.webp', 'img/peek-solo.webp', 'img/peek-elev.webp', 'img/peek-preto.webp', 'img/vitor-sobre.webp', 'js/pet.js', 'img/vesper-sit.webp', 'img/vesper-lie.webp', 'img/vesper-belly.webp', 'img/vesper-stalk.webp'):

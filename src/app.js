@@ -69,6 +69,8 @@
     if (pipe && pipe.__drawn) drawPipe(false);
     if (W.__layoutHero) W.__layoutHero();
     if (modalOpen) openCase(modalOpen, true);
+    W.__lang = lang;
+    try { D.dispatchEvent(new CustomEvent("vg:lang", { detail: lang })); } catch (e) {}
   }
   $$(".lang button").forEach(function (b) {
     b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); if (l === lang) return; lang = l; store("vg-lang", lang); applyLang(); if (W.__selRefresh) W.__selRefresh(); });
