@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta.title"></title>
+<meta name="description" data-i18n-attr="content|meta.desc">
+<meta name="author" content="Vitor Mateus de Britto Guedes">
+<meta name="theme-color" content="#F3F1EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vitordbguedes.github.io/vitor-guedes-portfolio/">
+<meta property="og:title" data-i18n-attr="content|meta.title">
+<meta property="og:description" data-i18n-attr="content|meta.desc">
+<meta property="og:image" content="https://vitordbguedes.github.io/vitor-guedes-portfolio/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0F0F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%23F3F1EC'%3EV%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-me.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/styles.css?v=__V__">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip"></a>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- =================== NAV =================== -->
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="Vitor"><span class="brand-v">Vitor</span><sup>✦</sup></a>
+  <nav class="pill-nav" aria-label="Menu">
+    <a href="#about" data-i18n="nav.about"></a>
+    <a href="#experience" data-i18n="nav.exp"></a>
+    <a href="#cases" data-i18n="nav.cases"></a>
+    <a href="#projects" data-i18n="nav.projects"></a>
+    <a href="#skills" data-i18n="nav.skills"></a>
+    <a href="#education" data-i18n="nav.edu"></a>
+  </nav>
+  <div class="top-r">
+    <div class="lang" role="group" data-i18n-attr="aria-label|nav.lang"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="fr">FR</button></div>
+    <a class="btn btn-ink btn-sm top-cta" href="#contact"><span data-i18n="nav.contact"></span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="sheet" data-i18n-attr="aria-label|nav.menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div class="lang" role="group"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="fr">FR</button></div>
+    <button class="sheet-x" type="button" id="sheetX" data-i18n-attr="aria-label|nav.close"><span></span><span></span></button>
+  </div>
+  <ol class="sheet-links">
+    <li><a href="#about"><i>01</i><span data-i18n="nav.about"></span></a></li>
+    <li><a href="#experience"><i>02</i><span data-i18n="nav.exp"></span></a></li>
+    <li><a href="#cases"><i>03</i><span data-i18n="nav.cases"></span></a></li>
+    <li><a href="#projects"><i>04</i><span data-i18n="nav.projects"></span></a></li>
+    <li><a href="#how"><i>05</i><span data-i18n="nav.how"></span></a></li>
+    <li><a href="#skills"><i>06</i><span data-i18n="nav.skills"></span></a></li>
+    <li><a href="#leadership"><i>07</i><span data-i18n="nav.lead"></span></a></li>
+    <li><a href="#education"><i>08</i><span data-i18n="nav.edu"></span></a></li>
+    <li><a href="#contact"><i>09</i><span data-i18n="nav.contact"></span></a></li>
+  </ol>
+  <div class="sheet-foot">
+    <a class="btn btn-ink" href="https://wa.me/5571981937734" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="hero.wa"></span></a>
+    <button class="btn btn-line" type="button" data-mailform><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="hero.mail"></span></button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- =================== HERO =================== -->
+<section class="hero" id="home">
+  <div class="nameblock" id="nameblock">
+    <span class="tag tag-a" data-i18n="hero.tagA"></span>
+    <span class="tag tag-b" data-i18n="hero.tagB"></span>
+    <svg class="arrow arrow-a" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34C18 30 34 22 52 6M52 6l-12 2M52 6l-2 12"/></svg>
+    <svg class="arrow arrow-b" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 34C42 30 26 22 8 6M8 6l12 2M8 6l2 12"/></svg>
+    <div class="frame-sel" id="frameSel">
+      <h1 class="name" aria-label="Vitor"><span class="nm" aria-hidden="true"><i>V</i><i>i</i><i>t</i><i>o</i><i>r</i></span></h1>
+      <b class="hd tl"></b><b class="hd tr"></b><b class="hd bl"></b><b class="hd br"></b>
+      <span class="dims mono" id="dims">640 × 220</span>
+      <span class="fig-cursor" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 1l15 8-7 1.6L7 18z"/></svg><em data-i18n="hero.cursor"></em></span>
+    </div>
+  </div>
+  <div class="hero-copy" id="heroCopy">
+  <p class="hero-sub serif" data-i18n="hero.sub"></p>
+  <p class="hero-desc" data-i18n="hero.desc"></p>
+  <div class="cta-row">
+    <a class="btn btn-ink" href="#experience"><span data-i18n="hero.work"></span><svg class="ic"><use href="#i-right"/></svg></a>
+    <a class="btn btn-line btn-icon" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg><span data-i18n="hero.li"></span></a>
+    <a class="btn btn-line btn-icon" href="https://wa.me/5571981937734" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="hero.wa"></span></a>
+    <button class="btn btn-line btn-icon" type="button" data-mailform><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="hero.mail"></span></button>
+  </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg class="links" id="links" aria-hidden="true"></svg>
+      <div class="me" id="me"><img src="assets/img/hero-me.webp" width="630" height="607" data-i18n-attr="alt|alt.hero" fetchpriority="high" draggable="false"></div>
+      <div class="ring" id="ring">
+        <div class="rc" data-k="0"><div class="rf"><b class="ri" data-c="lime"><svg><use href="#g-target"/></svg></b><span><strong data-ix="ring|0|0"></strong><small data-ix="ring|0|1"></small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="1"><div class="rf"><b class="ri" data-c="sky"><svg><use href="#g-bars"/></svg></b><span><strong data-ix="ring|1|0"></strong><small data-ix="ring|1|1"></small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="2"><div class="rf"><b class="ri" data-c="pink"><svg><use href="#g-spark"/></svg></b><span><strong data-ix="ring|2|0"></strong><small data-ix="ring|2|1"></small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="3"><div class="rf"><b class="ri" data-c="yellow"><svg><use href="#g-people"/></svg></b><span><strong data-ix="ring|3|0"></strong><small data-ix="ring|3|1"></small></span></div><div class="rb"></div></div>
+        <div class="rc" data-k="4"><div class="rf"><b class="ri" data-c="lilac"><svg><use href="#g-mega"/></svg></b><span><strong data-ix="ring|4|0"></strong><small data-ix="ring|4|1"></small></span></div><div class="rb"></div></div>
+      </div>
+    </div>
+    <div class="side side-l" id="sideL"><b class="si"><svg><use href="#g-wave"/></svg></b><p class="st" data-ix="hero.sideL|0"></p><p class="ss" data-ix="hero.sideL|1"></p></div>
+    <div class="side side-r" id="sideR"><div class="avs" aria-hidden="true"><b class="av" data-c="sky">SF</b><b class="av" data-c="pink">Mc</b><b class="av" data-c="lime">Ca</b><i>+</i></div><p class="st" data-ix="hero.sideR|0"></p><p class="ss" data-ix="hero.sideR|1"></p></div>
+  </div>
+</section>
+
+<!-- =================== MARCAS =================== -->
+<section class="brandbar" aria-label="Brands">
+  <p class="mono bb-label" data-i18n="brands.label"></p>
+  <div class="bb-track-wrap"><div class="bb-track" id="bbTrack"></div></div>
+</section>
+
+<!-- =================== ABOUT =================== -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="about-vis rv">
+      <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+      <div class="toolbar" id="toolbar" aria-label="Stack"></div>
+    </div>
+    <div class="about-txt">
+      <h2 class="ttl rv"><span class="sel"><span data-i18n="t.about"></span><b class="k1"></b><b class="k2"></b></span></h2>
+      <div class="prose rv">
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <p data-i18n="about.p3"></p>
+      </div>
+      <div class="bubbles rv">
+        <p class="mono lbl" data-i18n="about.langs.h"></p>
+        <div id="bubbles"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- desktop collage -->
+  <div class="wrap desk rv" id="desk">
+    <div class="win" id="win">
+      <div class="win-bar"><i></i><i></i><i></i><span class="mono" data-i18n="win.title"></span></div>
+      <img src="assets/img/ring-movimento.jpg" alt="" width="400" height="500" loading="lazy">
+    </div>
+    <figure class="pola beta" style="--r:-7deg"><i class="tape"></i><img src="assets/img/beta.jpg" alt="" width="700" height="700" loading="lazy"><figcaption class="mono" data-i18n="about.beta"></figcaption></figure>
+    <a class="folder fd-1 f-sky" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|0"></span></a>
+    <a class="folder fd-2 f-pink" href="#cases"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|1"></span></a>
+    <a class="folder fd-3 f-lime" href="#projects"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|2"></span></a>
+    <a class="folder fd-4 f-yellow" href="#contact"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#folder"/></svg><span data-ix="about.folders|3"></span></a>
+    <div class="ctx" aria-hidden="true"><span data-ix="about.menu|0"></span><span data-ix="about.menu|1"></span><span class="on" data-ix="about.menu|2"></span><span data-ix="about.menu|3"></span><svg class="cur" viewBox="0 0 20 20"><path d="M2 1l15 8-7 1.6L7 18z"/></svg></div>
+  </div>
+
+  <!-- table of content -->
+  <div class="wrap toc">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.toc"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <div class="toc-grid" id="toc"></div>
+  </div>
+</section>
+
+<!-- =================== IMPACT =================== -->
+<section class="sec lined" id="impact">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.impact"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="num.lede"></p>
+    <div class="kpis" id="kpis"></div>
+    <p class="note mono" data-i18n="num.note"></p>
+  </div>
+</section>
+
+<!-- =================== EXPERIENCE =================== -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.exp"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="exp.lede"></p>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<!-- =================== CASES =================== -->
+<section class="sec sec-dark" id="cases">
+  <div class="wrap">
+    <h2 class="ttl ttl-c ttl-dark rv"><span class="sel"><span data-i18n="t.cases"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="cases.lede"></p>
+    <div class="cards" id="caseCards"></div>
+  </div>
+</section>
+
+<!-- =================== PROJECTS =================== -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.projects"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="pr.lede"></p>
+    <div class="ptabs rv" role="tablist" id="ptabs">
+      <button class="ptab on" type="button" role="tab" aria-selected="true" data-p="fs" data-c="blue"><i>✦</i> <span class="mono" data-i18n="pr.tab"></span> 01 · FlightS</button>
+      <button class="ptab" type="button" role="tab" aria-selected="false" data-p="ant" data-c="ink"><i>✦</i> <span class="mono" data-i18n="pr.tab"></span> 02 · ANT</button>
+      <button class="ptab" type="button" role="tab" aria-selected="false" data-p="qz" data-c="yellow"><i>✦</i> <span class="mono" data-i18n="pr.tab"></span> 03 · Quiz</button>
+      <button class="ptab" type="button" role="tab" aria-selected="false" data-p="rf" data-c="pink"><i>✦</i> <span class="mono" data-i18n="pr.tab"></span> 04 · Refs</button>
+    </div>
+    <div class="ppanes">
+      <!-- FlightS -->
+      <article class="pp pp-sky on" id="pp-fs" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span class="dot"></span><span data-i18n="fs.status"></span> · <span data-i18n="fs.repo"></span> <span class="chip chip-new" data-i18n="pr.new"></span></p>
+          <h3 class="pp-name">FlightS</h3>
+          <p class="pp-tag serif" data-i18n="fs.tag"></p>
+        </div>
+        <div class="pipe" id="pipe"></div>
+        <div class="pp-grid">
+          <p class="pp-what" data-i18n="fs.what"></p>
+          <ul class="ticks" data-list="fs.arch"></ul>
+        </div>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack"></span><div class="chips" data-chips="fs.stack"></div></div>
+      </article>
+      <!-- ANT -->
+      <article class="pp" id="pp-ant" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span class="dot dot-amber"></span><span data-i18n="ant.status"></span> <span class="chip chip-sim" data-i18n="ant.sim"></span></p>
+          <h3 class="pp-name" data-i18n="ant.name"></h3>
+          <p class="pp-tag serif" data-i18n="ant.tag"></p>
+        </div>
+        <p class="pp-lede" data-i18n="ant.lede"></p>
+        <div class="tabs" role="tablist">
+          <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="al"><b>A</b><span><strong data-ix="ant.tabs|0|0"></strong><small data-ix="ant.tabs|0|1"></small></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="ne"><b>N</b><span><strong data-ix="ant.tabs|1|0"></strong><small data-ix="ant.tabs|1|1"></small></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tr"><b>T</b><span><strong data-ix="ant.tabs|2|0"></strong><small data-ix="ant.tabs|2|1"></small></span></button>
+        </div>
+        <div class="panes">
+          <div class="pane on" id="pane-al" role="tabpanel">
+            <p class="pane-h mono" data-i18n="al.h"></p>
+            <div class="align"><div id="alSliders"></div><div class="gauge-box"><svg id="gauge" viewBox="0 0 220 130"></svg><p class="g-val"><b id="alScore">0</b><span id="alLevel"></span></p><p class="mono tiny" data-i18n="al.score"></p></div></div>
+            <ol class="chain" id="alChain"></ol>
+            <p class="formula" data-i18n="al.formula"></p>
+          </div>
+          <div class="pane" id="pane-ne" role="tabpanel">
+            <p class="pane-h mono" data-i18n="ne.h"></p>
+            <div class="nest"><svg id="nestChart" viewBox="0 0 560 230"></svg><div class="roots"><p class="mono tiny"><span data-i18n="ne.root"></span> · <span id="neWeek"></span></p><div id="neRoots"></div></div></div>
+          </div>
+          <div class="pane" id="pane-tr" role="tabpanel">
+            <p class="pane-h mono" data-i18n="tr.h"></p>
+            <div class="trust-demo"><div id="trRecs"></div><div class="score-box"><p class="mono tiny" data-i18n="tr.acc"></p><p class="acc"><b id="trAcc">0</b>%</p><p class="tiny" data-i18n="tr.accs"></p><p class="mono tiny src-h" data-i18n="tr.src"></p><div id="trSrc"></div><button class="btn btn-line btn-sm" type="button" id="trReset" data-i18n="tr.reset"></button></div></div>
+          </div>
+        </div>
+        <p class="ant-why serif" data-i18n="ant.why"></p>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack"></span><div class="chips" data-chips="ant.stack"></div></div>
+      </article>
+      <!-- Quiz -->
+      <article class="pp pp-yellow" id="pp-qz" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span data-i18n="qz.status"></span> <span class="chip" data-i18n="qz.disc"></span></p>
+          <h3 class="pp-name" data-i18n="qz.name"></h3>
+          <p class="pp-tag serif" data-i18n="qz.tag"></p>
+        </div>
+        <div class="pp-grid">
+          <div><p class="pp-lede" data-i18n="qz.what"></p><ul class="ticks" data-list="qz.list"></ul><div class="minis" id="qzStats"></div></div>
+          <div class="qz-vis"><svg id="qzChart" viewBox="0 0 360 200"></svg><p class="mono tiny" data-i18n="qz.ill"></p></div>
+        </div>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack"></span><div class="chips" data-chips="qz.stack"></div></div>
+      </article>
+      <!-- Refs -->
+      <article class="pp pp-pink" id="pp-rf" role="tabpanel">
+        <div class="pp-head">
+          <p class="pp-meta mono"><span class="dot"></span><span data-i18n="rf.status"></span></p>
+          <h3 class="pp-name" data-i18n="rf.name"></h3>
+        </div>
+        <div class="pp-grid">
+          <p class="pp-lede" data-i18n="rf.what"></p>
+          <div class="ref-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="pp-stack"><span class="mono" data-i18n="pr.stack"></span><div class="chips" data-chips="rf.stack"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== HOW I WORK =================== -->
+<section class="sec lined" id="how">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.how"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="how.lede"></p>
+    <div class="flips" id="flips"></div>
+  </div>
+</section>
+
+<!-- =================== SKILLS =================== -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.skills"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="sk.lede"></p>
+    <div class="skills" id="skillsBox"></div>
+  </div>
+</section>
+
+<!-- =================== LEADERSHIP =================== -->
+<section class="sec lined" id="leadership">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.lead"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="lead.lede"></p>
+    <div class="leads" id="leads"></div>
+  </div>
+</section>
+
+<!-- =================== EDUCATION =================== -->
+<section class="sec" id="education">
+  <div class="wrap">
+    <h2 class="ttl ttl-c rv"><span class="sel"><span data-i18n="t.edu"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <div class="edu">
+      <article class="edu-card rv">
+        <p class="mono tiny" data-i18n="edu.when"></p>
+        <h3 class="edu-deg" data-i18n="edu.deg"></h3>
+        <p class="edu-inst" data-i18n="edu.inst"></p>
+        <div class="tcc">
+          <div class="tcc-head"><div class="ten"><b>10</b><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8c30 0 52 22 52 52s-22 52-52 52S8 90 8 60 30 6 62 8"/></svg></div><div><p class="tcc-h" data-i18n="edu.tcc.h"></p><p class="tcc-p" data-i18n="edu.tcc.p"></p></div></div>
+          <ul class="ticks" data-list="c4.act"></ul>
+          <div class="tcc-pics">
+            <figure class="pola" style="--r:-2deg"><i class="tape"></i><img src="assets/img/tcc-farol.jpg" width="1500" height="1239" loading="lazy" data-i18n-attr="alt|c4.ph1"><figcaption data-i18n="c4.ph1"></figcaption></figure>
+            <figure class="pola" style="--r:2.5deg"><i class="tape"></i><img src="assets/img/tcc-loro.jpg" width="880" height="1100" loading="lazy" data-i18n-attr="alt|c4.ph2"><figcaption data-i18n="c4.ph2"></figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <div class="edu-side">
+        <article class="edu-card edu-adm rv">
+          <p class="mono lbl" data-i18n="edu.adm.h"></p>
+          <p data-i18n="edu.adm.p"></p>
+          <ul class="schools" id="schools"></ul>
+          <figure class="pola pola-letter" style="--r:2deg"><i class="tape"></i><img src="assets/img/admissao-stac.jpg" width="1100" height="1551" loading="lazy" data-i18n-attr="alt|edu.adm.cap"><figcaption data-i18n="edu.adm.cap"></figcaption></figure>
+        </article>
+        <article class="edu-card rv">
+          <p class="mono lbl" data-i18n="edu.cert.h"></p>
+          <ul class="certs" id="certs"></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CONTACT =================== -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <h2 class="ttl ttl-c ttl-dark rv"><span class="sel"><span data-i18n="t.contact"></span><b class="k1"></b><b class="k2"></b></span></h2>
+    <p class="lede rv" data-i18n="ct.lede"></p>
+    <div class="ct-rows">
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|0"></p>
+        <button class="ct-main" type="button" data-mailform>vitordbguedes@gmail.com<svg class="ic"><use href="#i-mail"/></svg></button>
+        <div class="ct-btns">
+          <button class="btn btn-lime btn-sm" type="button" data-mailform><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.write"></span></button>
+        </div>
+      </div>
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|1"></p>
+        <a class="ct-main" href="https://wa.me/5571981937734" target="_blank" rel="noopener">+55 (71) 98193-7734<svg class="ic"><use href="#i-chat"/></svg></a>
+        <div class="ct-btns">
+          <a class="btn btn-lime btn-sm" href="https://wa.me/5571981937734" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="ct.wa"></span></a>
+        </div>
+      </div>
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|2"></p>
+        <a class="ct-main" href="https://www.linkedin.com/in/vitormbguedes" target="_blank" rel="noopener">linkedin.com/in/vitormbguedes<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ct-row rv">
+        <p class="mono" data-ix="ct.k|3"></p>
+        <a class="ct-main" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">vitordbguedes.github.io/vitor-guedes-portfolio<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="giant serif" aria-hidden="true">Vitor<sup>✦</sup></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p data-i18n="ct.rights"></p>
+    <p class="mono" data-i18n="ct.built"></p>
+    <a href="#home" class="totop"><span data-i18n="ct.top"></span><svg class="ic"><use href="#i-up"/></svg></a>
+  </div>
+</footer>
+
+<!-- FORMULÁRIO DE E-MAIL -->
+<div class="mf" id="mf" hidden>
+  <div class="mf-bg" data-mfclose></div>
+  <div class="mf-box" role="dialog" aria-modal="true" aria-labelledby="mfTitle" tabindex="-1" id="mfBox">
+    <button class="modal-x" type="button" data-mfclose data-i18n-attr="aria-label|mf.close"><span></span><span></span></button>
+    <p class="mono mf-to"><svg class="ic"><use href="#i-mail"/></svg>vitordbguedes@gmail.com</p>
+    <h2 class="mf-title serif" id="mfTitle" data-i18n="mf.title"></h2>
+    <p class="mf-lede" data-i18n="mf.lede"></p>
+    <form class="mf-form" id="mfForm" novalidate>
+      <label class="fld"><span class="mono" data-i18n="mf.from"></span><input type="email" name="email" id="mfFrom" required autocomplete="email" inputmode="email" maxlength="160" data-i18n-attr="placeholder|mf.fromPh"></label>
+      <label class="fld"><span class="mono" data-i18n="mf.subject"></span><input type="text" name="subject" id="mfSubject" required maxlength="140" data-i18n-attr="placeholder|mf.subjectPh"></label>
+      <label class="fld"><span class="mono" data-i18n="mf.msg"></span><textarea name="message" id="mfMsg" rows="7" required maxlength="5000" data-i18n-attr="placeholder|mf.msgPh"></textarea></label>
+      <input class="hp" type="text" name="_honey" id="mfHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="mf-foot">
+        <button class="btn btn-ink" type="submit" id="mfSend"><span data-i18n="mf.send"></span><svg class="ic"><use href="#i-right"/></svg></button>
+        <button class="mf-copy mono" type="button" id="copyMail" data-i18n="mf.copy"></button>
+      </div>
+      <p class="mf-status" id="mfStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+
+<!-- MODAL DE CASE -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" id="modalBox">
+    <button class="modal-x" type="button" id="modalX" data-i18n-attr="aria-label|cases.close"><span></span><span></span></button>
+    <div class="modal-in" id="modalIn"></div>
+  </div>
+</div>
+
+<!-- ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="folder" viewBox="0 0 80 64"><path style="fill:var(--fb,#7FB3DA)" d="M4 12c0-4 3-7 7-7h18c3 0 5 1 7 4l3 4h30c4 0 7 3 7 7v34c0 4-3 7-7 7H11c-4 0-7-3-7-7z"/><path style="fill:var(--ff,#A9D2F1)" d="M4 24c0-4 3-7 7-7h58c4 0 7 3 7 7v29c0 4-3 7-7 7H11c-4 0-7-3-7-7z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="g-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+    <symbol id="g-bars" viewBox="0 0 24 24"><path d="M5 19V11M10 19V6M15 19v-9M20 19V4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="g-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z" fill="currentColor"/></symbol>
+    <symbol id="g-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15c2.6-.6 4.6.8 5.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="g-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10zM17.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!--VESPER-->
+
+<script src="assets/js/i18n.js?v=__V__"></script>
+<script src="assets/js/app.js?v=__V__"></script>
+<script src="assets/js/pet.js?v=__V__"></script>
+</body>
+</html>

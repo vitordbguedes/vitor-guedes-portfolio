@@ -1,0 +1,106 @@
+
+/* ---------------- VESPER · a pantera do site (foto realista + estética Y2K popstar) */
+.vp{position:fixed;right:max(4px,env(safe-area-inset-right));bottom:max(0px,env(safe-area-inset-bottom));z-index:110;width:520px;height:270px;pointer-events:none;--cs:260px;font-family:var(--sans)}
+.vp-cat{position:absolute;left:0;bottom:0;width:var(--cs);height:var(--cs);pointer-events:none;will-change:transform}
+.vp-in{position:absolute;inset:0;transition:transform .7s var(--spring)}
+.vp.tucked .vp-in{transform:translateY(64%)}
+.vp.tucked .vp-ui,.vp.tucked .vp-say{opacity:0!important;pointer-events:none!important}
+.vp-hit{position:absolute;pointer-events:auto;z-index:3;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:40% 40% 18% 18%}
+
+/* brilho rosa atrás e sombra no chão */
+.vp-halo{position:absolute;left:12%;right:12%;top:18%;bottom:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,79,160,.30),rgba(198,125,255,.16) 55%,transparent);opacity:.55;transform:scale(.9);transition:opacity .6s,transform .8s var(--ease);animation:vphalo 5s ease-in-out infinite;pointer-events:none}
+.vp-cat:hover .vp-halo,.is-sing .vp-halo,.is-purr .vp-halo,.is-belly .vp-halo{opacity:1;transform:scale(1.08)}
+@keyframes vphalo{50%{filter:hue-rotate(-25deg) brightness(1.08)}}
+.vp-shadow{position:absolute;left:50%;bottom:1.2%;width:var(--sw,44%);height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(15,15,15,.42),rgba(15,15,15,0));transform:translateX(-50%);transition:width .45s var(--ease);pointer-events:none}
+
+/* corpo: fotos das poses */
+.vp-body{position:absolute;inset:0;transform-origin:50% 96%;will-change:transform}
+.vp-breath{position:absolute;inset:0;transform-origin:50% 98%;animation:vpbreath 3.8s ease-in-out infinite}
+.vp-breath.flip{scale:-1 1}
+@keyframes vpbreath{50%{transform:scale(1.006,1.014)}}
+.vp-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.965) translateY(1.5%);transform-origin:50% 98%;transition:opacity .34s ease,transform .5s var(--spring);filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 10px 16px rgba(15,15,15,.28));-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.vp-pose.on{opacity:1;transform:none}
+.vp-cat:hover .vp-pose.on,.is-sing .vp-pose.on{filter:drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 0 14px rgba(255,79,160,.45)) drop-shadow(0 10px 16px rgba(15,15,15,.28))}
+
+/* brilhos de diamante na tiara e no coração */
+.vp-glint{position:absolute;left:calc(var(--gx,50) * 1% / 6);top:calc(var(--gy,10) * 1% / 6);width:7%;aspect-ratio:1;margin:-3.5% 0 0 -3.5%;background:radial-gradient(closest-side,#fff 0 22%,rgba(255,255,255,.0) 70%);pointer-events:none;opacity:0;transform:scale(.2) rotate(0deg);animation:vpglint 3.2s ease-in-out infinite}
+.vp-glint::before,.vp-glint::after{content:"";position:absolute;left:50%;top:50%;width:160%;height:8%;border-radius:50%;background:linear-gradient(90deg,transparent,#fff 50%,transparent);transform:translate(-50%,-50%)}
+.vp-glint::after{transform:translate(-50%,-50%) rotate(90deg)}
+.vp-glint.g2{animation-delay:-1.1s;width:5.5%}
+.vp-glint.g3{animation-delay:-2.2s;width:4.5%}
+@keyframes vpglint{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0deg)}72%{opacity:1;transform:scale(1) rotate(25deg)}84%{opacity:0;transform:scale(.4) rotate(45deg)}}
+
+/* estados */
+.is-purr .vp-body{animation:vppurr .07s linear infinite alternate}
+@keyframes vppurr{from{translate:-.6px .2px}to{translate:.6px -.3px}}
+.is-belly .vp-breath{animation:vprock 1.6s ease-in-out infinite alternate}
+@keyframes vprock{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg) translateY(-1%)}}
+.is-sing .vp-breath{animation:vpsway 1.15s ease-in-out infinite alternate}
+@keyframes vpsway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg) scale(1.01,1.02)}}
+.is-sleep .vp-breath{animation-duration:5.2s}
+.is-sleep .vp-pose.on{filter:drop-shadow(0 10px 16px rgba(15,15,15,.28)) brightness(.92)}
+.is-eat .vp-breath{animation:vpeat .36s ease-in-out infinite alternate}
+@keyframes vpeat{to{transform:translateY(1.6%) scale(1,.985)}}
+.is-hunt:not(.is-run) .vp-breath{animation:vpwig .28s ease-in-out infinite alternate}
+@keyframes vpwig{from{transform:translateX(-.6%) rotate(-.6deg)}to{transform:translateX(.6%) rotate(.6deg)}}
+.vp-cat.swat .vp-breath{animation:vpswat .22s ease-out}
+@keyframes vpswat{40%{transform:translateY(-4%) scale(1.03)}}
+.vp-cat.meow .vp-breath{animation:vpmeow .45s var(--spring)}
+@keyframes vpmeow{35%{transform:scale(1.035,.975)}70%{transform:scale(.99,1.02)}}
+
+/* microfone de popstar */
+.vp-mic{position:absolute;left:14%;bottom:1.5%;width:17%;height:auto;opacity:0;transform:translateY(14%) scale(.8);transform-origin:50% 100%;transition:opacity .35s,transform .5s var(--spring);pointer-events:none;filter:drop-shadow(0 6px 10px rgba(15,15,15,.35))}
+.is-sing .vp-mic{opacity:1;transform:none}
+
+/* fala estilo SMS Y2K */
+.vp-say{position:absolute;right:66%;top:8%;margin:0;padding:7px 12px;border-radius:16px 16px 4px 16px;background:linear-gradient(180deg,#FF8CC6,#FF3D9E);color:#fff;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;border:1.5px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 26px -14px rgba(184,18,106,.7);text-shadow:0 1px 0 rgba(184,18,106,.45);opacity:0;transform:translateY(6px) scale(.9);transform-origin:100% 100%;transition:opacity .2s,transform .3s var(--spring);pointer-events:none;z-index:4}
+.vp-say.on{opacity:1;transform:none}
+
+/* partículas */
+.vp-fx{position:absolute;left:0;top:0;pointer-events:none;font-weight:700;line-height:1;white-space:nowrap;animation:vpfx var(--d,1.6s) var(--ease) forwards;z-index:3}
+.vp-fx.note{font-family:var(--serif);font-size:28px;color:#FF3D9E;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.vp-fx.heart{color:#FF3D9E;font-size:20px;text-shadow:0 0 6px rgba(255,255,255,.9)}
+.vp-fx.txt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#B8126A;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:999px;border:1px solid #FFB3D9}
+.vp-fx.zz{font-family:var(--serif);font-style:italic;font-size:24px;color:#9C7BFF}
+.vp-fx.star{width:14px;height:14px;background:var(--c,#FF8CC6);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.vp-fx.crumb{width:5px;height:5px;border-radius:50%;background:#F29BBE;animation-name:vpcrumb}
+.vp-fx.flash{width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.75) 25%,rgba(255,220,240,.25) 55%,transparent);mix-blend-mode:screen;animation-name:vpflash}
+.vp-fx.flash::before,.vp-fx.flash::after{content:"";position:absolute;left:50%;top:50%;width:140%;height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+.vp-fx.flash::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes vpfx{0%{opacity:0;transform:translate(var(--x0,0),0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x1,0),var(--y1,-70px)) scale(1.05) rotate(var(--r,0deg))}}
+@keyframes vpcrumb{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x1,10px),24px)}}
+@keyframes vpflash{0%{opacity:0;transform:scale(.3)}12%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+
+/* bola de discoteca, tigela e petisco */
+.vp-ball{position:absolute;left:0;bottom:6px;width:38px;height:38px;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 8px rgba(15,15,15,.3))}
+.vp-ball svg{width:100%;height:100%;display:block;animation:vpspin 1.6s linear infinite}
+@keyframes vpspin{to{transform:rotate(360deg)}}
+.vp-bowl{position:absolute;bottom:2px;width:66px;pointer-events:none;transition:opacity .4s,transform .5s var(--spring);filter:drop-shadow(0 6px 8px rgba(15,15,15,.3));z-index:2}
+.vp-bowl svg{width:100%;height:auto;display:block}
+.vp-treat{position:absolute;left:0;top:0;width:28px;pointer-events:none;will-change:transform;z-index:2}
+.vp-treat svg{width:100%;height:auto;display:block}
+
+/* menu Y2K */
+.vp-ui{position:absolute;right:4%;bottom:calc(100% - 2px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,228,242,.94));border:1.5px solid #fff;box-shadow:inset 0 -2px 0 rgba(255,140,198,.35),0 18px 34px -18px rgba(184,18,106,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;pointer-events:none;transition:opacity .22s,transform .3s var(--spring);white-space:nowrap;z-index:5}
+.vp.show .vp-ui{opacity:1;transform:none;pointer-events:auto}
+.vp-name{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1;padding:0 8px 0 10px;background:linear-gradient(180deg,#FF6FB5 0%,#B8126A 55%,#FF8CC6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #fff)}
+.vp-name i{font-style:normal;font-size:12px;margin-left:2px;vertical-align:super;color:#C67DFF;-webkit-text-fill-color:#C67DFF}
+.vp-b{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 9px;border:1px solid rgba(255,61,158,.25);border-radius:999px;background:linear-gradient(180deg,#fff,#FFE6F2);color:#B8126A;font-size:12.5px;font-weight:700;box-shadow:inset 0 1px 0 #fff;transition:background .2s,color .2s,transform .2s var(--spring)}
+.vp-b svg{width:15px;height:15px;flex:none}
+.vp-b:hover,.vp-b:focus-visible{background:linear-gradient(180deg,#FF8CC6,#FF3D9E);color:#fff;border-color:#fff;transform:translateY(-2px)}
+.vp-b.vp-x{width:32px;padding:0;justify-content:center;background:transparent;border-color:transparent;color:var(--mute)}
+.vp-b.vp-x:hover{background:#F1EFEA;color:var(--ink);border-color:transparent}
+@media (hover:hover) and (pointer:fine){.vp-hit{cursor:url("../img/cursor-heart.png") 16 16,pointer;cursor:-webkit-image-set(url("../img/cursor-heart.png") 1x,url("../img/cursor-heart@2x.png") 2x) 16 16,pointer}}
+
+@media (max-width:1024px){.vp{width:420px;height:230px;--cs:220px}}
+@media (max-width:700px){
+  .vp{width:min(250px,66vw);height:160px;--cs:150px}
+  .vp-ui{padding:4px;gap:3px;right:-2px}
+  .vp-b{width:32px;padding:0;justify-content:center}
+  .vp-b span{display:none}
+  .vp-name{font-size:17px;padding:0 4px 0 7px}
+  .vp-say{font-size:11.5px;right:62%;top:2%}
+  .vp-fx.flash{width:60px;height:60px;margin:-30px 0 0 -30px}
+}
+@media (prefers-reduced-motion:reduce){.vp-breath,.vp-glint,.vp-halo{animation:none!important}}
+@media print{.vp{display:none!important}}
