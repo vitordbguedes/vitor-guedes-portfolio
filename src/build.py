@@ -3,7 +3,7 @@
 Uso: python3 src/build.py"""
 import re, json, shutil, os, html as H
 from content import PT, EN, ES, IT, FR
-SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261130c'
+SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204a'
 for d in ('css', 'js', 'img', 'fonts'): os.makedirs(OUT + '/assets/' + d, exist_ok=True)
 
 def val(key):
@@ -12,7 +12,7 @@ def val(key):
     return v
 def strip(s): return re.sub(r'<[^>]+>', '', str(s))
 
-tpl = open(SRC + '/index.tpl.html', encoding='utf-8').read().replace('<!--VESPER-->', open(SRC + '/pet.html', encoding='utf-8').read())
+tpl = open(SRC + '/index.tpl.html', encoding='utf-8').read()
 def fill(attr, getter):
     global tpl
     pat = re.compile(r'<(\w+)([^>]*?)\s' + attr + r'="([^"]+)"([^>]*)></\1>')
@@ -34,15 +34,13 @@ missing += sorted({k.split('|')[1] for k in re.findall(r'data-i18n-attr="([^"]+)
 print('filled', n1, n2, n3, n4, n5, '| missing keys:', missing)
 open(OUT + '/index.html', 'w', encoding='utf-8').write(tpl)
 
-open(OUT + '/assets/css/styles.css', 'w', encoding='utf-8').write(open(SRC + '/styles.css', encoding='utf-8').read() + open(SRC + '/pet.css', encoding='utf-8').read())
+open(OUT + '/assets/css/styles.css', 'w', encoding='utf-8').write(open(SRC + '/styles.css', encoding='utf-8').read())
 js = '/* VITOR · conteúdo do site em PT (padrão), EN, ES, IT e FR */\nwindow.I18N = ' + json.dumps({'pt': PT, 'en': EN, 'es': ES, 'it': IT, 'fr': FR}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(OUT + '/assets/js/i18n.js', 'w', encoding='utf-8').write(js)
 shutil.copy(SRC + '/app.js', OUT + '/assets/js/app.js')
-shutil.copy(SRC + '/pet.js', OUT + '/assets/js/pet.js')
-for f in ('sit', 'lie', 'belly', 'stalk'): shutil.copy(SRC + '/vesper-' + f + '.webp', OUT + '/assets/img/vesper-' + f + '.webp')
 open(OUT + '/.nojekyll', 'w').write('')
 # fontes e imagens que o novo design não usa mais
-for f in ('fonts/anton.woff2', 'fonts/caveat-600.woff2', 'img/tcc-apresentacao.jpg', 'img/peek-praia.webp', 'img/peek-solo.webp', 'img/peek-elev.webp', 'img/peek-preto.webp', 'img/vitor-sobre.webp'):
+for f in ('fonts/anton.woff2', 'fonts/caveat-600.woff2', 'img/tcc-apresentacao.jpg', 'img/peek-praia.webp', 'img/peek-solo.webp', 'img/peek-elev.webp', 'img/peek-preto.webp', 'img/vitor-sobre.webp', 'js/pet.js', 'img/vesper-sit.webp', 'img/vesper-lie.webp', 'img/vesper-belly.webp', 'img/vesper-stalk.webp'):
     p = OUT + '/assets/' + f
     if os.path.exists(p): os.remove(p)
 keys = [set(PT), set(EN), set(ES), set(IT), set(FR)]

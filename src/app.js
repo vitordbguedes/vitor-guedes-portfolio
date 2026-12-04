@@ -71,7 +71,7 @@
     if (modalOpen) openCase(modalOpen, true);
   }
   $$(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); if (l === lang) return; lang = l; store("vg-lang", lang); applyLang(); });
+    b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); if (l === lang) return; lang = l; store("vg-lang", lang); applyLang(); if (W.__selRefresh) W.__selRefresh(); });
   });
 
   /* ---------------------------------------------------------- blocos */
@@ -113,10 +113,19 @@
     /* KPIs */
     var k = $("#kpis");
     if (k) {
-      var kSeen = !!k.querySelector(".kpi.in");
-      k.innerHTML = (T("num") || []).map(function (r, i) {
-        return '<div class="kpi rv" data-tilt style="transition-delay:' + (i % 4) * 70 + 'ms"><div class="kv">' + (r[1] ? "<small>" + r[1] + "</small>" : "") + '<span data-count="' + r[0] + '">' + (kSeen ? fmt(+r[0]) : "0") + "</span>" + (r[2] ? "<small>" + r[2] + "</small>" : "") + '</div><p class="kl">' + r[3] + '</p><p class="ks">' + r[4] + '</p><i class="glare"></i></div>';
-      }).join("");
+      var kSeen = !!k.querySelector(".kpi.in"), NUM = T("num") || [], ACT = T("num.acts") || [];
+      /* 3 atos: escala, reputação, crescimento. O primeiro número de cada ato é o destaque, na cor do ato. */
+      var GROUPS = [[0, 4, 3, "lime"], [1, 2, "blue"], [6, 5, 7, "pink"]], html = "", n = 0;
+      GROUPS.forEach(function (g, gi) {
+        var col = g[g.length - 1], ids = g.slice(0, -1), a = ACT[gi] || ["", ""];
+        html += '<div class="kact rv' + (ids.length === 2 ? " wide" : "") + '" data-c="' + col + '"><p class="ka-n mono">0' + (gi + 1) + ' / 03</p><h3 class="ka-t">' + a[0] + '</h3><p class="ka-l">' + a[1] + "</p></div>";
+        ids.forEach(function (id, j) {
+          var r = NUM[id]; if (!r) return;
+          html += '<div class="kpi rv' + (j === 0 ? " kh" : "") + (ids.length % 2 && j === ids.length - 1 ? " odd" : "") + '" data-c="' + col + '" data-tilt style="transition-delay:' + ((++n) % 4) * 70 + 'ms"><div class="kv">' + (r[1] ? "<small>" + r[1] + "</small>" : "") + '<span data-count="' + r[0] + '">' + (kSeen ? fmt(+r[0]) : "0") + "</span>" + (r[2] ? "<small>" + r[2] + "</small>" : "") + '</div><p class="kl">' + r[3] + '</p><p class="ks">' + r[4] + '</p><i class="glare"></i></div>';
+        });
+      });
+      k.innerHTML = html;
+      $$(".kact", k).forEach(function (n2) { if (kSeen) n2.classList.add("in"); else watch(n2); });
       $$(".kpi", k).forEach(function (n) { if (kSeen) n.classList.add("in"); else watch(n); });
       bindTilt($$(".kpi", k));
     }
@@ -325,15 +334,15 @@
     var cw = 0; rcs.forEach(function (c) { cw = Math.max(cw, c.offsetWidth); });
     var rxMax = sw / 2 - cw / 2 - 4, hc = $("#heroCopy");
     if (W.innerWidth >= 1025 && hc) rxMax = Math.min(rxMax, Math.max(mw * 0.5, sr.left + sw / 2 - hc.getBoundingClientRect().right - cw * 0.3));
-    geo.flat = W.innerWidth < 701;
+    geo.flat = false;
     geo.cx = sw / 2; geo.cy = (mr.top - sr.top || stage.clientHeight - mh) + mh * 0.42;
-    if (geo.flat) {
-      /* celular: órbita quase circular, calculada pela largura da tela, sem cards encavalados */
+    if (W.innerWidth < 701) {
+      /* celular: mesma órbita 3D do desktop, os cards de trás passam por trás da foto */
       var vw = D.documentElement.clientWidth || W.innerWidth, cxv = sr.left + sw / 2;
-      rxMax = Math.min(cxv, vw - cxv) - cw * 1.02 / 2 - 6;
-      geo.rx = Math.max(80, rxMax);
-      geo.ry = geo.rx * 0.62;
-      geo.cy = (mr.top - sr.top || stage.clientHeight - mh) + mh * 0.58;
+      rxMax = Math.min(cxv, vw - cxv) - cw * 0.5 - 4;
+      geo.rx = Math.max(90, rxMax);
+      geo.ry = geo.rx * 0.3;
+      geo.cy = (mr.top - sr.top || stage.clientHeight - mh) + mh * 0.5;
     } else {
       geo.rx = clamp(mw * 0.86, 100, rxMax);
       geo.ry = geo.rx * 0.3;
@@ -843,9 +852,56 @@
     }, { passive: true });
   }
 
+  /* ---------------------------------------------------------- seleção dos títulos acompanha a rolagem */
+  /* Como arrastar o cursor no Docs: a cada rolagem a seleção avança ou recua letra por letra. */
+  function selScroll() {
+    var sels = $$(".ttl .sel"); if (!sels.length) return;
+    sels.forEach(function (s) {
+      if (s.querySelector(".sel-hl")) return;
+      var h = D.createElement("i"); h.className = "sel-hl"; h.setAttribute("aria-hidden", "true");
+      s.insertBefore(h, s.firstChild); s.classList.add("live");
+    });
+    function nodesOf(el) { var w = D.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), a = [], n; while ((n = w.nextNode())) if (n.nodeValue.length) a.push(n); return a; }
+    function upd(s, vh) {
+      var r = s.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var span = s.querySelector("[data-i18n]") || s, nodes = nodesOf(span), total = 0, i;
+      for (i = 0; i < nodes.length; i++) total += nodes[i].nodeValue.length;
+      var p = clamp((vh * 0.92 - r.top) / (vh * 0.4), 0, 1), k = Math.round(p * total), txt = span.textContent;
+      if (s.__k === k && s.__w === Math.round(r.width) && s.__t === txt) return;
+      s.__k = k; s.__w = Math.round(r.width); s.__t = txt;
+      var hl = s.firstChild;
+      if (!k || !nodes.length) { hl.innerHTML = ""; s.classList.remove("on"); return; }
+      var left = k, eN = nodes[nodes.length - 1], eO = eN.nodeValue.length;
+      for (i = 0; i < nodes.length; i++) { if (left <= nodes[i].nodeValue.length) { eN = nodes[i]; eO = left; break; } left -= nodes[i].nodeValue.length; }
+      var rg = D.createRange(); rg.setStart(nodes[0], 0); rg.setEnd(eN, eO);
+      var rs = rg.getClientRects(), lines = [];
+      for (i = 0; i < rs.length; i++) {
+        var q = rs[i]; if (q.width < 0.5) continue;
+        var t = q.top - r.top, ln = null;
+        for (var j = 0; j < lines.length; j++) if (Math.abs(lines[j].t - t) < 4) { ln = lines[j]; break; }
+        if (!ln) lines.push({ t: t, l: q.left - r.left, r: q.right - r.left, h: q.height });
+        else { ln.l = Math.min(ln.l, q.left - r.left); ln.r = Math.max(ln.r, q.right - r.left); ln.h = Math.max(ln.h, q.height); }
+      }
+      hl.innerHTML = lines.map(function (L) { return '<b style="left:' + L.l.toFixed(1) + "px;top:" + L.t.toFixed(1) + "px;width:" + (L.r - L.l).toFixed(1) + "px;height:" + L.h.toFixed(1) + 'px"></b>'; }).join("");
+      var e = lines[lines.length - 1];
+      if (e) { s.style.setProperty("--ex", e.r.toFixed(1) + "px"); s.style.setProperty("--ey", e.t.toFixed(1) + "px"); s.style.setProperty("--eh", e.h.toFixed(1) + "px"); s.style.setProperty("--sy", lines[0].t.toFixed(1) + "px"); s.style.setProperty("--sh", lines[0].h.toFixed(1) + "px"); s.style.setProperty("--sx", lines[0].l.toFixed(1) + "px"); }
+      s.classList.add("on");
+    }
+    var tick = false;
+    function run() { tick = false; var vh = W.innerHeight || D.documentElement.clientHeight; sels.forEach(function (s) { upd(s, vh); }); }
+    function req() { if (!tick) { tick = true; requestAnimationFrame(run); } }
+    W.addEventListener("scroll", req, { passive: true });
+    W.addEventListener("resize", function () { sels.forEach(function (s) { s.__w = -1; }); req(); });
+    W.__selRefresh = function () { sels.forEach(function (s) { s.__t = null; }); req(); };
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(W.__selRefresh);
+    req();
+  }
+
   /* ---------------------------------------------------------- iniciar */
   W.I18N = W.I18N || { pt: {} };
   applyLang();
+  selScroll();
   drawPipe(false);
   $$(".rv").forEach(watch);
   $$(".edu-card").forEach(watch);

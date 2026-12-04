@@ -272,3 +272,6 @@ FR = build_fr(EN)
 
 from content_v5 import apply_v5
 PT = apply_v5(PT, "pt"); EN = apply_v5(EN, "en"); ES = apply_v5(ES, "es"); IT = apply_v5(IT, "it"); FR = apply_v5(FR, "fr")
+
+from content_v6 import apply_v6
+PT = apply_v6(PT, "pt"); EN = apply_v6(EN, "en"); ES = apply_v6(ES, "es"); IT = apply_v6(IT, "it"); FR = apply_v6(FR, "fr")
