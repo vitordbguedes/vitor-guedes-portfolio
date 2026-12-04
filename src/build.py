@@ -3,7 +3,7 @@
 Uso: python3 src/build.py"""
 import re, json, shutil, os, html as H
 from content import PT, EN, ES, IT, FR
-SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204d'
+SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.dirname(SRC); V = '20261204e'
 for d in ('css', 'js', 'img', 'fonts'): os.makedirs(OUT + '/assets/' + d, exist_ok=True)
 
 def val(key):
@@ -42,6 +42,11 @@ shutil.copy(SRC + '/app.js', OUT + '/assets/js/app.js')
 from quiz_data import build as quiz_build
 open(OUT + '/assets/js/quiz-data.js', 'w', encoding='utf-8').write('/* Quiz de Cápsulas · textos */\nwindow.QZD = ' + json.dumps(quiz_build(), ensure_ascii=False, separators=(',', ':')) + ';\n')
 for f in ('quiz.js', 'quiz3d.js'): shutil.copy(SRC + '/' + f, OUT + '/assets/js/' + f)
+# ANT: plataforma de simulação (carregada só quando abre)
+from ant_data import build as ant_build
+open(OUT + '/assets/js/ant-data.js', 'w', encoding='utf-8').write('/* ANT · textos */\nwindow.ANTD = ' + json.dumps(ant_build(), ensure_ascii=False, separators=(',', ':')) + ';\n')
+for f in ('ant.js', 'antboot.js'): shutil.copy(SRC + '/' + f, OUT + '/assets/js/' + f)
+shutil.copy(SRC + '/ant.css', OUT + '/assets/css/ant.css')
 # assistente (Bit): banco de perguntas nas 5 línguas e base de conhecimento do servidor (api/src/kb.js)
 import assistant_data as AD
 open(OUT + '/assets/js/assistant-data.js', 'w', encoding='utf-8').write('/* Bit · perguntas prontas */\nwindow.ASD = ' + json.dumps(AD.build(), ensure_ascii=False, separators=(',', ':')) + ';\n')

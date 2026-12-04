@@ -69,6 +69,14 @@ RF_OPEN = {
     "fr": "Essayer la plateforme",
 }
 
+ANT_OPEN = {
+    "pt": "Abrir a plataforma",
+    "en": "Open the platform",
+    "es": "Abrir la plataforma",
+    "it": "Apri la piattaforma",
+    "fr": "Ouvrir la plateforme",
+}
+
 def apply_v6(d, lang):
     d = dict(d)
     lead = copy.deepcopy(d["lead"])
@@ -85,4 +93,5 @@ def apply_v6(d, lang):
     d["qz.list"] = list(d["qz.list"]) + [q["qz.new"]]
     d["fs.open"] = FS_OPEN[lang]
     d["rf.open"] = RF_OPEN[lang]
+    d["ant.open"] = ANT_OPEN[lang]
     return d

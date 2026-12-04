@@ -18,6 +18,7 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 | `styles.css` | CSS do site. `quiz.css` e `assistant.css` são concatenados no fim. |
 | `app.js` | Toda a interação (hero 3D, cases, FlightS animado, formulário de e-mail, troca de idioma). Expõe `window.__T(chave)`. |
 | `quiz.js`, `quiz3d.js`, `quiz.css`, `quiz_data.py` | Quiz de Cápsulas (minigame sem marca, three.js em `assets/js/vendor/`). Abre com `window.__openQuiz(modo)` ou qualquer `[data-quiz]`. |
+| `ant.js`, `ant.css`, `ant_data.py`, `antboot.js` | ANT, a plataforma de simulação (overlay dentro do portfólio, carregada sob demanda por `antboot.js` ao clicar em qualquer `[data-ant]` ou via `window.__openANT()`). Motor determinístico com semente; a IA (Claude, `POST /ant/calibrate` e `/ant/write`) só escolhe parâmetros de listas fechadas e escreve textos a partir de números já calculados. Sem API, usa regras e modelos prontos. Textos nas 5 línguas em `ant_data.py`. |
 | `assistant.js`, `assistant.css`, `assistant_data.py` | Bit, o assistente (robô no canto). Perguntas prontas respondem local; perguntas livres vão para `POST /chat` (Gemini) quando a API está no ar. O build gera `assets/js/assistant-data.js` e `api/src/kb.js` (base de conhecimento = textos do site + respostas prontas). |
 | `old_pt.py`, `old_en.py`, `old_es.py` | Base de conteúdo antiga. |
 | `content_v3.py` | Camada v3/v4 (textos atuais PT/EN/ES). |
@@ -60,6 +61,13 @@ Toda mudança de texto vale para as 5 línguas, inclusive nos produtos (FlightS,
 - Cota SerpApi grátis (250/mês): `DAILY_SEARCH_BUDGET` 8 e `MONTHLY_SEARCH_BUDGET` 240 no `wrangler.toml`.
 - Deploy: `.github/workflows/api.yml` roda `api/ci-deploy.mjs` em push que toque `api/**`, ou manualmente (Actions → api → Run workflow). Ele cria o KV, publica, sobe os Secrets, liga o webhook do bot e grava a URL em `assets/js/api-config.js` (`window.VG_API`). Sem `CLOUDFLARE_API_TOKEN` nos Secrets, o job só avisa e termina.
 - Secrets esperados: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TELEGRAM_BOT_TOKEN`, `SERPAPI_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY`.
+
+## ANT (plataforma de simulação)
+
+- Dentro do portfólio (overlay `.ant`, CSS em `assets/css/ant.css`). Cadastro da empresa (nome, setor, porte, objetivo, canais, situação, números e relatório em texto) → 70 dias de histórico simulado → operação rodando dia a dia (1×, 2×, 4×).
+- Módulos: Visão geral, Nest (detração, causa raiz, canais, menções simuladas), Align (campanhas, caminho crítico, score com fórmula aberta, simulador de atraso), Trust (fila de recomendações com fonte, placar de acerto, modo comitê), Time (carga e energia por pessoa). Eventos de crise com decisões que custam orçamento e mexem no motor.
+- Cuidado com nomes de classe: o portfólio já usa `.top` (cabeçalho fixo). Tudo do ANT começa com `a-`.
+- Selo "Dados simulados" fica sempre visível.
 
 ## Referências Criativas (plataforma)
 

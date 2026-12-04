@@ -101,6 +101,7 @@
     h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
     h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, t, u) {
       if (u === "#quiz") return '<a href="#projects" data-act="quiz">' + t + "</a>";
+      if (u === "#ant") return '<a href="#projects" data-act="ant">' + t + "</a>";
       if (u.charAt(0) === "#") return '<a href="' + u + '" data-act="go">' + t + "</a>";
       var ext = /^(https?:|mailto:)/.test(u) || /^(flights|refs)\//.test(u);
       return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + t + "</a>";
@@ -242,6 +243,7 @@
     var act = a.getAttribute("data-act"), href = a.getAttribute("href");
     if (W.innerWidth < 700) close();
     if (act === "quiz" && W.__openQuiz) { W.__openQuiz(1); return; }
+    if (act === "ant" && W.__openANT) { W.__openANT(); return; }
     var t = D.querySelector(href); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
   W.addEventListener("vg:lang", function () { if (data) texts(); });
