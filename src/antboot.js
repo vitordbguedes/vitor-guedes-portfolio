@@ -12,4 +12,9 @@
   function go(btn) { if (btn) btn.classList.add("busy"); return load().then(function () { if (btn) btn.classList.remove("busy"); W.__ANT.open(); }, function () { if (btn) btn.classList.remove("busy"); }); }
   D.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-ant]"); if (!b) return; e.preventDefault(); go(b); });
   W.__openANT = function () { return go(null); };
+  /* link direto: ...?ant ou ...#ant abre a plataforma */
+  function deep() { return /^#ant$/i.test(W.location.hash) || /[?&]ant(=|&|$)/i.test(W.location.search); }
+  function auto() { if (deep()) go(null); }
+  if (D.readyState === "complete") auto(); else W.addEventListener("load", auto);
+  W.addEventListener("hashchange", function () { if (/^#ant$/i.test(W.location.hash)) go(null); });
 })();
