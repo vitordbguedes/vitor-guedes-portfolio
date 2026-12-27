@@ -171,8 +171,31 @@ class Fatos(unittest.TestCase):
     def test_todo_fato_e_fonte_nas_cinco_linguas(self):
         for fato in self.base["fatos"]:
             with self.subTest(fato=fato["id"]):
-                self.assertEqual(set(self.base["idiomas"]), set(fato["texto"]))
-                self.assertEqual(set(self.base["idiomas"]), set(fato["fonte"]))
+                self.assertEqual(set(COMUM["idiomas"]), set(fato["texto"]))
+                self.assertEqual(set(COMUM["idiomas"]), set(fato["fonte"]))
+
+    def test_mesmos_numeros_nas_cinco_linguas(self):
+        def numeros(texto):
+            texto = re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", texto)
+            return set(re.findall(r"\d+(?:\.\d+)?", texto))
+
+        for fato in self.base["fatos"]:
+            if fato["id"] == "refresh-de-marca.acao.grade":  # 15h em português, 3 pm em inglês
+                continue
+            for idioma, texto in fato["texto"].items():
+                with self.subTest(fato=fato["id"], idioma=idioma):
+                    self.assertEqual(numeros(fato["texto"]["pt"]), numeros(texto))
+
+    def test_numeros_dos_fatos_aparecem_no_site(self):
+        """Todo número medido que o Bit pode citar também está escrito em alguma página."""
+        paginas = " ".join(p.arquivo.read_text(encoding="utf-8") for n, p in NORMAIS.items()
+                           if n == "index.html" or n.startswith("cases/"))
+        for fato in self.base["fatos"]:
+            if fato["estado"] != "medido" or fato["id"].endswith("quarto-trimestre"):
+                continue
+            for numero in re.findall(r"\d+(?:,\d+)?", fato["texto"]["pt"]):
+                with self.subTest(fato=fato["id"], numero=numero):
+                    self.assertIn(numero, paginas)
 
     def test_links_dos_temas(self):
         inicio = PAGINAS["index.html"]
