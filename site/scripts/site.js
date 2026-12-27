@@ -64,6 +64,28 @@
     });
   });
 
+  // Bit só é baixado quando alguém pergunta. Se não vier, o link leva ao site dele.
+  const bit = um("[data-bit]");
+  if (bit) {
+    const baixar = () => new Promise((pronto, falhou) => {
+      const script = document.createElement("script");
+      script.src = bit.dataset.bit;
+      script.onload = pronto;
+      script.onerror = falhou;
+      document.head.append(script);
+    });
+    bit.addEventListener("click", async (evento) => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+      evento.preventDefault();
+      bit.setAttribute("aria-busy", "true");
+      try {
+        if (!window.BitEmbed) await baixar();
+        window.BitEmbed.open({ lang: idioma, origem: "portfolio" });
+      } catch { location.href = bit.href; }
+      bit.removeAttribute("aria-busy");
+    });
+  }
+
   // Formulário de contato.
   const formulario = um("#form");
   if (formulario) {

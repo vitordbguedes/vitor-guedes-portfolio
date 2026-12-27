@@ -64,6 +64,10 @@
     <li><a href="#conteudo">{{ t.rodape.topo }}</a></li>
   </ul>
 </footer>
+{% set bit = c.projetos['itens'].bit %}
+{% if bit.site and bit.embutir is defined %}
+<a class="perguntar" href="{{ bit.site | endereco_projeto(t.codigo, raiz) }}" data-bit="{{ bit.embutir }}">{{ t.nav.bit }}</a>
+{% endif %}
 <script src="{{ raiz }}assets/js/site.js?v={{ versao }}" defer></script>
 </body>
 </html>
