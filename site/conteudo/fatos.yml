@@ -1,4 +1,5 @@
 # Fatos do portfólio, um por linha de raciocínio, para o Bit e para qualquer outro leitor automático.
+# Aqui ficam os fatos em português. As traduções ficam em fatos-<idioma>.yml, com os mesmos ids.
 # O gerador publica este arquivo como dados/portfolio.json. Os ids não mudam: outros projetos apontam para eles.
 # id = tema.aspecto.chave
 # estado: medido (tem número e fonte), declarado (relato de Vitor), simulado ou prototipo.
@@ -54,6 +55,8 @@ fatos:
     texto: {pt: "Mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva."}
   - id: perfil.papel.construcao
     texto: {pt: "Nos projetos de IA, a regra de negócio, a decisão de produto e a validação são de Vitor. O código é construído com Claude Code."}
+  - id: perfil.resultado.destaques
+    texto: {pt: "Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila e TCC com nota 10 e distinção."}
   - id: perfil.contexto.interesses
     texto: {pt: "Fora do trabalho, acompanha o mercado automotivo, vê muito cinema, ouve música com atenção de audiófilo, toca teclado, nada e corre."}
 
@@ -258,6 +261,8 @@ fatos:
     texto: {pt: "Vitor fez estágio em Customer Relationship Management (CRM) na Elife, de abril de 2024 a janeiro de 2025."}
   - id: elife.papel.marcas
     texto: {pt: "Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco."}
+  - id: elife.contexto.marcas
+    texto: {pt: "As oito marcas eram Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates e Kore."}
   - id: elife.contexto.quarta-candidatura
     texto: {pt: "Entrou na Elife na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado."}
   - id: hoom.periodo.estagio

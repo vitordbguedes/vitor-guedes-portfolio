@@ -164,9 +164,24 @@ def desenho_do_campo():
     return Markup("\n".join(l.strip() for l in linhas if l.strip() and not l.strip().startswith("//")) + "\n")
 
 
+def juntar_traducao(base, idioma, traducao):
+    """Põe nomes, fontes e textos de um idioma ao lado do português. Id que falta ou sobra é erro."""
+    for grupo in ("nomes", "fontes"):
+        for chave, valores in base[grupo].items():
+            valores[idioma] = traducao[grupo].get(chave, valores["pt"]) if grupo == "nomes" else traducao[grupo][chave]
+    for fato in base["fatos"]:
+        fato["texto"][idioma] = traducao["textos"].pop(fato["id"])
+    if traducao["textos"]:
+        raise ValueError(f"fatos-{idioma}.yml tem ids que não existem: {', '.join(traducao['textos'])}")
+
+
 def base_de_fatos(comum, textos):
     """dados/portfolio.json: os fatos do portfólio em frases curtas, com fonte e limite, para o Bit responder."""
     base = ler_yaml(AQUI / "conteudo" / "fatos.yml")
+    for idioma in textos:
+        traducao = AQUI / "conteudo" / f"fatos-{idioma}.yml"
+        if traducao.exists():
+            juntar_traducao(base, idioma, ler_yaml(traducao))
     itens = comum["projetos"]["itens"]
     temas = dict(base["temas"])
     nomes = dict(base["nomes"])
