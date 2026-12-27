@@ -1,0 +1,575 @@
+# Textos do site em espanhol. Mesmas chaves de pt.yml; os testes conferem.
+
+codigo: es
+html: es
+nome_idioma: Español
+
+meta:
+  titulo: "Vitor Guedes: estrategia, datos y producto con IA"
+  descricao: "Portafolio de Vitor Guedes: casos de marketing, CRM y operaciones con resultado medido y nueve productos de IA construidos del problema al despliegue."
+  autor: Vitor Guedes
+
+nav:
+  pular: Saltar al contenido
+  principal: Principal
+  menu: Menú
+  idioma: Idioma
+  resultados: Resultados
+  cases: Casos
+  projetos: Proyectos
+  experiencia: Experiencia
+  competencias: Competencias
+  sobre: Sobre mí
+  contato: Contacto
+  notas: Notas y fuentes
+  inicio: Inicio
+  bit: Preguntar a Bit
+
+abertura:
+  titulo: "Convierto datos de clientes en decisiones de negocio. Y construyo con IA las herramientas que faltan."
+  texto: "Soy Vitor Guedes, profesional de marketing. Trabajo con MarTech, brand strategy, operaciones y producto con IA. Hoy llevo tres cuentas en Camila y mantengo nueve proyectos propios, cada uno con su sitio y su código."
+  cases: Ver los casos
+  projetos: Ver los proyectos
+  escrever: Escribirme
+  linkedin: LinkedIn
+  legenda: "762 gimnasios, un cuadro para cada uno"
+  legenda_longa: "Detrás de la foto, un cuadro para cada uno de los 762 gimnasios donde se aplicó el caso de Smart Fit."
+  retrato: "Retrato de Vitor Guedes en blanco y negro, de brazos cruzados, con gafas y camisa clara"
+
+resultados:
+  titulo: Resultados
+  texto: "Antes en gris, después en azul. La fuente, el período y el límite de cada número están en las notas."
+  antes: antes
+  depois: después
+  paineis:
+    - nome: Detracción en social listening
+      antes: "80%"
+      depois: "menos del 20%"
+      valor: "−60"
+      unidade: puntos porcentuales
+      contexto: "Smart Fit × París 2024 [n:detracao]"
+    - nome: Interacciones por analista al día
+      antes: "60"
+      depois: "120"
+      valor: "2×"
+      unidade: ""
+      contexto: "Misma operación, nuevo protocolo de respuesta en el CRM [n:produtividade]"
+    - nome: Alcance mensual
+      antes: "3,1 mil"
+      depois: "9,7 mil"
+      valor: "+213%"
+      unidade: ""
+      contexto: "Cuenta principal en Camila, de julio a septiembre de 2026 [n:conta]"
+    - nome: Interacciones en el mes
+      antes: "238"
+      depois: "1,9 mil"
+      valor: "+698%"
+      unidade: ""
+      contexto: "Misma cuenta, mismo período [n:conta]"
+    - nome: Visualizaciones en el mes
+      antes: "27,1 mil"
+      depois: "45,6 mil"
+      valor: "+68%"
+      unidade: ""
+      contexto: "Misma cuenta, mismo período [n:conta]"
+  fatos:
+    - valor: "762"
+      texto: "gimnasios en el rollout nacional de Smart Fit, con R$ 0 de inversión adicional en medios [n:academias]"
+    - valor: "3 de 3"
+      texto: "respuestas aprobadas en el primer envío, en una cuenta que no era de mi equipo [n:grammys]"
+    - valor: "100%"
+      texto: "a tiempo en una campaña internacional rehecha el mismo día de salir al aire [n:hoom]"
+
+cases:
+  titulo: Casos
+  texto: "Cinco problemas reales. Cada página muestra la situación, la decisión, el resultado y el límite de lo que el dato permite afirmar."
+  abrir: Leer el caso
+  proximo: Siguiente caso
+  todos: Todos los casos
+  ficha: Ficha del caso
+  campos:
+    periodo: Período
+    onde: Dónde
+    papel: Mi papel
+    decisao: Quién decidió
+    fonte: Fuente
+    ferramentas: Herramientas
+
+  smart-fit:
+    marca: "Smart Fit × Juegos Olímpicos de París 2024"
+    onde_curto: "Elife, 2024"
+    titulo: "La queja era un pedido"
+    resumo: "Durante los Juegos, el 80% de las menciones a Smart Fit eran negativas. Leí el contenido, y no solo el volumen: los alumnos querían ver los Juegos Olímpicos dentro del gimnasio. Armé un business case sin presupuesto nuevo, con los televisores que ya estaban en las unidades, y lo llevé hasta la aprobación del cliente."
+    chave_valor: "−60"
+    chave_texto: "puntos porcentuales de detracción"
+    descricao: "Cómo un 80% de menciones negativas durante los Juegos Olímpicos de París 2024 se convirtió en un rollout en 762 gimnasios, sin presupuesto nuevo de medios."
+    ficha:
+      periodo: "Julio a septiembre de 2024"
+      onde: "Elife, para la cuenta Smart Fit"
+      papel: "Diagnóstico, business case y gestión hasta la aprobación"
+      decisao: "Cliente, después del líder directo y del equipo de calidad"
+      fonte: "Clasificación de interacciones en Buzzmonitor e informe mensual al cliente"
+      ferramentas: "Buzzmonitor, CRM"
+    secoes:
+      - titulo: Situación
+        texto:
+          - "Smart Fit patrocinaba al equipo olímpico de Brasil, pero quien entraba al gimnasio durante los Juegos no veía nada de eso. En social listening, el 80% de las menciones eran negativas. El equipo de atención estaba sobrecargado, y el informe del mes iba a llegar al cliente con ese número."
+          - "Yo era pasante de CRM desde hacía unos cuatro meses."
+      - titulo: Causa
+        texto:
+          - "En lugar de reportar el volumen, leí lo que la gente escribía. La mayor parte no era insatisfacción con el gimnasio. Eran aficionados pidiendo los Juegos en las pantallas de la unidad. La queja ya traía la solución."
+      - titulo: Decisión
+        texto:
+          - "Mi primera propuesta tenía activaciones físicas, con formato de miniolimpiadas en las unidades. Me dijeron que era demasiado audaz para el momento."
+          - "En lugar de insistir, pregunté qué la frenaba: costo y riesgo. Volví con cuatro frentes de costo cero, todos apoyados en los televisores que los gimnasios ya tenían."
+        figura: caminho
+      - titulo: Gestión
+        texto:
+          - "Yo no tenía autoridad formal, así que el camino fue por etapas: líder directo, equipo de calidad, cliente. Separé el hecho del juicio, llevé el problema en palabras del propio alumno y nunca llevé el problema sin la solución al lado."
+          - "En paralelo, reescribí el protocolo de respuesta al detractor en el CRM, para estandarizar y priorizar la atención."
+      - titulo: Resultado
+        texto:
+          - "El rollout fue nacional, en 762 gimnasios, con R$ 0 de inversión adicional en medios. El sentimiento positivo llegó a cerca del 90%, y el informe del mes llegó al cliente como destaque positivo."
+        figura: barras
+      - titulo: Lo que el dato no dice
+        texto:
+          - "El social listening mide la conversación pública sobre la marca, no la opinión de todos los alumnos. 762 es el número de unidades donde se aplicó la acción, no el de personas alcanzadas. Y, como el rollout fue nacional, no hay grupo de control que aísle el efecto de cada frente."
+      - titulo: Lo que aprendí
+        texto:
+          - "El dato no habla solo. Necesita a alguien curioso para encontrar el detalle y valiente para llevar lo que encontró a quien decide."
+    caminho:
+      legenda: "De la propuesta rechazada al rollout"
+      passos:
+        - ["Primera propuesta", "Activaciones físicas en las unidades. Rechazada por ser demasiado audaz para el momento."]
+        - ["Segunda propuesta", "Cuatro frentes de costo cero, con los televisores que ya existían."]
+        - ["Defensa en tres etapas", "Líder directo, equipo de calidad y cliente."]
+        - ["Rollout nacional", "762 gimnasios, con R$ 0 de inversión adicional en medios."]
+      destaque: 3
+    fotos:
+      - arquivo: smartfit-aluno-1.jpg
+        alt: "Foto publicada por un alumno: pantallas del gimnasio con un atleta de Brasil durante los Juegos, con un texto en portugués que dice Levantando hierro y viendo la historia suceder"
+        legenda: "Publicación de un alumno durante los Juegos. Rostros ocultos."
+      - arquivo: smartfit-aluno-2.jpg
+        alt: "Foto publicada por un alumno en el vestuario del gimnasio, con un texto en portugués que dice Un ojo en el cardio y otro en los Juegos Olímpicos"
+        legenda: "Otra publicación de un alumno en el período."
+
+  refresh-de-marca:
+    marca: "Refresh de marca y rutina de datos"
+    onde_curto: "Camila, 2026"
+    titulo: "Del peor mes al mayor alcance del trimestre"
+    resumo: "El alcance de una de las cuentas había caído un 57,5% en un mes, y el contenido giraba entre las mismas personas. Dirigí la nueva expresión visual, la pauta de contenido y los horarios de publicación. El informe que creé para eso se volvió modelo para todos los clientes de la agencia."
+    chave_valor: "+213%"
+    chave_texto: "de alcance mensual"
+    descricao: "Cómo el alcance mensual de una cuenta pasó de 3,1 mil a 9,7 mil en un trimestre, y lo que ese número no cuenta."
+    ficha:
+      periodo: "Julio a diciembre de 2026"
+      onde: "Camila, cuenta del sector salud (cliente no divulgado)"
+      papel: "Brand strategy, atención al cliente, planificación y analytics"
+      decisao: "Cliente y dirección de la agencia"
+      fonte: "Meta Business Suite"
+      ferramentas: "Meta Business Suite, Google Analytics"
+    secoes:
+      - titulo: Situación
+        texto:
+          - "En julio, el alcance de la cuenta quedó un 57,5% por debajo de junio, en 3,1 mil cuentas. Cada cuenta alcanzada veía el contenido 8,7 veces, en promedio."
+      - titulo: Causa
+        texto:
+          - "Frecuencia alta con alcance bajo es señal de contenido que gira entre las mismas personas. Publicar más en el mismo formato solo aumentaría la repetición."
+      - titulo: Decisión
+        texto:
+          - "Desde agosto, dirigí tres cambios: una nueva expresión visual (paleta, tipografía, fotografía y diseño por tipo de contenido), personas reales en el centro de las piezas y una grilla de publicación en los picos de audiencia, a las 9, 12, 15 y 18 h."
+          - "También decidí qué no hacer. Una limpieza de la base de seguidores quedó fuera: esfuerzo alto, riesgo de bloqueo en la plataforma y poco efecto sobre el alcance."
+      - titulo: Rutina
+        texto:
+          - "Creé un informe con cuatro bloques: indicadores, qué funcionó, qué mejorar y prioridades por impacto y esfuerzo. Se volvió el modelo semestral para todos los clientes de la agencia."
+      - titulo: Resultado
+        texto:
+          - "Septiembre fue el mayor alcance del trimestre. En el semestre, la cuenta sumó 206,2 mil visualizaciones, 24,4 mil cuentas alcanzadas y 5,7 mil interacciones, con la base creciendo un 4%."
+        figura: meses
+      - titulo: Lo que el dato no dice
+        texto:
+          - "Julio era el punto más bajo. Comparado con junio, antes de la caída, septiembre quedó cerca de un tercio por encima. Y 1,1 mil de las 1,9 mil interacciones de septiembre vinieron de un solo día."
+          - "El alcance tampoco se convirtió en seguidores en la misma proporción: en el semestre entraron 571 y salieron 367. En la segunda cuenta, la base retrocedió un 4%."
+      - titulo: Próximo paso
+        texto:
+          - "Llevé los dos puntos al informe, con un plan para el semestre siguiente: llamado al perfil en las publicaciones de mayor alcance, servicios y contacto en la bio y menos dependencia de los picos."
+    meses:
+      legenda: "Alcance mensual de la cuenta, en miles de cuentas"
+      nota: "Junio y agosto calculados a partir de las variaciones registradas en el informe (−57,5% y +141,7%)."
+      nomes: [Junio, Julio, Agosto, Septiembre]
+      valores: ["7,3", "3,1", "7,5", "9,7"]
+      marca: "Inicio del refresh"
+    trimestre:
+      legenda: "Promedio diario del 4.º trimestre sobre el 3.º"
+      itens:
+        - ["Visualizaciones", "+20%"]
+        - ["Visitas al perfil", "+15%"]
+        - ["Nuevos seguidores", "+12%"]
+        - ["Interacciones", "+10%"]
+
+  mcdonalds-grammys:
+    marca: "McDonald's × Sabrina Carpenter × GRAMMYs"
+    onde_curto: "Elife, 2024 y 2025"
+    titulo: "Tres caminos en lugar de un sí o no"
+    resumo: "La cuenta era de otro equipo. Vi la ventana de trendjacking, evalué el riesgo de marca antes de proponer y llevé tres entradas, cada una con un nivel de audacia y un límite claro. El squad de la cuenta eligió y publicó."
+    chave_valor: "3 de 3"
+    chave_texto: "aprobadas en el primer envío"
+    descricao: "Cómo una conversación de fans se convirtió en una decisión estructurada, con tres caminos y riesgo declarado, en una cuenta que no era de mi equipo."
+    ficha:
+      periodo: "Noviembre de 2024 a enero de 2025"
+      onde: "Elife, cuenta fuera del alcance de mi equipo"
+      papel: "Lectura del escenario, evaluación de riesgo, recomendación y texto"
+      decisao: "Squad responsable de la cuenta"
+      fonte: "Monitoreo de menciones y seguimiento de las publicaciones"
+      ferramentas: "Social listening"
+    secoes:
+      - titulo: Situación
+        texto:
+          - "Sabrina Carpenter, con seis nominaciones al GRAMMY, contó que guardaba su primera visita a McDonald's para después de ganar el premio. El fandom brasileño se movilizó, y la marca se volvió personaje de la conversación sin haber dicho nada."
+      - titulo: Riesgo
+        texto:
+          - "El tema tenía dueño: los fans. Entrar con una pieza publicitaria sonaría oportunista. Antes de escribir cualquier texto, evalué el riesgo de marca y mapeé perfiles de alta interacción con un tono compatible."
+      - titulo: Decisión
+        texto:
+          - "En lugar de pedir aprobación para una idea, llevé tres caminos, con distintos niveles de audacia y de riesgo, cada uno con un límite claro. El squad pudo elegir cuánto arriesgar sin tener que vetar toda la oportunidad."
+      - titulo: Resultado
+        texto:
+          - "Las tres respuestas se aprobaron en el primer envío y se publicaron dentro de la ventana, sin ajustes de texto y sin repercusión negativa."
+        figura: frases
+      - titulo: Lo que el dato no dice
+        texto:
+          - "Los cerca de 490 comentarios son el volumen de la conversación en el contenido de origen. No son alcance ni resultado mío."
+      - titulo: Lo que aprendí
+        texto:
+          - "Convencer no es ganar la discusión. Es reducir el riesgo de decir que sí."
+    frases:
+      legenda: "Respuestas publicadas por la marca"
+      itens:
+        - "Um GRAMMY na mão e o Big Mac na outra."
+        - "Nem só de espresso viverá a diva."
+        - "A diva doidinha pra ganhar só pra fazer a boa no Mequinho."
+      traducao:
+        - "Un GRAMMY en una mano y el Big Mac en la otra."
+        - "No solo de espresso vivirá la diva."
+        - "La diva se muere por ganar solo para darse el gusto en McDonald's."
+
+  campanha-internacional:
+    marca: "Campaña internacional"
+    onde_curto: "Agência Hoom Interativa"
+    titulo: "La campaña estaba lista, en el idioma equivocado"
+    resumo: "Pocas horas antes de salir al aire, una campaña internacional estaba toda en portugués. Adapté el material al inglés el mismo día, sin replanificar los medios. Al día siguiente, creé el checklist que evita que el error se repita."
+    chave_valor: "100%"
+    chave_texto: "de las entregas a tiempo"
+    descricao: "Una campaña internacional lista en portugués, horas antes de salir al aire, y el proceso que nació del error."
+    ficha:
+      periodo: "Pasantía de diciembre de 2023 a diciembre de 2024"
+      onde: "Agência Hoom Interativa"
+      papel: "Coordinación de proyectos y copywriting"
+      decisao: "Aprobadores de la cuenta y dirección"
+      fonte: "Control interno de entregas"
+      ferramentas: "Checklist de QA, flujo de aprobación"
+    secoes:
+      - titulo: Situación
+        texto:
+          - "Una campaña internacional estaba lista en portugués y tenía que salir en inglés, con lanzamiento el mismo día. Devolverla al equipo creativo significaba perder la ventana de medios. Yo era la única persona con inglés fluido disponible."
+      - titulo: Decisión
+        texto:
+          - "Primero acordé con quienes aprobaban lo que no podía cambiar: intención, tono de marca, oferta y CTA. A partir de ahí, adapté el texto en lugar de traducirlo palabra por palabra."
+          - "Mantuve una única versión en circulación y avisé al equipo en cada etapa."
+      - titulo: Resultado
+        texto:
+          - "Todo el material salió a tiempo, sin replanificación de medios y con la inversión del cliente preservada."
+      - titulo: Lo que cambió después
+        texto:
+          - "Al día siguiente, creé un checklist previo al lanzamiento con verificación obligatoria del idioma y un punto único de aprobación por cuenta."
+        figura: caminho
+      - titulo: Lo que el dato no dice
+        texto:
+          - "Este caso mide plazo y proceso. No tengo datos sobre el resultado comercial de la campaña."
+      - titulo: Lo que aprendí
+        texto:
+          - "El problema no era mío por cargo. Era mío porque yo lo vi."
+    caminho:
+      legenda: "El día de la campaña y el día siguiente"
+      passos:
+        - ["Material listo en portugués", "Lanzamiento el mismo día, medios ya comprados."]
+        - ["Alineación", "Intención, tono de marca, oferta y CTA no podían cambiar."]
+        - ["Adaptación al inglés", "Una única versión en circulación."]
+        - ["Al aire", "100% de las entregas a tiempo."]
+        - ["Día siguiente", "Checklist con verificación del idioma y punto único de aprobación."]
+      destaque: 3
+
+  premio-prisma:
+    marca: "Prêmio Prisma"
+    onde_curto: "Primera edición"
+    titulo: "Diez invitados para un premio sin historial"
+    resumo: "Un premio universitario en su primera edición necesitaba jurados y ponentes del mercado. Me ocupé de los diez invitados, de la invitación al contacto posterior, y codirigí la programación. Una de las relaciones construidas allí dio origen a mi trabajo actual en brand strategy."
+    chave_valor: "10"
+    chave_texto: "jurados y ponentes a mi cargo"
+    descricao: "Gestión de stakeholders y codirección de la programación de un premio universitario en su primera edición."
+    ficha:
+      periodo: "Primera edición del premio"
+      onde: "Prêmio Prisma, iniciativa académica"
+      papel: "Gestión de los invitados y codirección de la Coordinación de Programación"
+      decisao: "Coordinación del premio"
+      fonte: "Control interno de invitaciones, programación y ejecución"
+      ferramentas: "Gestión de stakeholders, planificación de eventos"
+    secoes:
+      - titulo: Situación
+        texto:
+          - "Un premio universitario, en su primera edición, necesitaba que profesionales del mercado aceptaran ser jurados y ponentes. No había historial para mostrar."
+      - titulo: Decisión
+        texto:
+          - "Traté a cada invitado con el rigor de quien cuida a un cliente: invitación, alineación, recepción y contacto después del evento."
+          - "En la programación, codirigí la grilla, la logística y la ejecución del día."
+        figura: caminho
+      - titulo: Resultado
+        texto:
+          - "La programación se cumplió por completo, con los diez invitados. Una de las relaciones construidas allí dio origen a mi actuación en brand strategy."
+      - titulo: Lo que el dato no dice
+        texto:
+          - "Fue un evento académico. Yo no respondí por patrocinio ni por alianzas de marca."
+      - titulo: Lo que aprendí
+        texto:
+          - "Cuando no hay historial para mostrar, el cuidado con cada persona es lo que da credibilidad."
+    caminho:
+      legenda: "Cómo cuidé a cada invitado"
+      passos:
+        - ["Antes", "Invitación y contacto directo con cada persona."]
+        - ["Programación", "Pensada como un recorrido, con logística y horarios."]
+        - ["En el día", "Recepción tratada como conversación, no como protocolo."]
+        - ["Después", "Contacto mantenido con los diez invitados."]
+      destaque: 3
+
+projetos:
+  titulo: Proyectos de IA
+  texto: "Cuando la herramienta adecuada no existe, la especifico, la construyo con Claude Code y la pongo en línea. La regla de negocio, la decisión de producto y la validación son mías. Cada proyecto tiene sitio y repositorio propios. [n:projetos]"
+  abrir: Abrir el sitio
+  codigo: Código
+  estado: Estado
+  dados: Datos
+  stack: Stack
+  em_construcao: Sitio nuevo en construcción
+  estados:
+    em_uso: En uso propio
+    mvp: MVP en desarrollo
+    prototipo: Prototipo propio
+    prototipo_independente: Prototipo independiente, no oficial
+    testado: Flujo probado
+    construcao: En construcción
+  tipos_dados:
+    reais: Reales
+    publicos: Reales y públicos
+    simulados: Simulados
+    ficticios: Ficticios
+    exemplo: De ejemplo
+    portfolio: Hechos de este portafolio
+  grupos:
+    - nome: Datos y decisión
+      texto: "Para saber qué cambió, por qué y qué hacer."
+    - nome: Experiencia del cliente
+      texto: "Para reducir el riesgo y la fricción de quien compra."
+    - nome: Agentes y asistentes
+      texto: "Para acompañar, responder y crear sin perder el control."
+  itens:
+    contraprova: "Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe."
+    projeto-ant: "Tres herramientas de apoyo a la decisión que nacieron del caso de Smart Fit: riesgo de ejecución de campañas, causa raíz de la detracción y auditoría de recomendaciones."
+    pulse: "Lee los indicadores de la semana, separa lo que cambió de lo que es ruido y escribe el informe del lunes."
+    comer-fora-ia: "Una IA anfitriona para pedidos en grupo en el restaurante. Las alergias y restricciones se tratan con reglas en código, sin depender del modelo. Concepto pensado para iFood."
+    isca: "Lee mensajes sospechosos y muestra qué piden, qué gatillos usan y qué no se puede comprobar. Para las marcas, verifica si su propia campaña parece una estafa."
+    quiz-de-capsulas: "Motor de recomendación determinista que reduce el riesgo de elegir en un catálogo de cápsulas de café. Sin marca y sin IA en tiempo de ejecución."
+    flights: "Agente que sigue tarifas aéreas, calcula el costo total del viaje y decide cuándo vale la pena avisar por Telegram."
+    bit: "Asistente que responde sobre mi trabajo y muestra el fragmento que sustenta cada respuesta."
+    criativa: "Convierte un brief en referencias visuales, con el motivo de cada elección. Reduce el retrabajo entre atención al cliente y creación."
+
+experiencia:
+  titulo: Experiencia
+  texto: "Tres operaciones, tres tipos de problema: consistencia de marca, reputación a escala y calidad con plazos cortos."
+  desafio: Desafío
+  resultado: Resultado
+  itens:
+    - quando: "Desde 07/2026"
+      onde: Camila
+      setor: "Agencia de marketing, branding y comunicación integrada"
+      cargo: "Brand Strategy, Atención al Cliente y Planificación"
+      lista:
+        - "Respondo por el ciclo completo de tres cuentas simultáneas: diagnóstico, brief, ejecución, KPIs y aprobación con el cliente."
+        - "Estructuré la pauta de contenido y la rutina de analytics que sostienen cerca de 60 piezas al mes."
+        - "Creé el informe de rendimiento que se volvió modelo semestral para todos los clientes de la agencia."
+        - "Desarrollé crIAtiva, herramienta interna que convierte la dirección creativa en referencias visuales."
+      resultado: "Alcance mensual de la cuenta principal de 3,1 mil a 9,7 mil en tres meses."
+      case: refresh-de-marca
+    - quando: "04/2024 a 01/2025"
+      onde: Elife
+      setor: "Consultora de inteligencia de mercado, CRM y datos"
+      cargo: "Pasantía en Customer Relationship Management (CRM)"
+      lista:
+        - "Social listening, análisis de sentimiento y clasificación de interacciones en Buzzmonitor para ocho marcas del ecosistema Smart Fit, entre ellas Race Bootcamp, Velocity, Kore y Jab House."
+        - "Gestión de crisis en tiempo real e informes de riesgo para el liderazgo y el cliente."
+        - "Entré en la cuarta candidatura. En cada una, volví con el feedback de la anterior aplicado."
+      resultado: "Detracción del 80% a menos del 20% y el doble de interacciones por analista."
+      case: smart-fit
+    - quando: "12/2023 a 12/2024"
+      onde: Agência Hoom Interativa
+      setor: "Comunicación digital y proyectos interactivos"
+      cargo: "Pasantía en Coordinación de Proyectos y Copywriting"
+      lista:
+        - "Coordiné demandas, plazos y control de calidad de varios clientes junto a la dirección."
+        - "Implanté el checklist de revisión previo al lanzamiento y el punto único de aprobación."
+        - "Redacté campañas, titulares y presentaciones multiplataforma."
+      resultado: "100% de las entregas a tiempo en una campaña internacional de emergencia."
+      case: campanha-internacional
+
+metodo:
+  titulo: Cómo trabajo
+  texto: "Seis hábitos, cada uno con el trabajo en el que apareció."
+  itens:
+    - ["Leo el contenido antes que el gráfico", "En Smart Fit, el volumen decía crisis. Las menciones, leídas una por una, decían cuál era el pedido."]
+    - ["Busco la causa antes de la acción", "En la cuenta en caída, 8,7 impresiones por cuenta alcanzada mostraban un público repetido, y no falta de publicaciones."]
+    - ["Llevo opciones con riesgo declarado", "En McDonald's fueron tres caminos con límite claro. La conversación pasó a ser cuál, y no si."]
+    - ["Uso lo que ya existe antes de pedir presupuesto", "Los televisores de Smart Fit ya estaban en las paredes. El rollout salió con R$ 0 de inversión adicional en medios."]
+    - ["Regla en código, lenguaje en la IA", "Puntaje, ranking y alergia quedan en reglas que se pueden auditar. El modelo interpreta y escribe, y hay una alternativa lista para cuando falla."]
+    - ["Convierto la corrección en proceso", "El error de idioma se volvió checklist. El informe de una cuenta se volvió modelo para todas."]
+
+competencias:
+  titulo: Competencias
+  texto: "Cada una apunta a dónde se usó."
+  grupos:
+    - nome: Estrategia y marketing
+      itens:
+        - ["Brand strategy y planificación", [refresh-de-marca]]
+        - ["Consumer insights y social listening", [smart-fit, mcdonalds-grammys]]
+        - ["CRM y customer experience", [smart-fit]]
+        - ["Trendjacking y brand safety", [mcdonalds-grammys]]
+        - ["Copywriting", [mcdonalds-grammys, campanha-internacional]]
+    - nome: Datos
+      itens:
+        - ["KPIs, causa raíz y plan de acción", [refresh-de-marca, contraprova]]
+        - ["Google Analytics y Meta Business Suite", [refresh-de-marca]]
+        - ["Buzzmonitor", [smart-fit]]
+        - ["Python y SQL", [flights, projeto-ant]]
+        - ["Power BI y Excel avanzado", [certificados]]
+    - nome: IA y producto
+      itens:
+        - ["Especificación de producto y regla de negocio", [comer-fora-ia, projeto-ant]]
+        - ["Construcción con Claude Code", [comer-fora-ia, quiz-de-capsulas]]
+        - ["LLMs vía API (Claude, GPT y Gemini)", [criativa, flights]]
+        - ["Automatización en n8n", [pulse, contraprova]]
+        - ["React, APIs REST y GitHub Actions", [comer-fora-ia, flights]]
+    - nome: Operaciones y gestión
+      itens:
+        - ["Business case e influencia sin autoridad", [smart-fit]]
+        - ["Gestión de stakeholders", [premio-prisma, smart-fit]]
+        - ["Gestión de crisis y de riesgo", [smart-fit, mcdonalds-grammys]]
+        - ["Procesos, QA y SLA", [campanha-internacional]]
+  tambem: "También en el repertorio: planificación de medios (online, OOH y DOOH), investigación de mercado, neuromarketing, gestión de presupuesto, ingeniería de prompts, PostgreSQL, Scrum y Kanban."
+  certificados: Certificaciones
+  idiomas_titulo: Idiomas
+  idiomas:
+    - ["Portugués", "Nativo", ""]
+    - ["Inglés", "Fluido, C2", "EF English Test, 100%"]
+    - ["Español", "Intermedio, B1", ""]
+    - ["Francés", "Básico, A1", ""]
+    - ["Italiano", "Básico, A1", ""]
+
+lideranca:
+  titulo: Liderazgo
+  texto: "Construido en paralelo a la universidad y al trabajo. El resultado es del equipo. Aquí está la parte que me tocó."
+  itens:
+    - valor: "8"
+      unidade: "integrantes, 9 clientes"
+      onde: Agência Farol
+      cargo: Cofundador y líder
+      texto: "Agencia de comunicación y marketing que cofundé con siete compañeros en el primer semestre de la universidad. Estructuré el posicionamiento, el modelo de operación y el proceso de entrega, con IA generativa de la investigación a la edición."
+    - valor: "30"
+      unidade: "personas en el equipo"
+      onde: Galáxia Comunicação
+      cargo: Productor
+      texto: "Lideré la operación junto a las estudiantes orientadoras, con gestión de la demanda y coordinación de la producción de campañas."
+    - valor: "10"
+      unidade: "jurados y ponentes"
+      onde: Prêmio Prisma
+      cargo: Gestión de stakeholders
+      texto: "Me ocupé de los invitados y codirigí la Coordinación de Programación."
+      case: premio-prisma
+
+formacao:
+  titulo: Formación
+  curso: "Grado en Comunicación Social, Publicidad y Propaganda"
+  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 a 2026"
+  tcc_titulo: "Trabajo final con nota 10 y distinción"
+  tcc_texto: "Plan estratégico de comunicación y marketing de Barraca do Lôro, hecho con Agência Farol. Lideré cuatro de los cinco frentes (investigación, comunicación y campaña, medios y promoción de ventas) y escribí las secciones de branding, marketing de experiencia y neuromarketing. Fue la primera distinción otorgada a un trabajo final de la carrera desde 2022."
+  tcc_foto: "Equipo de Agência Farol y tribunal el día de la aprobación, con el acta en las manos"
+  tcc_legenda: "Día de la aprobación, con el equipo de Agência Farol y el tribunal."
+  bolsas_titulo: "Becas por mérito en Estados Unidos"
+  bolsas_texto: "Admisión para el Major en Marketing en St. Thomas Aquinas College (Nueva York) y en University of La Verne (California)."
+  bolsas_carta: "Ver la carta de admisión"
+  certificados_titulo: Certificaciones
+  certificados:
+    - ["Liderazgo", "Santander Open Academy"]
+    - ["Consumer Behavior Essentials", "Santander Open Academy y University of Miami"]
+    - ["Marketing Digital", "FaSouza"]
+    - ["Excel", "Fundação Bradesco"]
+    - ["Power BI", "Udemy"]
+
+sobre:
+  titulo: Sobre mí
+  texto:
+    - "Soy profesional de marketing y aprendí a construir. Empecé por la marca y por el consumidor. La IA me dio la parte que faltaba: convertir una recomendación en una herramienta que funciona."
+    - "Me gustan los problemas que todavía no tienen dueño y las respuestas que necesitan un número para aprobarse. Me muevo entre creación, atención al cliente, datos y tecnología, y liderar siempre me resultó natural."
+    - "Fuera del trabajo, sigo de cerca el mundo del automóvil, veo mucho cine, escucho música con atención de audiófilo e intento sacar en el teclado lo que oigo. También nado y corro."
+  fotos:
+    - arquivo: beta.jpg
+      alt: "Vitor de niño, sonriendo, con camiseta roja"
+      legenda: versión beta
+    - arquivo: movimento.jpg
+      alt: "Vitor sonriendo en movimiento, con gafas y camisa negra"
+      legenda: versión actual
+
+contato:
+  titulo: Contacto
+  texto: "Para una vacante, un proyecto o una pregunta sobre alguno de los casos, escribe por aquí o por el canal que prefieras. Respondo en portugués, inglés y español."
+  canais:
+    email: Correo
+    whatsapp: WhatsApp
+    linkedin: LinkedIn
+    github: GitHub
+  form:
+    email: Tu correo
+    email_exemplo: tu@empresa.com
+    assunto: Asunto
+    mensagem: Mensaje
+    enviar: Enviar mensaje
+    enviando: Enviando
+    ok: "Mensaje enviado. Respondo pronto."
+    erro: "No se pudo enviar ahora. Puedes usar el correo que aparece en esta página."
+    invalido_email: "Revisa tu correo."
+    invalido_assunto: "Escribe el asunto."
+    invalido_mensagem: "Escribe el mensaje."
+    abrir_app: "Abrir en mi aplicación de correo"
+  copiar: Copiar
+  copiado: Copiado
+
+notas:
+  titulo: Notas y fuentes
+  texto: "De dónde viene cada número y hasta dónde llega."
+  chamada: Nota
+  voltar: Volver al texto
+  itens:
+    detracao: "Proporción de menciones negativas en la clasificación de interacciones de Buzzmonitor, de julio a septiembre de 2024. El sentimiento positivo llegó a cerca del 90% al final del período. El social listening mide la conversación pública sobre la marca, no la opinión de todos los alumnos."
+    produtividade: "Promedio diario de interacciones atendidas por analista en la operación de atención, antes y después del nuevo protocolo de respuesta."
+    conta: "Meta Business Suite, cuenta principal en Camila, julio comparado con septiembre de 2026. Julio fue el mes más bajo del período; frente a junio, antes de la caída, septiembre quedó cerca de un tercio por encima. De las 1,9 mil interacciones de septiembre, 1,1 mil vinieron de un solo día."
+    academias: "Unidades donde se aplicó la acción, con los televisores que ya existían. Es el tamaño de la operación, no el número de personas alcanzadas."
+    grammys: "Respuestas propuestas entre noviembre de 2024 y enero de 2025, aprobadas sin ajustes de texto. Los cerca de 490 comentarios de la conversación de origen no son un resultado mío."
+    hoom: "Entregas de la campaña dentro del plazo acordado, sin replanificación de medios. No tengo datos sobre el resultado comercial."
+    projetos: "Cada proyecto declara si los datos son reales, públicos, simulados o ficticios. Las proyecciones aparecen como hipótesis."
+
+rodape:
+  frase: "Hecho en HTML y CSS, generado por un script en Python y probado en cada cambio."
+  codigo: Código de este sitio
+  topo: Volver arriba
+
+nao_encontrada:
+  titulo: "Esta página no existe"
+  texto: "La dirección cambió o se escribió mal. El sitio nuevo empieza en la página de inicio."
+  voltar: Ir al inicio
