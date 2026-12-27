@@ -590,7 +590,7 @@ body[data-pagina^="cases"] .rodape { border-top: 0; }
     --margem: 0px;
   }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .trilha, .perguntar, .rodape a { display: none; }
+  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .trilha, .perguntar, .em-tela, .rodape a { display: none; }
   .campo .azul { animation: none; }
   .fala { padding-left: 0; }
   .grupo-nome, .ficha { position: static; }

@@ -16,7 +16,7 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 | `site/conteudo/fatos.yml` e `fatos-<idioma>.yml` | Base de fatos do Bit, publicada em `dados/portfolio.json`. Os ids não mudam |
 | `site/modelos/` | Jinja2. `campo.js` desenha os 762 quadros e vai dentro da página |
 | `site/projetos/<id>.webp` | Tela do projeto, 1600 x 1000. Sem o arquivo, o projeto aparece só com texto |
-| `site/ferramentas/` | `imagens.mjs` (imagens de compartilhamento) e `pdf.mjs` (`Vitor-Guedes-Portfolio.pdf`). Rode de novo quando os textos mudarem |
+| `site/ferramentas/` | `imagens.mjs` (imagens de compartilhamento) e `pdf.mjs` (`Vitor-Guedes-Portfolio.pdf`, um por idioma: PT na raiz, os outros em `en/`, `es/`, `it/` e `fr/`). O gerador não refaz nenhum dos dois: rode de novo quando os textos mudarem |
 
 **Ligar um projeto:** preencha `site` e `repo` em `comum.yml`, ponha a tela em `site/projetos/`, gere e publique. Enquanto o projeto não tem Pages próprio, o build conferido pode ficar em `p/<slug>/`.
 

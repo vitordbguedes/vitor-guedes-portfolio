@@ -13,7 +13,7 @@ O site é HTML estático, gerado por um script em Python a partir de textos em Y
 | `site/estilos/`, `site/scripts/` | CSS e JavaScript |
 | `site/imagens/`, `site/projetos/`, `site/fontes/` | Fotos, telas dos projetos e fonte |
 | `site/construir.py` | O gerador |
-| `site/ferramentas/` | Geram as imagens de compartilhamento e o PDF |
+| `site/ferramentas/` | Geram as imagens de compartilhamento e o PDF, um por idioma |
 | `testes/` | Testes de texto, de página e de navegador |
 | `index.html`, `cases/`, `en/`, `es/`, `it/`, `fr/`, `assets/`, `dados/` | O site gerado, que o GitHub Pages publica. Não se edita à mão |
 | `flights/`, `refs/`, `api/` | Primeiras versões do FlightS e do crIAtiva e o back-end delas. Cada projeto está migrando para o próprio repositório |

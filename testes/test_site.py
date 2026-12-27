@@ -96,6 +96,8 @@ class Links(unittest.TestCase):
                 relativo = arquivo.relative_to(SITE.resolve()).as_posix()
                 if relativo.startswith("p/"):  # projetos hospedados provisoriamente entram na publicação
                     continue
+                if arquivo.name == COMUM["pdf"]:  # não sai do gerador: fica pronto na raiz do repositório
+                    arquivo = RAIZ / relativo
                 with self.subTest(pagina=nome, link=href):
                     self.assertTrue(arquivo.exists(), "arquivo não existe")
                     if ancora:

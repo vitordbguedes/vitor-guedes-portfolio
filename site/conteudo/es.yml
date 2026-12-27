@@ -538,6 +538,8 @@ contato:
     whatsapp: WhatsApp
     linkedin: LinkedIn
     github: GitHub
+    pdf: PDF
+    pdf_texto: "Descargar este portafolio"
   form:
     email: Tu correo
     email_exemplo: tu@empresa.com
@@ -570,6 +572,7 @@ notas:
 
 rodape:
   frase: "Hecho en HTML y CSS, generado por un script en Python y probado en cada cambio."
+  pdf: "Portafolio en PDF"
   codigo: Código de este sitio
   topo: Volver arriba
 

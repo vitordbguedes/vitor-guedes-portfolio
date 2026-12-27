@@ -179,6 +179,7 @@
       <li><b>{{ t.contato.canais.whatsapp }}</b><span><a href="https://wa.me/{{ c.contato.whatsapp }}">{{ c.contato.whatsapp_texto }}</a></span></li>
       <li><b>{{ t.contato.canais.linkedin }}</b><span><a href="{{ c.contato.linkedin }}">{{ c.contato.linkedin_texto }}</a></span></li>
       <li><b>{{ t.contato.canais.github }}</b><span><a href="{{ c.contato.github }}">{{ c.contato.github_texto }}</a></span></li>
+      {% if not previa %}<li class="em-tela"><b>{{ t.contato.canais.pdf }}</b><span><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.contato.canais.pdf_texto }}</a></span></li>{% endif %}
     </ul>
     <form class="mensagem" id="form" action="{{ c.contato.formulario }}" method="post" novalidate
       data-enviando="{{ t.contato.form.enviando }}" data-ok="{{ t.contato.form.ok }}" data-erro="{{ t.contato.form.erro }}"

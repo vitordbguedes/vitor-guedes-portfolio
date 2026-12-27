@@ -3,6 +3,8 @@
 
 endereco: https://vitordbguedes.github.io/vitor-guedes-portfolio/
 repositorio: https://github.com/vitordbguedes/vitor-guedes-portfolio
+# Um por idioma, na pasta da página inicial de cada um. Feito por site/ferramentas/pdf.mjs.
+pdf: Vitor-Guedes-Portfolio.pdf
 idiomas: [pt, en, es, it, fr]
 
 contato:

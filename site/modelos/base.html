@@ -60,6 +60,7 @@
   <p><b>Vitor Guedes</b><br>{{ t.rodape.frase }}</p>
   <ul>
     <li><a href="{{ inicio }}#notes">{{ t.nav.notas }}</a></li>
+    {% if not previa %}<li><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.rodape.pdf }}</a></li>{% endif %}
     <li><a href="{{ c.repositorio }}">{{ t.rodape.codigo }}</a></li>
     <li><a href="#conteudo">{{ t.rodape.topo }}</a></li>
   </ul>

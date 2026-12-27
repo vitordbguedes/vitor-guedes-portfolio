@@ -50,6 +50,17 @@ await pagina.evaluate(async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map((img) => (img.complete ? 0 : new Promise((ok) => { img.onload = img.onerror = ok; }))));
   document.querySelectorAll("[data-campo]").forEach((campo) => window.desenharCampo(campo));
+  // O filtro de cinza do CSS faz o navegador gravar a foto sem compressão. Aqui ela já entra cinza, em JPEG.
+  await Promise.all([...document.querySelectorAll(".pb img")].map(async (img) => {
+    const largura = Math.min(img.naturalWidth, 1400);
+    const tela = Object.assign(document.createElement("canvas"), { width: largura, height: Math.round(largura * img.naturalHeight / img.naturalWidth) });
+    const pincel = tela.getContext("2d");
+    pincel.filter = "grayscale(1)";
+    pincel.drawImage(img, 0, 0, tela.width, tela.height);
+    img.style.filter = "none";
+    img.src = tela.toDataURL("image/jpeg", 0.84);
+    await img.decode();
+  }));
 });
 await pagina.pdf({
   path: saida, format: "A4", scale: ESCALA, printBackground: true, tagged: true, outline: true,
