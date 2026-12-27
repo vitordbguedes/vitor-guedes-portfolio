@@ -28,3 +28,22 @@ jobs:
         run: |
           python3 site/construir.py
           git diff --exit-code --stat
+
+  navegador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: site/requisitos.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r site/requisitos.txt
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Larguras, menu, idiomas, formulário e endereços antigos
+        run: |
+          python3 site/construir.py --destino /tmp/site
+          node testes/navegador.mjs /tmp/site
