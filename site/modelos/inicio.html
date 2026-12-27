@@ -61,14 +61,14 @@
 </section>
 
 <section class="secao" id="projects" aria-labelledby="t-projects">
-  <header><h2 id="t-projects">{{ t.projetos.titulo }}</h2><p>{{ t.projetos.texto | notas }}</p></header>
+  <header><h2 id="t-projects">{{ t.projetos.titulo }}</h2><p>{{ t.projetos.texto | notas }} {{ t.projetos['todos_no_ar' if todos_no_ar else 'entrando_no_ar'] }}</p></header>
   {% for g in t.projetos.grupos %}
   <div class="grupo">
     <div class="grupo-nome"><h3>{{ g.nome }}</h3><p>{{ g.texto }}</p></div>
     <div class="grupo-itens">
       {% for id in c.projetos.grupos[loop.index0] %}{% set p = projetos[id] %}
-      <article class="projeto" id="p-{{ id }}">
-        <div class="tela">{% if p.tela %}<img src="{{ raiz }}assets/projetos/{{ id }}.webp" width="960" height="600" alt="" loading="lazy">{% else %}<span>{{ t.projetos.em_construcao }}</span>{% endif %}</div>
+      <article class="projeto{{ '' if p.tela else ' so-texto' }}" id="p-{{ id }}">
+        {% if p.tela %}<div class="tela"><img src="{{ raiz }}assets/projetos/{{ id }}.webp" width="960" height="600" alt="" loading="lazy"></div>{% endif %}
         <div class="sobre-projeto">
           <h4>{% if p.site %}<a href="{{ p.site | endereco_projeto(t.codigo, raiz) }}">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h4>
           <p>{{ t.projetos.itens[id] }}</p>

@@ -281,6 +281,7 @@ def construir(destino, previa=False):
                 c=comum,
                 textos=textos,
                 projetos=comum["projetos"]["itens"],
+                todos_no_ar=all(p["site"] for p in comum["projetos"]["itens"].values()),
                 pagina=pagina,
                 id=id_,
                 seguinte=seguinte,

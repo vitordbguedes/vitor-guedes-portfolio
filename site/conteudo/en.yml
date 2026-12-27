@@ -27,7 +27,7 @@ nav:
 
 abertura:
   titulo: "I turn customer data into business decisions. And I build, with AI, the tools that are missing."
-  texto: "I'm Vitor Guedes, a marketing professional. I work with MarTech, brand strategy, operations and AI products. Today I run three accounts at Camila and maintain nine projects of my own, each with its own site and code."
+  texto: "I'm Vitor Guedes, a marketing professional. I work with MarTech, brand strategy, operations and AI products. Today I run three accounts at Camila and maintain nine projects of my own."
   cases: See the cases
   projetos: See the projects
   escrever: Write to me
@@ -343,13 +343,14 @@ cases:
 
 projetos:
   titulo: AI projects
-  texto: "When the right tool doesn't exist, I specify it, build it with Claude Code and put it online. The business rules, the product decisions and the validation are mine. Each project has its own site and repository. [n:projetos]"
+  texto: "When the right tool doesn't exist, I specify it, build it with Claude Code and put it online. The business rules, the product decisions and the validation are mine. [n:projetos]"
   abrir: Open the site
   codigo: Code
   estado: Status
   dados: Data
   stack: Stack
-  em_construcao: New site under construction
+  todos_no_ar: "Each project has its own site and repository."
+  entrando_no_ar: "Each project is getting its own site and repository. The ones already online are linked."
   estados:
     em_uso: In personal use
     mvp: MVP in development

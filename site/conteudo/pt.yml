@@ -29,7 +29,7 @@ nav:
 
 abertura:
   titulo: "Transformo dados de clientes em decisões de negócio. E construo com IA as ferramentas que faltam."
-  texto: "Sou Vitor Guedes, profissional de marketing. Trabalho com MarTech, brand strategy, operações e produto com IA. Hoje respondo por três contas na Camila e mantenho nove projetos próprios, cada um com site e código."
+  texto: "Sou Vitor Guedes, profissional de marketing. Trabalho com MarTech, brand strategy, operações e produto com IA. Hoje respondo por três contas na Camila e mantenho nove projetos próprios."
   cases: Ver os cases
   projetos: Ver os projetos
   escrever: Escrever para mim
@@ -342,13 +342,14 @@ cases:
 
 projetos:
   titulo: Projetos de IA
-  texto: "Quando a ferramenta certa não existe, eu especifico, construo com Claude Code e coloco no ar. A regra de negócio, a decisão de produto e a validação são minhas. Cada projeto tem site e repositório próprios. [n:projetos]"
+  texto: "Quando a ferramenta certa não existe, eu especifico, construo com Claude Code e coloco no ar. A regra de negócio, a decisão de produto e a validação são minhas. [n:projetos]"
   abrir: Abrir o site
   codigo: Código
   estado: Estado
   dados: Dados
   stack: Stack
-  em_construcao: Site novo em construção
+  todos_no_ar: "Cada projeto tem site e repositório próprios."
+  entrando_no_ar: "Cada projeto está ganhando site e repositório próprios. Os que já têm o site no ar aparecem com link."
   estados:
     em_uso: Em uso próprio
     mvp: MVP em desenvolvimento

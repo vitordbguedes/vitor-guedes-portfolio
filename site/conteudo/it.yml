@@ -27,7 +27,7 @@ nav:
 
 abertura:
   titulo: "Trasformo i dati dei clienti in decisioni di business. E costruisco con l'IA gli strumenti che mancano."
-  texto: "Sono Vitor Guedes, professionista del marketing. Lavoro con MarTech, brand strategy, operations e prodotto con l'IA. Oggi seguo tre clienti in Camila e porto avanti nove progetti miei, ognuno con il suo sito e il suo codice."
+  texto: "Sono Vitor Guedes, professionista del marketing. Lavoro con MarTech, brand strategy, operations e prodotto con l'IA. Oggi seguo tre clienti in Camila e porto avanti nove progetti miei."
   cases: Vedi i casi
   projetos: Vedi i progetti
   escrever: Scrivimi
@@ -343,13 +343,14 @@ cases:
 
 projetos:
   titulo: Progetti di IA
-  texto: "Quando lo strumento giusto non esiste, lo specifico, lo costruisco con Claude Code e lo metto online. La regola di business, la decisione di prodotto e la validazione sono mie. Ogni progetto ha il suo sito e il suo repository. [n:projetos]"
+  texto: "Quando lo strumento giusto non esiste, lo specifico, lo costruisco con Claude Code e lo metto online. La regola di business, la decisione di prodotto e la validazione sono mie. [n:projetos]"
   abrir: Apri il sito
   codigo: Codice
   estado: Stato
   dados: Dati
   stack: Stack
-  em_construcao: Nuovo sito in costruzione
+  todos_no_ar: "Ogni progetto ha il suo sito e il suo repository."
+  entrando_no_ar: "Ogni progetto sta ricevendo il suo sito e il suo repository. Quelli già online hanno il link."
   estados:
     em_uso: In uso personale
     mvp: MVP in sviluppo
