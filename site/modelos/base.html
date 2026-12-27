@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ t.html }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo }}</title>
+{% if previa %}<meta name="claude:search" content="{{ t.meta.descricao }}">
+{% endif %}<meta name="description" content="{{ descricao }}">
+<meta name="author" content="{{ t.meta.autor }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{ c.endereco }}{{ caminho_publico }}">
+{% for l in c.idiomas %}<link rel="alternate" hreflang="{{ textos[l].html }}" href="{{ c.endereco }}{{ publico(l, pagina) }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ c.endereco }}{{ publico('en', pagina) }}">
+<meta property="og:type" content="{{ 'article' if pagina else 'website' }}">
+<meta property="og:locale" content="{{ t.html | replace('-', '_') }}">
+<meta property="og:url" content="{{ c.endereco }}{{ caminho_publico }}">
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descricao }}">
+<meta property="og:image" content="{{ c.endereco }}assets/img/compartilhar-{{ t.codigo }}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ raiz }}assets/img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ raiz }}assets/img/icone-180.png">
+<link rel="preload" href="{{ raiz }}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ raiz }}assets/css/site.css?v={{ versao }}">
+{% block cabeca %}{% endblock %}
+</head>
+<body data-idioma="{{ t.codigo }}">
+<a class="pular" href="#conteudo">{{ t.nav.pular }}</a>
+{% set inicio = '' if not pagina else ir(t.codigo, '') %}
+{% macro itens() %}
+{% for alvo, chave in [('impact', 'resultados'), ('cases', 'cases'), ('projects', 'projetos'), ('experience', 'experiencia'), ('about', 'sobre'), ('contact', 'contato')] %}
+<li><a href="{{ inicio }}#{{ alvo }}">{{ t.nav[chave] }}</a></li>
+{% endfor %}
+{% endmacro %}
+{% macro idiomas() %}
+{% for l in c.idiomas %}
+<li><a href="{{ ir(l, pagina) }}" lang="{{ textos[l].html }}" hreflang="{{ textos[l].html }}" data-idioma-alvo="{{ l }}" title="{{ textos[l].nome_idioma }}"{% if l == t.codigo %} aria-current="true"{% endif %}>{{ l | upper }}</a></li>
+{% endfor %}
+{% endmacro %}
+<header class="topo">
+  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}">Vitor Guedes</a>
+  <nav class="secoes" aria-label="{{ t.nav.principal }}"><ul>{{ itens() }}</ul></nav>
+  <nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav>
+  <details class="gaveta">
+    <summary>{{ t.nav.menu }}</summary>
+    <div>
+      <ul>{{ itens() }}</ul>
+      <ul class="linha" aria-label="{{ t.nav.idioma }}">{{ idiomas() }}</ul>
+    </div>
+  </details>
+</header>
+<main id="conteudo" tabindex="-1">
+{% block conteudo %}{% endblock %}
+</main>
+<footer class="rodape">
+  <p><b>Vitor Guedes</b><br>{{ t.rodape.frase }}</p>
+  <ul>
+    <li><a href="{{ inicio }}#notes">{{ t.nav.notas }}</a></li>
+    <li><a href="{{ c.repositorio }}">{{ t.rodape.codigo }}</a></li>
+    <li><a href="#conteudo">{{ t.rodape.topo }}</a></li>
+  </ul>
+</footer>
+<script src="{{ raiz }}assets/js/site.js?v={{ versao }}" defer></script>
+</body>
+</html>

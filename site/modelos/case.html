@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% import "figuras.html" as fig %}
+{% block conteudo %}
+{% set k = t.cases[id] %}
+<article class="case">
+  <header class="case-topo">
+    <p class="trilha"><a href="{{ ir(t.codigo, '') }}#cases">{{ t.cases.titulo }}</a> / {{ k.marca }}</p>
+    <h1>{{ k.titulo }}</h1>
+    <p class="case-resumo">{{ k.descricao }}</p>
+    <p class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></p>
+  </header>
+
+  {% if id == 'smart-fit' %}
+  <div class="faixa">{{ fig.campo() }}<p class="campo-legenda">{{ t.abertura.legenda }}</p></div>
+  {% endif %}
+
+  <div class="case-corpo">
+    <aside aria-label="{{ t.cases.ficha }}">
+      <dl class="ficha">
+        {% for campo, valor in k.ficha.items() %}<div><dt>{{ t.cases.campos[campo] }}</dt><dd>{{ valor }}</dd></div>{% endfor %}
+      </dl>
+    </aside>
+    <div class="case-texto">
+      {% for s in k.secoes %}
+      <section>
+        <h2>{{ s.titulo }}</h2>
+        {% for p in s.texto %}<p>{{ p }}</p>{% endfor %}
+        {% if s.figura == 'caminho' %}{{ fig.caminho(k.caminho) }}
+        {% elif s.figura == 'barras' %}
+        <figure class="par-barras">
+          {% for i in c.graficos['smart-fit'].barras %}{% set p = t.resultados.paineis[i] %}
+          <div><h3>{{ p.nome }}</h3>{{ fig.barras(p, c.paineis[i], t) }}<p class="numero">{{ p.valor }}{% if p.unidade %} <small>{{ p.unidade }}</small>{% endif %}</p></div>
+          {% endfor %}
+        </figure>
+        <div class="fotos-case">
+          {% for f in k.fotos %}<figure><img src="{{ raiz }}assets/img/{{ f.arquivo }}" alt="{{ f.alt }}" loading="lazy"><figcaption>{{ f.legenda }}</figcaption></figure>{% endfor %}
+        </div>
+        {% elif s.figura == 'meses' %}
+        <figure class="meses">
+          <figcaption>{{ k.meses.legenda }}</figcaption>
+          <ol>
+            {% for v in c.graficos['refresh-de-marca'].meses %}
+            <li{% if loop.index0 > 1 %} class="depois"{% endif %}><span class="barra{{ ' depois' if loop.index0 > 1 }}" style="--v:{{ (100 * v / 9.7) | round(2) }}%"><b>{{ '~' if loop.index0 in c.graficos['refresh-de-marca'].calculados }}{{ k.meses.valores[loop.index0] }}</b></span>{{ k.meses.nomes[loop.index0] }}{% if loop.index0 == 2 %}<small>{{ k.meses.marca }}</small>{% endif %}</li>
+            {% endfor %}
+          </ol>
+          <p class="obs">{{ k.meses.nota }}</p>
+        </figure>
+        <figure class="trimestre">
+          <figcaption>{{ k.trimestre.legenda }}</figcaption>
+          <ul>{% for a, b in k.trimestre['itens'] %}<li><b class="numero">{{ b }}</b><span>{{ a }}</span></li>{% endfor %}</ul>
+        </figure>
+        {% elif s.figura == 'frases' %}
+        <figure class="frases">
+          <figcaption>{{ k.frases.legenda }}</figcaption>
+          {% for f in k.frases['itens'] %}<blockquote lang="pt-BR"><p>{{ f }}</p>{% if k.frases.traducao %}<footer lang="{{ t.html }}">{{ k.frases.traducao[loop.index0] }}</footer>{% endif %}</blockquote>{% endfor %}
+        </figure>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  <nav class="proximo" aria-label="{{ t.cases.proximo }}">
+    <p>{{ t.cases.proximo }}</p>
+    <a href="{{ ir(t.codigo, 'cases/' ~ seguinte) }}">{{ t.cases[seguinte].titulo }}</a>
+    <span>{{ t.cases[seguinte].marca }}</span>
+  </nav>
+</article>
+{% endblock %}
