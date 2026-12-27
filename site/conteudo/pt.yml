@@ -29,7 +29,7 @@ nav:
 
 abertura:
   titulo: "Transformo dados de clientes em decisões de negócio. E construo com IA as ferramentas que faltam."
-  texto: "Sou Vitor Guedes, de marketing por formação. Trabalho com MarTech, brand strategy, operações e produto com IA. Hoje respondo por três contas na Camila e mantenho nove projetos próprios, cada um com site e código."
+  texto: "Sou Vitor Guedes, profissional de marketing. Trabalho com MarTech, brand strategy, operações e produto com IA. Hoje respondo por três contas na Camila e mantenho nove projetos próprios, cada um com site e código."
   cases: Ver os cases
   projetos: Ver os projetos
   escrever: Escrever para mim
@@ -123,7 +123,7 @@ cases:
       - titulo: Decisão
         texto:
           - "Minha primeira proposta tinha ativações físicas, no formato de mini-olimpíadas nas unidades. Ouvi que era ousada demais para o momento."
-          - "Voltei com quatro frentes de custo zero, todas apoiadas nas TVs que as academias já tinham. Ideia boa que não cabe agora não é perda, é backlog."
+          - "Em vez de insistir, perguntei o que travava: custo e risco. Voltei com quatro frentes de custo zero, todas apoiadas nas TVs que as academias já tinham."
         figura: caminho
       - titulo: Condução
         texto:
@@ -165,7 +165,7 @@ cases:
     descricao: "Como o alcance mensal de uma conta foi de 3,1 mil para 9,7 mil em um trimestre, e o que esse número não conta."
     ficha:
       periodo: "Julho a dezembro de 2026"
-      onde: "Camila, conta principal (cliente não divulgado)"
+      onde: "Camila, conta do setor de saúde (cliente não divulgado)"
       papel: "Brand strategy, atendimento, planejamento e analytics"
       decisao: "Cliente e direção da agência"
       fonte: "Meta Business Suite"
@@ -403,7 +403,7 @@ experiencia:
       setor: "Consultoria de inteligência de mercado, CRM e dados"
       cargo: "Estágio em Customer Relationship Management (CRM)"
       lista:
-        - "Social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit."
+        - "Social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, entre elas Race Bootcamp, Velocity, Kore e Jab House."
         - "Gestão de crise em tempo real e reporte gerencial de risco para liderança e cliente."
         - "Entrei na quarta candidatura. Em cada uma, voltei com o feedback da anterior aplicado."
       resultado: "Detração de 80% para menos de 20% e o dobro de interações por analista."
@@ -472,7 +472,7 @@ competencias:
 
 lideranca:
   titulo: Liderança
-  texto: "Construída em paralelo à faculdade e ao trabalho."
+  texto: "Construída em paralelo à faculdade e ao trabalho. O resultado é do time. Aqui está a parte que coube a mim."
   itens:
     - valor: "8"
       unidade: "integrantes, 9 clientes"
@@ -496,7 +496,7 @@ formacao:
   curso: "Bacharelado em Comunicação Social, Publicidade e Propaganda"
   instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 a 2026"
   tcc_titulo: "TCC com nota 10 e distinção"
-  tcc_texto: "Planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol. Liderei quatro das cinco frentes: pesquisa, comunicação e campanha, mídia e promoção de vendas. Foi a primeira distinção dada a um TCC do curso desde 2022."
+  tcc_texto: "Planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol. Liderei quatro das cinco frentes (pesquisa, comunicação e campanha, mídia e promoção de vendas) e escrevi as seções de branding, marketing de experiência e neuromarketing. Foi a primeira distinção dada a um TCC do curso desde 2022."
   tcc_foto: "Equipe da Agência Farol e banca no dia da aprovação, com a ata em mãos"
   tcc_legenda: "Dia da aprovação, com a equipe da Agência Farol e a banca."
   bolsas_titulo: "Bolsas por mérito nos Estados Unidos"
