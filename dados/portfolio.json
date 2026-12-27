@@ -1,0 +1,2561 @@
+{
+ "versao": 1,
+ "endereco": "https://vitordbguedes.github.io/vitor-guedes-portfolio/",
+ "idiomas": [
+  "pt",
+  "en",
+  "es",
+  "it",
+  "fr"
+ ],
+ "temas": [
+  {
+   "id": "perfil",
+   "tipo": "perfil",
+   "nome": {
+    "pt": "Vitor Guedes",
+    "en": "Vitor Guedes",
+    "es": "Vitor Guedes",
+    "it": "Vitor Guedes",
+    "fr": "Vitor Guedes"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "camila",
+   "tipo": "experiencia",
+   "nome": {
+    "pt": "Camila",
+    "en": "Camila",
+    "es": "Camila",
+    "it": "Camila",
+    "fr": "Camila"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "elife",
+   "tipo": "experiencia",
+   "nome": {
+    "pt": "Elife",
+    "en": "Elife",
+    "es": "Elife",
+    "it": "Elife",
+    "fr": "Elife"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "hoom",
+   "tipo": "experiencia",
+   "nome": {
+    "pt": "Agência Hoom Interativa",
+    "en": "Agência Hoom Interativa",
+    "es": "Agência Hoom Interativa",
+    "it": "Agência Hoom Interativa",
+    "fr": "Agência Hoom Interativa"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "farol",
+   "tipo": "lideranca",
+   "nome": {
+    "pt": "Agência Farol",
+    "en": "Agência Farol",
+    "es": "Agência Farol",
+    "it": "Agência Farol",
+    "fr": "Agência Farol"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership"
+  },
+  {
+   "id": "galaxia",
+   "tipo": "lideranca",
+   "nome": {
+    "pt": "Galáxia Comunicação",
+    "en": "Galáxia Comunicação",
+    "es": "Galáxia Comunicação",
+    "it": "Galáxia Comunicação",
+    "fr": "Galáxia Comunicação"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership"
+  },
+  {
+   "id": "formacao",
+   "tipo": "formacao",
+   "nome": {
+    "pt": "Formação",
+    "en": "Education",
+    "es": "Formación",
+    "it": "Formazione",
+    "fr": "Formation"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "idiomas",
+   "tipo": "formacao",
+   "nome": {
+    "pt": "Idiomas",
+    "en": "Languages",
+    "es": "Idiomas",
+    "it": "Lingue",
+    "fr": "Langues"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "competencias",
+   "tipo": "competencias",
+   "nome": {
+    "pt": "Competências",
+    "en": "Skills",
+    "es": "Competencias",
+    "it": "Competenze",
+    "fr": "Compétences"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "metodo",
+   "tipo": "perfil",
+   "nome": {
+    "pt": "Como Vitor trabalha",
+    "en": "How Vitor works",
+    "es": "Cómo trabaja Vitor",
+    "it": "Come lavora Vitor",
+    "fr": "Comment travaille Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#how"
+  },
+  {
+   "id": "contato",
+   "tipo": "contato",
+   "nome": {
+    "pt": "Contato",
+    "en": "Contact",
+    "es": "Contacto",
+    "it": "Contatti",
+    "fr": "Contact"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#contact"
+  },
+  {
+   "id": "smart-fit",
+   "tipo": "case",
+   "nome": {
+    "pt": "Smart Fit × Olimpíadas de Paris 2024",
+    "en": "Smart Fit × Paris 2024 Olympics",
+    "es": "Smart Fit × Juegos Olímpicos de París 2024",
+    "it": "Smart Fit × Olimpiadi di Parigi 2024",
+    "fr": "Smart Fit × Jeux olympiques de Paris 2024"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "refresh-de-marca",
+   "tipo": "case",
+   "nome": {
+    "pt": "Refresh de marca e rotina de dados",
+    "en": "Brand refresh and data routine",
+    "es": "Refresh de marca y rutina de datos",
+    "it": "Brand refresh e routine dei dati",
+    "fr": "Refresh de marque et routine de données"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "mcdonalds-grammys",
+   "tipo": "case",
+   "nome": {
+    "pt": "McDonald’s × Sabrina Carpenter × GRAMMYs",
+    "en": "McDonald’s × Sabrina Carpenter × GRAMMYs",
+    "es": "McDonald’s × Sabrina Carpenter × GRAMMYs",
+    "it": "McDonald’s × Sabrina Carpenter × GRAMMYs",
+    "fr": "McDonald’s × Sabrina Carpenter × GRAMMYs"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/mcdonalds-grammys/"
+  },
+  {
+   "id": "campanha-internacional",
+   "tipo": "case",
+   "nome": {
+    "pt": "Campanha internacional",
+    "en": "International campaign",
+    "es": "Campaña internacional",
+    "it": "Campagna internazionale",
+    "fr": "Campagne internationale"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/campanha-internacional/"
+  },
+  {
+   "id": "premio-prisma",
+   "tipo": "case",
+   "nome": {
+    "pt": "Prêmio Prisma",
+    "en": "Prêmio Prisma",
+    "es": "Prêmio Prisma",
+    "it": "Prêmio Prisma",
+    "fr": "Prêmio Prisma"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
+  },
+  {
+   "id": "contraprova",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "Contraprova",
+    "en": "Contraprova",
+    "es": "Contraprova",
+    "it": "Contraprova",
+    "fr": "Contraprova"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-contraprova"
+  },
+  {
+   "id": "projeto-ant",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "Projeto ANT",
+    "en": "Projeto ANT",
+    "es": "Projeto ANT",
+    "it": "Projeto ANT",
+    "fr": "Projeto ANT"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-projeto-ant"
+  },
+  {
+   "id": "pulse",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "Pulse",
+    "en": "Pulse",
+    "es": "Pulse",
+    "it": "Pulse",
+    "fr": "Pulse"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-pulse"
+  },
+  {
+   "id": "comer-fora-ia",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "A mesa compartilhada",
+    "en": "A mesa compartilhada",
+    "es": "A mesa compartilhada",
+    "it": "A mesa compartilhada",
+    "fr": "A mesa compartilhada"
+   },
+   "url": "https://comer-fora-ia.vercel.app"
+  },
+  {
+   "id": "isca",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "Isca",
+    "en": "Isca",
+    "es": "Isca",
+    "it": "Isca",
+    "fr": "Isca"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-isca"
+  },
+  {
+   "id": "quiz-de-capsulas",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "Quiz de Cápsulas",
+    "en": "Quiz de Cápsulas",
+    "es": "Quiz de Cápsulas",
+    "it": "Quiz de Cápsulas",
+    "fr": "Quiz de Cápsulas"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-quiz-de-capsulas"
+  },
+  {
+   "id": "flights",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "FlightS",
+    "en": "FlightS",
+    "es": "FlightS",
+    "it": "FlightS",
+    "fr": "FlightS"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-flights"
+  },
+  {
+   "id": "bit",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "Bit",
+    "en": "Bit",
+    "es": "Bit",
+    "it": "Bit",
+    "fr": "Bit"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-bit"
+  },
+  {
+   "id": "criativa",
+   "tipo": "projeto",
+   "nome": {
+    "pt": "crIAtiva",
+    "en": "crIAtiva",
+    "es": "crIAtiva",
+    "it": "crIAtiva",
+    "fr": "crIAtiva"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-criativa"
+  }
+ ],
+ "fatos": [
+  {
+   "id": "perfil.resumo.atuacao",
+   "tema": "perfil",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Vitor Guedes é profissional de marketing e trabalha com MarTech, brand strategy, operações e produto com IA.",
+    "en": "Vitor Guedes is a marketing professional who works across MarTech, brand strategy, operations and AI product.",
+    "es": "Vitor Guedes es profesional de marketing y trabaja con MarTech, brand strategy, operaciones y producto con IA.",
+    "it": "Vitor Guedes è un professionista del marketing e lavora con MarTech, brand strategy, operations e prodotto con l'IA.",
+    "fr": "Vitor Guedes est professionnel du marketing et travaille en MarTech, brand strategy, opérations et produit avec l'IA."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "perfil.resumo.tese",
+   "tema": "perfil",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam.",
+    "en": "Vitor turns customer data into business decisions and uses AI to build the tools that are missing.",
+    "es": "Convierte datos de clientes en decisiones de negocio y construye con IA las herramientas que faltan.",
+    "it": "Trasforma i dati dei clienti in decisioni di business e costruisce con l'IA gli strumenti che mancano.",
+    "fr": "Vitor transforme les données clients en décisions business et construit avec l'IA les outils qui manquent."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "perfil.contexto.hoje",
+   "tema": "perfil",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Desde julho de 2026, responde por três contas na Camila, em brand strategy, atendimento e planejamento.",
+    "en": "Since July 2026, Vitor has been responsible for three accounts at Camila, in brand strategy, client service and planning.",
+    "es": "Desde julio de 2026 responde por tres cuentas en Camila, en brand strategy, atención al cliente y planificación.",
+    "it": "Da luglio 2026 segue tre clienti in Camila, tra brand strategy, account management e pianificazione.",
+    "fr": "Depuis juillet 2026, Vitor gère trois comptes chez Camila, en brand strategy, relation client et planification."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": null
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "perfil.contexto.projetos",
+   "tema": "perfil",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
+    "en": "Vitor maintains nine AI projects: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit and crIAtiva.",
+    "es": "Mantiene nueve proyectos propios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit y crIAtiva.",
+    "it": "Porta avanti nove progetti propri di IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
+    "fr": "Vitor fait vivre neuf projets personnels d'IA : Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit et crIAtiva."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "perfil.papel.construcao",
+   "tema": "perfil",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Nos projetos de IA, a regra de negócio, a decisão de produto e a validação são de Vitor. O código é construído com Claude Code.",
+    "en": "In the AI projects, the business rules, the product decisions and the validation are Vitor's. The code is built with Claude Code.",
+    "es": "En los proyectos de IA, la regla de negocio, la decisión de producto y la validación son de Vitor. El código se construye con Claude Code.",
+    "it": "Nei progetti di IA, la regola di business, la decisione di prodotto e la validazione sono di Vitor. Il codice è costruito con Claude Code.",
+    "fr": "Dans les projets d'IA, la règle métier, la décision produit et la validation sont de Vitor. Le code est construit avec Claude Code."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "perfil.resultado.destaques",
+   "tema": "perfil",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila e TCC com nota 10 e distinção.",
+    "en": "Three results sum up Vitor's work: a 60 percentage point drop in detraction at Smart Fit, monthly reach from 3.1K to 9.7K accounts on a Camila account, and a capstone project graded 10 with distinction.",
+    "es": "Tres resultados resumen el trabajo de Vitor: 60 puntos porcentuales menos de detracción en Smart Fit, alcance mensual de 3,1 mil a 9,7 mil cuentas en una cuenta de Camila y un trabajo final con nota 10 y distinción.",
+    "it": "Tre risultati riassumono il lavoro di Vitor: 60 punti percentuali in meno di detrazione in Smart Fit, copertura mensile da 3,1 mila a 9,7 mila account per un cliente di Camila e una tesi con voto 10 e distinzione.",
+    "fr": "Trois résultats résument le travail de Vitor : 60 points de pourcentage de détraction en moins chez Smart Fit, une couverture mensuelle de 3,1 k à 9,7 k comptes sur un compte de Camila et un mémoire noté 10 avec distinction."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "perfil.contexto.interesses",
+   "tema": "perfil",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Fora do trabalho, acompanha o mercado automotivo, vê muito cinema, ouve música com atenção de audiófilo, toca teclado, nada e corre.",
+    "en": "Outside work, Vitor follows the car market, watches a lot of cinema, listens to music with an audiophile's attention, plays keyboard, swims and runs.",
+    "es": "Fuera del trabajo, sigue el mercado del automóvil, ve mucho cine, escucha música con atención de audiófilo, toca el teclado, nada y corre.",
+    "it": "Fuori dal lavoro segue il mercato dell'auto, vede molto cinema, ascolta musica con attenzione da audiofilo, suona la tastiera, nuota e corre.",
+    "fr": "En dehors du travail, Vitor suit le marché automobile, regarde beaucoup de films, écoute la musique avec une attention d'audiophile, joue du clavier, nage et court."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "smart-fit.contexto.situacao",
+   "tema": "smart-fit",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Durante as Olimpíadas de Paris 2024, 80% das menções à Smart Fit no social listening eram negativas.",
+    "en": "During the Paris 2024 Olympics, 80% of the mentions of Smart Fit in social listening were negative.",
+    "es": "Durante los Juegos Olímpicos de París 2024, el 80% de las menciones a Smart Fit en social listening eran negativas.",
+    "it": "Durante le Olimpiadi di Parigi 2024, l'80% delle menzioni di Smart Fit nel social listening era negativo.",
+    "fr": "Pendant les Jeux olympiques de Paris 2024, 80 % des mentions de Smart Fit en social listening étaient négatives."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 80,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Classificação de interações no Buzzmonitor e relatório mensal ao cliente",
+    "en": "Interaction classification in Buzzmonitor and monthly client report",
+    "es": "Clasificación de interacciones en Buzzmonitor e informe mensual al cliente",
+    "it": "Classificazione delle interazioni in Buzzmonitor e report mensile al cliente",
+    "fr": "Classification des interactions dans Buzzmonitor et rapport mensuel au client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.contexto.causa",
+   "tema": "smart-fit",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "A maior parte das menções negativas não era insatisfação com a academia. Eram alunos pedindo para ver os Jogos nas telas da unidade.",
+    "en": "Most of the negative mentions weren't dissatisfaction with the gym. They were members asking to watch the Games on the gym's screens.",
+    "es": "La mayor parte de las menciones negativas no era insatisfacción con el gimnasio. Eran alumnos pidiendo ver los Juegos en las pantallas de la unidad.",
+    "it": "La maggior parte delle menzioni negative non era insoddisfazione verso la palestra. Erano iscritti che chiedevano di vedere i Giochi sugli schermi della sede.",
+    "fr": "La plupart des mentions négatives n'exprimaient pas un mécontentement envers la salle. C'étaient des membres qui demandaient à voir les Jeux sur les écrans."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Classificação de interações no Buzzmonitor e relatório mensal ao cliente",
+    "en": "Interaction classification in Buzzmonitor and monthly client report",
+    "es": "Clasificación de interacciones en Buzzmonitor e informe mensual al cliente",
+    "it": "Classificazione delle interazioni in Buzzmonitor e report mensile al cliente",
+    "fr": "Classification des interactions dans Buzzmonitor et rapport mensuel au client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.papel.conducao",
+   "tema": "smart-fit",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Vitor fez o diagnóstico, montou o business case e conduziu a proposta até a aprovação do cliente. Estava havia cerca de quatro meses no estágio de CRM da Elife.",
+    "en": "Vitor made the diagnosis, built the business case and carried the proposal through to client approval, about four months into a CRM internship at Elife.",
+    "es": "Vitor hizo el diagnóstico, armó el business case y llevó la propuesta hasta la aprobación del cliente. Llevaba unos cuatro meses en la pasantía de CRM de Elife.",
+    "it": "Vitor ha fatto la diagnosi, preparato il business case e portato la proposta fino all'approvazione del cliente. Era allo stage CRM di Elife da circa quattro mesi.",
+    "fr": "Vitor a fait le diagnostic, monté le business case et porté la proposition jusqu'à l'approbation du client, après environ quatre mois de stage CRM chez Elife."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.acao.primeira-proposta",
+   "tema": "smart-fit",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "A primeira proposta, com ativações físicas nas unidades, foi recusada por ser ousada demais para o momento.",
+    "en": "The first proposal, with physical activations in the gyms, was rejected as too bold for the moment.",
+    "es": "La primera propuesta, con activaciones físicas en las unidades, fue rechazada por ser demasiado audaz para el momento.",
+    "it": "La prima proposta, con attivazioni fisiche nelle sedi, è stata respinta perché troppo audace per il momento.",
+    "fr": "La première proposition, avec des activations physiques dans les salles, a été refusée, trop audacieuse pour le moment."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.acao.quatro-frentes",
+   "tema": "smart-fit",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "A segunda proposta tinha quatro frentes de custo zero, todas com as TVs que as academias já tinham.",
+    "en": "The second proposal had four zero-cost fronts, all based on the TVs the gyms already had.",
+    "es": "La segunda propuesta tenía cuatro frentes de costo cero, todos con los televisores que los gimnasios ya tenían.",
+    "it": "La seconda proposta aveva quattro fronti a costo zero, tutti con i televisori che le palestre avevano già.",
+    "fr": "La deuxième proposition comptait quatre volets à coût nul, tous avec les téléviseurs que les salles avaient déjà."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.acao.etapas",
+   "tema": "smart-fit",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Sem autoridade formal, Vitor levou a proposta em três etapas: líder direto, time de qualidade e cliente.",
+    "en": "With no formal authority, Vitor took the proposal through three stages: direct lead, quality team and client.",
+    "es": "Sin autoridad formal, Vitor llevó la propuesta en tres etapas: líder directo, equipo de calidad y cliente.",
+    "it": "Senza autorità formale, Vitor ha portato la proposta in tre tappe: responsabile diretto, team qualità e cliente.",
+    "fr": "Sans autorité formelle, Vitor a porté la proposition en trois étapes : responsable direct, équipe qualité et client."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.acao.protocolo",
+   "tema": "smart-fit",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Em paralelo, reescreveu o protocolo de resposta ao detrator no CRM, para padronizar e priorizar o atendimento.",
+    "en": "In parallel, Vitor rewrote the CRM response protocol for detractors, to standardize and prioritize service.",
+    "es": "En paralelo, reescribió el protocolo de respuesta al detractor en el CRM, para estandarizar y priorizar la atención.",
+    "it": "In parallelo, ha riscritto il protocollo di risposta ai detrattori nel CRM, per standardizzare e dare priorità all'assistenza.",
+    "fr": "En parallèle, Vitor a réécrit le protocole de réponse aux détracteurs dans le CRM, pour standardiser et prioriser les réponses."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.resultado.detracao",
+   "tema": "smart-fit",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "A detração caiu de 80% para menos de 20%, uma queda de 60 pontos percentuais.",
+    "en": "Detraction fell from 80% to under 20%, a drop of 60 percentage points.",
+    "es": "La detracción cayó del 80% a menos del 20%, una caída de 60 puntos porcentuales.",
+    "it": "La detrazione è scesa dall'80% a meno del 20%, un calo di 60 punti percentuali.",
+    "fr": "La détraction est passée de 80 % à moins de 20 %, une baisse de 60 points de pourcentage."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 60,
+    "unidade": "pontos percentuais"
+   },
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Classificação de interações no Buzzmonitor e relatório mensal ao cliente",
+    "en": "Interaction classification in Buzzmonitor and monthly client report",
+    "es": "Clasificación de interacciones en Buzzmonitor e informe mensual al cliente",
+    "it": "Classificazione delle interazioni in Buzzmonitor e report mensile al cliente",
+    "fr": "Classification des interactions dans Buzzmonitor et rapport mensuel au client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.resultado.sentimento",
+   "tema": "smart-fit",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "O sentimento positivo chegou a cerca de 90%.",
+    "en": "Positive sentiment reached about 90%.",
+    "es": "El sentimiento positivo llegó a cerca del 90%.",
+    "it": "Il sentiment positivo è arrivato a circa il 90%.",
+    "fr": "Le sentiment positif a atteint environ 90 %."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 90,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Classificação de interações no Buzzmonitor e relatório mensal ao cliente",
+    "en": "Interaction classification in Buzzmonitor and monthly client report",
+    "es": "Clasificación de interacciones en Buzzmonitor e informe mensual al cliente",
+    "it": "Classificazione delle interazioni in Buzzmonitor e report mensile al cliente",
+    "fr": "Classification des interactions dans Buzzmonitor et rapport mensuel au client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.resultado.produtividade",
+   "tema": "smart-fit",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "As interações tratadas por analista passaram de 60 para 120 por dia.",
+    "en": "Interactions handled per analyst went from 60 to 120 per day.",
+    "es": "Las interacciones atendidas por analista pasaron de 60 a 120 al día.",
+    "it": "Le interazioni gestite per analista sono passate da 60 a 120 al giorno.",
+    "fr": "Les interactions traitées par analyste sont passées de 60 à 120 par jour."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 120,
+    "unidade": "interações por analista ao dia"
+   },
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Média diária de interações tratadas por analista na operação de atendimento",
+    "en": "Daily average of interactions handled per analyst in the service operation",
+    "es": "Promedio diario de interacciones atendidas por analista en la operación de atención",
+    "it": "Media giornaliera di interazioni gestite per analista nell'operazione di assistenza",
+    "fr": "Moyenne quotidienne d'interactions traitées par analyste au service client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.resultado.rollout",
+   "tema": "smart-fit",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "A ação rodou em 762 academias, em rollout nacional.",
+    "en": "The action ran in 762 gyms, in a nationwide rollout.",
+    "es": "La acción se aplicó en 762 gimnasios, en un rollout nacional.",
+    "it": "L'azione è stata applicata in 762 palestre, in un rollout nazionale.",
+    "fr": "L'action a été appliquée dans 762 salles, lors d'un déploiement national."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 762,
+    "unidade": "academias"
+   },
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Registro do rollout com o cliente",
+    "en": "Rollout record with the client",
+    "es": "Registro del rollout con el cliente",
+    "it": "Registro del rollout con il cliente",
+    "fr": "Suivi du déploiement avec le client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.resultado.midia",
+   "tema": "smart-fit",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "Não houve verba nova de mídia: foram R$ 0 de mídia incremental.",
+    "en": "There was no new media budget: incremental media was R$ 0.",
+    "es": "No hubo presupuesto nuevo de medios: la inversión adicional fue de R$ 0.",
+    "it": "Non c'è stato nuovo budget media: l'investimento aggiuntivo è stato di R$ 0.",
+    "fr": "Il n'y a pas eu de nouveau budget média : l'investissement supplémentaire a été de R$ 0."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 0,
+    "unidade": "reais de mídia incremental"
+   },
+   "periodo": {
+    "inicio": "2024-07",
+    "fim": "2024-09"
+   },
+   "fonte": {
+    "pt": "Registro do rollout com o cliente",
+    "en": "Rollout record with the client",
+    "es": "Registro del rollout con el cliente",
+    "it": "Registro del rollout con il cliente",
+    "fr": "Suivi du déploiement avec le client"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.ferramenta.monitoramento",
+   "tema": "smart-fit",
+   "aspecto": "ferramenta",
+   "texto": {
+    "pt": "As ferramentas foram o Buzzmonitor, para social listening e classificação de sentimento, e o CRM do atendimento.",
+    "en": "The tools were Buzzmonitor, for social listening and sentiment classification, and the service CRM.",
+    "es": "Las herramientas fueron Buzzmonitor, para social listening y clasificación de sentimiento, y el CRM de atención.",
+    "it": "Gli strumenti sono stati Buzzmonitor, per il social listening e la classificazione del sentiment, e il CRM dell'assistenza.",
+    "fr": "Les outils étaient Buzzmonitor, pour le social listening et la classification du sentiment, et le CRM du service client."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.limite.social-listening",
+   "tema": "smart-fit",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "Social listening mede a conversa pública sobre a marca, não a opinião de todos os alunos.",
+    "en": "Social listening measures the public conversation about the brand, not the opinion of every member.",
+    "es": "El social listening mide la conversación pública sobre la marca, no la opinión de todos los alumnos.",
+    "it": "Il social listening misura la conversazione pubblica sulla marca, non l'opinione di tutti gli iscritti.",
+    "fr": "Le social listening mesure la conversation publique autour de la marque, pas l'opinion de tous les membres."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.limite.unidades",
+   "tema": "smart-fit",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "762 é o número de unidades onde a ação rodou, não o de pessoas alcançadas.",
+    "en": "762 is the number of gyms where the action ran, not the number of people reached.",
+    "es": "762 es el número de unidades donde se aplicó la acción, no el de personas alcanzadas.",
+    "it": "762 è il numero di sedi in cui l'azione è stata applicata, non quello delle persone raggiunte.",
+    "fr": "762 est le nombre de salles où l'action a été appliquée, pas le nombre de personnes touchées."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "smart-fit.limite.controle",
+   "tema": "smart-fit",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "Como o rollout foi nacional, não há grupo de controle que isole o efeito de cada frente.",
+    "en": "Because the rollout was nationwide, there is no control group to isolate the effect of each front.",
+    "es": "Como el rollout fue nacional, no hay grupo de control que aísle el efecto de cada frente.",
+    "it": "Poiché il rollout è stato nazionale, non c'è un gruppo di controllo che isoli l'effetto di ogni fronte.",
+    "fr": "Comme le déploiement a été national, aucun groupe témoin n'isole l'effet de chaque volet."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/smart-fit/"
+  },
+  {
+   "id": "refresh-de-marca.contexto.queda",
+   "tema": "refresh-de-marca",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Em julho de 2026, o alcance de uma conta atendida por Vitor na Camila ficou 57,5% abaixo de junho, em 3,1 mil contas.",
+    "en": "In July 2026, the reach of one account Vitor handled at Camila was 57.5% below June, at 3.1K accounts.",
+    "es": "En julio de 2026, el alcance de una cuenta que Vitor atendía en Camila quedó un 57,5% por debajo de junio, en 3,1 mil cuentas.",
+    "it": "A luglio 2026, la copertura di un account seguito da Vitor in Camila era del 57,5% sotto giugno, a 3,1 mila account.",
+    "fr": "En juillet 2026, la couverture d'un compte géré par Vitor chez Camila était inférieure de 57,5 % à celle de juin, à 3,1 k comptes."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": -57.5,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2026-06",
+    "fim": "2026-07"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.contexto.causa",
+   "tema": "refresh-de-marca",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Cada conta alcançada via o conteúdo 8,7 vezes, em média. Era sinal de conteúdo girando entre as mesmas pessoas.",
+    "en": "Each account reached saw the content 8.7 times on average. It was a sign of content circulating among the same people.",
+    "es": "Cada cuenta alcanzada veía el contenido 8,7 veces, en promedio. Era señal de contenido que giraba entre las mismas personas.",
+    "it": "Ogni account raggiunto vedeva i contenuti 8,7 volte, in media. Era il segno di contenuti che giravano tra le stesse persone.",
+    "fr": "Chaque compte touché voyait le contenu 8,7 fois, en moyenne. C'était le signe d'un contenu qui tournait entre les mêmes personnes."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 8.7,
+    "unidade": "exibições por conta alcançada"
+   },
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": "2026-07"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.papel.conducao",
+   "tema": "refresh-de-marca",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Vitor cuidou de brand strategy, atendimento, planejamento e analytics da conta. As decisões passavam pelo cliente e pela direção da agência.",
+    "en": "Vitor handled brand strategy, client service, planning and analytics for the account. Decisions went through the client and the agency's leadership.",
+    "es": "Vitor se ocupó de brand strategy, atención al cliente, planificación y analytics de la cuenta. Las decisiones pasaban por el cliente y por la dirección de la agencia.",
+    "it": "Vitor ha seguito brand strategy, account management, pianificazione e analytics dell'account. Le decisioni passavano dal cliente e dalla direzione dell'agenzia.",
+    "fr": "Vitor s'est occupé de la brand strategy, de la relation client, de la planification et de l'analytics du compte. Les décisions passaient par le client et par la direction de l'agence."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.acao.expressao-visual",
+   "tema": "refresh-de-marca",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "A partir de agosto, conduziu uma nova expressão visual, com paleta, tipografia, fotografia e layout por tipo de conteúdo, e pessoas reais no centro das peças.",
+    "en": "From August on, Vitor led a new visual expression, with palette, typography, photography and layout by content type, and real people at the center of the pieces.",
+    "es": "Desde agosto, dirigió una nueva expresión visual, con paleta, tipografía, fotografía y diseño por tipo de contenido, y personas reales en el centro de las piezas.",
+    "it": "Da agosto ha guidato una nuova espressione visiva, con palette, tipografia, fotografia e layout per tipo di contenuto, e persone reali al centro dei materiali.",
+    "fr": "À partir d'août, Vitor a dirigé une nouvelle expression visuelle, avec palette, typographie, photographie et mise en page par type de contenu, et de vraies personnes au centre des créations."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2026-08",
+    "fim": "2026-09"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.acao.grade",
+   "tema": "refresh-de-marca",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "A grade de publicação passou a seguir os picos de audiência, às 9h, 12h, 15h e 18h.",
+    "en": "The publishing schedule started to follow audience peaks, at 9 am, 12 pm, 3 pm and 6 pm.",
+    "es": "La grilla de publicación pasó a seguir los picos de audiencia, a las 9, 12, 15 y 18 h.",
+    "it": "La griglia di pubblicazione ha iniziato a seguire i picchi di pubblico, alle 9, 12, 15 e 18.",
+    "fr": "La grille de publication a suivi les pics d'audience, à 9 h, 12 h, 15 h et 18 h."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2026-08",
+    "fim": "2026-09"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.acao.nao-fazer",
+   "tema": "refresh-de-marca",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Uma limpeza da base de seguidores ficou de fora de propósito: esforço alto, risco de bloqueio na plataforma e pouco efeito sobre o alcance.",
+    "en": "A cleanup of the follower base was left out on purpose: high effort, risk of a platform block and little effect on reach.",
+    "es": "Una limpieza de la base de seguidores quedó fuera a propósito: esfuerzo alto, riesgo de bloqueo en la plataforma y poco efecto sobre el alcance.",
+    "it": "Una pulizia della base di follower è rimasta fuori di proposito: sforzo alto, rischio di blocco sulla piattaforma e poco effetto sulla copertura.",
+    "fr": "Un nettoyage de la base d'abonnés est resté de côté volontairement : effort élevé, risque de blocage sur la plateforme et peu d'effet sur la couverture."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.acao.relatorio",
+   "tema": "refresh-de-marca",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "O relatório que Vitor criou, com indicadores, o que funcionou, o que melhorar e prioridades por impacto e esforço, virou modelo semestral para todos os clientes da agência.",
+    "en": "The report Vitor created, with indicators, what worked, what to improve and priorities by impact and effort, became the semiannual template for all of the agency's clients.",
+    "es": "El informe que creó Vitor, con indicadores, qué funcionó, qué mejorar y prioridades por impacto y esfuerzo, se volvió modelo semestral para todos los clientes de la agencia.",
+    "it": "Il report creato da Vitor, con indicatori, che cosa ha funzionato, che cosa migliorare e priorità per impatto e sforzo, è diventato il modello semestrale per tutti i clienti dell'agenzia.",
+    "fr": "Le rapport créé par Vitor, avec indicateurs, ce qui a fonctionné, ce qu'il faut améliorer et priorités par impact et effort, est devenu le modèle semestriel pour tous les clients de l'agence."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.resultado.alcance",
+   "tema": "refresh-de-marca",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "O alcance mensal foi de 3,1 mil para 9,7 mil contas entre julho e setembro de 2026, alta de 213%.",
+    "en": "Monthly reach went from 3.1K to 9.7K accounts between July and September 2026, up 213%.",
+    "es": "El alcance mensual pasó de 3,1 mil a 9,7 mil cuentas entre julio y septiembre de 2026, un alza del 213%.",
+    "it": "La copertura mensile è passata da 3,1 mila a 9,7 mila account tra luglio e settembre 2026, in crescita del 213%.",
+    "fr": "La couverture mensuelle est passée de 3,1 k à 9,7 k comptes entre juillet et septembre 2026, en hausse de 213 %."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 213,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": "2026-09"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.resultado.interacoes",
+   "tema": "refresh-de-marca",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "As interações no mês foram de 238 para 1,9 mil, alta de 698%.",
+    "en": "Monthly interactions went from 238 to 1.9K, up 698%.",
+    "es": "Las interacciones del mes pasaron de 238 a 1,9 mil, un alza del 698%.",
+    "it": "Le interazioni nel mese sono passate da 238 a 1,9 mila, in crescita del 698%.",
+    "fr": "Les interactions du mois sont passées de 238 à 1,9 k, en hausse de 698 %."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 698,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": "2026-09"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.resultado.visualizacoes",
+   "tema": "refresh-de-marca",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "As visualizações no mês foram de 27,1 mil para 45,6 mil, alta de 68%.",
+    "en": "Monthly views went from 27.1K to 45.6K, up 68%.",
+    "es": "Las visualizaciones del mes pasaron de 27,1 mil a 45,6 mil, un alza del 68%.",
+    "it": "Le visualizzazioni nel mese sono passate da 27,1 mila a 45,6 mila, in crescita del 68%.",
+    "fr": "Les vues du mois sont passées de 27,1 k à 45,6 k, en hausse de 68 %."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 68,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": "2026-09"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.resultado.semestre",
+   "tema": "refresh-de-marca",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "No semestre, a conta somou 206,2 mil visualizações, 24,4 mil contas alcançadas e 5,7 mil interações, com a base de seguidores crescendo 4%.",
+    "en": "Over the half-year, the account totaled 206.2K views, 24.4K accounts reached and 5.7K interactions, with the follower base growing 4%.",
+    "es": "En el semestre, la cuenta sumó 206,2 mil visualizaciones, 24,4 mil cuentas alcanzadas y 5,7 mil interacciones, con la base de seguidores creciendo un 4%.",
+    "it": "Nel semestre, l'account ha totalizzato 206,2 mila visualizzazioni, 24,4 mila account raggiunti e 5,7 mila interazioni, con la base di follower in crescita del 4%.",
+    "fr": "Sur le semestre, le compte a cumulé 206,2 k vues, 24,4 k comptes touchés et 5,7 k interactions, avec une base d'abonnés en hausse de 4 %."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 206.2,
+    "unidade": "mil visualizações"
+   },
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": "2026-12"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.resultado.quarto-trimestre",
+   "tema": "refresh-de-marca",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "Na média diária do quarto trimestre sobre o terceiro, as visualizações subiram 20%, as visitas ao perfil 15%, os novos seguidores 12% e as interações 10%.",
+    "en": "In the daily average of the fourth quarter over the third, views rose 20%, profile visits 15%, new followers 12% and interactions 10%.",
+    "es": "En el promedio diario del cuarto trimestre sobre el tercero, las visualizaciones subieron un 20%, las visitas al perfil un 15%, los nuevos seguidores un 12% y las interacciones un 10%.",
+    "it": "Nella media giornaliera del quarto trimestre sul terzo, le visualizzazioni sono salite del 20%, le visite al profilo del 15%, i nuovi follower del 12% e le interazioni del 10%.",
+    "fr": "En moyenne quotidienne, le quatrième trimestre a dépassé le troisième : vues en hausse de 20 %, visites du profil de 15 %, nouveaux abonnés de 12 % et interactions de 10 %."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 20,
+    "unidade": "%"
+   },
+   "periodo": {
+    "inicio": "2026-10",
+    "fim": "2026-12"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.ferramenta.analytics",
+   "tema": "refresh-de-marca",
+   "aspecto": "ferramenta",
+   "texto": {
+    "pt": "As ferramentas foram Meta Business Suite e Google Analytics.",
+    "en": "The tools were Meta Business Suite and Google Analytics.",
+    "es": "Las herramientas fueron Meta Business Suite y Google Analytics.",
+    "it": "Gli strumenti sono stati Meta Business Suite e Google Analytics.",
+    "fr": "Les outils étaient Meta Business Suite et Google Analytics."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.limite.junho",
+   "tema": "refresh-de-marca",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "Julho era o ponto mais baixo. Sobre junho, antes da queda, setembro ficou cerca de um terço acima.",
+    "en": "July was the lowest point. Compared with June, before the drop, September was about a third higher.",
+    "es": "Julio era el punto más bajo. Frente a junio, antes de la caída, septiembre quedó cerca de un tercio por encima.",
+    "it": "Luglio era il punto più basso. Rispetto a giugno, prima del calo, settembre è stato circa un terzo più alto.",
+    "fr": "Juillet était le point le plus bas. Par rapport à juin, avant la chute, septembre a fini environ un tiers au-dessus."
+   },
+   "estado": "medido",
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.limite.pico",
+   "tema": "refresh-de-marca",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "Das 1,9 mil interações de setembro, 1,1 mil vieram de um único dia.",
+    "en": "Of September's 1.9K interactions, 1.1K came from a single day.",
+    "es": "De las 1,9 mil interacciones de septiembre, 1,1 mil vinieron de un solo día.",
+    "it": "Delle 1,9 mila interazioni di settembre, 1,1 mila sono arrivate in un solo giorno.",
+    "fr": "Sur les 1,9 k interactions de septembre, 1,1 k viennent d'une seule journée."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 1.1,
+    "unidade": "mil interações em um dia"
+   },
+   "periodo": {
+    "inicio": "2026-09",
+    "fim": "2026-09"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.limite.seguidores",
+   "tema": "refresh-de-marca",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "O alcance não virou seguidor na mesma proporção: no semestre entraram 571 e saíram 367. Na segunda conta, a base recuou 4%.",
+    "en": "Reach didn't turn into followers at the same rate: over the half-year, 571 joined and 367 left. On the second account, the base shrank 4%.",
+    "es": "El alcance no se convirtió en seguidores en la misma proporción: en el semestre entraron 571 y salieron 367. En la segunda cuenta, la base retrocedió un 4%.",
+    "it": "La copertura non si è trasformata in follower nella stessa proporzione: nel semestre ne sono entrati 571 e usciti 367. Sul secondo account, la base è scesa del 4%.",
+    "fr": "La couverture ne s'est pas transformée en abonnés dans la même proportion : sur le semestre, 571 sont arrivés et 367 sont partis. Sur le deuxième compte, la base a reculé de 4 %."
+   },
+   "estado": "medido",
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": "2026-12"
+   },
+   "fonte": {
+    "pt": "Meta Business Suite",
+    "en": "Meta Business Suite",
+    "es": "Meta Business Suite",
+    "it": "Meta Business Suite",
+    "fr": "Meta Business Suite"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "refresh-de-marca.limite.cliente",
+   "tema": "refresh-de-marca",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "O nome do cliente não é divulgado no portfólio.",
+    "en": "The client's name is not disclosed in the portfolio.",
+    "es": "El nombre del cliente no se divulga en el portafolio.",
+    "it": "Il nome del cliente non è divulgato nel portfolio.",
+    "fr": "Le nom du client n'est pas divulgué dans le portfolio."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
+  },
+  {
+   "id": "mcdonalds-grammys.contexto.janela",
+   "tema": "mcdonalds-grammys",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Sabrina Carpenter, com seis indicações ao GRAMMY, contou que guardava a primeira ida ao McDonald's para depois de ganhar o prêmio. Os fãs brasileiros se mobilizaram e a marca entrou na conversa sem ter dito nada.",
+    "en": "Sabrina Carpenter, with six GRAMMY nominations, said she was saving her first trip to McDonald's for after winning the award. Brazilian fans mobilized and the brand entered the conversation without having said anything.",
+    "es": "Sabrina Carpenter, con seis nominaciones al GRAMMY, contó que guardaba su primera visita a McDonald's para después de ganar el premio. Los fans brasileños se movilizaron y la marca entró en la conversación sin haber dicho nada.",
+    "it": "Sabrina Carpenter, con sei nomination ai GRAMMY, ha raccontato che teneva da parte la sua prima volta da McDonald's per dopo la vittoria. I fan brasiliani si sono mobilitati e la marca è entrata nella conversazione senza aver detto nulla.",
+    "fr": "Sabrina Carpenter, nommée six fois aux GRAMMY, a raconté qu'elle gardait sa première visite chez McDonald's pour le jour où elle aurait gagné. Les fans brésiliens se sont mobilisés et la marque est entrée dans la conversation sans avoir rien dit."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2024-11",
+    "fim": "2025-01"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/mcdonalds-grammys/"
+  },
+  {
+   "id": "mcdonalds-grammys.papel.fora-do-escopo",
+   "tema": "mcdonalds-grammys",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "A conta era de outro time da Elife. Vitor viu a janela, avaliou o risco de marca, fez a recomendação e escreveu os textos.",
+    "en": "The account belonged to another team at Elife. Vitor saw the window, assessed the brand risk, made the recommendation and wrote the copy.",
+    "es": "La cuenta era de otro equipo de Elife. Vitor vio la ventana, evaluó el riesgo de marca, hizo la recomendación y escribió los textos.",
+    "it": "Il cliente era di un altro team di Elife. Vitor ha visto la finestra, valutato il rischio per la marca, fatto la raccomandazione e scritto i testi.",
+    "fr": "Le compte était celui d'une autre équipe d'Elife. Vitor a vu la fenêtre, évalué le risque de marque, fait la recommandation et écrit les textes."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/mcdonalds-grammys/"
+  },
+  {
+   "id": "mcdonalds-grammys.acao.tres-caminhos",
+   "tema": "mcdonalds-grammys",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Em vez de pedir aprovação para uma ideia, levou três caminhos, com níveis diferentes de ousadia e de risco e um limite claro em cada um. O squad da conta escolheu e publicou.",
+    "en": "Instead of asking for approval of one idea, Vitor brought three paths, with different levels of boldness and risk and a clear limit in each one. The account's squad chose and published.",
+    "es": "En lugar de pedir aprobación para una idea, llevó tres caminos, con distintos niveles de audacia y de riesgo y un límite claro en cada uno. El squad de la cuenta eligió y publicó.",
+    "it": "Invece di chiedere l'approvazione di un'idea, ha portato tre strade, con livelli diversi di audacia e di rischio e un limite chiaro per ognuna. Lo squad del cliente ha scelto e pubblicato.",
+    "fr": "Au lieu de demander l'approbation d'une idée, Vitor a apporté trois chemins, avec différents niveaux d'audace et de risque et une limite claire pour chacun. Le squad du compte a choisi et publié."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/mcdonalds-grammys/"
+  },
+  {
+   "id": "mcdonalds-grammys.resultado.aprovacao",
+   "tema": "mcdonalds-grammys",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "As três respostas foram aprovadas no primeiro envio e publicadas dentro da janela, sem ajuste de texto e sem repercussão negativa.",
+    "en": "All three replies were approved on first submission and published within the window, with no copy changes and no negative reaction.",
+    "es": "Las tres respuestas se aprobaron en el primer envío y se publicaron dentro de la ventana, sin ajustes de texto y sin repercusión negativa.",
+    "it": "Le tre risposte sono state approvate al primo invio e pubblicate dentro la finestra, senza modifiche al testo e senza reazioni negative.",
+    "fr": "Les trois réponses ont été approuvées dès le premier envoi et publiées dans la fenêtre, sans modification du texte et sans réaction négative."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 3,
+    "unidade": "respostas aprovadas de 3"
+   },
+   "periodo": {
+    "inicio": "2024-11",
+    "fim": "2025-01"
+   },
+   "fonte": {
+    "pt": "Monitoramento de menções e acompanhamento das publicações",
+    "en": "Mention tracking and follow-up of the published replies",
+    "es": "Monitoreo de menciones y seguimiento de las publicaciones",
+    "it": "Monitoraggio delle menzioni e delle pubblicazioni",
+    "fr": "Suivi des mentions et des publications"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/mcdonalds-grammys/"
+  },
+  {
+   "id": "mcdonalds-grammys.limite.comentarios",
+   "tema": "mcdonalds-grammys",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "Os cerca de 490 comentários são o volume da conversa no conteúdo de origem. Não são alcance nem resultado de Vitor.",
+    "en": "The roughly 490 comments are the volume of the conversation on the original content. They are neither reach nor Vitor's result.",
+    "es": "Los cerca de 490 comentarios son el volumen de la conversación en el contenido de origen. No son alcance ni resultado de Vitor.",
+    "it": "I circa 490 commenti sono il volume della conversazione sul contenuto di origine. Non sono copertura né un risultato di Vitor.",
+    "fr": "Les quelque 490 commentaires sont le volume de la conversation sur le contenu d'origine. Ce n'est ni une couverture ni un résultat de Vitor."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/mcdonalds-grammys/"
+  },
+  {
+   "id": "campanha-internacional.contexto.idioma",
+   "tema": "campanha-internacional",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Na Agência Hoom Interativa, uma campanha internacional estava pronta em português e precisava ir ao ar em inglês no mesmo dia, com a mídia já comprada.",
+    "en": "At Agência Hoom Interativa, an international campaign was ready in Portuguese and had to go live in English the same day, with the media already bought.",
+    "es": "En Agência Hoom Interativa, una campaña internacional estaba lista en portugués y tenía que salir al aire en inglés el mismo día, con los medios ya comprados.",
+    "it": "In Agência Hoom Interativa, una campagna internazionale era pronta in portoghese e doveva andare online in inglese lo stesso giorno, con i media già acquistati.",
+    "fr": "À l'Agência Hoom Interativa, une campagne internationale était prête en portugais et devait être mise en ligne en anglais le jour même, avec les médias déjà achetés."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/campanha-internacional/"
+  },
+  {
+   "id": "campanha-internacional.acao.adaptacao",
+   "tema": "campanha-internacional",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Vitor, a única pessoa fluente disponível, alinhou com os aprovadores o que não podia mudar e adaptou o material, com uma única versão em circulação.",
+    "en": "Vitor, the only fluent person available, agreed with the approvers on what couldn't change and adapted the material, keeping a single version in circulation.",
+    "es": "Vitor, la única persona con inglés fluido disponible, acordó con quienes aprobaban lo que no podía cambiar y adaptó el material, con una única versión en circulación.",
+    "it": "Vitor, l'unica persona disponibile con un inglese fluente, ha concordato con chi approvava che cosa non poteva cambiare e ha adattato il materiale, con una sola versione in circolazione.",
+    "fr": "Vitor, seule personne disponible à parler couramment anglais, a fixé avec les approbateurs ce qui ne pouvait pas changer et adapté le matériel, avec une seule version en circulation."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/campanha-internacional/"
+  },
+  {
+   "id": "campanha-internacional.resultado.prazo",
+   "tema": "campanha-internacional",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "Todas as entregas saíram no prazo, sem replanejamento de mídia e com o investimento do cliente preservado.",
+    "en": "Every deliverable went out on time, with no media replanning and the client's investment preserved.",
+    "es": "Todas las entregas salieron a tiempo, sin replanificación de medios y con la inversión del cliente preservada.",
+    "it": "Tutte le consegne sono uscite nei tempi, senza ripianificazione dei media e con l'investimento del cliente preservato.",
+    "fr": "Toutes les livraisons sont sorties dans les délais, sans replanification des médias et avec l'investissement du client préservé."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 100,
+    "unidade": "%"
+   },
+   "fonte": {
+    "pt": "Controle interno de entregas da agência",
+    "en": "Agency's internal delivery control",
+    "es": "Control interno de entregas de la agencia",
+    "it": "Controllo interno delle consegne dell'agenzia",
+    "fr": "Suivi interne des livraisons de l'agence"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/campanha-internacional/"
+  },
+  {
+   "id": "campanha-internacional.acao.checklist",
+   "tema": "campanha-internacional",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "No dia seguinte, criou um checklist de pré-veiculação com conferência obrigatória de idioma e um ponto único de aprovação por conta.",
+    "en": "The next day, Vitor created a pre-launch checklist with a mandatory language check and a single point of approval per account.",
+    "es": "Al día siguiente, creó un checklist previo al lanzamiento con verificación obligatoria del idioma y un punto único de aprobación por cuenta.",
+    "it": "Il giorno dopo ha creato una checklist pre-lancio con verifica obbligatoria della lingua e un punto unico di approvazione per cliente.",
+    "fr": "Le lendemain, Vitor a créé une checklist avant lancement avec vérification obligatoire de la langue et un point unique d'approbation par compte."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/campanha-internacional/"
+  },
+  {
+   "id": "campanha-internacional.limite.comercial",
+   "tema": "campanha-internacional",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "O case mede prazo e processo. Não há dado sobre o resultado comercial da campanha.",
+    "en": "The case measures deadline and process. There is no data on the campaign's commercial result.",
+    "es": "El caso mide plazo y proceso. No hay datos sobre el resultado comercial de la campaña.",
+    "it": "Il caso misura tempi e processo. Non ci sono dati sul risultato commerciale della campagna.",
+    "fr": "Le cas mesure le délai et le processus. Il n'y a pas de données sur le résultat commercial de la campagne."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/campanha-internacional/"
+  },
+  {
+   "id": "premio-prisma.contexto.primeira-edicao",
+   "tema": "premio-prisma",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar.",
+    "en": "Prêmio Prisma is a university award. In its first edition, it needed industry professionals to agree to judge and speak with no track record to show.",
+    "es": "Prêmio Prisma es un premio universitario. En su primera edición, necesitaba que profesionales del mercado aceptaran ser jurados y ponentes sin historial para mostrar.",
+    "it": "Prêmio Prisma è un premio universitario. Alla prima edizione, aveva bisogno che professionisti del settore accettassero di giudicare e di parlare senza una storia da mostrare.",
+    "fr": "Prêmio Prisma est un prix universitaire. Pour sa première édition, il avait besoin que des professionnels du secteur acceptent de juger et d'intervenir sans historique à montrer."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
+  },
+  {
+   "id": "premio-prisma.papel.convidados",
+   "tema": "premio-prisma",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Vitor cuidou dos convidados, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação: grade, logística e execução no dia.",
+    "en": "Vitor looked after the guests, from invitation to post-event, and co-directed the Programming Office: schedule, logistics and execution on the day.",
+    "es": "Vitor se ocupó de los invitados, de la invitación al contacto posterior, y codirigió la Coordinación de Programación: grilla, logística y ejecución del día.",
+    "it": "Vitor ha seguito gli ospiti, dall'invito al dopo evento, e ha codiretto il Coordinamento del Programma: scaletta, logistica ed esecuzione nel giorno.",
+    "fr": "Vitor a pris en charge les invités, de l'invitation au suivi, et codirigé la Coordination de la programmation : grille, logistique et exécution le jour même."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
+  },
+  {
+   "id": "premio-prisma.resultado.convidados",
+   "tema": "premio-prisma",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "A programação foi cumprida por inteiro, com dez jurados e palestrantes.",
+    "en": "The program was delivered in full, with ten judges and speakers.",
+    "es": "La programación se cumplió por completo, con diez jurados y ponentes.",
+    "it": "Il programma è stato rispettato per intero, con dieci giurati e relatori.",
+    "fr": "La programmation a été tenue dans son intégralité, avec dix jurés et intervenants."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 10,
+    "unidade": "jurados e palestrantes"
+   },
+   "fonte": {
+    "pt": "Controle interno de convites, grade e execução do prêmio",
+    "en": "Internal control of the award's invitations, schedule and execution",
+    "es": "Control interno de invitaciones, programación y ejecución del premio",
+    "it": "Controllo interno di inviti, scaletta ed esecuzione del premio",
+    "fr": "Suivi interne des invitations, du programme et de l'exécution du prix"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
+  },
+  {
+   "id": "premio-prisma.resultado.relacao",
+   "tema": "premio-prisma",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "Uma das relações construídas no prêmio originou o trabalho atual de Vitor em brand strategy.",
+    "en": "One of the relationships built at the award led to Vitor's current work in brand strategy.",
+    "es": "Una de las relaciones construidas en el premio dio origen al trabajo actual de Vitor en brand strategy.",
+    "it": "Una delle relazioni nate al premio ha dato origine al lavoro attuale di Vitor in brand strategy.",
+    "fr": "L'une des relations nées lors du prix est à l'origine du travail actuel de Vitor en brand strategy."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
+  },
+  {
+   "id": "premio-prisma.limite.patrocinio",
+   "tema": "premio-prisma",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "Foi um evento acadêmico. Vitor não respondeu por patrocínio nem por parceria de marca.",
+    "en": "It was an academic event. Vitor was not responsible for sponsorship or brand partnerships.",
+    "es": "Fue un evento académico. Vitor no respondió por patrocinio ni por alianzas de marca.",
+    "it": "Era un evento accademico. Vitor non rispondeva di sponsorizzazioni né di partnership di marca.",
+    "fr": "C'était un événement universitaire. Vitor n'était responsable ni du sponsoring ni des partenariats de marque."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
+  },
+  {
+   "id": "camila.periodo.inicio",
+   "tema": "camila",
+   "aspecto": "periodo",
+   "texto": {
+    "pt": "Vitor trabalha na Camila desde julho de 2026, em Brand Strategy, Atendimento e Planejamento.",
+    "en": "Vitor has worked at Camila since July 2026, in Brand Strategy, Client Service and Planning.",
+    "es": "Vitor trabaja en Camila desde julio de 2026, en Brand Strategy, Atención al Cliente y Planificación.",
+    "it": "Vitor lavora in Camila da luglio 2026, in Brand Strategy, Account Management e Pianificazione.",
+    "fr": "Vitor travaille chez Camila depuis juillet 2026, en Brand Strategy, Relation Client et Planification."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2026-07",
+    "fim": null
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "camila.papel.contas",
+   "tema": "camila",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Responde pelo ciclo completo de três contas simultâneas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente.",
+    "en": "Vitor is responsible for the full cycle of three simultaneous accounts: diagnosis, brief, execution, KPIs and client approval.",
+    "es": "Responde por el ciclo completo de tres cuentas simultáneas: diagnóstico, brief, ejecución, KPIs y aprobación con el cliente.",
+    "it": "Risponde del ciclo completo di tre clienti in parallelo: diagnosi, brief, esecuzione, KPI e approvazione con il cliente.",
+    "fr": "Vitor répond du cycle complet de trois comptes en parallèle : diagnostic, brief, exécution, KPI et approbation avec le client."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 3,
+    "unidade": "contas simultâneas"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "camila.resultado.ativos",
+   "tema": "camila",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "A régua de conteúdo e a rotina de analytics que Vitor estruturou sustentam cerca de 60 ativos por mês.",
+    "en": "The content plan and analytics routine Vitor structured support around 60 assets a month.",
+    "es": "La pauta de contenido y la rutina de analytics que estructuró Vitor sostienen cerca de 60 piezas al mes.",
+    "it": "Il piano dei contenuti e la routine di analytics strutturati da Vitor sostengono circa 60 materiali al mese.",
+    "fr": "La ligne de contenu et la routine d'analytics structurées par Vitor soutiennent environ 60 créations par mois."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 60,
+    "unidade": "ativos por mês"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "elife.periodo.estagio",
+   "tema": "elife",
+   "aspecto": "periodo",
+   "texto": {
+    "pt": "Vitor fez estágio em Customer Relationship Management (CRM) na Elife, de abril de 2024 a janeiro de 2025.",
+    "en": "Vitor interned in Customer Relationship Management (CRM) at Elife from April 2024 to January 2025.",
+    "es": "Vitor hizo una pasantía en Customer Relationship Management (CRM) en Elife, de abril de 2024 a enero de 2025.",
+    "it": "Vitor ha fatto uno stage in Customer Relationship Management (CRM) in Elife, da aprile 2024 a gennaio 2025.",
+    "fr": "Vitor a fait un stage en Customer Relationship Management (CRM) chez Elife, d'avril 2024 à janvier 2025."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2024-04",
+    "fim": "2025-01"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "elife.papel.marcas",
+   "tema": "elife",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco.",
+    "en": "Vitor did social listening, sentiment analysis and interaction classification in Buzzmonitor for eight brands in the Smart Fit ecosystem, with real-time crisis management and risk reporting.",
+    "es": "Hizo social listening, análisis de sentimiento y clasificación de interacciones en Buzzmonitor para ocho marcas del ecosistema Smart Fit, con gestión de crisis en tiempo real e informes de riesgo.",
+    "it": "Ha fatto social listening, analisi del sentiment e classificazione delle interazioni in Buzzmonitor per otto marche dell'ecosistema Smart Fit, con gestione delle crisi in tempo reale e report di rischio.",
+    "fr": "Vitor a fait du social listening, de l'analyse de sentiment et de la classification d'interactions dans Buzzmonitor pour huit marques de l'écosystème Smart Fit, avec gestion de crise en temps réel et rapports de risque."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "elife.contexto.marcas",
+   "tema": "elife",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "As oito marcas eram Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates e Kore.",
+    "en": "The eight brands were Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates and Kore.",
+    "es": "Las ocho marcas eran Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates y Kore.",
+    "it": "Le otto marche erano Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates e Kore.",
+    "fr": "Les huit marques étaient Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates et Kore."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "elife.contexto.quarta-candidatura",
+   "tema": "elife",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Entrou na Elife na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado.",
+    "en": "Vitor joined Elife on the fourth application. Each time, Vitor came back with the previous feedback applied.",
+    "es": "Entró en Elife en la cuarta candidatura. En cada una, volvió con el feedback de la anterior aplicado.",
+    "it": "Vitor ha ottenuto il posto in Elife alla quarta candidatura. Ogni volta si è ripresentato con il feedback precedente applicato.",
+    "fr": "Vitor a obtenu le poste chez Elife à la quatrième candidature, en revenant chaque fois avec le retour précédent appliqué."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "hoom.periodo.estagio",
+   "tema": "hoom",
+   "aspecto": "periodo",
+   "texto": {
+    "pt": "Vitor fez estágio em coordenação de projetos e copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024.",
+    "en": "Vitor interned in project coordination and copywriting at Agência Hoom Interativa from December 2023 to December 2024.",
+    "es": "Vitor hizo una pasantía en coordinación de proyectos y copywriting en Agência Hoom Interativa, de diciembre de 2023 a diciembre de 2024.",
+    "it": "Vitor ha fatto uno stage in coordinamento di progetti e copywriting in Agência Hoom Interativa, da dicembre 2023 a dicembre 2024.",
+    "fr": "Vitor a fait un stage en coordination de projets et copywriting à l'Agência Hoom Interativa, de décembre 2023 à décembre 2024."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2023-12",
+    "fim": "2024-12"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "hoom.papel.coordenacao",
+   "tema": "hoom",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Coordenou demandas, prazos e controle de qualidade de vários clientes junto à direção e redigiu campanhas, headlines e apresentações.",
+    "en": "Vitor coordinated requests, deadlines and quality control for several clients with the leadership, and wrote campaigns, headlines and presentations.",
+    "es": "Coordinó demandas, plazos y control de calidad de varios clientes junto a la dirección y redactó campañas, titulares y presentaciones.",
+    "it": "Ha coordinato richieste, scadenze e controllo qualità di vari clienti insieme alla direzione e ha scritto campagne, headline e presentazioni.",
+    "fr": "Vitor a coordonné les demandes, les délais et le contrôle qualité de plusieurs clients avec la direction, et rédigé des campagnes, des accroches et des présentations."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#experience"
+  },
+  {
+   "id": "farol.papel.lideranca",
+   "tema": "farol",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Vitor cofundou e lidera a Agência Farol, criada com sete colegas no primeiro semestre da faculdade.",
+    "en": "Vitor co-founded and leads Agência Farol, created with seven classmates in the first semester of university.",
+    "es": "Vitor cofundó y lidera Agência Farol, creada con siete compañeros en el primer semestre de la universidad.",
+    "it": "Vitor ha cofondato e guida Agência Farol, creata con sette compagni nel primo semestre di università.",
+    "fr": "Vitor a cofondé et dirige l'Agência Farol, créée avec sept camarades dès le premier semestre d'université."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership"
+  },
+  {
+   "id": "farol.resultado.clientes",
+   "tema": "farol",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "A Agência Farol tem oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição.",
+    "en": "Agência Farol has eight members and has served nine clients, with generative AI from research to editing.",
+    "es": "Agência Farol tiene ocho integrantes y atendió a nueve clientes, con IA generativa de la investigación a la edición.",
+    "it": "Agência Farol ha otto membri e ha seguito nove clienti, con IA generativa dalla ricerca all'editing.",
+    "fr": "L'Agência Farol compte huit membres et a servi neuf clients, avec l'IA générative de la recherche au montage."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 9,
+    "unidade": "clientes"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership"
+  },
+  {
+   "id": "galaxia.papel.producao",
+   "tema": "galaxia",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "Na Galáxia Comunicação, Vitor liderou uma operação de 30 pessoas ao lado das discentes orientadoras, com gestão da demanda e coordenação da produção de campanhas.",
+    "en": "At Galáxia Comunicação, Vitor led a 30-person operation alongside the student advisors, managing demand and coordinating campaign production.",
+    "es": "En Galáxia Comunicação, Vitor lideró una operación de 30 personas junto a las estudiantes orientadoras, con gestión de la demanda y coordinación de la producción de campañas.",
+    "it": "In Galáxia Comunicação, Vitor ha guidato un'operazione di 30 persone insieme alle studentesse coordinatrici, con gestione della domanda e coordinamento della produzione di campagne.",
+    "fr": "Chez Galáxia Comunicação, Vitor a dirigé une opération de 30 personnes avec les étudiantes encadrantes, entre gestion de la demande et coordination de la production de campagnes."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 30,
+    "unidade": "pessoas no time"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership"
+  },
+  {
+   "id": "formacao.resumo.curso",
+   "tema": "formacao",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Bacharelado em Comunicação Social, Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026.",
+    "en": "Bachelor's degree in Communications, Advertising and Marketing from Centro Universitário Jorge Amado (UNIJORGE), 2023 to 2026.",
+    "es": "Grado en Comunicación Social, Publicidad y Propaganda, por el Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026.",
+    "it": "Laurea in Comunicazione, Pubblicità e Marketing al Centro Universitário Jorge Amado (UNIJORGE), dal 2023 al 2026.",
+    "fr": "Licence en Communication sociale, Publicité, au Centro Universitário Jorge Amado (UNIJORGE), de 2023 à 2026."
+   },
+   "estado": "declarado",
+   "periodo": {
+    "inicio": "2023",
+    "fim": "2026"
+   },
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "formacao.resultado.tcc",
+   "tema": "formacao",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "TCC com nota 10 e distinção, a primeira dada a um TCC do curso desde 2022. O tema foi o planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol.",
+    "en": "Capstone project graded 10 with distinction, the first given to a capstone in the program since 2022. The subject was the communication and marketing strategy plan for Barraca do Lôro, developed with Agência Farol.",
+    "es": "Trabajo final con nota 10 y distinción, la primera otorgada a un trabajo final de la carrera desde 2022. El tema fue el plan estratégico de comunicación y marketing de Barraca do Lôro, hecho con Agência Farol.",
+    "it": "Tesi con voto 10 e distinzione, la prima assegnata a una tesi del corso dal 2022. Il tema era il piano strategico di comunicazione e marketing di Barraca do Lôro, realizzato con Agência Farol.",
+    "fr": "Mémoire noté 10 avec distinction, la première accordée à un mémoire de la formation depuis 2022. Le sujet était le plan stratégique de communication et de marketing de Barraca do Lôro, réalisé avec l'Agência Farol."
+   },
+   "estado": "medido",
+   "valor": {
+    "numero": 10,
+    "unidade": "nota do TCC"
+   },
+   "fonte": {
+    "pt": "Documento da instituição",
+    "en": "Document from the institution",
+    "es": "Documento de la institución",
+    "it": "Documento dell'istituzione",
+    "fr": "Document de l'établissement"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "formacao.papel.tcc",
+   "tema": "formacao",
+   "aspecto": "papel",
+   "texto": {
+    "pt": "No TCC, Vitor liderou quatro das cinco frentes: pesquisa, comunicação e campanha, mídia e promoção de vendas.",
+    "en": "In the capstone, Vitor led four of the five workstreams: research, communication and campaign, media, and sales promotion.",
+    "es": "En el trabajo final, Vitor lideró cuatro de los cinco frentes: investigación, comunicación y campaña, medios y promoción de ventas.",
+    "it": "Nella tesi, Vitor ha guidato quattro dei cinque fronti: ricerca, comunicazione e campagna, media e promozione delle vendite.",
+    "fr": "Pour le mémoire, Vitor a dirigé quatre des cinq volets : recherche, communication et campagne, médias et promotion des ventes."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "formacao.resultado.bolsas",
+   "tema": "formacao",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "Recebeu aprovação com bolsa por mérito para cursar Marketing na St. Thomas Aquinas College (Nova York) e na University of La Verne (Califórnia).",
+    "en": "Vitor was admitted with merit scholarships to study Marketing at St. Thomas Aquinas College (New York) and the University of La Verne (California).",
+    "es": "Obtuvo admisión con beca por mérito para estudiar Marketing en St. Thomas Aquinas College (Nueva York) y en University of La Verne (California).",
+    "it": "Ha ottenuto l'ammissione con borsa di merito per studiare Marketing alla St. Thomas Aquinas College (New York) e alla University of La Verne (California).",
+    "fr": "Vitor a obtenu une admission avec bourse au mérite pour étudier le marketing à St. Thomas Aquinas College (New York) et à University of La Verne (Californie)."
+   },
+   "estado": "medido",
+   "fonte": {
+    "pt": "Documento da instituição",
+    "en": "Document from the institution",
+    "es": "Documento de la institución",
+    "it": "Documento dell'istituzione",
+    "fr": "Document de l'établissement"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "formacao.resumo.certificacoes",
+   "tema": "formacao",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Certificações: Liderança (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy e University of Miami), Marketing Digital (FaSouza), Excel (Fundação Bradesco) e Power BI (Udemy).",
+    "en": "Certifications: Leadership (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy and University of Miami), Digital Marketing (FaSouza), Excel (Fundação Bradesco) and Power BI (Udemy).",
+    "es": "Certificaciones: Liderazgo (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy y University of Miami), Marketing Digital (FaSouza), Excel (Fundação Bradesco) y Power BI (Udemy).",
+    "it": "Certificazioni: Leadership (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy e University of Miami), Marketing Digitale (FaSouza), Excel (Fundação Bradesco) e Power BI (Udemy).",
+    "fr": "Certifications : Leadership (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy et University of Miami), Marketing digital (FaSouza), Excel (Fundação Bradesco) et Power BI (Udemy)."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "idiomas.resumo.niveis",
+   "tema": "idiomas",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Inglês fluente, C2, com 100% no EF English Test. Espanhol intermediário, B1. Francês e italiano básicos, A1.",
+    "en": "Native Portuguese. Fluent English, C2, with 100% on the EF English Test. Intermediate Spanish, B1. Basic French and Italian, A1.",
+    "es": "Portugués nativo. Inglés fluido, C2, con 100% en el EF English Test. Español intermedio, B1. Francés e italiano básicos, A1.",
+    "it": "Portoghese madrelingua. Inglese fluente, C2, con 100% all'EF English Test. Spagnolo intermedio, B1. Francese e italiano di base, A1.",
+    "fr": "Portugais langue maternelle. Anglais courant, C2, avec 100 % à l'EF English Test. Espagnol intermédiaire, B1. Français et italien débutants, A1."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#education"
+  },
+  {
+   "id": "competencias.resumo.estrategia",
+   "tema": "competencias",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Estratégia e marketing: brand strategy e planejamento, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting.",
+    "en": "Strategy and marketing: brand strategy and planning, consumer insights and social listening, CRM and customer experience, trendjacking and brand safety, copywriting.",
+    "es": "Estrategia y marketing: brand strategy y planificación, consumer insights y social listening, CRM y customer experience, trendjacking y brand safety, copywriting.",
+    "it": "Strategia e marketing: brand strategy e pianificazione, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting.",
+    "fr": "Stratégie et marketing : brand strategy et planification, consumer insights et social listening, CRM et customer experience, trendjacking et brand safety, copywriting."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "competencias.ferramenta.dados",
+   "tema": "competencias",
+   "aspecto": "ferramenta",
+   "texto": {
+    "pt": "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI e Excel avançado.",
+    "en": "Data: KPIs, root cause and action plans, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI and advanced Excel.",
+    "es": "Datos: KPIs, causa raíz y plan de acción, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI y Excel avanzado.",
+    "it": "Dati: KPI, causa radice e piano d'azione, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI ed Excel avanzato.",
+    "fr": "Données : KPI, cause racine et plan d'action, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI et Excel avancé."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "competencias.ferramenta.ia",
+   "tema": "competencias",
+   "aspecto": "ferramenta",
+   "texto": {
+    "pt": "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
+    "en": "AI and product: product specification and business rules, building with Claude Code, LLMs via API (Claude, GPT and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
+    "es": "IA y producto: especificación de producto y regla de negocio, construcción con Claude Code, LLMs vía API (Claude, GPT y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
+    "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con Claude Code, LLM via API (Claude, GPT e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
+    "fr": "IA et produit : spécification produit et règle métier, construction avec Claude Code, LLM via API (Claude, GPT et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "competencias.resumo.operacoes",
+   "tema": "competencias",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Operações e gestão: business case e influência sem autoridade, gestão de stakeholders, gestão de crise e de risco, processos, QA e SLA.",
+    "en": "Operations and management: business cases and influence without authority, stakeholder management, crisis and risk management, processes, QA and SLAs.",
+    "es": "Operaciones y gestión: business case e influencia sin autoridad, gestión de stakeholders, gestión de crisis y de riesgo, procesos, QA y SLA.",
+    "it": "Operations e gestione: business case e influenza senza autorità, gestione degli stakeholder, gestione delle crisi e del rischio, processi, QA e SLA.",
+    "fr": "Opérations et gestion : business case et influence sans autorité, gestion des parties prenantes, gestion de crise et du risque, processus, QA et SLA."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "metodo.resumo.habitos",
+   "tema": "metodo",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Vitor lê o conteúdo antes do gráfico, procura a causa antes da ação, leva opções com risco declarado, usa o que já existe antes de pedir verba e transforma correção em processo.",
+    "en": "Vitor reads the content before the chart, looks for the cause before the action, brings options with stated risk, uses what already exists before asking for budget and turns corrections into process.",
+    "es": "Vitor lee el contenido antes que el gráfico, busca la causa antes de la acción, lleva opciones con riesgo declarado, usa lo que ya existe antes de pedir presupuesto y convierte la corrección en proceso.",
+    "it": "Vitor legge il contenuto prima del grafico, cerca la causa prima dell'azione, porta opzioni con rischio dichiarato, usa ciò che esiste prima di chiedere budget e trasforma la correzione in processo.",
+    "fr": "Vitor lit le contenu avant le graphique, cherche la cause avant l'action, apporte des options avec un risque déclaré, utilise l'existant avant de demander un budget et transforme la correction en processus."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#how"
+  },
+  {
+   "id": "metodo.resumo.ia",
+   "tema": "metodo",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Nos projetos, score, ranking e regra de segurança ficam em código que dá para auditar. O modelo interpreta e escreve, e há alternativa pronta para quando ele falha.",
+    "en": "In the projects, scores, rankings and safety rules live in code that can be audited. The model interprets and writes, and there is a fallback ready for when it fails.",
+    "es": "En los proyectos, puntaje, ranking y regla de seguridad quedan en código que se puede auditar. El modelo interpreta y escribe, y hay una alternativa lista para cuando falla.",
+    "it": "Nei progetti, punteggi, ranking e regole di sicurezza stanno in codice verificabile. Il modello interpreta e scrive, e c'è un'alternativa pronta per quando fallisce.",
+    "fr": "Dans les projets, scores, classements et règles de sécurité restent dans du code vérifiable. Le modèle interprète et rédige, et une solution de repli est prête quand il échoue."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#how"
+  },
+  {
+   "id": "contraprova.resumo.produto",
+   "tema": "contraprova",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Contraprova é um produto em n8n, Python e SQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
+    "en": "Contraprova is a product built with n8n, Python and SQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
+    "es": "Contraprova es un producto en n8n, Python y SQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
+    "it": "Contraprova è un prodotto in n8n, Python e SQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
+    "fr": "Contraprova est un produit construit avec n8n, Python et SQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-contraprova"
+  },
+  {
+   "id": "contraprova.contexto.dados",
+   "tema": "contraprova",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "Contraprova usa uma base real e pública de comércio eletrônico, com 99 mil pedidos da Olist.",
+    "en": "Contraprova uses a real, public e-commerce dataset, with 99 thousand Olist orders.",
+    "es": "Contraprova usa una base real y pública de comercio electrónico, con 99 mil pedidos de Olist.",
+    "it": "Contraprova usa una base reale e pubblica di e-commerce, con 99 mila ordini di Olist.",
+    "fr": "Contraprova utilise une base réelle et publique d'e-commerce, avec 99 mille commandes d'Olist."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-contraprova"
+  },
+  {
+   "id": "projeto-ant.resumo.produto",
+   "tema": "projeto-ant",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Projeto ANT reúne três ferramentas de apoio à decisão que nasceram do case da Smart Fit: risco de execução de campanha, causa raiz da detração e auditoria de recomendações.",
+    "en": "Projeto ANT brings together three decision-support tools born from the Smart Fit case: campaign execution risk, root cause of detraction and an audit of recommendations.",
+    "es": "Projeto ANT reúne tres herramientas de apoyo a la decisión que nacieron del caso de Smart Fit: riesgo de ejecución de campañas, causa raíz de la detracción y auditoría de recomendaciones.",
+    "it": "Projeto ANT riunisce tre strumenti di supporto alla decisione nati dal caso Smart Fit: rischio di esecuzione di una campagna, causa radice della detrazione e audit delle raccomandazioni.",
+    "fr": "Projeto ANT réunit trois outils d'aide à la décision nés du cas Smart Fit : risque d'exécution d'une campagne, cause racine de la détraction et audit des recommandations."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-projeto-ant"
+  },
+  {
+   "id": "projeto-ant.limite.estado",
+   "tema": "projeto-ant",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "O Projeto ANT é um conjunto de MVPs em desenvolvimento, com dados simulados. Não tem usuários em produção nem resultado validado.",
+    "en": "Projeto ANT is a set of MVPs in development, with simulated data. It has no users in production and no validated results.",
+    "es": "Projeto ANT es un conjunto de MVPs en desarrollo, con datos simulados. No tiene usuarios en producción ni resultado validado.",
+    "it": "Projeto ANT è un insieme di MVP in sviluppo, con dati simulati. Non ha utenti in produzione né risultati validati.",
+    "fr": "Projeto ANT est un ensemble de MVP en développement, avec des données simulées. Il n'a pas d'utilisateurs en production ni de résultat validé."
+   },
+   "estado": "prototipo",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-projeto-ant"
+  },
+  {
+   "id": "pulse.resumo.produto",
+   "tema": "pulse",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira.",
+    "en": "Pulse is an n8n workflow that reads the week's indicators, separates what changed from what is noise and writes the Monday report.",
+    "es": "Pulse es un flujo en n8n que lee los indicadores de la semana, separa lo que cambió de lo que es ruido y escribe el informe del lunes.",
+    "it": "Pulse è un flusso in n8n che legge gli indicatori della settimana, separa ciò che è cambiato dal rumore e scrive il report del lunedì.",
+    "fr": "Pulse est un flux n8n qui lit les indicateurs de la semaine, sépare ce qui a changé du bruit et rédige le rapport du lundi."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-pulse"
+  },
+  {
+   "id": "pulse.limite.dados",
+   "tema": "pulse",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "O fluxo do Pulse foi testado com dados de exemplo.",
+    "en": "The Pulse workflow was tested with sample data.",
+    "es": "El flujo de Pulse se probó con datos de ejemplo.",
+    "it": "Il flusso di Pulse è stato testato con dati di esempio.",
+    "fr": "Le flux de Pulse a été testé avec des données d'exemple."
+   },
+   "estado": "prototipo",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-pulse"
+  },
+  {
+   "id": "comer-fora-ia.resumo.produto",
+   "tema": "comer-fora-ia",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "A mesa compartilhada é uma IA anfitriã para pedidos em grupo no restaurante, um conceito de Vitor pensado para o iFood.",
+    "en": "A mesa compartilhada (the shared table) is an AI host for group orders at restaurants, a concept Vitor designed for iFood.",
+    "es": "A mesa compartilhada (la mesa compartida) es una IA anfitriona para pedidos en grupo en el restaurante, un concepto de Vitor pensado para iFood.",
+    "it": "A mesa compartilhada (la tavola condivisa) è un'IA che fa da padrona di casa per gli ordini di gruppo al ristorante, un concept di Vitor pensato per iFood.",
+    "fr": "A mesa compartilhada (la table partagée) est une IA qui reçoit les commandes de groupe au restaurant, un concept de Vitor pensé pour iFood."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://comer-fora-ia.vercel.app"
+  },
+  {
+   "id": "comer-fora-ia.acao.regras",
+   "tema": "comer-fora-ia",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Em A mesa compartilhada, alergia e restrição são tratadas por regras em código, sem depender do modelo.",
+    "en": "In A mesa compartilhada, allergies and restrictions are handled by rules in code, without depending on the model.",
+    "es": "En A mesa compartilhada, las alergias y restricciones se tratan con reglas en código, sin depender del modelo.",
+    "it": "In A mesa compartilhada, allergie e restrizioni sono gestite da regole in codice, senza dipendere dal modello.",
+    "fr": "Dans A mesa compartilhada, les allergies et les restrictions sont traitées par des règles dans le code, sans dépendre du modèle."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://comer-fora-ia.vercel.app"
+  },
+  {
+   "id": "comer-fora-ia.limite.independente",
+   "tema": "comer-fora-ia",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "É um protótipo independente, com dados fictícios. Não é um produto oficial do iFood nem tem vínculo com a empresa.",
+    "en": "It is an independent prototype with fictional data. It is not an official iFood product and has no ties to the company.",
+    "es": "Es un prototipo independiente, con datos ficticios. No es un producto oficial de iFood ni tiene vínculo con la empresa.",
+    "it": "È un prototipo indipendente, con dati fittizi. Non è un prodotto ufficiale di iFood e non ha legami con l'azienda.",
+    "fr": "C'est un prototype indépendant, avec des données fictives. Ce n'est pas un produit officiel d'iFood et il n'a aucun lien avec l'entreprise."
+   },
+   "estado": "prototipo",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://comer-fora-ia.vercel.app"
+  },
+  {
+   "id": "isca.resumo.produto",
+   "tema": "isca",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Isca lê mensagens suspeitas e mostra o que elas pedem, que gatilho usam e o que não dá para comprovar. Para marcas, confere se a própria campanha parece golpe.",
+    "en": "Isca reads suspicious messages and shows what they ask for, which triggers they use and what can't be verified. For brands, it checks whether their own campaign looks like a scam.",
+    "es": "Isca lee mensajes sospechosos y muestra qué piden, qué gatillos usan y qué no se puede comprobar. Para las marcas, verifica si su propia campaña parece una estafa.",
+    "it": "Isca legge messaggi sospetti e mostra che cosa chiedono, quali leve usano e che cosa non si può verificare. Per i brand, controlla se la loro campagna sembra una truffa.",
+    "fr": "Isca lit les messages suspects et montre ce qu'ils demandent, les leviers qu'ils utilisent et ce qui ne peut pas être vérifié. Pour les marques, il vérifie si leur propre campagne ressemble à une arnaque."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-isca"
+  },
+  {
+   "id": "quiz-de-capsulas.resumo.produto",
+   "tema": "quiz-de-capsulas",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "O Quiz de Cápsulas é um motor de recomendação determinístico que reduz o risco de escolha em um catálogo de cápsulas de café.",
+    "en": "Quiz de Cápsulas is a deterministic recommendation engine that lowers the risk of choosing from a catalog of coffee capsules.",
+    "es": "Quiz de Cápsulas es un motor de recomendación determinista que reduce el riesgo de elegir en un catálogo de cápsulas de café.",
+    "it": "Quiz de Cápsulas è un motore di raccomandazione deterministico che riduce il rischio di scelta in un catalogo di capsule di caffè.",
+    "fr": "Quiz de Cápsulas est un moteur de recommandation déterministe qui réduit le risque de choix dans un catalogue de capsules de café."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-quiz-de-capsulas"
+  },
+  {
+   "id": "quiz-de-capsulas.limite.marca",
+   "tema": "quiz-de-capsulas",
+   "aspecto": "limite",
+   "texto": {
+    "pt": "O Quiz de Cápsulas é um protótipo autoral, sem vínculo com marca e sem IA em tempo de execução.",
+    "en": "Quiz de Cápsulas is a personal prototype, with no ties to any brand and no AI at runtime.",
+    "es": "Quiz de Cápsulas es un prototipo propio, sin vínculo con ninguna marca y sin IA en tiempo de ejecución.",
+    "it": "Quiz de Cápsulas è un prototipo personale, senza legami con alcuna marca e senza IA in esecuzione.",
+    "fr": "Quiz de Cápsulas est un prototype personnel, sans lien avec une marque et sans IA à l'exécution."
+   },
+   "estado": "prototipo",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-quiz-de-capsulas"
+  },
+  {
+   "id": "flights.resumo.produto",
+   "tema": "flights",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram.",
+    "en": "FlightS is an agent that tracks airfares, works out the total cost of the trip and decides when it's worth sending a Telegram alert.",
+    "es": "FlightS es un agente que sigue tarifas aéreas, calcula el costo total del viaje y decide cuándo vale la pena avisar por Telegram.",
+    "it": "FlightS è un agente che segue le tariffe aeree, calcola il costo totale del viaggio e decide quando vale la pena avvisare su Telegram.",
+    "fr": "FlightS est un agent qui suit les tarifs aériens, calcule le coût total du voyage et décide quand il vaut la peine d'alerter sur Telegram."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-flights"
+  },
+  {
+   "id": "flights.contexto.origem",
+   "tema": "flights",
+   "aspecto": "contexto",
+   "texto": {
+    "pt": "FlightS nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota.",
+    "en": "FlightS started as a personal tool, to buy one ticket on a specific date and time of day, and was later opened to any route.",
+    "es": "FlightS nació para uso propio, en la compra de un pasaje con fecha y turno específicos, y después se abrió a cualquier ruta.",
+    "it": "FlightS è nato per uso personale, per comprare un biglietto con data e fascia oraria precise, e poi è stato aperto a qualsiasi rotta.",
+    "fr": "FlightS est né d'un usage personnel, pour acheter un billet à une date et à un moment précis de la journée, puis il a été ouvert à toutes les lignes."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-flights"
+  },
+  {
+   "id": "bit.resumo.produto",
+   "tema": "bit",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "Bit é o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta.",
+    "en": "Bit is the assistant that answers questions about Vitor's work and shows the passage that supports each answer.",
+    "es": "Bit es el asistente que responde sobre el trabajo de Vitor y muestra el fragmento que sustenta cada respuesta.",
+    "it": "Bit è l'assistente che risponde sul lavoro di Vitor e mostra il passaggio che sostiene ogni risposta.",
+    "fr": "Bit est l'assistant qui répond sur le travail de Vitor et montre l'extrait qui appuie chaque réponse."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-bit"
+  },
+  {
+   "id": "criativa.resumo.produto",
+   "tema": "criativa",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor usa a ferramenta no dia a dia, para reduzir o retrabalho entre atendimento e criação.",
+    "en": "crIAtiva turns a brief into visual references, with the reason for each choice. Vitor uses it day to day, to cut rework between the account and creative teams.",
+    "es": "crIAtiva convierte un brief en referencias visuales, con el motivo de cada elección. Vitor usa la herramienta en el día a día, para reducir el retrabajo entre atención al cliente y creación.",
+    "it": "crIAtiva trasforma un brief in riferimenti visivi, con il motivo di ogni scelta. Vitor usa lo strumento ogni giorno, per ridurre le rilavorazioni tra account e creativi.",
+    "fr": "crIAtiva transforme un brief en références visuelles, avec la raison de chaque choix. Vitor l'utilise au quotidien, pour réduire les allers-retours entre la relation client et la création."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-criativa"
+  },
+  {
+   "id": "contato.contato.email",
+   "tema": "contato",
+   "aspecto": "contato",
+   "texto": {
+    "pt": "O e-mail de Vitor é vitordbguedes@gmail.com.",
+    "en": "Vitor's email is vitordbguedes@gmail.com.",
+    "es": "El correo de Vitor es vitordbguedes@gmail.com.",
+    "it": "L'e-mail di Vitor è vitordbguedes@gmail.com.",
+    "fr": "L'e-mail de Vitor est vitordbguedes@gmail.com."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#contact"
+  },
+  {
+   "id": "contato.contato.whatsapp",
+   "tema": "contato",
+   "aspecto": "contato",
+   "texto": {
+    "pt": "O WhatsApp de Vitor é +55 71 98193-7734.",
+    "en": "Vitor's WhatsApp is +55 71 98193-7734.",
+    "es": "El WhatsApp de Vitor es +55 71 98193-7734.",
+    "it": "Il WhatsApp di Vitor è +55 71 98193-7734.",
+    "fr": "Le WhatsApp de Vitor est +55 71 98193-7734."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#contact"
+  },
+  {
+   "id": "contato.contato.linkedin",
+   "tema": "contato",
+   "aspecto": "contato",
+   "texto": {
+    "pt": "O LinkedIn de Vitor é linkedin.com/in/vitormbguedes e o GitHub é github.com/vitordbguedes.",
+    "en": "Vitor's LinkedIn is linkedin.com/in/vitormbguedes and the GitHub is github.com/vitordbguedes.",
+    "es": "El LinkedIn de Vitor es linkedin.com/in/vitormbguedes y el GitHub es github.com/vitordbguedes.",
+    "it": "Il LinkedIn di Vitor è linkedin.com/in/vitormbguedes e il GitHub è github.com/vitordbguedes.",
+    "fr": "Le LinkedIn de Vitor est linkedin.com/in/vitormbguedes et le GitHub est github.com/vitordbguedes."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#contact"
+  }
+ ]
+}
