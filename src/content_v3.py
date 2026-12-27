@@ -3,7 +3,7 @@
 formulário de e-mail, nova barra de marcas e foto principal tremida."""
 
 BRANDS = ["Smart Fit", "Race Bootcamp", "McDonald's", "Jab House", "Elife", "Velocity",
-          "Camila Marketing", "Vidya", "Tonus Gym", "Hoom Interativa", "Aera Pilates", "Kore"]
+          "Camila", "Vidya", "Tonus Gym", "Hoom Interativa", "Aera Pilates", "Kore"]
 
 COMMON3 = {
     "brands": BRANDS,

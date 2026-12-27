@@ -16,7 +16,7 @@ COMMON = {
   "hero.badge": "STRATEGY ✦ MARKETING ✦ AI PRODUCTS ✦ MANAGEMENT ✦ ",
   "hero.tagA": "Brand Strategist", "hero.tagB": "AI Product Builder", "hero.tagC": "next → Management",
   "hero.cursor": "Vitor",
-  "brands": ["Smart Fit", "Bio Ritmo", "McDonald's", "Elife", "Camila Marketing", "Hoom Interativa"],
+  "brands": ["Smart Fit", "Bio Ritmo", "McDonald's", "Elife", "Camila", "Hoom Interativa"],
   "t.about": "about me", "t.toc": "table of content", "t.impact": "impact", "t.exp": "experience", "t.cases": "selected cases",
   "t.projects": "projects", "t.how": "how I work", "t.skills": "skills", "t.lead": "leadership", "t.edu": "education", "t.contact": "contact",
   "toc": [["experience", "#experience", "sky"], ["cases", "#cases", "lime"], ["projects", "#projects", "pink"], ["how I work", "#how", "yellow"], ["skills", "#skills", "lilac"], ["education", "#education", "orange"]],

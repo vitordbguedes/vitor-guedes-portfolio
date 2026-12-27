@@ -53,7 +53,7 @@ def build_it(EN):
                    "Interazioni da 238 a 1,9 mila: <b>+698%</b>",
                    "Visualizzazioni da 27,1 mila a 45,6 mila: <b>+68%</b>"],
         "c2.chal": "Convertire la copertura in follower, rimasti stabili tra 93 e 105 nuovi follower al mese.",
-        "c2.per": "Da luglio a settembre 2026", "c2.org": "Camila Marketing · cliente riservato",
+        "c2.per": "Da luglio a settembre 2026", "c2.org": "Camila · cliente riservato",
         "c2.role": "Brand strategy, account management, pianificazione e analytics",
         "c2.tools": ["Brand strategy", "Cadenza dei contenuti", "Meta Business Suite", "Google Analytics", "KPI", "Priorità impatto × sforzo", "Pianificazione"],
         "c2.ch": "Luglio → settembre 2026 · stesso account",
