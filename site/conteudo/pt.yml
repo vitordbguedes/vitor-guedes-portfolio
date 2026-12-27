@@ -342,7 +342,7 @@ cases:
 
 projetos:
   titulo: Projetos de IA
-  texto: "Quando a ferramenta certa não existe, eu especifico, construo com Claude Code e coloco no ar. A regra de negócio, a decisão de produto e a validação são minhas. Cada projeto tem site e repositório próprios."
+  texto: "Quando a ferramenta certa não existe, eu especifico, construo com Claude Code e coloco no ar. A regra de negócio, a decisão de produto e a validação são minhas. Cada projeto tem site e repositório próprios. [n:projetos]"
   abrir: Abrir o site
   codigo: Código
   estado: Estado
@@ -421,7 +421,7 @@ experiencia:
 
 metodo:
   titulo: Como eu trabalho
-  texto: "Seis hábitos que aparecem em todos os cases, cada um com a prova ao lado."
+  texto: "Seis hábitos, cada um com o trabalho em que apareceu."
   itens:
     - ["Leio o conteúdo antes do gráfico", "Na Smart Fit, o volume dizia crise. As menções, lidas uma a uma, diziam qual era o pedido."]
     - ["Procuro a causa antes da ação", "Na conta em queda, 8,7 exibições por conta alcançada mostravam público repetido, e não falta de post."]
@@ -551,12 +551,13 @@ contato:
 notas:
   titulo: Notas e fontes
   texto: "De onde vem cada número e até onde ele vai."
+  chamada: Nota
   voltar: Voltar ao texto
   itens:
     detracao: "Parcela de menções negativas na classificação de interações do Buzzmonitor, de julho a setembro de 2024. O sentimento positivo chegou a cerca de 90% no fim do período. Social listening mede a conversa pública sobre a marca, não a opinião de todos os alunos."
     produtividade: "Média diária de interações tratadas por analista na operação de atendimento, antes e depois do novo protocolo de resposta."
-    academias: "Unidades onde a ação rodou, com as TVs que já existiam. É o tamanho da operação, não o número de pessoas alcançadas."
     conta: "Meta Business Suite, conta principal na Camila, julho comparado a setembro de 2026. Julho foi o mês mais baixo do período; sobre junho, antes da queda, setembro ficou cerca de um terço acima. Das 1,9 mil interações de setembro, 1,1 mil vieram de um único dia."
+    academias: "Unidades onde a ação rodou, com as TVs que já existiam. É o tamanho da operação, não o número de pessoas alcançadas."
     grammys: "Respostas propostas entre novembro de 2024 e janeiro de 2025, aprovadas sem ajuste de texto. Os cerca de 490 comentários da conversa de origem não são resultado meu."
     hoom: "Entregas da campanha dentro do prazo combinado, sem replanejamento de mídia. Não tenho dado sobre o resultado comercial."
     projetos: "Cada projeto declara se os dados são reais, públicos, simulados ou fictícios. Projeção aparece como hipótese."

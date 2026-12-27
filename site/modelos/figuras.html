@@ -7,10 +7,10 @@
 </div>
 {% endmacro %}
 
-{% macro campo(legenda) %}
+{% macro campo(desenho) %}
 <div class="campo" data-campo="762">
   <svg aria-hidden="true" focusable="false"></svg>
-  <script>window.desenharCampo||(window.desenharCampo=function(d){var W=d.clientWidth,H=d.clientHeight,s=d.querySelector('svg'),l=d.parentNode.querySelector('.campo-legenda'),n=+d.dataset.campo,m=null;if(!W||!H)return;var larg=l?l.scrollWidth+14:0;for(var c=8;c<160;c++){var w=W/c,k=n;for(var r=Math.ceil(n/c);r<Math.ceil(n/c)+3;r++){var h=H/r,v=c*r-n,cabe=(v%c||(v?c:0))*w>=larg&&h>=17,e=Math.abs(Math.log(w/h))+(cabe?0:.5)+(r-Math.ceil(n/c))*.35;if(!m||e<m.e)m={c:c,r:r,w:w,h:h,v:v,e:e,cabe:cabe}}}var f=Math.max(.75,m.w*.045),o='';for(var i=0;i<n;i++){var x=i%m.c,y=Math.floor(i/m.c);x=m.c-1-x;o+='M'+(x*m.w+f/2).toFixed(1)+' '+(y*m.h+f/2).toFixed(1)+'h'+(m.w-f).toFixed(1)+'v'+(m.h-f).toFixed(1)+'h-'+(m.w-f).toFixed(1)+'z'}s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML='<path class="cinza" d="'+o+'"/><path class="azul" d="'+o+'"/>';d.style.setProperty('--colunas',m.c);d.parentNode.style.setProperty('--quadro',m.h+'px');d.parentNode.classList.toggle('cabe',m.cabe)});desenharCampo(document.currentScript.parentNode)</script>
+  <script>{{ desenho }}desenharCampo(document.currentScript.parentNode)</script>
 </div>
 {% endmacro %}
 

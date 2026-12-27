@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="{{ raiz }}assets/css/site.css?v={{ versao }}">
 {% block cabeca %}{% endblock %}
 </head>
-<body data-idioma="{{ t.codigo }}">
+<body data-idioma="{{ t.codigo }}" data-pagina="{{ pagina }}">
 <a class="pular" href="#conteudo">{{ t.nav.pular }}</a>
 {% set inicio = '' if not pagina else ir(t.codigo, '') %}
 {% macro itens() %}
