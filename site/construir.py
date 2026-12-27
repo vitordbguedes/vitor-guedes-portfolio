@@ -148,6 +148,46 @@ def desenho_do_campo():
     return Markup("\n".join(l.strip() for l in linhas if l.strip() and not l.strip().startswith("//")) + "\n")
 
 
+def base_de_fatos(comum, textos):
+    """dados/portfolio.json: os fatos do portfólio em frases curtas, com fonte e limite, para o Bit responder."""
+    base = ler_yaml(AQUI / "conteudo" / "fatos.yml")
+    itens = comum["projetos"]["itens"]
+    temas = dict(base["temas"])
+    nomes = dict(base["nomes"])
+    for id_ in comum["cases"]:
+        temas[id_] = {"tipo": "case", "caminho": f"cases/{id_}/"}
+        nomes[id_] = {i: t["cases"][id_]["marca"] for i, t in textos.items()}
+    for id_, projeto in itens.items():
+        temas[id_] = {"tipo": "projeto", "caminho": projeto["site"] or f"#p-{id_}"}
+        nomes[id_] = {i: projeto["nome"] for i in textos}
+
+    def endereco(tema):
+        caminho = temas[tema]["caminho"]
+        return caminho if "://" in caminho else comum["endereco"] + caminho
+
+    fatos = []
+    for fato in base["fatos"]:
+        tema, aspecto, _ = fato["id"].split(".")
+        completo = {"id": fato["id"], "tema": tema, "aspecto": aspecto, "texto": fato["texto"],
+                    "estado": fato.get("estado", "declarado")}
+        if "valor" in fato:
+            completo["valor"] = fato["valor"]
+        if "periodo" in fato:
+            inicio, fim = fato["periodo"]
+            completo["periodo"] = {"inicio": str(inicio), "fim": str(fim) if fim else None}
+        completo["fonte"] = base["fontes"][fato.get("fonte", "relato")]
+        completo["url"] = endereco(tema)
+        fatos.append(completo)
+
+    return {
+        "versao": 1,
+        "endereco": comum["endereco"],
+        "idiomas": sorted({i for f in fatos for i in f["texto"]}, key=["pt", "en", "es", "it", "fr"].index),
+        "temas": [{"id": id_, "tipo": t["tipo"], "nome": nomes[id_], "url": endereco(id_)} for id_, t in temas.items()],
+        "fatos": fatos,
+    }
+
+
 def ambiente():
     env = Environment(
         loader=FileSystemLoader(AQUI / "modelos"),
@@ -233,6 +273,8 @@ def construir(destino, previa=False):
             escritos.append(arquivo)
 
     if not previa:
+        fatos = json.dumps(base_de_fatos(comum, textos), ensure_ascii=False, indent=1)
+        escrever(destino / "dados" / "portfolio.json", fatos + "\n")
         escrever(destino / "404.html", nao_encontrada(env, comum, textos, versao))
         escrever(destino / "sitemap.xml", mapa(comum, enderecos))
     return escritos
