@@ -53,7 +53,7 @@ def build_fr(EN):
                    "Interactions de 238 à 1,9 k : <b>+698 %</b>",
                    "Vues de 27,1 k à 45,6 k : <b>+68 %</b>"],
         "c2.chal": "Convertir la portée en abonnés, restés stables entre 93 et 105 nouveaux abonnés par mois.",
-        "c2.per": "De juillet à septembre 2026", "c2.org": "Camila Marketing · client confidentiel",
+        "c2.per": "De juillet à septembre 2026", "c2.org": "Camila · client confidentiel",
         "c2.role": "Brand strategy, gestion de compte, planification et analytics",
         "c2.tools": ["Brand strategy", "Cadence de contenus", "Meta Business Suite", "Google Analytics", "KPI", "Priorisation impact × effort", "Planification"],
         "c2.ch": "Juillet → septembre 2026 · même compte",
