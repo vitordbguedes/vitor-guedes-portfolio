@@ -149,9 +149,12 @@ cases:
       - arquivo: smartfit-aluno-1.jpg
         alt: "Foto pubblicata da un iscritto: schermi della palestra con un atleta brasiliano durante i Giochi, con una scritta in portoghese che dice Sollevando ghisa e guardando la storia accadere"
         legenda: "Post di un iscritto durante i Giochi. Volti oscurati."
-      - arquivo: smartfit-aluno-2.jpg
-        alt: "Foto pubblicata da un iscritto nello spogliatoio della palestra, con una scritta in portoghese che dice Un occhio al cardio e l'altro alle Olimpiadi"
-        legenda: "Un altro post di un iscritto nel periodo."
+    frases:
+      itens:
+        - "Um olho no cardio e outro nas olimpíadas"
+      traducao:
+        - "Un occhio al cardio e l'altro alle Olimpiadi"
+      fonte: "Un altro post di un iscritto nel periodo."
 
   refresh-de-marca:
     marca: "Brand refresh e routine dei dati"

@@ -74,14 +74,15 @@ class Paridade(unittest.TestCase):
                         self.assertEqual(re.findall(r"\[n:\w+\]", texto),
                                          re.findall(r"\[n:\w+\]", FOLHAS[idioma][chave]))
 
-    def test_frases_da_marca_ficam_em_portugues(self):
+    def test_frases_publicadas_ficam_em_portugues(self):
         """O que foi publicado aparece como foi publicado; a tradução vem ao lado."""
-        original = TEXTOS["pt"]["cases"]["mcdonalds-grammys"]["frases"]["itens"]
-        for idioma in IDIOMAS[1:]:
-            frases = TEXTOS[idioma]["cases"]["mcdonalds-grammys"]["frases"]
-            with self.subTest(idioma=idioma):
-                self.assertEqual(original, frases["itens"])
-                self.assertEqual(len(original), len(frases["traducao"]))
+        for case in ("mcdonalds-grammys", "smart-fit"):
+            original = TEXTOS["pt"]["cases"][case]["frases"]["itens"]
+            for idioma in IDIOMAS[1:]:
+                frases = TEXTOS[idioma]["cases"][case]["frases"]
+                with self.subTest(case=case, idioma=idioma):
+                    self.assertEqual(original, frases["itens"])
+                    self.assertEqual(len(original), len(frases["traducao"]))
 
 
 class Regras(unittest.TestCase):

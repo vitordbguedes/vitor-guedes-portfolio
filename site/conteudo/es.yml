@@ -149,9 +149,12 @@ cases:
       - arquivo: smartfit-aluno-1.jpg
         alt: "Foto publicada por un alumno: pantallas del gimnasio con un atleta de Brasil durante los Juegos, con un texto en portugués que dice Levantando hierro y viendo la historia suceder"
         legenda: "Publicación de un alumno durante los Juegos. Rostros ocultos."
-      - arquivo: smartfit-aluno-2.jpg
-        alt: "Foto publicada por un alumno en el vestuario del gimnasio, con un texto en portugués que dice Un ojo en el cardio y otro en los Juegos Olímpicos"
-        legenda: "Otra publicación de un alumno en el período."
+    frases:
+      itens:
+        - "Um olho no cardio e outro nas olimpíadas"
+      traducao:
+        - "Un ojo en el cardio y otro en los Juegos Olímpicos"
+      fonte: "Otra publicación de un alumno en el período."
 
   refresh-de-marca:
     marca: "Refresh de marca y rutina de datos"

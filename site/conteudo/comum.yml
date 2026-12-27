@@ -34,7 +34,6 @@ cases_curto:
 # Largura e altura das fotos usadas nas páginas de case.
 fotos_case:
   smartfit-aluno-1.jpg: [505, 673]
-  smartfit-aluno-2.jpg: [688, 478]
 
 graficos:
   smart-fit:

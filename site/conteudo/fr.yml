@@ -149,9 +149,12 @@ cases:
       - arquivo: smartfit-aluno-1.jpg
         alt: "Photo publiée par un membre : écrans de la salle montrant un athlète brésilien pendant les Jeux, avec un texte en portugais qui dit Je soulève de la fonte et je regarde l'histoire s'écrire"
         legenda: "Publication d'un membre pendant les Jeux. Visages masqués."
-      - arquivo: smartfit-aluno-2.jpg
-        alt: "Photo publiée par un membre dans le vestiaire de la salle, avec un texte en portugais qui dit Un œil sur le cardio et l'autre sur les Jeux olympiques"
-        legenda: "Autre publication d'un membre pendant la période."
+    frases:
+      itens:
+        - "Um olho no cardio e outro nas olimpíadas"
+      traducao:
+        - "Un œil sur le cardio et l'autre sur les Jeux olympiques"
+      fonte: "Autre publication d'un membre pendant la période."
 
   refresh-de-marca:
     marca: "Refresh de marque et routine de données"

@@ -442,7 +442,7 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
 .case-texto section > p { max-width: 37em; }
 .case-texto section > p + p { margin-top: .9em; }
 .case-texto figure { margin-top: 30px; }
-.case-texto .caminho > figcaption, .case-texto .meses > figcaption, .case-texto .trimestre > figcaption, .case-texto .frases > figcaption {
+.case-texto .caminho > figcaption, .case-texto .meses > figcaption, .case-texto .trimestre > figcaption, .case-texto .frases > figcaption:first-child {
   margin: 0 0 14px;
   color: var(--tinta);
   font-size: 1rem;
@@ -459,9 +459,11 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
 .par-barras .barras { height: 240px; }
 .par-barras .numero { margin-top: 14px; }
 
-.fotos-case { display: flex; gap: var(--vao); align-items: flex-start; }
-.fotos-case figure { flex: var(--proporcao) 1 0; }
-.fotos-case img { width: 100%; }
+.publicacoes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px var(--vao); align-items: start; margin-top: 30px; }
+.case-texto .publicacoes figure { margin-top: 0; }
+.publicacoes img { width: 100%; }
+.publicacoes .frases { align-self: end; }
+.publicacoes blockquote { padding: 14px 0 0; border-top-color: var(--tinta); }
 
 .meses ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
 .meses li { display: grid; grid-template-rows: 260px auto; }
@@ -608,7 +610,7 @@ body[data-pagina^="cases"] .rodape { border-top: 0; }
   .case-texto figure { margin-top: 20px; }
   .par-barras .barras { height: 170px; }
   .meses li { grid-template-rows: 180px auto; }
-  .fotos-case { max-width: 72%; }
+  .publicacoes { max-width: 80%; }
   .impresso { break-before: page; }
   .impresso .case-topo { padding-top: 0; padding-bottom: 26px; }
   .impresso .case-topo h1 { font-size: 2.9rem; }

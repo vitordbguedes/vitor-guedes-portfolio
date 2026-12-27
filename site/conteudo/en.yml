@@ -149,9 +149,12 @@ cases:
       - arquivo: smartfit-aluno-1.jpg
         alt: "Photo posted by a member: gym screens showing a Brazilian athlete during the Games, with a caption in Portuguese that reads Lifting iron and watching history happen"
         legenda: "Posted by a member during the Games. Faces hidden."
-      - arquivo: smartfit-aluno-2.jpg
-        alt: "Photo posted by a member in the gym locker room, with a caption in Portuguese that reads One eye on the cardio and the other on the Olympics"
-        legenda: "Another member's post from the period."
+    frases:
+      itens:
+        - "Um olho no cardio e outro nas olimpíadas"
+      traducao:
+        - "One eye on the cardio and the other on the Olympics"
+      fonte: "Another member's post from the period."
 
   refresh-de-marca:
     marca: "Brand refresh and data routine"

@@ -24,3 +24,12 @@
   </ol>
 </figure>
 {% endmacro %}
+
+{# Frases publicadas: ficam em português em todas as línguas, com a tradução embaixo. #}
+{% macro frases(f, t) %}
+<figure class="frases">
+  {% if f.legenda is defined %}<figcaption>{{ f.legenda }}</figcaption>{% endif %}
+  {% for frase in f['itens'] %}<blockquote lang="pt-BR"><p>{{ frase }}</p>{% if f.traducao %}<footer lang="{{ t.html }}">{{ f.traducao[loop.index0] }}</footer>{% endif %}</blockquote>{% endfor %}
+  {% if f.fonte is defined %}<figcaption class="fonte">{{ f.fonte }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}

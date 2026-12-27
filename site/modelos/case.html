@@ -33,8 +33,9 @@
           <div><h3>{{ p.nome }}</h3>{{ fig.barras(p, c.paineis[i], t) }}<p class="numero">{{ p.valor }}{% if p.unidade %} <small>{{ p.unidade }}</small>{% endif %}</p></div>
           {% endfor %}
         </figure>
-        <div class="fotos-case">
-          {% for f in k.fotos %}{% set l, a = c.fotos_case[f.arquivo] %}<figure style="--proporcao:{{ (l / a) | round(3) }}"><img src="{{ raiz }}assets/img/{{ f.arquivo }}" width="{{ l }}" height="{{ a }}" alt="{{ f.alt }}" loading="lazy"><figcaption>{{ f.legenda }}</figcaption></figure>{% endfor %}
+        <div class="publicacoes">
+          {% for f in k.fotos %}{% set l, a = c.fotos_case[f.arquivo] %}<figure><img src="{{ raiz }}assets/img/{{ f.arquivo }}" width="{{ l }}" height="{{ a }}" alt="{{ f.alt }}" loading="lazy"><figcaption>{{ f.legenda }}</figcaption></figure>{% endfor %}
+          {{ fig.frases(k.frases, t) }}
         </div>
         {% elif figura == 'meses' %}
         <figure class="meses">
@@ -51,10 +52,7 @@
           <ul>{% for a, b in k.trimestre['itens'] %}<li><b class="numero">{{ b }}</b><span>{{ a }}</span></li>{% endfor %}</ul>
         </figure>
         {% elif figura == 'frases' %}
-        <figure class="frases">
-          <figcaption>{{ k.frases.legenda }}</figcaption>
-          {% for f in k.frases['itens'] %}<blockquote lang="pt-BR"><p>{{ f }}</p>{% if k.frases.traducao %}<footer lang="{{ t.html }}">{{ k.frases.traducao[loop.index0] }}</footer>{% endif %}</blockquote>{% endfor %}
-        </figure>
+        {{ fig.frases(k.frases, t) }}
         {% endif %}
       </section>
       {% endfor %}

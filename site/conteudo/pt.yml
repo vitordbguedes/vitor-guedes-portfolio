@@ -151,9 +151,11 @@ cases:
       - arquivo: smartfit-aluno-1.jpg
         alt: "Foto publicada por um aluno: telas da academia transmitindo um atleta do Brasil durante os Jogos, com a legenda Puxando um ferro e vendo a história acontecer"
         legenda: "Publicação de aluno durante os Jogos. Rostos ocultados."
-      - arquivo: smartfit-aluno-2.jpg
-        alt: "Foto publicada por um aluno no vestiário da academia, com a legenda Um olho no cardio e outro nas olimpíadas"
-        legenda: "Outra publicação de aluno no período."
+    frases:
+      itens:
+        - "Um olho no cardio e outro nas olimpíadas"
+      traducao: []
+      fonte: "Outra publicação de aluno no período."
 
   refresh-de-marca:
     marca: "Refresh de marca e rotina de dados"

@@ -347,11 +347,20 @@ def escrever(caminho, texto):
 
 
 def copiar_arquivos(destino):
-    """Copia estilos, scripts, fontes e imagens. Devolve a versão usada para renovar o cache."""
+    """Copia estilos, scripts, fontes e imagens. Devolve a versão usada para renovar o cache.
+
+    As pastas de imagens são só do gerador: o que saiu de site/ também sai de lá.
+    """
     pastas = {"estilos": "css", "scripts": "js", "fontes": "fonts", "imagens": "img", "projetos": "projetos"}
     resumo = hashlib.sha256()
     for origem, nome in pastas.items():
-        for arquivo in sorted((AQUI / origem).glob("*")):
+        arquivos = sorted((AQUI / origem).glob("*"))
+        if origem in ("imagens", "projetos"):
+            atuais = {arquivo.name for arquivo in arquivos}
+            for antigo in (destino / "assets" / nome).glob("*"):
+                if antigo.is_file() and antigo.name not in atuais:
+                    antigo.unlink()
+        for arquivo in arquivos:
             alvo = destino / "assets" / nome / arquivo.name
             alvo.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(arquivo, alvo)
