@@ -32,6 +32,22 @@ def ler_yaml(caminho):
     return yaml.safe_load(caminho.read_text(encoding="utf-8"))
 
 
+def tipografia(valor, idioma):
+    """Apóstrofo curvo e espaço que não quebra entre número e unidade (e antes de : ; ! ? em francês)."""
+    if isinstance(valor, dict):
+        return {k: tipografia(v, idioma) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [tipografia(v, idioma) for v in valor]
+    if not isinstance(valor, str):
+        return valor
+    valor = re.sub(r"(?<=\w)'", "\u2019", valor)
+    valor = re.sub(r"(?<=\d) (?=(?:mil|mila|k|h|am|pm|%)(?!\w))", "\u00a0", valor)
+    valor = valor.replace("R$ ", "R$\u00a0")
+    if idioma == "fr":
+        valor = re.sub(r" (?=[:;!?])", "\u00a0", valor)
+    return valor
+
+
 def carregar():
     """Devolve (comum, {idioma: textos}) com os projetos já completos."""
     comum = ler_yaml(AQUI / "conteudo" / "comum.yml")
@@ -39,7 +55,7 @@ def carregar():
     for idioma in comum["idiomas"]:
         arquivo = AQUI / "conteudo" / f"{idioma}.yml"
         if arquivo.exists():
-            textos[idioma] = ler_yaml(arquivo)
+            textos[idioma] = tipografia(ler_yaml(arquivo), idioma)
     comum["idiomas"] = [i for i in comum["idiomas"] if i in textos]
 
     for id_, projeto in comum["projetos"]["itens"].items():

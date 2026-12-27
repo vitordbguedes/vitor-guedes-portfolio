@@ -1,0 +1,30 @@
+# Confere o site a cada mudança: textos nas cinco línguas, links, páginas e o que está publicado.
+name: site
+
+on:
+  push:
+    paths: ["site/**", "testes/**", "assets/**", "cases/**", "*.html", ".github/workflows/site.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: site/requisitos.txt
+      - run: pip install -r site/requisitos.txt
+      - name: Testes de texto, links e páginas
+        run: python3 -m unittest discover -s testes -v
+      - name: O que está publicado é o que o gerador produz
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python3 site/construir.py
+          git diff --exit-code --stat
