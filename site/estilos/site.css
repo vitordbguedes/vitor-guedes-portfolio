@@ -559,3 +559,52 @@ body[data-pagina^="cases"] .rodape { border-top: 0; }
   .trimestre ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meses li { grid-template-rows: 200px auto; }
 }
+
+/* ------------------------------------------------------------ impressão */
+
+@page { size: A4; margin: 13mm 12mm 15mm; }
+
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    color-scheme: light;
+    --papel: #fff;
+    --fundo: #f2f3f5;
+    --tinta: #101316;
+    --texto: #2b3036;
+    --apoio: #565d65;
+    --linha: #d5d9dd;
+    --antes: #b3b9bf;
+    --azul: #1a36ad;
+    --campo: #1a36ad;
+    --campo-antes: #ccd0d5;
+    --margem: 0px;
+  }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .trilha, .rodape a { display: none; }
+  .campo .azul { animation: none; }
+  .fala { padding-left: 0; }
+  .grupo-nome, .ficha { position: static; }
+  .pb img { filter: grayscale(1); }
+  .secao { padding-bottom: 36px; }
+  .contato { grid-template-columns: minmax(0, 1fr); }
+  h1, h2, h3, .secao > header, figcaption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  figure, blockquote, .paineis article, .fatos, .lista-cases article, .projeto, .cargos > li, .metodo > li,
+  .lideranca > li, .competencias > div, .formacao > *, .sobre > *, .notas li, .ficha div { break-inside: avoid; }
+  .formacao .pb img { max-height: 420px; object-fit: cover; object-position: 50% 30%; }
+  .projeto { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+  .notas a[href^="#ref"] { display: none; }
+  .case-texto { font-size: 1rem; line-height: 1.5; }
+  .case-texto section + section { margin-top: 24px; }
+  .case-texto h2 { margin-bottom: 6px; font-size: 1.3rem; }
+  .case-texto figure { margin-top: 20px; }
+  .par-barras .barras { height: 170px; }
+  .meses li { grid-template-rows: 180px auto; }
+  .fotos-case { max-width: 72%; }
+  .impresso { break-before: page; }
+  .impresso .case-topo { padding-top: 0; padding-bottom: 26px; }
+  .impresso .case-topo h1 { font-size: 2.9rem; }
+  .impresso .case-topo .chave .numero { font-size: 5rem; }
+  .impresso .faixa .campo { height: 150px; }
+  .impresso .case-corpo { padding-bottom: 0; }
+}
