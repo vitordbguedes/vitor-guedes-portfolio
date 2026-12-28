@@ -26,6 +26,7 @@ nav:
   bit: Chiedi a Bit
 
 abertura:
+  rotulo: "MarTech · Brand strategy · Operazioni · Prodotti con IA"
   titulo: "Trasformo i dati dei clienti in decisioni di business. E costruisco con l'IA gli strumenti che mancano."
   texto: "Sono Vitor Guedes, professionista del marketing. Lavoro con MarTech, brand strategy, operations e prodotto con l'IA. Oggi seguo tre clienti in Camila e porto avanti nove progetti miei."
   cases: Vedi i casi
@@ -33,8 +34,9 @@ abertura:
   escrever: Scrivimi
   linkedin: LinkedIn
   legenda: "762 palestre, un quadrato per ognuna"
-  legenda_longa: "Dietro la foto, un quadrato per ognuna delle 762 palestre in cui è stato applicato il caso Smart Fit."
-  retrato: "Ritratto in bianco e nero di Vitor Guedes a braccia conserte, con occhiali e camicia chiara"
+  camadas: ["Dati dei clienti", "Segmenti e percorsi", "Decisione di business"]
+  animacao: "Animazione: i dati dei clienti scendono in un imbuto, diventano segmenti ed escono come decisioni."
+  fale: "Scrivimi"
 
 resultados:
   titulo: Risultati
@@ -508,6 +510,14 @@ formacao:
   bolsas_titulo: "Borse di merito negli Stati Uniti"
   bolsas_texto: "Ammissione al Major in Marketing presso la St. Thomas Aquinas College (New York) e la University of La Verne (California)."
   bolsas_carta: "Vedi la lettera di ammissione"
+  carta_legenda: "Lettera di ammissione del St. Thomas Aquinas College, con la borsa di studio per merito."
+  carta_abrir: "Apri la lettera a grandezza reale"
+  instituicoes_titulo: "Istituzioni"
+  papeis:
+    graduacao: "Laurea"
+    bolsa: "Ammissione con borsa"
+    certificacao: "Certificazione"
+    idioma: "Test di inglese"
   certificados_titulo: Certificazioni
   certificados:
     - ["Leadership", "Santander Open Academy"]
@@ -522,13 +532,6 @@ sobre:
     - "Sono un professionista del marketing che ha imparato a costruire. Ho iniziato dalla marca e dal consumatore. L'IA mi ha dato la parte che mancava: trasformare una raccomandazione in uno strumento che funziona."
     - "Mi piacciono i problemi che non hanno ancora un proprietario e le risposte che hanno bisogno di un numero per essere approvate. Mi muovo tra creatività, clienti, dati e tecnologia, e guidare mi è sempre venuto naturale."
     - "Fuori dal lavoro seguo da vicino il mondo dell'auto, vedo molto cinema, ascolto musica con l'attenzione di un audiofilo e provo a suonare alla tastiera quello che sento. Nuoto e corro."
-  fotos:
-    - arquivo: beta.jpg
-      alt: "Vitor da bambino, sorridente, con maglietta rossa"
-      legenda: versione beta
-    - arquivo: movimento.jpg
-      alt: "Vitor sorridente in movimento, con occhiali e camicia nera"
-      legenda: versione attuale
 
 contato:
   titulo: Contatti

@@ -9,6 +9,7 @@ import { CHAVE } from '../motor/onde.js';
 import { PROBLEMAS, plantar } from '../motor/plantar.js';
 import { evidencias, fazer, titulo } from '../motor/texto.js';
 import { COPIA } from './copia.js';
+import { criarMaquete } from './maquete.js';
 
 /** @typedef {'pt'|'en'|'es'} Idioma */
 
@@ -41,6 +42,8 @@ let dicionario = null;
 /** @type {ReturnType<typeof refazer> | null} */
 let historia = null;
 let casoAtual = '';
+/** @type {ReturnType<typeof criarMaquete> | null} */
+let maquete = null;
 
 function copia() { return COPIA[lang]; }
 
@@ -63,6 +66,7 @@ function aplicarCopia() {
   const atual = sel.value;
   sel.innerHTML = Object.keys(PROBLEMAS).map((k) => `<option value="${k}">${c.problemas[/** @type {keyof typeof c.problemas} */ (k)]}</option>`).join('');
   if (atual) sel.value = atual;
+  $('#conteudo').classList.remove('esperando');
 }
 
 function guardarLingua(/** @type {Idioma} */ l) {
@@ -72,6 +76,7 @@ function guardarLingua(/** @type {Idioma} */ l) {
   u.searchParams.set('lang', l);
   history.replaceState(null, '', u);
   aplicarCopia();
+  maquete?.idioma(l);
   if (historia) desenharHistoria();
 }
 
@@ -80,7 +85,30 @@ async function abrirBase() {
   const dic = await fetch(new URL('dicionario.json', pasta)).then((r) => r.json());
   const gz = await fetch(new URL('pedidos.bin.gz', pasta)).then((r) => r.blob());
   const buf = await new Response(gz.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  return { base: lerBase(buf, dic.linhas), dicionario: dic };
+  return { base: lerBase(buf, dic.linhas), dicionario: dic, buf };
+}
+
+/** @param {ArrayBuffer} buf @param {number} linhas @returns {Promise<ReturnType<typeof refazer>>} */
+function refazerFora(buf, linhas) {
+  return new Promise((resolve, reject) => {
+    const trabalho = new Worker(new URL('./historia.js', import.meta.url), { type: 'module' });
+    trabalho.addEventListener('message', (ev) => { resolve(ev.data); trabalho.terminate(); });
+    trabalho.addEventListener('error', (ev) => { reject(ev); trabalho.terminate(); });
+    const copiaBase = buf.slice(0);
+    trabalho.postMessage({ buffer: copiaBase, linhas, de: 26, ate: 84 }, [copiaBase]);
+  });
+}
+
+function abrirMaquete() {
+  const figura = document.getElementById('maquete');
+  const fonte = document.getElementById('maquete-dados');
+  if (!figura || !fonte?.textContent) { if (figura) figura.hidden = true; return; }
+  try {
+    maquete = criarMaquete({ figura, dados: JSON.parse(fonte.textContent), textos: (l) => /** @type {any} */ (COPIA[l]), idioma: lang });
+  } catch (e) {
+    figura.hidden = true;
+    console.error(e);
+  }
 }
 
 function mostrarLaudo(/** @type {HTMLElement} */ alvo, /** @type {import('../motor/casos.js').Laudo} */ laudo, extra = '') {
@@ -179,12 +207,14 @@ function trocarAba(/** @type {string} */ id) {
 
 async function iniciar() {
   aplicarCopia();
+  abrirMaquete();
   $('#status').textContent = copia().carregar;
   try {
     const aberto = await abrirBase();
     base = aberto.base;
     dicionario = aberto.dicionario;
-    historia = refazer(base, 26, 84);
+    const sabida = base;
+    historia = await refazerFora(aberto.buf, aberto.dicionario.linhas).catch(() => refazer(sabida, 26, 84));
     $('#status').textContent = '';
     desenharHistoria();
   } catch (e) {

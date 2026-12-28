@@ -109,10 +109,21 @@ projetos:
       dados: portfolio
       stack: [React, TypeScript, Vite]
       site: p/bit/
-      embutir: p/bit/embed.js
     criativa:
       nome: crIAtiva
       estado: em_uso
       dados: reais
       stack: [LLMs via API]
       site: p/criativa/
+
+# Logos da área de formação: arquivo em site/imagens, nome e o que Vitor fez lá (chave de formacao.papeis).
+instituicoes:
+  - {logo: logo-unijorge.svg, l: 160, a: 40, nome: "UNIJORGE", papel: graduacao}
+  - {logo: logo-stac.png, l: 640, a: 141, nome: "St. Thomas Aquinas College", papel: bolsa}
+  - {logo: logo-laverne.svg, l: 101, a: 36, nome: "University of La Verne", papel: bolsa}
+  - {logo: logo-santander.svg, l: 235, a: 22, nome: "Santander Open Academy", papel: certificacao}
+  - {logo: logo-miami.svg, l: 250, a: 120, nome: "University of Miami", papel: certificacao}
+  - {logo: logo-fasouza.png, l: 640, a: 128, nome: "FaSouza", papel: certificacao}
+  - {logo: logo-fundacao-bradesco.svg, l: 220, a: 34, nome: "Fundação Bradesco", papel: certificacao}
+  - {logo: logo-udemy.svg, l: 102, a: 38, nome: "Udemy", papel: certificacao}
+  - {logo: logo-ef.svg, l: 103, a: 24, nome: "EF SET", papel: idioma}

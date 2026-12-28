@@ -57,12 +57,49 @@ await teste("nenhuma página rola para o lado, de 320 a 1920 px", async (pagina)
 });
 
 await teste("o campo tem um quadro para cada uma das 762 academias", async (pagina) => {
-  await pagina.goto(BASE);
+  await pagina.goto(BASE + "cases/smart-fit/");
   for (const largura of [390, 1024, 1440]) {
     await pagina.setViewportSize({ width: largura, height: 900 });
     await pagina.waitForTimeout(80);
     const quadros = await pagina.$eval("[data-campo] path", (traco) => traco.getAttribute("d").split("M").length - 1);
     assert.equal(quadros, 762);
+  }
+});
+
+await teste("a abertura desenha a animação de martech e não usa fotos", async (pagina) => {
+  await pagina.goto(BASE);
+  await pagina.waitForTimeout(400);
+  const pintado = await pagina.$eval("[data-martech]", (tela) => {
+    const dados = tela.getContext("2d").getImageData(0, 0, tela.width, tela.height).data;
+    let acesos = 0;
+    for (let i = 3; i < dados.length; i += 4) if (dados[i] > 0) acesos++;
+    return tela.width > 0 && acesos > 500;
+  });
+  assert.ok(pintado, "a tela da abertura ficou vazia");
+  assert.equal(await pagina.locator(".abertura img").count(), 0);
+});
+
+await teste("os projetos abrem o site numa guia nova", async (pagina) => {
+  await pagina.goto(BASE);
+  const links = await pagina.$$eval(".projeto h4 a", (as) => as.map((a) => [a.target, a.rel]));
+  assert.ok(links.length > 0);
+  for (const [alvo, rel] of links) {
+    assert.equal(alvo, "_blank");
+    assert.ok(rel.includes("noopener"));
+  }
+});
+
+await teste("a formação mostra a carta e os logos das instituições", async (pagina) => {
+  await pagina.goto(BASE + "#education");
+  const carta = pagina.locator(".carta img");
+  await carta.scrollIntoViewIfNeeded();
+  assert.ok(await carta.evaluate((img) => img.complete && img.naturalWidth > 0));
+  const logos = pagina.locator(".instituicoes img");
+  assert.ok((await logos.count()) >= 8);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await logo.evaluate((img) => img.decode());
+    assert.ok(await logo.evaluate((img) => img.naturalWidth > 0), await logo.getAttribute("src"));
   }
 });
 
@@ -152,6 +189,115 @@ await teste("quando o envio falha, o texto fica e o e-mail pronto é oferecido",
   const link = await pagina.getAttribute("#form [data-app]", "href");
   assert.ok(link.includes("subject=Uma%20vaga") && link.includes("body=Texto%20de%20teste%20%26"));
 });
+
+// Bit: o robô do canto responde pelo banco do idioma da página e recusa o que não é carreira.
+const ultimaResposta = (pagina) => pagina.$eval(".bit-conversa", (c) => {
+  const baloes = c.querySelectorAll(".bit-ele:not(.bit-digitando)");
+  return baloes[baloes.length - 1].textContent;
+});
+async function perguntar(pagina, texto) {
+  const antes = await pagina.$$eval(".bit-conversa .bit-ele", (b) => b.length);
+  await pagina.fill("#bit-pergunta", texto);
+  await pagina.keyboard.press("Enter");
+  await pagina.waitForFunction((n) => document.querySelectorAll(".bit-conversa .bit-ele:not(.bit-digitando)").length > n, antes);
+  return ultimaResposta(pagina);
+}
+
+await teste("Bit abre, responde por sugestão e por texto com erro, recusa salário e fecha com Esc", async (pagina) => {
+  await pagina.goto(BASE);
+  const banco = await (await pagina.request.get(BASE + "dados/bit-pt.json")).json();
+  const item = (id) => banco.itens.find((i) => i.id === id);
+  await pagina.click(".bit-lancar");
+  await pagina.waitForSelector(".bit-lancar[aria-expanded=\"true\"]");
+  assert.equal(await pagina.getAttribute(".bit-lancar", "aria-expanded"), "true");
+  assert.equal(await pagina.getAttribute(".bit-painel", "role"), "dialog");
+  assert.equal(await pagina.evaluate(() => document.activeElement.id), "bit-pergunta");
+  assert.ok((await ultimaResposta(pagina)).includes(banco.ui.ola.slice(0, 20)));
+
+  await pagina.click('.bit-chips [data-item="hoje"]');
+  await pagina.waitForFunction((texto) => document.querySelector(".bit-conversa").textContent.includes(texto), item("hoje").a.slice(0, 40));
+  assert.ok((await ultimaResposta(pagina)).includes("Camila"));
+
+  assert.ok((await perguntar(pagina, "onde ele estudow?")).includes("UNIJORGE"));
+  assert.ok((await perguntar(pagina, "experiencia profisional")).includes("Hoom"));
+
+  const recusa = await perguntar(pagina, "Quanto ele ganha na Camila?");
+  assert.ok(recusa.includes(banco.ui.fora.slice(0, 30)));
+  const links = await pagina.$$eval(".bit-ele:last-child a", (as) => as.map((a) => a.getAttribute("href")));
+  assert.ok(links.includes("https://wa.me/5571981937734") && links.includes("mailto:vitordbguedes@gmail.com"));
+  assert.ok(links.includes("#contact") && links.includes("#cases"));
+
+  const talvez = await perguntar(pagina, "camila case");
+  assert.ok(talvez.includes(banco.ui.talvez));
+  await pagina.click(".bit-ele:last-child .bit-opcoes .bit-chip >> nth=0");
+  await pagina.waitForFunction(() => document.querySelector(".bit-ele:last-child:not(.bit-digitando) .bit-links"));
+
+  await pagina.keyboard.press("Escape");
+  await pagina.waitForSelector(".bit-lancar[aria-expanded=\"false\"]");
+  assert.equal(await pagina.getAttribute(".bit-lancar", "aria-expanded"), "false");
+  assert.equal(await pagina.evaluate(() => document.activeElement.className), "bit-lancar");
+
+  // A conversa continua na outra página, no idioma dela, até alguém recomeçar.
+  await pagina.goto(BASE + "en/cases/smart-fit/");
+  await pagina.click(".bit-lancar");
+  await pagina.waitForSelector(".bit-lancar[aria-expanded=\"true\"]");
+  const ingles = await (await pagina.request.get(BASE + "dados/bit-en.json")).json();
+  const conversa = await pagina.textContent(".bit-conversa");
+  assert.ok(conversa.includes(ingles.itens.find((i) => i.id === "hoje").q));
+  assert.ok(conversa.includes("onde ele estudow?"));
+  await pagina.click('[data-acao="recomecar"]');
+  assert.equal(await pagina.$$eval(".bit-conversa .bit-msg", (m) => m.length), 1);
+});
+
+await teste("Bit acha a resposta certa com erro de digitação nas cinco línguas", async (pagina) => {
+  const casos = {
+    "": [["qaul a formaçao dele", "curso"], ["smartfit olimpiadas", "smart-fit"], ["ele fala ingles?", "ingles"],
+      ["o projeto ANT esta em producao?", "projeto-ant"], ["tem curriculo em pdf", "pdf"], ["sou recrutador", "vaga"],
+      ["ele já liderou equipe?", "lideranca"], ["como entro em contato", "contato"]],
+    "en/": [["wher did he studdy", "curso"], ["does he speak englsh", "ingles"], ["did he work for ifood", "comer-fora-ia"]],
+    "es/": [["donde estudio", "curso"], ["¿habla inglés?", "ingles"], ["trabajo final", "tcc"]],
+    "it/": [["dove ha studiatto", "curso"], ["parla inglese?", "ingles"], ["esperienza professionale", "linha-do-tempo"]],
+    "fr/": [["ou a til etudier", "curso"], ["parle-t-il anglais ?", "ingles"], ["expérience professionnelle", "linha-do-tempo"]],
+  };
+  const recusas = { "": "Qual a pretensão salarial?", "en/": "what is his salary", "es/": "¿cuánto gana?",
+    "it/": "quanto guadagna?", "fr/": "combien gagne-t-il ?" };
+  for (const [idioma, lista] of Object.entries(casos)) {
+    await pagina.goto(BASE + idioma);
+    for (const [texto, esperado] of lista) {
+      const achado = await pagina.evaluate((t) => window.Bit.buscar(t), texto);
+      assert.deepEqual([texto, achado.tipo, achado.id], [texto, "item", esperado]);
+    }
+    assert.equal((await pagina.evaluate((t) => window.Bit.buscar(t), recusas[idioma])).tipo, "fora");
+    assert.equal((await pagina.evaluate((t) => window.Bit.buscar(t), "receita de bolo de cenoura")).tipo, "sem");
+  }
+});
+
+await teste("no celular, Bit ocupa a tela sem rolar para o lado e fecha com Esc", async (pagina) => {
+  await pagina.goto(BASE + "es/");
+  for (const largura of [320, 390]) {
+    await pagina.setViewportSize({ width: largura, height: 740 });
+    await pagina.click(".bit-lancar");
+    await pagina.waitForSelector(".bit-lancar[aria-expanded=\"true\"]");
+    await pagina.waitForTimeout(400);
+    const caixa = await pagina.$eval(".bit-painel", (p) => p.getBoundingClientRect().toJSON());
+    assert.equal(Math.round(caixa.width), largura);
+    assert.equal(await pagina.getAttribute(".bit-painel", "aria-modal"), "true");
+    assert.ok((await perguntar(pagina, "¿dónde estudió?")).includes("UNIJORGE"));
+    const sobra = await pagina.evaluate(() => [document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      document.querySelector(".bit-painel").scrollWidth - document.querySelector(".bit-painel").clientWidth]);
+    assert.deepEqual(sobra, [0, 0], `${largura} px`);
+    await pagina.keyboard.press("Escape");
+    await pagina.waitForSelector(".bit-lancar[aria-expanded=\"false\"]");
+  }
+}, { viewport: { width: 390, height: 740 }, hasTouch: true });
+
+await teste("com movimento reduzido, Bit responde sem animar palavra por palavra", async (pagina) => {
+  await pagina.goto(BASE + "fr/");
+  await pagina.click(".bit-lancar");
+  await pagina.click('.bit-chips [data-item="resumo"]');
+  await pagina.waitForFunction(() => document.querySelectorAll(".bit-conversa .bit-ele:not(.bit-digitando)").length > 1);
+  assert.equal(await pagina.$$eval(".bit-palavra", (p) => p.length), 0);
+}, { reducedMotion: "reduce" });
 
 await teste("sem JavaScript, o conteúdo e o menu continuam lá", async (pagina) => {
   await pagina.goto(BASE);

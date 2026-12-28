@@ -15,13 +15,15 @@ const ESCALA = 0.7;
 const LARGURA = Math.round(((210 - 24) / 25.4) * 96 / ESCALA);
 
 const raiz = pathToFileURL(resolve(pasta) + "/").href + (idioma === "pt" ? "" : `${idioma}/`);
-const navegador = await chromium.launch({ args: ["--allow-file-access-from-files"] });
+const navegador = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--allow-file-access-from-files"] });
 const contexto = await navegador.newContext({ viewport: { width: LARGURA, height: 1500 }, colorScheme: "light", reducedMotion: "reduce" });
 
 const partes = [];
+let desenho = "";
 for (const id of CASES) {
   const pagina = await contexto.newPage();
   await pagina.goto(`${raiz}cases/${id}/index.html`);
+  desenho ||= await pagina.evaluate(() => (window.desenharCampo ? String(window.desenharCampo) : ""));
   partes.push(await pagina.evaluate(() => {
     document.querySelectorAll("img").forEach((img) => { img.src = img.src; img.loading = "eager"; });
     document.querySelectorAll("a[href]").forEach((a) => { a.href = a.href; });
@@ -46,7 +48,8 @@ await pagina.evaluate((cases) => {
     if (a.href.startsWith("file:") && !a.getAttribute("href").startsWith("#")) a.href = site + "cases/" + (a.href.split("/cases/")[1] || "").replace("index.html", "");
   });
 }, partes);
-await pagina.evaluate(async () => {
+await pagina.evaluate(async (desenho) => {
+  if (!window.desenharCampo && desenho) window.desenharCampo = (0, eval)(`(${desenho})`);
   await document.fonts.ready;
   await Promise.all([...document.images].map((img) => (img.complete ? 0 : new Promise((ok) => { img.onload = img.onerror = ok; }))));
   document.querySelectorAll("[data-campo]").forEach((campo) => window.desenharCampo(campo));
@@ -61,7 +64,7 @@ await pagina.evaluate(async () => {
     img.src = tela.toDataURL("image/jpeg", 0.84);
     await img.decode();
   }));
-});
+}, desenho);
 await pagina.pdf({
   path: saida, format: "A4", scale: ESCALA, printBackground: true, tagged: true, outline: true,
   margin: { top: "13mm", right: "12mm", bottom: "15mm", left: "12mm" },

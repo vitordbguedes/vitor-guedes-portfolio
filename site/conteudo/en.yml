@@ -26,6 +26,7 @@ nav:
   bit: Ask Bit
 
 abertura:
+  rotulo: "MarTech · Brand strategy · Operations · AI products"
   titulo: "I turn customer data into business decisions. And I build, with AI, the tools that are missing."
   texto: "I'm Vitor Guedes, a marketing professional. I work with MarTech, brand strategy, operations and AI products. Today I run three accounts at Camila and maintain nine projects of my own."
   cases: See the cases
@@ -33,8 +34,9 @@ abertura:
   escrever: Write to me
   linkedin: LinkedIn
   legenda: "762 gyms, one square for each"
-  legenda_longa: "Behind the photo, one square for each of the 762 gyms where the Smart Fit case ran."
-  retrato: "Black and white portrait of Vitor Guedes with arms crossed, wearing glasses and a light shirt"
+  camadas: ["Customer data", "Segments and journeys", "Business decision"]
+  animacao: "Animation: customer data points flow down a funnel, become segments and come out as decisions."
+  fale: "Talk to me"
 
 resultados:
   titulo: Results
@@ -508,6 +510,14 @@ formacao:
   bolsas_titulo: "Merit scholarships in the United States"
   bolsas_texto: "Admitted as a Marketing major to St. Thomas Aquinas College (New York) and the University of La Verne (California)."
   bolsas_carta: "See the admission letter"
+  carta_legenda: "Admission letter from St. Thomas Aquinas College, with the merit scholarship."
+  carta_abrir: "Open the letter at full size"
+  instituicoes_titulo: "Institutions"
+  papeis:
+    graduacao: "Bachelor's degree"
+    bolsa: "Admitted with scholarship"
+    certificacao: "Certification"
+    idioma: "English test"
   certificados_titulo: Certifications
   certificados:
     - ["Leadership", "Santander Open Academy"]
@@ -522,13 +532,6 @@ sobre:
     - "I'm a marketing professional who learned to build. I started with brands and consumers. AI gave me the missing part: turning a recommendation into a tool that works."
     - "I like problems that don't have an owner yet and answers that need a number to be approved. I move between creative, account, data and technology teams, and leading has always come naturally to me."
     - "Outside work, I follow the car industry closely, watch a lot of films, listen to music with an audiophile's attention and try to play what I hear on the keyboard. I also swim and run."
-  fotos:
-    - arquivo: beta.jpg
-      alt: "Vitor as a child, smiling, in a red T-shirt"
-      legenda: beta version
-    - arquivo: movimento.jpg
-      alt: "Vitor smiling in motion, wearing glasses and a black shirt"
-      legenda: current version
 
 contato:
   titulo: Contact

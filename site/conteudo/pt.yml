@@ -28,6 +28,7 @@ nav:
   bit: Perguntar ao Bit
 
 abertura:
+  rotulo: "MarTech · Brand strategy · Operações · Produto com IA"
   titulo: "Transformo dados de clientes em decisões de negócio. E construo com IA as ferramentas que faltam."
   texto: "Sou Vitor Guedes, profissional de marketing. Trabalho com MarTech, brand strategy, operações e produto com IA. Hoje respondo por três contas na Camila e mantenho nove projetos próprios."
   cases: Ver os cases
@@ -35,8 +36,9 @@ abertura:
   escrever: Escrever para mim
   linkedin: LinkedIn
   legenda: "762 academias, um quadro para cada"
-  legenda_longa: "Atrás da foto, um quadro para cada uma das 762 academias onde rodou o case da Smart Fit."
-  retrato: "Retrato de Vitor Guedes em preto e branco, de braços cruzados, com óculos e camisa clara"
+  camadas: ["Dados de clientes", "Segmentos e jornadas", "Decisão de negócio"]
+  animacao: "Animação: pontos de dados de clientes descem por um funil, viram segmentos e saem como decisões."
+  fale: "Fale comigo"
 
 resultados:
   titulo: Resultados
@@ -505,6 +507,14 @@ formacao:
   bolsas_titulo: "Bolsas por mérito nos Estados Unidos"
   bolsas_texto: "Aprovação para Major em Marketing na St. Thomas Aquinas College (Nova York) e na University of La Verne (Califórnia)."
   bolsas_carta: "Ver a carta de admissão"
+  carta_legenda: "Carta de admissão da St. Thomas Aquinas College, com a bolsa por mérito."
+  carta_abrir: "Abrir a carta em tamanho real"
+  instituicoes_titulo: "Instituições"
+  papeis:
+    graduacao: "Graduação"
+    bolsa: "Admissão com bolsa"
+    certificacao: "Certificação"
+    idioma: "Teste de inglês"
   certificados_titulo: Certificações
   certificados:
     - ["Liderança", "Santander Open Academy"]
@@ -519,13 +529,6 @@ sobre:
     - "Sou profissional de marketing e aprendi a construir. Comecei pela marca e pelo consumidor. A IA me deu a parte que faltava: transformar uma recomendação em ferramenta que funciona."
     - "Gosto de problema que ainda não tem dono e de resposta que precisa de número para ser aprovada. Circulo entre criação, atendimento, dados e tecnologia, e liderar sempre foi natural para mim."
     - "Fora do trabalho, acompanho o mercado automotivo de perto, vejo muito cinema, ouço música com atenção de audiófilo e tento tirar no teclado o que ouço. Também nado e corro."
-  fotos:
-    - arquivo: beta.jpg
-      alt: "Vitor criança, sorrindo, de camiseta vermelha"
-      legenda: versão beta
-    - arquivo: movimento.jpg
-      alt: "Vitor sorrindo em movimento, de óculos e camisa preta"
-      legenda: versão atual
 
 contato:
   titulo: Contato
