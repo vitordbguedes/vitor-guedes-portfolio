@@ -29,6 +29,13 @@
   --bit-accent: var(--azul);
 }
 
+/* Seleção dos títulos, que cresce com a rolagem (site.js). Fatiada, ela corre linha a linha como no editor. */
+.selecao {
+  background: linear-gradient(color-mix(in srgb, var(--azul) 22%, transparent), color-mix(in srgb, var(--azul) 22%, transparent)) no-repeat 0 0 / calc(var(--selecao, 0) * 100%) 100%;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;

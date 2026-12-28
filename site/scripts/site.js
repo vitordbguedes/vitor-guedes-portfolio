@@ -23,6 +23,31 @@
     });
   });
 
+  // Títulos: a seleção cresce com a rolagem, como o cursor arrastado sobre o texto num editor.
+  const titulos = todos("main h2");
+  if (titulos.length && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    titulos.forEach((titulo) => {
+      const selecao = document.createElement("span");
+      selecao.className = "selecao";
+      selecao.append(...titulo.childNodes);
+      titulo.append(selecao);
+    });
+    let pedido = 0;
+    const medir = () => {
+      pedido = 0;
+      const altura = window.innerHeight;
+      titulos.forEach((titulo) => {
+        const topo = titulo.getBoundingClientRect().top;
+        const parte = Math.min(1, Math.max(0, (altura * 0.92 - topo) / (altura * 0.45)));
+        titulo.style.setProperty("--selecao", parte.toFixed(3));
+      });
+    };
+    const agendar = () => { pedido ||= requestAnimationFrame(medir); };
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar);
+    medir();
+  }
+
   // Menu do celular: fecha ao escolher uma seção, ao tocar fora e com Esc.
   const gaveta = um(".gaveta");
   if (gaveta) {
