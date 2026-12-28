@@ -52,7 +52,7 @@ fatos:
     periodo: [2026-07, null]
     texto: {pt: "Desde julho de 2026, responde por três contas na Camila, em brand strategy, atendimento e planejamento."}
   - id: perfil.contexto.projetos
-    texto: {pt: "Mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva."}
+    texto: {pt: "Mantém 20 projetos próprios. O portfólio mostra uma seleção de nove: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva."}
   - id: perfil.papel.construcao
     texto: {pt: "Nos projetos de IA, a regra de negócio, a decisão de produto e a validação são de Vitor. O código é construído com Claude Code."}
   - id: perfil.resultado.destaques
@@ -229,7 +229,8 @@ fatos:
 
   # ---------------------------------------------------------------- prêmio prisma
   - id: premio-prisma.contexto.primeira-edicao
-    texto: {pt: "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar."}
+    periodo: [2025-08, 2025-11]
+    texto: {pt: "O Prêmio Prisma é um prêmio universitário. Na primeira edição, de agosto a novembro de 2025, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar."}
   - id: premio-prisma.papel.convidados
     texto: {pt: "Vitor cuidou dos convidados, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação: grade, logística e execução no dia."}
   - id: premio-prisma.resultado.convidados
@@ -238,7 +239,7 @@ fatos:
     fonte: convites
     texto: {pt: "A programação foi cumprida por inteiro, com dez jurados e palestrantes."}
   - id: premio-prisma.resultado.relacao
-    texto: {pt: "Uma das relações construídas no prêmio originou o trabalho atual de Vitor em brand strategy."}
+    texto: {pt: "Uma das relações construídas no prêmio originou o trabalho de Vitor em brand strategy."}
   - id: premio-prisma.limite.patrocinio
     texto: {pt: "Foi um evento acadêmico. Vitor não respondeu por patrocínio nem por parceria de marca."}
 
@@ -271,12 +272,13 @@ fatos:
   - id: hoom.papel.coordenacao
     texto: {pt: "Coordenou demandas, prazos e controle de qualidade de vários clientes junto à direção e redigiu campanhas, headlines e apresentações."}
   - id: farol.papel.lideranca
-    texto: {pt: "Vitor cofundou e lidera a Agência Farol, criada com sete colegas no primeiro semestre da faculdade."}
+    periodo: [2023-02, 2026-11]
+    texto: {pt: "Vitor cofundou a Agência Farol com sete colegas no primeiro semestre da faculdade e a liderou de fevereiro de 2023 a novembro de 2026."}
   - id: farol.resultado.clientes
     estado: medido
     valor: {numero: 9, unidade: clientes}
     fonte: relato
-    texto: {pt: "A Agência Farol tem oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição."}
+    texto: {pt: "A Agência Farol tinha oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição."}
   - id: galaxia.papel.producao
     estado: medido
     valor: {numero: 30, unidade: pessoas no time}
@@ -305,9 +307,9 @@ fatos:
   - id: competencias.resumo.estrategia
     texto: {pt: "Estratégia e marketing: brand strategy e planejamento, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting."}
   - id: competencias.ferramenta.dados
-    texto: {pt: "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI e Excel avançado."}
+    texto: {pt: "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI e Excel avançado."}
   - id: competencias.ferramenta.ia
-    texto: {pt: "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions."}
+    texto: {pt: "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude e Gemini), automação em n8n, React, APIs REST e GitHub Actions."}
   - id: competencias.resumo.operacoes
     texto: {pt: "Operações e gestão: business case e influência sem autoridade, gestão de stakeholders, gestão de crise e de risco, processos, QA e SLA."}
   - id: metodo.resumo.habitos
@@ -317,7 +319,7 @@ fatos:
 
   # ---------------------------------------------------------------- projetos
   - id: contraprova.resumo.produto
-    texto: {pt: "Contraprova é um produto em n8n, Python e SQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar."}
+    texto: {pt: "Contraprova é um produto em n8n, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar."}
   - id: contraprova.contexto.dados
     texto: {pt: "Contraprova usa uma base real e pública de comércio eletrônico, com 99 mil pedidos da Olist."}
   - id: projeto-ant.resumo.produto

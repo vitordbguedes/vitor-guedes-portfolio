@@ -58,7 +58,7 @@ pilares:
     texto: "Problème, règle métier et critère de succès définis avant le code. MVP court, mesuré et itéré."
     provas: [projeto-ant, quiz-de-capsulas]
   - nome: IA
-    texto: "Des LLM (Claude, GPT et Gemini) là où le langage compte ; des règles dans le code là où l'erreur coûte cher. Toujours avec une alternative quand le modèle échoue."
+    texto: "Des LLM (Claude et Gemini) là où le langage compte ; des règles dans le code là où l'erreur coûte cher. Toujours avec une alternative quand le modèle échoue."
     provas: [comer-fora-ia, flights, bit]
   - nome: MarTech
     texto: "CRM, social listening et automatisation reliés : l'interaction devient donnée, la donnée devient segment, le segment devient action."
@@ -67,7 +67,7 @@ pilares:
     texto: "Business case avec coûts, risques et parties prenantes sur la même page. Le déploiement national de Smart Fit s'est fait avec R$ 0 de média incrémental."
     provas: [smart-fit, mcdonalds-grammys]
   - nome: Data
-    texto: "KPI avec source, période et limites déclarées. Cause racine avant le plan, Python et SQL pour arriver à la décision."
+    texto: "KPI avec source, période et limites déclarées. Cause racine avant le plan, avec SQL et Python pour arriver à la décision."
     provas: [contraprova, refresh-de-marca]
   - nome: "Impact humain"
     texto: "Chaque ligne finit par une personne : l'adhérent qui voulait voir les Jeux, l'analyste qui a répondu deux fois plus, l'équipe qui a livré à temps."
@@ -342,14 +342,14 @@ cases:
 
   premio-prisma:
     marca: "Prêmio Prisma"
-    onde_curto: "Première édition"
+    onde_curto: "Première édition, 2025"
     titulo: "Dix invités pour un prix sans historique"
-    resumo: "Un prix universitaire, pour sa première édition, avait besoin de jurés et d'intervenants du secteur. J'ai pris en charge les dix invités, de l'invitation au suivi, et j'ai codirigé la programmation. L'une des relations nées là est à l'origine de mon travail actuel en brand strategy."
+    resumo: "Un prix universitaire, pour sa première édition, avait besoin de jurés et d'intervenants du secteur. J'ai pris en charge les dix invités, de l'invitation au suivi, et j'ai codirigé la programmation. L'une des relations nées là est à l'origine de mon travail en brand strategy."
     chave_valor: "10"
     chave_texto: "jurés et intervenants suivis"
     descricao: "Gestion des parties prenantes et codirection de la programmation d'un prix universitaire pour sa première édition."
     ficha:
-      periodo: "Première édition du prix"
+      periodo: "D'août à novembre 2025, première édition"
       onde: "Prêmio Prisma, initiative universitaire"
       papel: "Gestion des invités et codirection de la Coordination de la programmation"
       decisao: "Coordination du prix"
@@ -434,7 +434,7 @@ experiencia:
     onde: Camila
     setor: "Agence de marketing, branding et communication intégrée"
     cargo: "Brand Strategy, Relation Client et Planification"
-    lista: ["Je pilote le cycle complet de trois comptes en parallèle : diagnostic, brief, exécution, KPI et validation client.", "J'ai mené le refresh de marque du compte principal : nouvelle identité visuelle, vraies personnes au centre des contenus et grille de publication aux pics d'audience.", "J'ai structuré le calendrier éditorial et la routine d'analytics qui soutiennent environ 60 contenus par mois.", "J'ai créé le rapport de performance en quatre blocs (indicateurs, ce qui a marché, ce qu'il faut améliorer et priorités par impact et effort), devenu le modèle semestriel pour tous les clients de l'agence.", "J'ai développé crIAtiva, un outil interne qui transforme une direction créative en références visuelles."]
+    lista: ["Je pilote le cycle complet de trois comptes en parallèle : diagnostic, brief, exécution, KPI et validation client.", "J'ai mené le refresh de marque du compte principal : nouvelle identité visuelle, vraies personnes au centre des contenus et grille de publication aux pics d'audience.", "J'ai structuré le calendrier éditorial et la routine d'analytics qui soutiennent environ 60 contenus par mois.", "J'ai créé le rapport de performance en quatre blocs (indicateurs, ce qui a marché, ce qu'il faut améliorer et priorités par impact et effort), devenu le modèle semestriel pour tous les clients de l'agence.", "Au quatrième trimestre, la moyenne quotidienne du compte principal a progressé par rapport au troisième : vues +20 %, visites du profil +15 %, nouveaux abonnés +12 % et interactions +10 %."]
     resultado: "Couverture mensuelle du compte principal de 3,1 k à 9,7 k en trois mois."
     case: refresh-de-marca
     metricas: [[+213%, "portée mensuelle, de 3,1 k à 9,7 k"], [+698%, "interactions sur le mois, de 238 à 1,9 k"], [+68%, "vues sur le mois, de 27,1 k à 45,6 k"], ["206,2 k", "vues sur le semestre"]]
@@ -463,11 +463,11 @@ construo:
   etapas: [[Problème, "ce qui coûte cher aujourd'hui, et à qui"], [Données, "ce qui existe et ce qu'il reste à mesurer"], ["Règle métier", "critère de succès, risque et limites"], ["Règle dans le code", "score, classement et contraintes auditables"], ["IA pour le langage", "le modèle interprète et rédige"], ["Tests et évaluation", "cas réels et échecs prévus"], [Déploiement, "en ligne, versionné, avec alternative"], [Métrique, "le chiffre qui dit si cela valait la peine"]]
   camadas:
   - nome: "Produits IA"
-    itens: ["Claude Code pour construire ; Claude, GPT et Gemini via API pour le langage", "Règles métier dans le code, testables et hors du modèle", "Alternative déterministe quand le modèle échoue ou tarde", "React, API REST et déploiement continu avec GitHub Actions"]
+    itens: ["Claude Code pour construire ; Claude et Gemini via API pour le langage", "Règles métier dans le code, testables et hors du modèle", "Alternative déterministe quand le modèle échoue ou tarde", "React, API REST et déploiement continu avec GitHub Actions"]
   - nome: "MarTech et CRM"
     itens: ["Social listening et classification du sentiment dans Buzzmonitor", "Protocole de réponse dans le CRM, priorisé par le risque", "Meta Business Suite et Google Analytics dans la routine de performance", "Automatisation n8n : rapport hebdomadaire et alerte quand un indicateur sort de sa plage"]
   - nome: "Data pour décider"
-    itens: ["KPI avec source, période et limites déclarées", "Cause racine avant le plan d'action", "Python, SQL et PostgreSQL pour nettoyer et croiser les bases", "Power BI et Excel avancé pour les décideurs"]
+    itens: ["KPI avec source, période et limites déclarées", "Cause racine avant le plan d'action", "SQL, PostgreSQL et Python pour nettoyer et croiser les bases", "Power BI et Excel avancé pour les décideurs"]
   principios: Principes
 
 metodo:
@@ -505,21 +505,24 @@ competencias:
     resumo: "Mesurer, trouver la cause et connaître la limite du chiffre."
     itens:
     - ["KPI, cause racine et plan d'action", [refresh-de-marca, contraprova]]
-    - ["Python et SQL", [flights, projeto-ant]]
+    - ["SQL et PostgreSQL", [contraprova]]
+    - [Python, [flights, criativa]]
     - ["Power BI et Excel avancé", [certificados]]
   - nome: "IA et produit"
     resumo: "Spécifier, construire et mettre en ligne."
     itens:
     - ["Spécification produit et règle métier", [comer-fora-ia, projeto-ant]]
     - ["Construction avec Claude Code", [comer-fora-ia, quiz-de-capsulas]]
-    - ["LLM via API (Claude, GPT et Gemini)", [flights]]
+    - ["LLM via API (Claude et Gemini)", [pulse, flights]]
+    - ["Évaluation des règles et des modèles", [contraprova, projeto-ant]]
     - ["React, API REST et GitHub Actions", [comer-fora-ia, flights]]
   - nome: "Gestion et opérations"
     resumo: "Livrer dans les délais, avec le risque sous contrôle."
     itens:
     - ["Gestion de crise et du risque", [smart-fit, mcdonalds-grammys]]
     - ["Processus, QA et SLA", [campanha-internacional]]
-  tambem: "Également au répertoire : plan média (en ligne, OOH et DOOH), études de marché, neuromarketing, gestion de budget, prompt engineering, PostgreSQL, Scrum et Kanban."
+    - ["Direction d'équipe", [lideranca]]
+  tambem: "Également au répertoire : plan média (en ligne, OOH et DOOH), études de marché, neuromarketing, gestion de budget, prompt engineering, Scrum et Kanban."
   certificados: Certifications
   idiomas_titulo: Langues
   idiomas: [[Portugais, "Langue maternelle", ''], [Anglais, "Courant, C2", "EF English Test, 100 %"], [Espagnol, "Intermédiaire, B1", ''], [Français, "Débutant, A1", ''], [Italien, "Débutant, A1", '']]
@@ -532,7 +535,8 @@ lideranca:
       unidade: "membres, 9 clients"
       onde: Agência Farol
       cargo: Cofondateur et leader
-      texto: "Agence de communication et de marketing que j'ai cofondée avec sept camarades dès le premier semestre d'université. J'ai structuré le positionnement, le modèle opérationnel et le processus de livraison, avec l'IA générative de la recherche au montage."
+      quando: "De 02/2023 à 11/2026"
+      texto: "Agence de communication et de marketing que j'ai cofondée avec sept camarades dès le premier semestre d'université et dirigée. J'ai structuré le positionnement, le modèle opérationnel et le processus de livraison, avec l'IA générative de la recherche au montage."
     - valor: "30"
       unidade: "personnes dans l'équipe"
       onde: Galáxia Comunicação
@@ -542,6 +546,7 @@ lideranca:
       unidade: "jurés et intervenants"
       onde: Prêmio Prisma
       cargo: Gestion des parties prenantes
+      quando: "De 08/2025 à 11/2025"
       texto: "J'ai pris en charge les invités et codirigé la Coordination de la programmation."
       case: premio-prisma
 

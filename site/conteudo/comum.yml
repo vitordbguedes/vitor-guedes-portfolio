@@ -68,7 +68,7 @@ projetos:
       nome: Contraprova
       estado: construcao
       dados: publicos
-      stack: [n8n, JavaScript, SQL]
+      stack: [n8n, SQL, PostgreSQL, JavaScript]
       site: p/contraprova/
     projeto-ant:
       nome: Projeto ANT
@@ -87,7 +87,7 @@ projetos:
       estado: prototipo_independente
       dados: ficticios
       stack: [React, TypeScript, Vite]
-      site: https://comer-fora-ia.vercel.app
+      site: p/mesa-compartilhada/
     isca:
       nome: Isca
       estado: construcao
@@ -97,8 +97,8 @@ projetos:
     quiz-de-capsulas:
       nome: Quiz de Cápsulas
       estado: prototipo
-      dados: ficticios
-      stack: [React, TypeScript, Vite, D3]
+      dados: simulados
+      stack: [React, TypeScript, Vite, Canvas]
       site: p/quiz-de-capsulas/
     flights:
       nome: FlightS
@@ -138,4 +138,4 @@ formacao_logos:
   ingles: [ef]
 
 # Ferramentas em uso nos cases e projetos, listadas em Como eu construo.
-stack: [Claude Code, Claude, GPT, Gemini, n8n, Python, SQL, PostgreSQL, React, TypeScript, Vite, GitHub Actions, APIs REST, Buzzmonitor, Meta Business Suite, Google Analytics, Power BI, three.js, D3]
+stack: [Claude Code, Claude, Gemini, n8n, SQL, PostgreSQL, Python, React, TypeScript, Vite, GitHub Actions, APIs REST, Buzzmonitor, Meta Business Suite, Google Analytics, Power BI, Excel, three.js]

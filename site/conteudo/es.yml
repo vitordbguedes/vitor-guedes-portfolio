@@ -58,7 +58,7 @@ pilares:
     texto: "Problema, regla de negocio y criterio de éxito definidos antes del código. MVP corto, medido e iterado."
     provas: [projeto-ant, quiz-de-capsulas]
   - nome: IA
-    texto: "LLMs (Claude, GPT y Gemini) donde pesa el lenguaje; reglas en código donde el error sale caro. Siempre con alternativa para cuando el modelo falla."
+    texto: "LLMs (Claude y Gemini) donde pesa el lenguaje; reglas en código donde el error sale caro. Siempre con alternativa para cuando el modelo falla."
     provas: [comer-fora-ia, flights, bit]
   - nome: MarTech
     texto: "CRM, social listening y automatización conectados: la interacción se vuelve dato, el dato se vuelve segmento y el segmento, acción."
@@ -67,7 +67,7 @@ pilares:
     texto: "Business case con costo, riesgo y stakeholders en la misma página. El rollout nacional de Smart Fit salió con R$ 0 de medios incrementales."
     provas: [smart-fit, mcdonalds-grammys]
   - nome: Data
-    texto: "KPIs con fuente, período y límite declarados. Causa raíz antes del plan, Python y SQL para llegar a la decisión."
+    texto: "KPIs con fuente, período y límite declarados. Causa raíz antes del plan, con SQL y Python para llegar a la decisión."
     provas: [contraprova, refresh-de-marca]
   - nome: "Impacto en las personas"
     texto: "Toda línea termina en una persona: el alumno que quería ver los Juegos, el analista que pasó a responder el doble, el equipo que entregó a tiempo."
@@ -342,14 +342,14 @@ cases:
 
   premio-prisma:
     marca: "Prêmio Prisma"
-    onde_curto: "Primera edición"
+    onde_curto: "Primera edición, 2025"
     titulo: "Diez invitados para un premio sin historial"
-    resumo: "Un premio universitario en su primera edición necesitaba jurados y ponentes del mercado. Me ocupé de los diez invitados, de la invitación al contacto posterior, y codirigí la programación. Una de las relaciones construidas allí dio origen a mi trabajo actual en brand strategy."
+    resumo: "Un premio universitario en su primera edición necesitaba jurados y ponentes del mercado. Me ocupé de los diez invitados, de la invitación al contacto posterior, y codirigí la programación. Una de las relaciones construidas allí dio origen a mi trabajo en brand strategy."
     chave_valor: "10"
     chave_texto: "jurados y ponentes a mi cargo"
     descricao: "Gestión de stakeholders y codirección de la programación de un premio universitario en su primera edición."
     ficha:
-      periodo: "Primera edición del premio"
+      periodo: "Agosto a noviembre de 2025, primera edición"
       onde: "Prêmio Prisma, iniciativa académica"
       papel: "Gestión de los invitados y codirección de la Coordinación de Programación"
       decisao: "Coordinación del premio"
@@ -434,7 +434,7 @@ experiencia:
     onde: Camila
     setor: "Agencia de marketing, branding y comunicación integrada"
     cargo: "Brand Strategy, Atención al Cliente y Planificación"
-    lista: ["Llevo el ciclo completo de tres cuentas simultáneas: diagnóstico, briefing, ejecución, KPIs y aprobación con el cliente.", "Conduje el refresh de marca de la cuenta principal: nueva expresión visual, personas reales en el centro de las piezas y una grilla de publicación en los picos de audiencia.", "Estructuré la planificación de contenido y la rutina de analytics que sostienen cerca de 60 piezas al mes.", "Creé el informe de performance en cuatro bloques (indicadores, qué funcionó, qué mejorar y prioridades por impacto y esfuerzo), que se volvió el modelo semestral para todos los clientes de la agencia.", "Desarrollé crIAtiva, una herramienta interna que convierte la dirección creativa en referencias visuales."]
+    lista: ["Llevo el ciclo completo de tres cuentas simultáneas: diagnóstico, briefing, ejecución, KPIs y aprobación con el cliente.", "Conduje el refresh de marca de la cuenta principal: nueva expresión visual, personas reales en el centro de las piezas y una grilla de publicación en los picos de audiencia.", "Estructuré la planificación de contenido y la rutina de analytics que sostienen cerca de 60 piezas al mes.", "Creé el informe de performance en cuatro bloques (indicadores, qué funcionó, qué mejorar y prioridades por impacto y esfuerzo), que se volvió el modelo semestral para todos los clientes de la agencia.", "En el cuarto trimestre, el promedio diario de la cuenta principal subió sobre el tercero: visualizaciones +20%, visitas al perfil +15%, nuevos seguidores +12% e interacciones +10%."]
     resultado: "Alcance mensual de la cuenta principal de 3,1 mil a 9,7 mil en tres meses."
     case: refresh-de-marca
     metricas: [[+213%, "alcance mensual, de 3,1 mil a 9,7 mil"], [+698%, "interacciones en el mes, de 238 a 1,9 mil"], [+68%, "visualizaciones en el mes, de 27,1 mil a 45,6 mil"], ["206,2 mil", "visualizaciones en el semestre"]]
@@ -463,11 +463,11 @@ construo:
   etapas: [[Problema, "lo que hoy sale caro y para quién"], [Datos, "lo que existe y lo que falta medir"], ["Regla de negocio", "criterio de éxito, riesgo y límite"], ["Regla en código", "score, ranking y restricciones auditables"], ["IA en el lenguaje", "el modelo interpreta y escribe"], ["Prueba y evaluación", "casos reales y fallas previstas"], [Deploy, "en producción, versionado y con alternativa"], [Métrica, "el número que dice si valió la pena"]]
   camadas:
   - nome: "Producto con IA"
-    itens: ["Claude Code para construir; Claude, GPT y Gemini vía API para el lenguaje", "Reglas de negocio en código, testeables y fuera del modelo", "Alternativa determinística cuando el modelo falla o tarda", "React, APIs REST y deploy continuo con GitHub Actions"]
+    itens: ["Claude Code para construir; Claude y Gemini vía API para el lenguaje", "Reglas de negocio en código, testeables y fuera del modelo", "Alternativa determinística cuando el modelo falla o tarda", "React, APIs REST y deploy continuo con GitHub Actions"]
   - nome: "MarTech y CRM"
     itens: ["Social listening y clasificación de sentimiento en Buzzmonitor", "Protocolo de respuesta en el CRM, con prioridad por riesgo", "Meta Business Suite y Google Analytics en la rutina de performance", "Automatización en n8n: informe semanal y alerta cuando un indicador sale de rango"]
   - nome: "Datos para decidir"
-    itens: ["KPIs con fuente, período y límite declarados", "Causa raíz antes del plan de acción", "Python, SQL y PostgreSQL para limpiar y cruzar bases", "Power BI y Excel avanzado para quien decide"]
+    itens: ["KPIs con fuente, período y límite declarados", "Causa raíz antes del plan de acción", "SQL, PostgreSQL y Python para limpiar y cruzar bases", "Power BI y Excel avanzado para quien decide"]
   principios: Principios
 
 metodo:
@@ -505,21 +505,24 @@ competencias:
     resumo: "Medir, encontrar la causa y conocer el límite del número."
     itens:
     - ["KPIs, causa raíz y plan de acción", [refresh-de-marca, contraprova]]
-    - ["Python y SQL", [flights, projeto-ant]]
+    - ["SQL y PostgreSQL", [contraprova]]
+    - [Python, [flights, criativa]]
     - ["Power BI y Excel avanzado", [certificados]]
   - nome: "IA y producto"
     resumo: "Especificar, construir y poner en producción."
     itens:
     - ["Especificación de producto y regla de negocio", [comer-fora-ia, projeto-ant]]
     - ["Construcción con Claude Code", [comer-fora-ia, quiz-de-capsulas]]
-    - ["LLMs vía API (Claude, GPT y Gemini)", [flights]]
+    - ["LLMs vía API (Claude y Gemini)", [pulse, flights]]
+    - ["Evaluación de reglas y de modelos", [contraprova, projeto-ant]]
     - ["React, APIs REST y GitHub Actions", [comer-fora-ia, flights]]
   - nome: "Gestión y operaciones"
     resumo: "Entregar a tiempo, con el riesgo bajo control."
     itens:
     - ["Gestión de crisis y de riesgo", [smart-fit, mcdonalds-grammys]]
     - ["Procesos, QA y SLA", [campanha-internacional]]
-  tambem: "También en el repertorio: planificación de medios (online, OOH y DOOH), investigación de mercado, neuromarketing, gestión de presupuesto, ingeniería de prompts, PostgreSQL, Scrum y Kanban."
+    - ["Liderazgo de equipos", [lideranca]]
+  tambem: "También en el repertorio: planificación de medios (online, OOH y DOOH), investigación de mercado, neuromarketing, gestión de presupuesto, ingeniería de prompts, Scrum y Kanban."
   certificados: Certificaciones
   idiomas_titulo: Idiomas
   idiomas: [[Portugués, Nativo, ''], [Inglés, "Fluido, C2", "EF English Test, 100%"], [Español, "Intermedio, B1", ''], [Francés, "Básico, A1", ''], [Italiano, "Básico, A1", '']]
@@ -532,7 +535,8 @@ lideranca:
       unidade: "integrantes, 9 clientes"
       onde: Agência Farol
       cargo: Cofundador y líder
-      texto: "Agencia de comunicación y marketing que cofundé con siete compañeros en el primer semestre de la universidad. Estructuré el posicionamiento, el modelo de operación y el proceso de entrega, con IA generativa de la investigación a la edición."
+      quando: "02/2023 a 11/2026"
+      texto: "Agencia de comunicación y marketing que cofundé con siete compañeros en el primer semestre de la universidad y lideré. Estructuré el posicionamiento, el modelo de operación y el proceso de entrega, con IA generativa de la investigación a la edición."
     - valor: "30"
       unidade: "personas en el equipo"
       onde: Galáxia Comunicação
@@ -542,6 +546,7 @@ lideranca:
       unidade: "jurados y ponentes"
       onde: Prêmio Prisma
       cargo: Gestión de stakeholders
+      quando: "08/2025 a 11/2025"
       texto: "Me ocupé de los invitados y codirigí la Coordinación de Programación."
       case: premio-prisma
 

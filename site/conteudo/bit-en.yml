@@ -51,7 +51,7 @@ itens:
     chaves: [who is, profile, summary, introduction, about him, introduce, background, marketing professional]
   hoje:
     q: What does he do today?
-    a: "Today Vitor works where digital marketing, technology and product meet: he reads customer data, turns what he finds into business decisions and, when a tool is missing, builds it with AI. In his current job, at Camila, he handles brand strategy, account management and planning for three accounts. Alongside that, he maintains 20 projects of his own, nine of them in the portfolio."
+    a: "Today Vitor works where digital marketing, technology and product meet: he reads customer data, turns what he finds into business decisions and, when a tool is missing, builds it with AI. He maintains 20 product, data and AI projects of his own, nine of them in the portfolio, and works in brand strategy, account management and planning on the agency side."
     variantes: [What does he do now, What does he work on today, What is his work today]
     chaves: [today, currently, does today, works on today, nowadays]
   foco:
@@ -66,7 +66,7 @@ itens:
     chaves: [digital product, deploy, problem to deploy, typescript, vite, product development, idea to launch]
   foco-ia:
     q: What are his AI products like?
-    a: "In his AI products, Vitor separates rules from language. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model, called via API (Claude, GPT or Gemini), interprets and writes. When the model fails, a fallback is ready. In A mesa compartilhada, allergies and restrictions don't depend on the model. FlightS uses Gemini and is in use with real data. Quiz de Cápsulas is deterministic, with no AI at runtime. Everything is built with Claude Code."
+    a: "In his AI products, Vitor separates rules from language. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model, called via API (Claude or Gemini), interprets and writes. When the model fails, a fallback is ready. In A mesa compartilhada, allergies and restrictions don't depend on the model. FlightS uses Gemini and is in use with real data. Quiz de Cápsulas is deterministic, with no AI at runtime. Everything is built with Claude Code."
     variantes: [How does he use LLMs in his products, What happens when the model gets it wrong, Does he trust AI to decide]
     chaves: [ai products, llm via api, model fails, model gets it wrong, fallback, rules in code, audit, hallucination]
   foco-martech:
@@ -86,18 +86,18 @@ itens:
     chaves: [business, business sense, business acumen, zero cost, convince, decision makers, cost]
   foco-pessoas:
     q: What impact does his work have on people?
-    a: "The impact on people shows up in three places. Customers: at Smart Fit, the solution came from the members' own request to watch the Games on the gym screens, and detraction fell 60 percentage points. Teams: with the new response protocol in the CRM, the average per analyst went from 60 to 120 interactions a day. Leadership: Vitor co-founded and leads Agência Farol, with eight members and nine clients, and at Galáxia Comunicação he led a 30-person operation. The same logic carries into his products: in A mesa compartilhada, allergies are rules in code, and Isca helps people recognize scams."
+    a: "The impact on people shows up in three places. Customers: at Smart Fit, the solution came from the members' own request to watch the Games on the gym screens, and detraction fell 60 percentage points. Teams: with the new response protocol in the CRM, the average per analyst went from 60 to 120 interactions a day. Leadership: Vitor co-founded and led Agência Farol, with eight members and nine clients, and at Galáxia Comunicação he led a 30-person operation. The same logic carries into his products: in A mesa compartilhada, allergies are rules in code, and Isca helps people recognize scams."
     variantes: [How does his work affect people, Does he think about the end customer, What impact has he had on teams]
     chaves: [people, impact on people, human impact, members, end customer, productivity, analysts, consumer]
 
   camila:
     q: What does he do at Camila?
-    a: "At Camila, an integrated marketing, branding and communications agency, Vitor has worked in Brand Strategy, Account Management and Planning since July 2026. He owns the full cycle of three accounts: diagnosis, brief, execution, KPIs and client approval. He set up the content cadence and the analytics routine that sustain about 60 assets a month, created the performance report that became the semiannual template for every client at the agency and built crIAtiva. On the main account, monthly reach went from 3.1K to 9.7K in three months."
+    a: "At Camila, an integrated marketing, branding and communications agency, Vitor has worked in Brand Strategy, Account Management and Planning since July 2026. He owns the full cycle of three accounts: diagnosis, brief, execution, KPIs and client approval. He set up the content cadence and the analytics routine that sustain about 60 assets a month and created the performance report that became the semiannual template for every client at the agency. On the main account, monthly reach went from 3.1K to 9.7K in three months."
     variantes: [Where does he work now, What is his current role, Which company is he at now, What is his current job, What are his responsibilities at Camila, What results did he get at Camila]
     chaves: [camila, current agency, current role, current job, current company, where does he work, works now, content cadence, performance report, assets a month, three accounts]
   como-entrou:
     q: How did he get each job?
-    a: "At Elife, Vitor got in on his fourth application. Each time, he came back with the previous feedback applied. His current work in brand strategy came from one of the relationships he built at Prêmio Prisma, where he looked after the ten judges and speakers. The portfolio doesn't say how he joined Agência Hoom Interativa; that one is worth asking him directly."
+    a: "At Elife, Vitor got in on his fourth application. Each time, he came back with the previous feedback applied. His work in brand strategy came from one of the relationships he built at Prêmio Prisma, where he looked after the ten judges and speakers. The portfolio doesn't say how he joined Agência Hoom Interativa; that one is worth asking him directly."
     variantes: [How did he get into Elife, How did he end up at Camila, How was he hired, How did he join Hoom]
     chaves: [how did he get, how was he hired, hired, application, fourth application, hiring, joined camila, got into elife, selection process]
   elife:
@@ -112,13 +112,13 @@ itens:
     chaves: [hoom, hoom interativa, agencia hoom, project coordination, copywriting, copywriter]
   linha-do-tempo:
     q: What is his career timeline?
-    a: "In order: Project Coordination and Copywriting intern at Agência Hoom Interativa, from December 2023 to December 2024; CRM intern at Elife, from April 2024 to January 2025; and, since July 2026, Brand Strategy, Account Management and Planning at Camila. Alongside that, his degree at UNIJORGE, from 2023 to 2026, and Agência Farol, which he co-founded in his first semester of college."
+    a: "In order: Project Coordination and Copywriting intern at Agência Hoom Interativa, from December 2023 to December 2024; CRM intern at Elife, from April 2024 to January 2025; and, since July 2026, Brand Strategy, Account Management and Planning at Camila. Alongside that, his degree at UNIJORGE, from 2023 to 2026, and Agência Farol, which he co-founded in his first semester of college and led from February 2023 to November 2026."
     variantes: [Where has he worked, Which companies has he worked for, What is his work experience, How much experience does he have]
     chaves: [experience, work experience, career path, career, companies, where has he worked, work history, timeline, years of experience]
   farol:
-    q: What is Agência Farol?
-    a: "It's a communications and marketing agency Vitor co-founded with seven classmates in their first semester of college. He is co-founder and lead. He set up the positioning, the operating model and the delivery process, with generative AI from research to editing. The agency has eight members and has served nine clients, and his capstone project was done with it."
-    variantes: [Did he found an agency, What does he do at Agência Farol, Does he have his own company]
+    q: What was Agência Farol?
+    a: "It was a communications and marketing agency Vitor co-founded with seven classmates in their first semester of college and led from February 2023 to November 2026. He set up the positioning, the operating model and the delivery process, with generative AI from research to editing. The agency had eight members and served nine clients, and his capstone project was done with it."
+    variantes: [Did he found an agency, What did he do at Agência Farol, What is Agência Farol, Does he have his own company]
     chaves: [farol, agencia farol, co-founder, cofounder, co-founded, founded, founder, own agency, entrepreneur]
   galaxia:
     q: What did he do at Galáxia Comunicação?
@@ -127,7 +127,7 @@ itens:
     chaves: [galaxia, galaxia comunicacao, producer, 30 people]
   lideranca:
     q: Does he have leadership experience?
-    a: "Yes, built alongside college and work. He is co-founder and lead of Agência Farol, with eight members and nine clients. At Galáxia Comunicação, he led a 30-person operation. At Prêmio Prisma, he hosted ten judges and speakers and co-directed the program. And, with no formal authority, he took the Smart Fit proposal from his direct lead all the way to the client."
+    a: "Yes, built alongside college and work. He co-founded Agência Farol and led it from February 2023 to November 2026, with eight members and nine clients. At Galáxia Comunicação, he led a 30-person operation. At Prêmio Prisma, from August to November 2025, he hosted ten judges and speakers and co-directed the program. And, with no formal authority, he took the Smart Fit proposal from his direct lead all the way to the client."
     variantes: [Has he led teams, Has he been a leader, Can he manage people]
     chaves: [leadership, leader, led, lead, team, teams, people management, manage people, managed a team]
   metodo:
@@ -163,7 +163,7 @@ itens:
     chaves: [international campaign, campaign in english, wrong language, go-live, deadline, checklist, pre-launch]
   premio-prisma:
     q: What did he do at Prêmio Prisma?
-    a: "Prêmio Prisma is a university award. In its first edition, it needed industry professionals to agree to judge and speak with no track record to show. Vitor looked after the ten judges and speakers, from invitation to post-event, and co-directed the Programming Office. The program was delivered in full, and one of the relationships built there led to his current work in brand strategy."
+    a: "Prêmio Prisma is a university award. In its first edition, from August to November 2025, it needed industry professionals to agree to judge and speak with no track record to show. Vitor looked after the ten judges and speakers, from invitation to post-event, and co-directed the Programming Office. The program was delivered in full, and one of the relationships built there led to his work in brand strategy."
     variantes: [Tell me about the Prêmio Prisma case, How did the Prisma event go]
     chaves: [prisma, premio prisma, prisma award, judges, speakers, event, award, guests]
   numeros:
@@ -184,12 +184,12 @@ itens:
     chaves: [projects, ai projects, own projects, side projects, how many projects, products, what has he built, applications, apps, project portfolio]
   construcao-com-ia:
     q: How does he build with AI?
-    a: "When the right tool doesn't exist, Vitor specifies it, builds it with Claude Code and puts it online. The business rules, the product decisions and the validation are his. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model interprets and writes, and there is a fallback ready for when it fails. He uses LLMs via API (Claude, GPT and Gemini), automation in n8n, React and GitHub Actions."
+    a: "When the right tool doesn't exist, Vitor specifies it, builds it with Claude Code and puts it online. The business rules, the product decisions and the validation are his. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model interprets and writes, and there is a fallback ready for when it fails. He uses LLMs via API (Claude and Gemini), automation in n8n, React and GitHub Actions."
     variantes: [How does he use artificial intelligence, Does he code, Does he know how to use AI]
     chaves: [ai, artificial intelligence, claude code, claude, llm, llms, gpt, chatgpt, gemini, coding, code, vibe coding]
   contraprova:
     q: What is Contraprova?
-    a: "When an indicator leaves its expected range, Contraprova checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve. It's under construction, built with n8n and SQL, on a real, public e-commerce dataset with 99 thousand Olist orders."
+    a: "When an indicator leaves its expected range, Contraprova checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve. It's under construction, built with n8n, SQL and PostgreSQL, on a real, public e-commerce dataset with 99 thousand Olist orders."
     variantes: [What is Contraprova for, How does Contraprova work]
     chaves: [contraprova, indicator out of range, anomaly, olist, kpi cause]
   projeto-ant:
@@ -277,12 +277,12 @@ itens:
     chaves: [strategy, marketing, brand strategy, branding, planning, consumer insights, social listening, crm, customer experience, copywriting, brand safety]
   dados:
     q: What does he know about data?
-    a: "KPIs, root cause and action plans, Google Analytics and Meta Business Suite, Buzzmonitor, Python and SQL, Power BI and advanced Excel. KPIs and root cause show up in the brand refresh case and in Contraprova; Python and SQL, in FlightS and Projeto ANT."
+    a: "KPIs, root cause and action plans, Google Analytics and Meta Business Suite, Buzzmonitor, SQL and PostgreSQL, Python, Power BI and advanced Excel. KPIs and root cause show up in the brand refresh case and in Contraprova; SQL and PostgreSQL, in Contraprova; Python, in FlightS and crIAtiva."
     variantes: [Can he analyze data, Does he know Python, Does he know SQL]
     chaves: [data, data analysis, analytics, python, sql, power bi, excel, google analytics, kpi, kpis]
   ia-e-produto:
     q: What are his AI and product skills?
-    a: "Product specification and business rules, building with Claude Code, LLMs via API (Claude, GPT and Gemini), automation in n8n, React, REST APIs and GitHub Actions. All of it shows up in the AI projects."
+    a: "Product specification and business rules, building with Claude Code, LLMs via API (Claude and Gemini), automation in n8n, React, REST APIs and GitHub Actions. All of it shows up in the AI projects."
     variantes: [What does he know about product, Can he build automations]
     chaves: [product, specification, business rules, react, api, rest apis, github actions, automation, automations, n8n]
   operacoes:
@@ -292,12 +292,12 @@ itens:
     chaves: [operations, management, stakeholders, business case, crisis, crisis management, risk, process, qa, sla, project management]
   ferramentas:
     q: What tools does he use?
-    a: "In marketing and data: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI and Excel. In product building: Claude Code, LLMs via API (Claude, GPT and Gemini), n8n, Python, SQL, React and GitHub Actions."
+    a: "In marketing and data: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI and Excel. In product building: Claude Code, LLMs via API (Claude and Gemini), n8n, Python, SQL, React and GitHub Actions."
     variantes: [Which software does he master, What is his stack]
     chaves: [tools, tool, software, stack, technologies, technology, programs, toolkit]
   repertorio:
     q: What else is in his toolkit?
-    a: "Also in the toolkit: media planning (online, OOH and DOOH), market research, neuromarketing, budget management, prompt engineering, PostgreSQL, Scrum and Kanban."
+    a: "Also in the toolkit: media planning (online, OOH and DOOH), market research, neuromarketing, budget management, prompt engineering, Scrum and Kanban."
     variantes: [Does he know media planning, Does he know agile methods]
     chaves: [media, media planning, ooh, dooh, market research, neuromarketing, budget, prompt, postgresql, scrum, kanban, agile]
 

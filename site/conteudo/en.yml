@@ -58,7 +58,7 @@ pilares:
     texto: "Problem, business rule and success criterion defined before the code. Short MVP, measured and iterated."
     provas: [projeto-ant, quiz-de-capsulas]
   - nome: AI
-    texto: "LLMs (Claude, GPT and Gemini) where language matters; rules in code where mistakes are expensive. Always with a fallback for when the model fails."
+    texto: "LLMs (Claude and Gemini) where language matters; rules in code where mistakes are expensive. Always with a fallback for when the model fails."
     provas: [comer-fora-ia, flights, bit]
   - nome: MarTech
     texto: "CRM, social listening and automation wired together: interaction becomes data, data becomes a segment, a segment becomes action."
@@ -67,7 +67,7 @@ pilares:
     texto: "Business cases with cost, risk and stakeholders on the same page. Smart Fit's national rollout shipped with R$ 0 in incremental media."
     provas: [smart-fit, mcdonalds-grammys]
   - nome: Data
-    texto: "KPIs with source, period and limits stated. Root cause before the plan, Python and SQL to reach the decision."
+    texto: "KPIs with source, period and limits stated. Root cause before the plan, with SQL and Python to reach the decision."
     provas: [contraprova, refresh-de-marca]
   - nome: "Impact on people"
     texto: "Every line ends with a person: the member who wanted to watch the Games, the analyst who answered twice as much, the team that delivered on time."
@@ -342,14 +342,14 @@ cases:
 
   premio-prisma:
     marca: "Prêmio Prisma"
-    onde_curto: "First edition"
+    onde_curto: "First edition, 2025"
     titulo: "Ten guests for an award with no track record"
-    resumo: "A university award in its first edition needed judges and speakers from the industry. I looked after the ten guests, from invitation to follow-up, and co-directed the program. One of the relationships built there led to my current work in brand strategy."
+    resumo: "A university award in its first edition needed judges and speakers from the industry. I looked after the ten guests, from invitation to follow-up, and co-directed the program. One of the relationships built there led to my work in brand strategy."
     chave_valor: "10"
     chave_texto: "judges and speakers hosted"
     descricao: "Stakeholder management and co-direction of the program for a university award in its first edition."
     ficha:
-      periodo: "The award's first edition"
+      periodo: "August to November 2025, first edition"
       onde: "Prêmio Prisma, an academic initiative"
       papel: "Guest management and co-direction of the Program Committee"
       decisao: "The award's coordination team"
@@ -434,7 +434,7 @@ experiencia:
     onde: Camila
     setor: "Integrated marketing, branding and communications agency"
     cargo: "Brand Strategy, Account Management and Planning"
-    lista: ["I run the full cycle of three accounts at once: diagnosis, brief, execution, KPIs and client approval.", "I led the brand refresh of the main account: a new visual language, real people at the centre of the pieces and a posting grid at audience peaks.", "I structured the content cadence and the analytics routine behind about 60 assets a month.", "I created the four-block performance report (KPIs, what worked, what to improve and priorities by impact and effort), which became the half-year template for every client of the agency.", "I built crIAtiva, an internal tool that turns creative direction into visual references."]
+    lista: ["I run the full cycle of three accounts at once: diagnosis, brief, execution, KPIs and client approval.", "I led the brand refresh of the main account: a new visual language, real people at the centre of the pieces and a posting grid at audience peaks.", "I structured the content cadence and the analytics routine behind about 60 assets a month.", "I created the four-block performance report (KPIs, what worked, what to improve and priorities by impact and effort), which became the half-year template for every client of the agency.", "In the fourth quarter, the main account's daily average rose over the third: views +20%, profile visits +15%, new followers +12% and interactions +10%."]
     resultado: "The main account's monthly reach from 3.1K to 9.7K in three months."
     case: refresh-de-marca
     metricas: [[+213%, "monthly reach, from 3.1K to 9.7K"], [+698%, "monthly interactions, from 238 to 1.9K"], [+68%, "monthly views, from 27.1K to 45.6K"], [206.2K, "views in the half year"]]
@@ -463,11 +463,11 @@ construo:
   etapas: [[Problem, "what is expensive today, and for whom"], [Data, "what exists and what still needs measuring"], ["Business rule", "success criterion, risk and limits"], ["Rule in code", "auditable score, ranking and constraints"], ["AI for language", "the model interprets and writes"], ["Testing and evaluation", "real cases and expected failures"], [Deploy, "live, versioned, with a fallback"], [Metric, "the number that says if it was worth it"]]
   camadas:
   - nome: "AI products"
-    itens: ["Claude Code to build; Claude, GPT and Gemini via API for language", "Business rules in code, testable and outside the model", "Deterministic fallback when the model fails or is slow", "React, REST APIs and continuous deployment with GitHub Actions"]
+    itens: ["Claude Code to build; Claude and Gemini via API for language", "Business rules in code, testable and outside the model", "Deterministic fallback when the model fails or is slow", "React, REST APIs and continuous deployment with GitHub Actions"]
   - nome: "MarTech and CRM"
     itens: ["Social listening and sentiment classification in Buzzmonitor", "Response protocol in the CRM, prioritised by risk", "Meta Business Suite and Google Analytics in the performance routine", "n8n automation: weekly report and an alert when a KPI leaves its range"]
   - nome: "Data for decisions"
-    itens: ["KPIs with source, period and limits stated", "Root cause before the action plan", "Python, SQL and PostgreSQL to clean and join datasets", "Power BI and advanced Excel for decision makers"]
+    itens: ["KPIs with source, period and limits stated", "Root cause before the action plan", "SQL, PostgreSQL and Python to clean and join datasets", "Power BI and advanced Excel for decision makers"]
   principios: Principles
 
 metodo:
@@ -505,21 +505,24 @@ competencias:
     resumo: "Measuring, finding the cause and knowing the number's limits."
     itens:
     - ["KPIs, root cause and action plan", [refresh-de-marca, contraprova]]
-    - ["Python and SQL", [flights, projeto-ant]]
+    - ["SQL and PostgreSQL", [contraprova]]
+    - [Python, [flights, criativa]]
     - ["Power BI and advanced Excel", [certificados]]
   - nome: "AI and product"
     resumo: "Specifying, building and shipping."
     itens:
     - ["Product specification and business rules", [comer-fora-ia, projeto-ant]]
     - ["Building with Claude Code", [comer-fora-ia, quiz-de-capsulas]]
-    - ["LLMs via API (Claude, GPT and Gemini)", [flights]]
+    - ["LLMs via API (Claude and Gemini)", [pulse, flights]]
+    - ["Rule and model evaluation", [contraprova, projeto-ant]]
     - ["React, REST APIs and GitHub Actions", [comer-fora-ia, flights]]
   - nome: "Management and operations"
     resumo: "Delivering on time with risk under control."
     itens:
     - ["Crisis and risk management", [smart-fit, mcdonalds-grammys]]
     - ["Process, QA and SLA", [campanha-internacional]]
-  tambem: "Also in the toolkit: media planning (online, OOH and DOOH), market research, neuromarketing, budget management, prompt engineering, PostgreSQL, Scrum and Kanban."
+    - ["Team leadership", [lideranca]]
+  tambem: "Also in the toolkit: media planning (online, OOH and DOOH), market research, neuromarketing, budget management, prompt engineering, Scrum and Kanban."
   certificados: Certifications
   idiomas_titulo: Languages
   idiomas: [[Portuguese, Native, ''], [English, "Fluent, C2", "EF English Test, 100%"], [Spanish, "Intermediate, B1", ''], [French, "Basic, A1", ''], [Italian, "Basic, A1", '']]
@@ -532,7 +535,8 @@ lideranca:
       unidade: "members, 9 clients"
       onde: Agência Farol
       cargo: Co-founder and lead
-      texto: "A communications and marketing agency I co-founded with seven classmates in our first semester of college. I set up the positioning, the operating model and the delivery process, with generative AI from research to editing."
+      quando: "02/2023 to 11/2026"
+      texto: "A communications and marketing agency I co-founded with seven classmates in our first semester of college and led. I set up the positioning, the operating model and the delivery process, with generative AI from research to editing."
     - valor: "30"
       unidade: "people on the team"
       onde: Galáxia Comunicação
@@ -542,6 +546,7 @@ lideranca:
       unidade: "judges and speakers"
       onde: Prêmio Prisma
       cargo: Stakeholder management
+      quando: "08/2025 to 11/2025"
       texto: "I hosted the guests and co-directed the Program Committee."
       case: premio-prisma
 

@@ -55,7 +55,7 @@ itens:
     chaves: [quem é, perfil, resumo, apresentação, sobre ele, apresente, profissional de marketing]
   hoje:
     q: O que ele faz hoje?
-    a: "Hoje Vitor trabalha onde marketing digital, tecnologia e produto se encontram: lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói com IA. No trabalho atual, na Camila, cuida de brand strategy, atendimento e planejamento de três contas. Em paralelo, mantém 20 projetos próprios, nove deles no portfólio."
+    a: "Hoje Vitor trabalha onde marketing digital, tecnologia e produto se encontram: lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói com IA. Mantém 20 projetos próprios de produto, dados e IA, nove deles no portfólio, e trabalha com brand strategy, atendimento e planejamento em agência."
     variantes: [O que ele faz atualmente, Com o que ele trabalha hoje, Qual é a atuação dele hoje]
     chaves: [hoje, atualmente, faz hoje, atuação atual, hoje em dia]
   foco:
@@ -70,7 +70,7 @@ itens:
     chaves: [produto digital, deploy, do problema ao deploy, typescript, vite, tirar do papel, desenvolvimento de produto]
   foco-ia:
     q: Como são os produtos dele com IA?
-    a: "Nos produtos com IA, Vitor separa regra de linguagem. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo, chamado via API (Claude, GPT ou Gemini), interpreta e escreve. Quando o modelo falha, há alternativa pronta. Na A mesa compartilhada, alergia e restrição não dependem do modelo. O FlightS usa Gemini e está em uso com dados reais. O Quiz de Cápsulas é determinístico, sem IA em tempo de execução. Tudo é construído com Claude Code."
+    a: "Nos produtos com IA, Vitor separa regra de linguagem. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo, chamado via API (Claude ou Gemini), interpreta e escreve. Quando o modelo falha, há alternativa pronta. Na A mesa compartilhada, alergia e restrição não dependem do modelo. O FlightS usa Gemini e está em uso com dados reais. O Quiz de Cápsulas é determinístico, sem IA em tempo de execução. Tudo é construído com Claude Code."
     variantes: [Como ele usa LLMs nos produtos, O que acontece quando o modelo erra, Ele confia na IA para decidir]
     chaves: [produtos com ia, llm via api, modelo falha, modelo erra, alternativa pronta, fallback, regra em código, auditar, alucinação]
   foco-martech:
@@ -90,19 +90,19 @@ itens:
     chaves: [negócio, negócios, visão de negócio, custo zero, convencer, quem decide, custo]
   foco-pessoas:
     q: Qual é o impacto do trabalho dele nas pessoas?
-    a: "O impacto nas pessoas aparece em três lugares. Clientes: na Smart Fit, a solução saiu do pedido dos próprios alunos, que queriam ver os Jogos nas telas da academia, e a detração caiu 60 pontos percentuais. Times: com o novo protocolo de resposta no CRM, a média por analista passou de 60 para 120 interações por dia. Liderança: Vitor cofundou e lidera a Agência Farol, com oito integrantes e nove clientes, e na Galáxia Comunicação liderou uma operação de 30 pessoas. Nos produtos, a mesma lógica: na A mesa compartilhada, alergia é regra em código, e o Isca ajuda a reconhecer golpe."
+    a: "O impacto nas pessoas aparece em três lugares. Clientes: na Smart Fit, a solução saiu do pedido dos próprios alunos, que queriam ver os Jogos nas telas da academia, e a detração caiu 60 pontos percentuais. Times: com o novo protocolo de resposta no CRM, a média por analista passou de 60 para 120 interações por dia. Liderança: Vitor cofundou e liderou a Agência Farol, com oito integrantes e nove clientes, e na Galáxia Comunicação liderou uma operação de 30 pessoas. Nos produtos, a mesma lógica: na A mesa compartilhada, alergia é regra em código, e o Isca ajuda a reconhecer golpe."
     variantes: [Como o trabalho dele afeta as pessoas, Ele pensa no cliente final, Que impacto ele teve em times]
     chaves: [pessoas, impacto nas pessoas, impacto humano, alunos, cliente final, produtividade, analistas, consumidor]
 
   # ---------------------------------------------------------------- trajetória
   camila:
     q: O que ele faz na Camila?
-    a: "Na Camila, agência de marketing, branding e comunicação integrada, Vitor trabalha em Brand Strategy, Atendimento e Planejamento desde julho de 2026. Responde pelo ciclo completo de três contas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente. Estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês, criou o relatório de performance que virou modelo semestral para todos os clientes da agência e desenvolveu a crIAtiva. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses."
+    a: "Na Camila, agência de marketing, branding e comunicação integrada, Vitor trabalha em Brand Strategy, Atendimento e Planejamento desde julho de 2026. Responde pelo ciclo completo de três contas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente. Estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês e criou o relatório de performance que virou modelo semestral para todos os clientes da agência. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses."
     variantes: [Onde ele trabalha hoje, Qual o cargo atual dele, Em que empresa ele está agora, Qual o emprego atual dele, Quais são as responsabilidades dele na Camila, Que resultados ele teve na Camila]
     chaves: [camila, agência atual, cargo atual, emprego atual, empresa atual, onde trabalha, régua de conteúdo, relatório de performance, ativos por mês, três contas]
   como-entrou:
     q: Como ele conseguiu cada trabalho?
-    a: "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho atual, em brand strategy, nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
+    a: "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho em brand strategy nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
     variantes: [Como ele entrou na Elife, Como ele chegou à Camila, Como ele foi contratado, Como ele entrou na Hoom]
     chaves: [como entrou, como conseguiu, contratado, candidatura, quarta candidatura, contratação, chegou na camila, entrou na elife, processo seletivo]
   elife:
@@ -117,13 +117,13 @@ itens:
     chaves: [hoom, hoom interativa, agência hoom, coordenação de projetos, copywriting, redação publicitária]
   linha-do-tempo:
     q: Qual é a linha do tempo da carreira dele?
-    a: "Na ordem: estágio em Coordenação de Projetos e Copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024; estágio em CRM na Elife, de abril de 2024 a janeiro de 2025; e, desde julho de 2026, Brand Strategy, Atendimento e Planejamento na Camila. Em paralelo, a graduação na UNIJORGE, de 2023 a 2026, e a Agência Farol, que ele cofundou no primeiro semestre da faculdade."
+    a: "Na ordem: estágio em Coordenação de Projetos e Copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024; estágio em CRM na Elife, de abril de 2024 a janeiro de 2025; e, desde julho de 2026, Brand Strategy, Atendimento e Planejamento na Camila. Em paralelo, a graduação na UNIJORGE, de 2023 a 2026, e a Agência Farol, que ele cofundou no primeiro semestre da faculdade e liderou de fevereiro de 2023 a novembro de 2026."
     variantes: [Onde ele já trabalhou, Por quais empresas ele passou, Qual é a experiência profissional dele, Quanto tempo de experiência ele tem]
     chaves: [experiência, experiência profissional, trajetória, carreira, empresas, onde trabalhou, histórico, períodos, linha do tempo, tempo de experiência]
   farol:
-    q: O que é a Agência Farol?
-    a: "É uma agência de comunicação e marketing que Vitor cofundou com sete colegas no primeiro semestre da faculdade. Ele é cofundador e líder. Estruturou o posicionamento, o modelo de operação e o processo de entrega, com IA generativa da pesquisa à edição. A agência tem oito integrantes e atendeu nove clientes, e o TCC dele foi feito com ela."
-    variantes: [Ele fundou alguma agência, O que ele faz na Agência Farol, Ele tem empresa própria]
+    q: O que foi a Agência Farol?
+    a: "Foi uma agência de comunicação e marketing que Vitor cofundou com sete colegas no primeiro semestre da faculdade e liderou de fevereiro de 2023 a novembro de 2026. Estruturou o posicionamento, o modelo de operação e o processo de entrega, com IA generativa da pesquisa à edição. A agência tinha oito integrantes e atendeu nove clientes, e o TCC dele foi feito com ela."
+    variantes: [Ele fundou alguma agência, O que ele fez na Agência Farol, O que é a Agência Farol, Ele tem empresa própria]
     chaves: [farol, agência farol, cofundador, cofundou, fundou, fundador, agência própria, empreendedor]
   galaxia:
     q: O que ele fez na Galáxia Comunicação?
@@ -132,7 +132,7 @@ itens:
     chaves: [galáxia, galaxia, galáxia comunicação, produtor, 30 pessoas]
   lideranca:
     q: Ele tem experiência de liderança?
-    a: "Tem, construída em paralelo à faculdade e ao trabalho. É cofundador e líder da Agência Farol, com oito integrantes e nove clientes. Na Galáxia Comunicação, liderou uma operação de 30 pessoas. No Prêmio Prisma, conduziu dez jurados e palestrantes e codirigiu a programação. E, sem autoridade formal, levou a proposta da Smart Fit do líder direto até o cliente."
+    a: "Tem, construída em paralelo à faculdade e ao trabalho. Cofundou e liderou a Agência Farol, de fevereiro de 2023 a novembro de 2026, com oito integrantes e nove clientes. Na Galáxia Comunicação, liderou uma operação de 30 pessoas. No Prêmio Prisma, de agosto a novembro de 2025, conduziu dez jurados e palestrantes e codirigiu a programação. E, sem autoridade formal, levou a proposta da Smart Fit do líder direto até o cliente."
     variantes: [Ele já liderou equipes, Ele já foi líder, Ele sabe gerir pessoas]
     chaves: [liderança, líder, liderou, liderar, equipe, equipes, gestão de pessoas, gerir pessoas, coordenar time]
   metodo:
@@ -169,7 +169,7 @@ itens:
     chaves: [campanha internacional, campanha em inglês, idioma errado, go-live, prazo, checklist, pré-veiculação]
   premio-prisma:
     q: O que ele fez no Prêmio Prisma?
-    a: "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar. Vitor cuidou dos dez jurados e palestrantes, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação. A programação foi cumprida por inteiro, e uma das relações construídas ali originou o trabalho atual dele em brand strategy."
+    a: "O Prêmio Prisma é um prêmio universitário. Na primeira edição, de agosto a novembro de 2025, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar. Vitor cuidou dos dez jurados e palestrantes, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação. A programação foi cumprida por inteiro, e uma das relações construídas ali originou o trabalho dele em brand strategy."
     variantes: [Me conta o case do Prêmio Prisma, Como foi o evento Prisma]
     chaves: [prisma, prêmio prisma, jurados, palestrantes, evento, premiação, convidados]
   numeros:
@@ -191,12 +191,12 @@ itens:
     chaves: [projetos, projetos de ia, projetos próprios, quantos projetos, produtos, o que construiu, aplicativos, apps, portfólio de projetos]
   construcao-com-ia:
     q: Como ele constrói com IA?
-    a: "Quando a ferramenta certa não existe, Vitor especifica, constrói com Claude Code e coloca no ar. A regra de negócio, a decisão de produto e a validação são dele. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo interpreta e escreve, e há alternativa pronta para quando ele falha. Ele usa LLMs via API (Claude, GPT e Gemini), automação em n8n, React e GitHub Actions."
+    a: "Quando a ferramenta certa não existe, Vitor especifica, constrói com Claude Code e coloca no ar. A regra de negócio, a decisão de produto e a validação são dele. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo interpreta e escreve, e há alternativa pronta para quando ele falha. Ele usa LLMs via API (Claude e Gemini), automação em n8n, React e GitHub Actions."
     variantes: [Como ele usa inteligência artificial, Ele programa, Ele sabe usar IA]
     chaves: [ia, inteligência artificial, claude code, claude, llm, llms, gpt, chatgpt, gemini, programar, programa, vibe coding]
   contraprova:
     q: O que é o Contraprova?
-    a: "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. Está em construção, feito em n8n e SQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist."
+    a: "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. Está em construção, feito em n8n, SQL e PostgreSQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist."
     variantes: [Para que serve o Contraprova, Como funciona o Contraprova]
     chaves: [contraprova, contra prova, indicador fora do esperado, anomalia, olist, causa de indicador]
   projeto-ant:
@@ -287,12 +287,12 @@ itens:
     chaves: [estratégia, marketing, brand strategy, branding, planejamento, consumer insights, social listening, crm, customer experience, copywriting, brand safety]
   dados:
     q: O que ele sabe de dados?
-    a: "KPIs, causa raiz e plano de ação, Google Analytics e Meta Business Suite, Buzzmonitor, Python e SQL, Power BI e Excel avançado. KPIs e causa raiz aparecem no case de refresh de marca e no Contraprova; Python e SQL, no FlightS e no Projeto ANT."
+    a: "KPIs, causa raiz e plano de ação, Google Analytics e Meta Business Suite, Buzzmonitor, SQL e PostgreSQL, Python, Power BI e Excel avançado. KPIs e causa raiz aparecem no case de refresh de marca e no Contraprova; SQL e PostgreSQL, no Contraprova; Python, no FlightS e na crIAtiva."
     variantes: [Ele sabe analisar dados, Ele sabe Python, Ele sabe SQL]
     chaves: [dados, análise de dados, analytics, python, sql, power bi, excel, google analytics, kpi, kpis]
   ia-e-produto:
     q: Quais são as competências em IA e produto?
-    a: "Especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions. Tudo isso aparece nos projetos de IA."
+    a: "Especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude e Gemini), automação em n8n, React, APIs REST e GitHub Actions. Tudo isso aparece nos projetos de IA."
     variantes: [O que ele sabe de produto, Ele sabe fazer automação]
     chaves: [produto, especificação, regra de negócio, react, api, apis rest, github actions, automação, automações, n8n]
   operacoes:
@@ -302,12 +302,12 @@ itens:
     chaves: [operações, gestão, stakeholders, business case, crise, gestão de crise, risco, processos, qa, sla, gestão de projetos]
   ferramentas:
     q: Quais ferramentas ele usa?
-    a: "No marketing e nos dados: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI e Excel. Na construção de produto: Claude Code, LLMs via API (Claude, GPT e Gemini), n8n, Python, SQL, React e GitHub Actions."
+    a: "No marketing e nos dados: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI e Excel. Na construção de produto: Claude Code, LLMs via API (Claude e Gemini), n8n, Python, SQL, React e GitHub Actions."
     variantes: [Que softwares ele domina, Qual é a stack dele]
     chaves: [ferramentas, ferramenta, softwares, software, stack, tecnologias, tecnologia, programas, domina]
   repertorio:
     q: O que mais está no repertório dele?
-    a: "Também no repertório: planejamento de mídia (online, OOH e DOOH), pesquisa de mercado, neuromarketing, gestão de budget, engenharia de prompt, PostgreSQL, Scrum e Kanban."
+    a: "Também no repertório: planejamento de mídia (online, OOH e DOOH), pesquisa de mercado, neuromarketing, gestão de budget, engenharia de prompt, Scrum e Kanban."
     variantes: [Ele sabe planejamento de mídia, Ele conhece metodologias ágeis]
     chaves: [mídia, planejamento de mídia, ooh, dooh, pesquisa de mercado, neuromarketing, budget, prompt, postgresql, scrum, kanban, ágil]
 

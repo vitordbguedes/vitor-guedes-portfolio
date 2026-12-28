@@ -326,6 +326,8 @@ def ligar_prova(comum, textos, ir):
             destino, nome = ir(textos["codigo"], f"cases/{alvo}"), comum["cases_curto"][alvo]
         elif alvo == "certificados":
             destino, nome = "#certificados", textos["competencias"]["certificados"]
+        elif alvo == "lideranca":
+            destino, nome = "#leadership", textos["lideranca"]["titulo"]
         else:
             destino, nome = f"#p-{alvo}", comum["projetos"]["itens"][alvo]["nome"]
         return Markup(f'<a href="{escape(destino)}">{escape(nome)}</a>')

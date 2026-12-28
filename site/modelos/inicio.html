@@ -163,7 +163,7 @@
     <article>
       <p class="numero">{{ l.valor }} <small>{{ l.unidade }}</small></p>
       <h3>{{ l.onde }}</h3>
-      <p class="cargo">{{ l.cargo }}</p>
+      <p class="cargo">{{ l.cargo }}{% if l.quando is defined %}<br>{{ l.quando }}{% endif %}</p>
       <p>{{ l.texto }}</p>
       {% if l.case is defined %}<a class="mais" href="{{ ir(t.codigo, 'cases/' ~ l.case) }}">{{ t.cases.abrir }}{{ ic.seta() }}</a>{% endif %}
     </article>
