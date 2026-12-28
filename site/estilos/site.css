@@ -707,7 +707,14 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
     --margem: 0px;
   }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .trilha, .em-tela, .rodape a { display: none; }
+  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .icones, .martech, .trilha, .em-tela, .rodape a, .rodape ul { display: none; }
+  .abertura { display: block; min-height: 0; background: none; color: var(--texto); }
+  .fala { padding: 0 0 24px; }
+  .fala h1 { color: var(--tinta); }
+  .fala .rotulo { color: var(--azul); }
+  .rodape { display: block; padding: 16px 0 0; background: none; color: var(--texto); }
+  .rodape .assinatura b { color: var(--tinta); font-size: 1.4rem; }
+  .barra { animation: none; }
   .campo .azul { animation: none; }
   .grupo-nome, .ficha { position: static; }
   .pb img { filter: grayscale(1); }
