@@ -1,0 +1,52 @@
+{
+  "dims": 64,
+  "source": "ConceptNet Numberbatch 19.08",
+  "license": "CC BY-SA 4.0",
+  "langs": {
+    "pt": {
+      "own": 27578,
+      "infinitive": 2899,
+      "english": 5602,
+      "missing": 2646,
+      "words": 20000,
+      "rows": 13767,
+      "bytes": 963546
+    },
+    "en": {
+      "own": 38195,
+      "infinitive": 0,
+      "english": 0,
+      "missing": 439,
+      "words": 20000,
+      "rows": 19999,
+      "bytes": 1357053
+    },
+    "es": {
+      "own": 31973,
+      "infinitive": 375,
+      "english": 3450,
+      "missing": 2259,
+      "words": 20000,
+      "rows": 14051,
+      "bytes": 981334
+    },
+    "it": {
+      "own": 31895,
+      "infinitive": 787,
+      "english": 4256,
+      "missing": 1422,
+      "words": 20000,
+      "rows": 15838,
+      "bytes": 1094550
+    },
+    "fr": {
+      "own": 34382,
+      "infinitive": 100,
+      "english": 2473,
+      "missing": 535,
+      "words": 20000,
+      "rows": 18210,
+      "bytes": 1244322
+    }
+  }
+}

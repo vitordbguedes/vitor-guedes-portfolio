@@ -65,17 +65,20 @@ projetos:
       nome: Contraprova
       estado: construcao
       dados: publicos
-      stack: [n8n, Python, SQL]
+      stack: [n8n, JavaScript, SQL]
+      site: p/contraprova/
     projeto-ant:
       nome: Projeto ANT
       estado: mvp
       dados: simulados
-      stack: [React, TypeScript, FastAPI, PostgreSQL]
+      stack: [React, TypeScript, Vite]
+      site: p/projeto-ant/
     pulse:
       nome: Pulse
       estado: testado
       dados: exemplo
-      stack: [n8n, JavaScript, LLM via API]
+      stack: [n8n, TypeScript, LLM via API]
+      site: p/pulse/
     comer-fora-ia:
       nome: A mesa compartilhada
       estado: prototipo_independente
@@ -86,22 +89,27 @@ projetos:
       nome: Isca
       estado: construcao
       dados: publicos
-      stack: []
+      stack: [React, TypeScript, Vite, Tesseract.js]
+      site: p/isca/
     quiz-de-capsulas:
       nome: Quiz de Cápsulas
       estado: prototipo
       dados: ficticios
-      stack: [three.js, JavaScript]
+      stack: [React, TypeScript, Vite, D3]
+      site: p/quiz-de-capsulas/
     flights:
       nome: FlightS
       estado: em_uso
       dados: reais
       stack: [Python, GitHub Actions, Gemini, Telegram]
+      site: p/flights/
     bit:
       nome: Bit
       estado: construcao
       dados: portfolio
-      stack: []
+      stack: [React, TypeScript, Vite]
+      site: p/bit/
+      embutir: p/bit/embed.js
     criativa:
       nome: crIAtiva
       estado: em_uso

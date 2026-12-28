@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contraprova</title>
+  <meta name="description" content="Quando um indicador sai da faixa, a Contraprova procura onde mudou, testa a explicação e propõe a ação.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo" data-t="skip">Ir para o conteúdo</a>
+  <header class="topo">
+    <a class="portfolio" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/" data-t="portfolio">Portfólio</a>
+    <strong class="marca">Contraprova</strong>
+    <div class="lang" role="group" aria-label="Idioma" data-aria="lang">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <p class="aviso" data-t="aviso"></p>
+    <p class="lede" data-t="lede"></p>
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" id="aba-historia" aria-selected="true" data-aba="historia" data-t="abaHistoria"></button>
+      <button type="button" role="tab" id="aba-plantar" aria-selected="false" data-aba="plantar" data-t="abaPlantar"></button>
+    </div>
+    <p id="status" class="status"></p>
+    <section id="historia" class="painel">
+      <p id="resumo" class="resumo"></p>
+      <div class="grade">
+        <ol id="lista" class="lista"></ol>
+        <article id="laudo" class="laudo"><p data-t="escolher"></p></article>
+      </div>
+    </section>
+    <section id="plantar" class="painel" hidden>
+      <p data-t="plantarLede"></p>
+      <form id="forma-plantar" class="forma">
+        <label><span data-t="tipo"></span>
+          <select id="tipo"></select>
+        </label>
+        <label><span data-t="forca"></span>
+          <input id="forca" type="range" min="1" max="3" value="3">
+        </label>
+        <button type="submit" data-t="plantar"></button>
+      </form>
+      <article id="laudo-plantado" class="laudo"></article>
+    </section>
+  </main>
+  <footer>
+    <p data-t="credito"></p>
+  </footer>
+  <script type="module" src="site/app.js"></script>
+</body>
+</html>

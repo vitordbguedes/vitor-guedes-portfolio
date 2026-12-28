@@ -94,9 +94,8 @@ class Links(unittest.TestCase):
                     continue
                 arquivo, ancora = destino
                 relativo = arquivo.relative_to(SITE.resolve()).as_posix()
-                if relativo.startswith("p/"):  # projetos hospedados provisoriamente entram na publicação
-                    continue
-                if arquivo.name == COMUM["pdf"]:  # não sai do gerador: fica pronto na raiz do repositório
+                # Não saem do gerador, ficam prontos na raiz do repositório: o PDF e os sites dos projetos em p/.
+                if relativo.startswith("p/") or arquivo.name == COMUM["pdf"]:
                     arquivo = RAIZ / relativo
                 with self.subTest(pagina=nome, link=href):
                     self.assertTrue(arquivo.exists(), "arquivo não existe")
@@ -206,6 +205,9 @@ class Fatos(unittest.TestCase):
             if destino is None:
                 continue
             arquivo, ancora = destino
+            relativo = arquivo.relative_to(SITE.resolve()).as_posix()
+            if relativo.startswith("p/"):
+                arquivo = RAIZ / relativo
             with self.subTest(tema=tema["id"]):
                 self.assertTrue(arquivo.exists())
                 if ancora:
