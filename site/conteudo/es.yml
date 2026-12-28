@@ -6,11 +6,11 @@ nome_idioma: Español
 
 meta:
   titulo: "Vitor Guedes: estrategia, datos y producto con IA"
-  descricao: "Portafolio de Vitor Guedes: casos de marketing, CRM y operaciones con resultado medido y nueve productos de IA construidos del problema al despliegue."
-  autor: Vitor Guedes
+  descricao: "Portafolio de Vitor Guedes: producto con IA, MarTech, datos y estrategia de negocio. Cases con resultados medidos y proyectos construidos del problema al deploy."
+  autor: "Vitor Guedes"
 
 nav:
-  pular: Saltar al contenido
+  pular: "Saltar al contenido"
   principal: Principal
   menu: Menú
   idioma: Idioma
@@ -19,24 +19,77 @@ nav:
   projetos: Proyectos
   experiencia: Experiencia
   competencias: Competencias
-  sobre: Sobre mí
+  sobre: "Sobre mí"
   contato: Contacto
-  notas: Notas y fuentes
+  notas: "Notas y fuentes"
   inicio: Inicio
-  bit: Preguntar a Bit
+  bit: "Preguntar a Bit"
+  atuacao: Actuación
 
 abertura:
-  rotulo: "MarTech · Brand strategy · Operaciones · Producto con IA"
+  rotulo: "Producto con IA · MarTech · Datos · Estrategia de negocio"
   titulo: "Convierto datos de clientes en decisiones de negocio. Y construyo con IA las herramientas que faltan."
-  texto: "Soy Vitor Guedes, profesional de marketing. Trabajo con MarTech, brand strategy, operaciones y producto con IA. Hoy llevo tres cuentas en Camila y mantengo nueve proyectos propios."
-  cases: Ver los casos
-  projetos: Ver los proyectos
+  texto: "Soy Vitor Guedes. Trabajo donde se cruzan marketing, tecnología y negocio: producto con IA, MarTech y CRM, datos y estrategia, medidos por su impacto en resultados y en las personas. Hoy mantengo 20 proyectos propios."
+  cases: "Ver los casos"
+  projetos: "Ver los proyectos"
   escrever: Escribirme
   linkedin: LinkedIn
   legenda: "762 gimnasios, un cuadro para cada uno"
-  camadas: ["Datos de clientes", "Segmentos y recorridos", "Decisión de negocio"]
-  animacao: "Animación: puntos de datos de clientes bajan por un embudo, se vuelven segmentos y salen como decisiones."
+  animacao: "Animación 3D: los datos de clientes entran, pasan por estrategia, arquitectura y producto con IA, y salen como decisión de negocio, métricas e impacto en las personas."
   fale: "Habla conmigo"
+  disciplinas: [["Producto con IA", "del problema al deploy"], ["MarTech y CRM", "datos de clientes en recorridos"], [Datos, "causa antes de la acción"], [Negocio, "business case con riesgo declarado"]]
+  stack: "Stack en uso"
+  cena:
+    etapas:
+      dados: "Datos de clientes"
+      estrategia: Estrategia
+      arquitetura: Arquitectura
+      ia: "Producto con IA"
+      martech: "MarTech y CRM"
+      negocio: "Decisión de negocio"
+      metricas: Métricas
+      pessoas: "Impacto en las personas"
+    metricas:
+    - valor: −60
+      texto: "puntos de detracción"
+    - valor: 2×
+      texto: "interacciones por analista"
+    - valor: +213%
+      texto: "alcance mensual"
+    - valor: '762'
+      texto: gimnasios
+    - valor: 100%
+      texto: "a tiempo"
+
+pilares:
+  rotulo: Posicionamiento
+  titulo: "Dónde actúo"
+  texto: "Ocho frentes, un criterio: la tecnología solo entra cuando cambia una decisión de negocio y la vida de alguien."
+  itens:
+  - nome: Digital
+    texto: "Canal, contenido y comunidad leídos como un sistema. Formato, frecuencia y horario decididos por datos, no por costumbre."
+    provas: [refresh-de-marca, mcdonalds-grammys]
+  - nome: Tech
+    texto: "Construyo lo que falta: aplicaciones en React, APIs REST, automatizaciones y pipelines con GitHub Actions, del repositorio a producción."
+    provas: [flights, comer-fora-ia]
+  - nome: Producto
+    texto: "Problema, regla de negocio y criterio de éxito definidos antes del código. MVP corto, medido e iterado."
+    provas: [projeto-ant, quiz-de-capsulas]
+  - nome: IA
+    texto: "LLMs (Claude, GPT y Gemini) donde pesa el lenguaje; reglas en código donde el error sale caro. Siempre con alternativa para cuando el modelo falla."
+    provas: [comer-fora-ia, criativa, bit]
+  - nome: MarTech
+    texto: "CRM, social listening y automatización conectados: la interacción se vuelve dato, el dato se vuelve segmento y el segmento, acción."
+    provas: [smart-fit, pulse]
+  - nome: Business
+    texto: "Business case con costo, riesgo y stakeholders en la misma página. El rollout nacional de Smart Fit salió con R$ 0 de medios incrementales."
+    provas: [smart-fit, mcdonalds-grammys]
+  - nome: Data
+    texto: "KPIs con fuente, período y límite declarados. Causa raíz antes del plan, Python y SQL para llegar a la decisión."
+    provas: [contraprova, refresh-de-marca]
+  - nome: "Impacto en las personas"
+    texto: "Toda línea termina en una persona: el alumno que quería ver los Juegos, el analista que pasó a responder el doble, el equipo que entregó a tiempo."
+    provas: [smart-fit, campanha-internacional]
 
 resultados:
   titulo: Resultados
@@ -347,9 +400,9 @@ cases:
       destaque: 3
 
 projetos:
-  titulo: Proyectos de IA
-  texto: "Cuando la herramienta adecuada no existe, la especifico, la construyo con Claude Code y la pongo en línea. La regla de negocio, la decisión de producto y la validación son mías. [n:projetos]"
-  abrir: Abrir el sitio
+  titulo: "Proyectos de IA"
+  texto: "Mantengo 20 proyectos propios; aquí hay nueve. Cuando la herramienta adecuada no existe, la especifico, la construyo con Claude Code y la pongo en línea. La regla de negocio, la decisión de producto y la validación son mías. [n:projetos]"
+  abrir: "Abrir el sitio"
   codigo: Código
   estado: Estado
   dados: Datos
@@ -357,26 +410,26 @@ projetos:
   todos_no_ar: "Cada proyecto tiene sitio y repositorio propios."
   entrando_no_ar: "Cada proyecto está recibiendo sitio y repositorio propios. Los que ya están en línea aparecen con enlace."
   estados:
-    em_uso: En uso propio
-    mvp: MVP en desarrollo
-    prototipo: Prototipo propio
-    prototipo_independente: Prototipo independiente, no oficial
-    testado: Flujo probado
-    construcao: En construcción
+    em_uso: "En uso propio"
+    mvp: "MVP en desarrollo"
+    prototipo: "Prototipo propio"
+    prototipo_independente: "Prototipo independiente, no oficial"
+    testado: "Flujo probado"
+    construcao: "En construcción"
   tipos_dados:
     reais: Reales
-    publicos: Reales y públicos
+    publicos: "Reales y públicos"
     simulados: Simulados
     ficticios: Ficticios
-    exemplo: De ejemplo
-    portfolio: Hechos de este portafolio
+    exemplo: "De ejemplo"
+    portfolio: "Hechos de este portafolio"
   grupos:
-    - nome: Datos y decisión
-      texto: "Para saber qué cambió, por qué y qué hacer."
-    - nome: Experiencia del cliente
-      texto: "Para reducir el riesgo y la fricción de quien compra."
-    - nome: Agentes y asistentes
-      texto: "Para acompañar, responder y crear sin perder el control."
+  - nome: "Datos y decisión"
+    texto: "Para saber qué cambió, por qué y qué hacer."
+  - nome: "Experiencia del cliente"
+    texto: "Para reducir el riesgo y la fricción de quien compra."
+  - nome: "Agentes y asistentes"
+    texto: "Para acompañar, responder y crear sin perder el control."
   itens:
     contraprova: "Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe."
     projeto-ant: "Tres herramientas de apoyo a la decisión que nacieron del caso de Smart Fit: riesgo de ejecución de campañas, causa raíz de la detracción y auditoría de recomendaciones."
@@ -394,37 +447,44 @@ experiencia:
   desafio: Desafío
   resultado: Resultado
   itens:
-    - quando: "Desde 07/2026"
-      onde: Camila
-      setor: "Agencia de marketing, branding y comunicación integrada"
-      cargo: "Brand Strategy, Atención al Cliente y Planificación"
-      lista:
-        - "Respondo por el ciclo completo de tres cuentas simultáneas: diagnóstico, brief, ejecución, KPIs y aprobación con el cliente."
-        - "Estructuré la pauta de contenido y la rutina de analytics que sostienen cerca de 60 piezas al mes."
-        - "Creé el informe de rendimiento que se volvió modelo semestral para todos los clientes de la agencia."
-        - "Desarrollé crIAtiva, herramienta interna que convierte la dirección creativa en referencias visuales."
-      resultado: "Alcance mensual de la cuenta principal de 3,1 mil a 9,7 mil en tres meses."
-      case: refresh-de-marca
-    - quando: "04/2024 a 01/2025"
-      onde: Elife
-      setor: "Consultora de inteligencia de mercado, CRM y datos"
-      cargo: "Pasantía en Customer Relationship Management (CRM)"
-      lista:
-        - "Social listening, análisis de sentimiento y clasificación de interacciones en Buzzmonitor para ocho marcas del ecosistema Smart Fit, entre ellas Race Bootcamp, Velocity, Kore y Jab House."
-        - "Gestión de crisis en tiempo real e informes de riesgo para el liderazgo y el cliente."
-        - "Entré en la cuarta candidatura. En cada una, volví con el feedback de la anterior aplicado."
-      resultado: "Detracción del 80% a menos del 20% y el doble de interacciones por analista."
-      case: smart-fit
-    - quando: "12/2023 a 12/2024"
-      onde: Agência Hoom Interativa
-      setor: "Comunicación digital y proyectos interactivos"
-      cargo: "Pasantía en Coordinación de Proyectos y Copywriting"
-      lista:
-        - "Coordiné demandas, plazos y control de calidad de varios clientes junto a la dirección."
-        - "Implanté el checklist de revisión previo al lanzamiento y el punto único de aprobación."
-        - "Redacté campañas, titulares y presentaciones multiplataforma."
-      resultado: "100% de las entregas a tiempo en una campaña internacional de emergencia."
-      case: campanha-internacional
+  - quando: "Desde 07/2026"
+    onde: Camila
+    setor: "Agencia de marketing, branding y comunicación integrada"
+    cargo: "Brand Strategy, Atención al Cliente y Planificación"
+    lista: ["Llevo el ciclo completo de tres cuentas simultáneas: diagnóstico, briefing, ejecución, KPIs y aprobación con el cliente.", "Conduje el refresh de marca de la cuenta principal: nueva expresión visual, personas reales en el centro de las piezas y una grilla de publicación en los picos de audiencia.", "Estructuré la planificación de contenido y la rutina de analytics que sostienen cerca de 60 piezas al mes.", "Creé el informe de performance en cuatro bloques (indicadores, qué funcionó, qué mejorar y prioridades por impacto y esfuerzo), que se volvió el modelo semestral para todos los clientes de la agencia.", "Desarrollé crIAtiva, una herramienta interna que convierte la dirección creativa en referencias visuales."]
+    resultado: "Alcance mensual de la cuenta principal de 3,1 mil a 9,7 mil en tres meses."
+    case: refresh-de-marca
+    metricas: [[+213%, "alcance mensual, de 3,1 mil a 9,7 mil"], [+698%, "interacciones en el mes, de 238 a 1,9 mil"], [+68%, "visualizaciones en el mes, de 27,1 mil a 45,6 mil"], ["206,2 mil", "visualizaciones en el semestre"]]
+  - quando: "04/2024 a 01/2025"
+    onde: Elife
+    setor: "Consultora de inteligencia de mercado, CRM y datos"
+    cargo: "Pasantía en Customer Relationship Management (CRM)"
+    lista: ["Social listening, análisis de sentimiento y clasificación de interacciones en Buzzmonitor para ocho marcas del ecosistema Smart Fit, entre ellas Race Bootcamp, Velocity, Kore y Jab House.", "Gestión de crisis en tiempo real e informes de riesgo para el liderazgo y el cliente.", "Entré en la cuarta candidatura. En cada una, volví con el feedback de la anterior aplicado."]
+    resultado: "Detracción del 80% a menos del 20% y el doble de interacciones por analista."
+    case: smart-fit
+    metricas: [[−60, "puntos porcentuales de detracción"], [2×, "interacciones por analista al día"], ['762', "gimnasios en el rollout nacional"]]
+  - quando: "12/2023 a 12/2024"
+    onde: "Agência Hoom Interativa"
+    setor: "Comunicación digital y proyectos interactivos"
+    cargo: "Pasantía en Coordinación de Proyectos y Copywriting"
+    lista: ["Coordiné demandas, plazos y control de calidad de varios clientes junto a la dirección.", "Implanté el checklist de revisión previo al lanzamiento y el punto único de aprobación.", "Redacté campañas, titulares y presentaciones multiplataforma."]
+    resultado: "100% de las entregas a tiempo en una campaña internacional de emergencia."
+    case: campanha-internacional
+    metricas: [[100%, "de las entregas a tiempo en una campaña internacional de emergencia"]]
+
+construo:
+  titulo: "Cómo construyo"
+  texto: "Tech, IA y MarTech en la práctica. Del problema a la métrica, en ocho pasos: así nacieron mis 20 proyectos propios, y así llevo la tecnología a una operación de marketing."
+  cena: "Animación 3D: un producto se arma en ocho estaciones, del problema a la métrica."
+  etapas: [[Problema, "lo que hoy sale caro y para quién"], [Datos, "lo que existe y lo que falta medir"], ["Regla de negocio", "criterio de éxito, riesgo y límite"], ["Regla en código", "score, ranking y restricciones auditables"], ["IA en el lenguaje", "el modelo interpreta y escribe"], ["Prueba y evaluación", "casos reales y fallas previstas"], [Deploy, "en producción, versionado y con alternativa"], [Métrica, "el número que dice si valió la pena"]]
+  camadas:
+  - nome: "Producto con IA"
+    itens: ["Claude Code para construir; Claude, GPT y Gemini vía API para el lenguaje", "Reglas de negocio en código, testeables y fuera del modelo", "Alternativa determinística cuando el modelo falla o tarda", "React, APIs REST y deploy continuo con GitHub Actions"]
+  - nome: "MarTech y CRM"
+    itens: ["Social listening y clasificación de sentimiento en Buzzmonitor", "Protocolo de respuesta en el CRM, con prioridad por riesgo", "Meta Business Suite y Google Analytics en la rutina de performance", "Automatización en n8n: informe semanal y alerta cuando un indicador sale de rango"]
+  - nome: "Datos para decidir"
+    itens: ["KPIs con fuente, período y límite declarados", "Causa raíz antes del plan de acción", "Python, SQL y PostgreSQL para limpiar y cruzar bases", "Power BI y Excel avanzado para quien decide"]
+  principios: Principios
 
 metodo:
   titulo: Cómo trabajo
@@ -439,44 +499,46 @@ metodo:
 
 competencias:
   titulo: Competencias
-  texto: "Cada una apunta a dónde se usó."
+  texto: "Clasificadas por frente. Cada una apunta a dónde se usó."
   grupos:
-    - nome: Estrategia y marketing
-      itens:
-        - ["Brand strategy y planificación", [refresh-de-marca]]
-        - ["Consumer insights y social listening", [smart-fit, mcdonalds-grammys]]
-        - ["CRM y customer experience", [smart-fit]]
-        - ["Trendjacking y brand safety", [mcdonalds-grammys]]
-        - ["Copywriting", [mcdonalds-grammys, campanha-internacional]]
-    - nome: Datos
-      itens:
-        - ["KPIs, causa raíz y plan de acción", [refresh-de-marca, contraprova]]
-        - ["Google Analytics y Meta Business Suite", [refresh-de-marca]]
-        - ["Buzzmonitor", [smart-fit]]
-        - ["Python y SQL", [flights, projeto-ant]]
-        - ["Power BI y Excel avanzado", [certificados]]
-    - nome: IA y producto
-      itens:
-        - ["Especificación de producto y regla de negocio", [comer-fora-ia, projeto-ant]]
-        - ["Construcción con Claude Code", [comer-fora-ia, quiz-de-capsulas]]
-        - ["LLMs vía API (Claude, GPT y Gemini)", [criativa, flights]]
-        - ["Automatización en n8n", [pulse, contraprova]]
-        - ["React, APIs REST y GitHub Actions", [comer-fora-ia, flights]]
-    - nome: Operaciones y gestión
-      itens:
-        - ["Business case e influencia sin autoridad", [smart-fit]]
-        - ["Gestión de stakeholders", [premio-prisma, smart-fit]]
-        - ["Gestión de crisis y de riesgo", [smart-fit, mcdonalds-grammys]]
-        - ["Procesos, QA y SLA", [campanha-internacional]]
+  - nome: "Estrategia y negocio"
+    resumo: "Decidir dónde invertir y defender la decisión."
+    itens:
+    - ["Business case e influencia sin autoridad", [smart-fit]]
+    - ["Brand strategy y planificación", [refresh-de-marca]]
+    - ["Consumer insights y social listening", [smart-fit, mcdonalds-grammys]]
+    - ["Gestión de stakeholders", [premio-prisma, smart-fit]]
+    - ["Trendjacking y brand safety", [mcdonalds-grammys]]
+  - nome: "MarTech y CRM"
+    resumo: "Convertir interacción en dato y dato en relación."
+    itens:
+    - ["CRM y customer experience", [smart-fit]]
+    - [Buzzmonitor, [smart-fit]]
+    - ["Google Analytics y Meta Business Suite", [refresh-de-marca]]
+    - ["Automatización en n8n", [pulse, contraprova]]
+    - [Copywriting, [mcdonalds-grammys, campanha-internacional]]
+  - nome: "Datos y analytics"
+    resumo: "Medir, encontrar la causa y conocer el límite del número."
+    itens:
+    - ["KPIs, causa raíz y plan de acción", [refresh-de-marca, contraprova]]
+    - ["Python y SQL", [flights, projeto-ant]]
+    - ["Power BI y Excel avanzado", [certificados]]
+  - nome: "IA y producto"
+    resumo: "Especificar, construir y poner en producción."
+    itens:
+    - ["Especificación de producto y regla de negocio", [comer-fora-ia, projeto-ant]]
+    - ["Construcción con Claude Code", [comer-fora-ia, quiz-de-capsulas]]
+    - ["LLMs vía API (Claude, GPT y Gemini)", [criativa, flights]]
+    - ["React, APIs REST y GitHub Actions", [comer-fora-ia, flights]]
+  - nome: "Gestión y operaciones"
+    resumo: "Entregar a tiempo, con el riesgo bajo control."
+    itens:
+    - ["Gestión de crisis y de riesgo", [smart-fit, mcdonalds-grammys]]
+    - ["Procesos, QA y SLA", [campanha-internacional]]
   tambem: "También en el repertorio: planificación de medios (online, OOH y DOOH), investigación de mercado, neuromarketing, gestión de presupuesto, ingeniería de prompts, PostgreSQL, Scrum y Kanban."
   certificados: Certificaciones
   idiomas_titulo: Idiomas
-  idiomas:
-    - ["Portugués", "Nativo", ""]
-    - ["Inglés", "Fluido, C2", "EF English Test, 100%"]
-    - ["Español", "Intermedio, B1", ""]
-    - ["Francés", "Básico, A1", ""]
-    - ["Italiano", "Básico, A1", ""]
+  idiomas: [[Portugués, Nativo, ''], [Inglés, "Fluido, C2", "EF English Test, 100%"], [Español, "Intermedio, B1", ''], [Francés, "Básico, A1", ''], [Italiano, "Básico, A1", '']]
 
 lideranca:
   titulo: Liderazgo
@@ -512,19 +574,8 @@ formacao:
   bolsas_carta: "Ver la carta de admisión"
   carta_legenda: "Carta de admisión de St. Thomas Aquinas College, con la beca por mérito."
   carta_abrir: "Abrir la carta en tamaño real"
-  instituicoes_titulo: "Instituciones"
-  papeis:
-    graduacao: "Grado"
-    bolsa: "Admisión con beca"
-    certificacao: "Certificación"
-    idioma: "Examen de inglés"
   certificados_titulo: Certificaciones
-  certificados:
-    - ["Liderazgo", "Santander Open Academy"]
-    - ["Consumer Behavior Essentials", "Santander Open Academy y University of Miami"]
-    - ["Marketing Digital", "FaSouza"]
-    - ["Excel", "Fundação Bradesco"]
-    - ["Power BI", "Udemy"]
+  certificados: [[Liderazgo, "Santander Open Academy"], ["Consumer Behavior Essentials", "Santander Open Academy y University of Miami"], ["Marketing Digital", FaSouza], [Excel, "Fundação Bradesco"], ["Power BI", Udemy]]
 
 sobre:
   titulo: Sobre mí
@@ -576,8 +627,11 @@ notas:
 rodape:
   frase: "Hecho en HTML y CSS, generado por un script en Python y probado en cada cambio."
   pdf: "Portafolio en PDF"
-  codigo: Código de este sitio
-  topo: Volver arriba
+  codigo: "Código de este sitio"
+  topo: "Volver arriba"
+  direitos: "© 2026 Vitor Guedes. Todos los derechos reservados. Textos, cases, proyectos y código son de autoría propia."
+  autoral: "Portafolio de autoría propia"
+  case_autoral: "Case de autoría propia"
 
 nao_encontrada:
   titulo: "Esta página no existe"
