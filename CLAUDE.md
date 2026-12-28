@@ -7,13 +7,14 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 
 - Fontes em `site/`. O site publicado (`index.html`, `404.html`, `sitemap.xml`, `cases/`, `en/`, `es/`, `it/`, `fr/`, `dados/` e os arquivos de `assets/`) é gerado por `python3 site/construir.py`, que escreve na raiz do repositório.
 - Nunca edite o que é gerado: edite em `site/` e rode o gerador. O CI da `main` falha se os dois não baterem.
-- O cache se renova sozinho: a versão nos endereços é um resumo do CSS e do JS.
+- O cache se renova sozinho: a versão nos endereços é um resumo do CSS, do JS e das respostas do Bit.
 
 | Arquivo | O que é |
 |---|---|
 | `site/conteudo/<idioma>.yml` | Todos os textos de um idioma. `[n:chave]` no texto vira a chamada da nota |
 | `site/conteudo/comum.yml` | O que não muda entre idiomas: contatos, valores dos gráficos, cases, projetos (estado, dados, stack, `site`, `repo`), endereços antigos |
 | `site/conteudo/fatos.yml` e `fatos-<idioma>.yml` | Base de fatos do Bit, publicada em `dados/portfolio.json`. Os ids não mudam |
+| `site/conteudo/bit.yml` e `bit-<idioma>.yml` | Perguntas e respostas do robô do canto da tela (`site/scripts/bit.js`, `site/estilos/bit.css`), só sobre carreira e formação, publicadas em `dados/bit-<idioma>.json`. `bit.yml` tem os temas, os links de cada resposta e para onde mandar o que não é carreira. Sem API nem modelo: o que não está no banco vira convite para os contatos. Item novo entra nas 5 línguas com o mesmo id |
 | `site/modelos/` | Jinja2. `campo.js` desenha os 762 quadros e vai dentro da página |
 | `site/projetos/<id>.webp` | Tela do projeto, 1600 x 1000. Sem o arquivo, o projeto aparece só com texto |
 | `site/ferramentas/` | `imagens.mjs` (imagens de compartilhamento) e `pdf.mjs` (`Vitor-Guedes-Portfolio.pdf`, um por idioma: PT na raiz, os outros em `en/`, `es/`, `it/` e `fr/`). O gerador não refaz nenhum dos dois: rode de novo quando os textos mudarem |

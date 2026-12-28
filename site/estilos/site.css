@@ -31,7 +31,6 @@
   --margem: max(clamp(20px, 4.2vw, 64px), 50vw - 720px);
   --vao: clamp(24px, 2.8vw, 40px);
   --terco: calc((100% - 2 * var(--vao)) / 3);
-  --bit-accent: var(--azul);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -531,10 +530,6 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
 .rodape a { text-decoration: none; }
 .rodape a:hover { color: var(--lima); }
 
-.perguntar { position: fixed; z-index: 9; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); padding: 11px 16px; border: 1px solid var(--noite); background: var(--noite); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
-.perguntar:hover { background: var(--azul); border-color: var(--azul); }
-.perguntar[aria-busy] { opacity: .7; }
-
 /* ------------------------------------------------------------ páginas de case */
 
 .case-topo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px var(--vao); align-items: end; padding: 28px var(--margem) clamp(32px, 4vw, 56px); }
@@ -712,14 +707,7 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
     --margem: 0px;
   }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .icones, .martech, .trilha, .perguntar, .em-tela, .rodape a, .rodape ul { display: none; }
-  .abertura { display: block; min-height: 0; background: none; color: var(--texto); }
-  .fala { padding: 0 0 24px; }
-  .fala h1 { color: var(--tinta); }
-  .fala .rotulo { color: var(--azul); }
-  .rodape { display: block; padding: 16px 0 0; background: none; color: var(--texto); }
-  .rodape .assinatura b { color: var(--tinta); font-size: 1.4rem; }
-  .barra { animation: none; }
+  .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .trilha, .em-tela, .rodape a { display: none; }
   .campo .azul { animation: none; }
   .grupo-nome, .ficha { position: static; }
   .pb img { filter: grayscale(1); }

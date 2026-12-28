@@ -1,0 +1,86 @@
+# Bit, o assistente do portfólio: a parte que não muda entre idiomas.
+# Os textos (pergunta, resposta, variantes e palavras-chave) ficam em bit-<idioma>.yml, com os mesmos ids.
+# O gerador publica dados/bit-<idioma>.json e recusa id que falta ou sobra.
+#
+# Bit só responde sobre carreira e formação, e só com fatos que já estão no site.
+# Nada de pretensão salarial, vida pessoal, gostos ou curiosidades.
+#
+# Links de cada resposta, na ordem em que aparecem:
+#   "#secao"          seção da página inicial (impact, cases, projects, experience, how, leadership,
+#                     skills, education, certificados, about, contact, notes)
+#   case:<id>         página do case
+#   projeto:<id>      site do projeto, com o idioma
+#   contato:<canal>   email, whatsapp, linkedin ou github
+#   pdf               o portfólio em PDF do idioma
+#   repositorio       o código deste site
+
+# Ordem dos bancos e das perguntas em cada um. Cada banco vira um grupo de sugestões.
+bancos:
+  trajetoria: [resumo, hoje, camila, como-entrou, elife, hoom, linha-do-tempo, farol, galaxia, lideranca, metodo, destaques]
+  resultados: [smart-fit, refresh-de-marca, mcdonalds-grammys, campanha-internacional, premio-prisma, numeros, fontes]
+  projetos: [projetos, construcao-com-ia, contraprova, projeto-ant, pulse, comer-fora-ia, isca, quiz-de-capsulas, flights, bit, criativa]
+  formacao: [curso, tcc, bolsas, certificacoes]
+  idiomas: [idiomas, ingles, idiomas-de-contato]
+  competencias: [estrategia, dados, ia-e-produto, operacoes, ferramentas, repertorio]
+  contato: [contato, vaga, pdf, codigo, o-que-o-bit-sabe]
+
+links:
+  resumo: ["#experience", "#cases", "#projects"]
+  hoje: ["#experience", case:refresh-de-marca]
+  camila: [case:refresh-de-marca, projeto:criativa, "#experience"]
+  como-entrou: [case:premio-prisma, "#experience"]
+  elife: [case:smart-fit, case:mcdonalds-grammys, "#experience"]
+  hoom: [case:campanha-internacional, "#experience"]
+  linha-do-tempo: ["#experience", "#education"]
+  farol: ["#leadership", "#education"]
+  galaxia: ["#leadership"]
+  lideranca: ["#leadership", case:premio-prisma]
+  metodo: ["#how"]
+  destaques: ["#impact", "#cases"]
+
+  smart-fit: [case:smart-fit]
+  refresh-de-marca: [case:refresh-de-marca]
+  mcdonalds-grammys: [case:mcdonalds-grammys]
+  campanha-internacional: [case:campanha-internacional]
+  premio-prisma: [case:premio-prisma]
+  numeros: ["#impact", "#notes"]
+  fontes: ["#notes"]
+
+  projetos: ["#projects"]
+  construcao-com-ia: ["#projects", "#skills"]
+  contraprova: [projeto:contraprova]
+  projeto-ant: [projeto:projeto-ant, case:smart-fit]
+  pulse: [projeto:pulse]
+  comer-fora-ia: [projeto:comer-fora-ia]
+  isca: [projeto:isca]
+  quiz-de-capsulas: [projeto:quiz-de-capsulas]
+  flights: [projeto:flights]
+  bit: [projeto:bit]
+  criativa: [projeto:criativa]
+
+  curso: ["#education"]
+  tcc: ["#education"]
+  bolsas: ["#education"]
+  certificacoes: ["#certificados"]
+
+  idiomas: ["#education"]
+  ingles: [case:campanha-internacional]
+  idiomas-de-contato: ["#contact"]
+
+  estrategia: ["#skills"]
+  dados: ["#skills"]
+  ia-e-produto: ["#skills", "#projects"]
+  operacoes: ["#skills"]
+  ferramentas: ["#skills"]
+  repertorio: ["#skills"]
+
+  contato: [contato:email, contato:whatsapp, contato:linkedin, contato:github, "#contact"]
+  vaga: ["#contact", contato:email, contato:linkedin]
+  pdf: [pdf]
+  codigo: [contato:github, repositorio]
+  o-que-o-bit-sabe: ["#cases", "#projects", "#experience", "#education"]
+
+# Para onde Bit manda quem pergunta o que ele não responde.
+redirecionar:
+  contato: [contato:whatsapp, contato:email, contato:linkedin, contato:github]
+  secoes: ["#cases", "#projects", "#experience", "#education", "#contact"]

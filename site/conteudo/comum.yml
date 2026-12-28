@@ -109,7 +109,6 @@ projetos:
       dados: portfolio
       stack: [React, TypeScript, Vite]
       site: p/bit/
-      embutir: p/bit/embed.js
     criativa:
       nome: crIAtiva
       estado: em_uso
