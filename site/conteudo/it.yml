@@ -414,7 +414,7 @@ projetos:
   - nome: "Agenti e assistenti"
     texto: "Per seguire, rispondere e creare senza perdere il controllo."
   medidas:
-    flights: ["6,5%", "in meno rispetto a comprare il primo giorno, nella media di 2.000 viaggi simulati"]
+    flights: ["6,5%", "in meno rispetto a comprare il primo giorno, nella media di 2 mila viaggi simulati"]
     contraprova: ["99 mila", "ordini reali e pubblici nella base di prova"]
     projeto-ant: ["92,8%", "delle crisi simulate segnalate entro 3 giorni; una soglia fissa del 30% ne segnala il 36,1%"]
     comer-fora-ia: ["43", "regole decidono chi riceve ogni piatto, senza modello"]

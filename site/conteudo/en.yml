@@ -414,7 +414,7 @@ projetos:
   - nome: "Agents and assistants"
     texto: "To track, answer and create without losing control."
   medidas:
-    flights: ["6.5%", "less than buying on the first day, averaged over 2,000 simulated trips"]
+    flights: ["6.5%", "less than buying on the first day, averaged over 2 thousand simulated trips"]
     contraprova: ["99K", "real, public orders in the test dataset"]
     projeto-ant: ["92.8%", "of simulated crises flagged within 3 days; a fixed 30% limit flags 36.1%"]
     comer-fora-ia: ["43", "rules decide who gets each dish, with no model"]

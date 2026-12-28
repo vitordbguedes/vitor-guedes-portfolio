@@ -61,7 +61,7 @@ itens:
     chaves: [enfoque, foco, posicionamiento, área de actuación, especialidad, especialista, marketing y tecnología, frentes]
   foco-produto:
     q: ¿Cómo trabaja con digital, tecnología y producto?
-    a: "Vitor lleva el producto digital del problema al deploy. Lo especifica, define la regla de negocio, lo construye con Claude Code y lo pone en línea; la decisión de producto y la validación son suyas. Mantiene 20 proyectos propios, y los nueve del portafolio tienen sitio propio y declaran su estado (en uso, MVP, prototipo, flujo probado o en construcción) y el tipo de dato (real, público, simulado o ficticio). El stack incluye React, TypeScript, Vite, APIs REST, Python, SQL y GitHub Actions."
+    a: "Vitor lleva el producto digital del problema al deploy. Lo especifica, define la regla de negocio, lo construye con Claude Code y lo pone en línea; la decisión de producto y la validación son suyas. Mantiene 20 proyectos propios, y los nueve del portafolio tienen sitio propio y declaran su estado (MVP, prototipo, flujo probado o en construcción) y el tipo de dato (real, público, simulado o ficticio). El stack incluye React, TypeScript, Vite, APIs REST, Python, SQL y GitHub Actions."
     variantes: [Entiende de producto digital, Sabe llevar un producto de la idea al lanzamiento, Trabaja con tecnología]
     chaves: [producto digital, deploy, del problema al deploy, typescript, vite, desarrollo de producto, de la idea al lanzamiento]
   foco-ia:

@@ -158,9 +158,7 @@ class Regras(unittest.TestCase):
             with self.subTest(idioma=idioma):
                 self.assertNotIn("Camila", itens["resumo"]["a"])
                 self.assertIn("MarTech", itens["resumo"]["a"])
-                primeira_frase = re.split(r"(?<=[.:])\s", itens["hoje"]["a"])[0]
-                self.assertNotIn("Camila", primeira_frase)
-                self.assertIn("Camila", itens["hoje"]["a"])
+                self.assertNotIn("Camila", itens["hoje"]["a"])
 
     def test_vinte_projetos_proprios_e_nove_no_portfolio(self):
         nove = r"\b(?:nove|nine|nueve|neuf)\b"
@@ -182,7 +180,7 @@ class Regras(unittest.TestCase):
         evidencias = {
             "foco": ["MarTech", "CRM", "762"],
             "foco-produto": ["Claude Code", "React", "TypeScript", "GitHub Actions", "20"],
-            "foco-ia": ["Claude Code", "API", "Claude, GPT", "Gemini", "A mesa compartilhada"],
+            "foco-ia": ["Claude Code", "API", "Claude", "Gemini", "A mesa compartilhada"],
             "foco-martech": ["Buzzmonitor", "CRM", "Meta Business Suite", "Google Analytics", "n8n", "120"],
             "foco-dados": ["KPI", "SQL", "Python", "Power BI", "8,7"],
             "foco-negocio": ["business case", "R$ 0", "762", "McDonald's"],

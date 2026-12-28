@@ -27,10 +27,14 @@ const IDIOMAS = ["", "en/", "es/", "it/", "fr/"];
 const PAGINAS = ["", "cases/smart-fit/", "cases/refresh-de-marca/", "cases/mcdonalds-grammys/",
   "cases/campanha-internacional/", "cases/premio-prisma/"];
 
-const navegador = await chromium.launch();
+// Sem WebGL, as páginas usam a reserva, e os testes de uso ficam rápidos. As cenas 3D são testadas à parte.
+const navegador = await chromium.launch({ args: ["--disable-3d-apis"] });
+const com3d = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const SO = process.argv[3];
 let falhas = 0;
-async function teste(nome, corpo, opcoes = {}) {
-  const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 }, ...opcoes });
+async function teste(nome, corpo, { em = navegador, ...opcoes } = {}) {
+  if (SO && !nome.includes(SO)) return;
+  const contexto = await em.newContext({ viewport: { width: 1280, height: 900 }, ...opcoes });
   const pagina = await contexto.newPage();
   const erros = [];
   pagina.on("pageerror", (erro) => erros.push(erro.message));
@@ -66,23 +70,44 @@ await teste("o campo tem um quadro para cada uma das 762 academias", async (pagi
   }
 });
 
-await teste("a abertura desenha a cena 3D, ou a animação de reserva, e não usa fotos", async (pagina) => {
+await teste("a abertura desenha a cena 3D e não cita a Camila", async (pagina) => {
   await pagina.goto(BASE);
-  await pagina.waitForFunction(() => {
-    const quadro = document.querySelector('[data-cena="abertura"]');
-    if (quadro.classList.contains("cena-viva")) {
-      const tela = quadro.querySelector("canvas:not(.cena-reserva)");
-      return tela && tela.width > 0 && tela.height > 0;
-    }
-    const tela = quadro.querySelector("[data-martech]");
-    if (!tela.width) return false;
-    const dados = tela.getContext("2d").getImageData(0, 0, tela.width, tela.height).data;
-    let acesos = 0;
-    for (let i = 3; i < dados.length; i += 4) if (dados[i] > 0) acesos++;
-    return acesos > 500;
-  }, null, { timeout: 15000 });
+  await pagina.waitForSelector(".cena-abertura.cena-viva canvas", { timeout: 60000 });
+  assert.ok(await pagina.$eval(".cena-abertura canvas", (tela) => tela.width > 300 && tela.height > 300));
   assert.equal(await pagina.locator(".abertura img").count(), 0);
   assert.ok(!(await pagina.textContent(".abertura")).includes("Camila"));
+}, { em: com3d });
+
+await teste("cada cena 3D liga quando chega à tela", async (pagina) => {
+  await pagina.goto(BASE);
+  for (const cena of ["frentes", "resultados", "processo"]) {
+    await pagina.$eval(`[data-cena="${cena}"]`, (quadro) => quadro.scrollIntoView({ block: "center", behavior: "instant" }));
+    await pagina.waitForSelector(`[data-cena="${cena}"].cena-viva`, { timeout: 60000 });
+  }
+}, { em: com3d, reducedMotion: "reduce", viewport: { width: 1000, height: 700 } });
+
+await teste("sem WebGL, a abertura mostra a foto dela e os resultados mostram as barras", async (pagina) => {
+  await pagina.goto(BASE);
+  await pagina.waitForSelector(".cena-abertura .capa");
+  assert.ok(await pagina.$eval(".cena-abertura .capa", async (img) => { await img.decode(); return img.naturalWidth > 0; }));
+  assert.equal(await pagina.locator(".paineis .barras:visible").count(), 5);
+});
+
+await teste("a rolagem escolhe a frente, e a lista de etapas obedece ao clique", async (pagina) => {
+  await pagina.goto(BASE);
+  await pagina.$eval(".pilares > li:nth-child(5)", (li) => li.scrollIntoView({ block: "center", behavior: "instant" }));
+  await pagina.waitForFunction(() => document.querySelector(".pilares > li:nth-child(5)").classList.contains("ativa"));
+  assert.equal(await pagina.getAttribute(".cena-frentes", "data-etapa"), "4");
+  await pagina.click(".etapas li:nth-child(6) button");
+  assert.equal(await pagina.getAttribute(".etapas li:nth-child(6) button", "aria-pressed"), "true");
+  assert.equal(await pagina.getAttribute(".cena-processo", "data-etapa"), "5");
+});
+
+await teste("cada case tem o seu filme, com capa", async (pagina) => {
+  await pagina.goto(BASE);
+  const filmes = await pagina.$$eval(".case-cartao .filme", (fs) => fs.map((f) => [f.poster, ...[...f.querySelectorAll("source")].map((s) => s.src)]));
+  assert.equal(filmes.length, 5);
+  for (const endereco of filmes.flat()) assert.equal((await pagina.request.get(endereco)).status(), 200, endereco);
 });
 
 await teste("site e cases levam o selo e o copyright do autor", async (pagina) => {
@@ -235,7 +260,7 @@ await teste("Bit abre, responde por sugestão e por texto com erro, recusa salá
 
   await pagina.click('.bit-chips [data-item="hoje"]');
   await pagina.waitForFunction((texto) => document.querySelector(".bit-conversa").textContent.includes(texto), item("hoje").a.slice(0, 40));
-  assert.ok((await ultimaResposta(pagina)).includes("Camila"));
+  assert.ok((await ultimaResposta(pagina)).includes("20 projetos"));
 
   assert.ok((await perguntar(pagina, "onde ele estudow?")).includes("UNIJORGE"));
   assert.ok((await perguntar(pagina, "experiencia profisional")).includes("Hoom"));
@@ -327,6 +352,7 @@ await teste("sem JavaScript, o conteúdo e o menu continuam lá", async (pagina)
 }, { javaScriptEnabled: false });
 
 await navegador.close();
+await com3d.close();
 servidor.close();
 console.log(falhas ? `${falhas} falha(s)` : "tudo certo");
 process.exit(falhas ? 1 : 0);

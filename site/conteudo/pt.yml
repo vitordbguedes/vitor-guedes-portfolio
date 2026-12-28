@@ -412,7 +412,7 @@ projetos:
   - nome: "Agentes e assistentes"
     texto: "Para acompanhar, responder e criar sem perder o controle."
   medidas:
-    flights: ["6,5%", "a menos que comprar no primeiro dia, na média de 2.000 viagens simuladas"]
+    flights: ["6,5%", "a menos que comprar no primeiro dia, na média de 2 mil viagens simuladas"]
     contraprova: ["99 mil", "pedidos reais e públicos na base de teste"]
     projeto-ant: ["92,8%", "das crises simuladas avisadas em até 3 dias; um limite fixo de 30% avisa 36,1%"]
     comer-fora-ia: ["43", "regras decidem quem recebe cada prato, sem modelo"]

@@ -19,7 +19,7 @@ PROIBIDAS = [
     r"trainee", r"monitor(?:es|a|as|i)?", r"tut(?:or|ora|orial|orials)", r"São Paulo", r"Sao Paulo",
     r"Vamos Trabalhar", r"Publicitário formado", r"Cold Crew", r"Ginga", r"Petromed", r"Sertão Vivo",
     r"Camila Marketing", r"ROTA", r"Cursor", r"v0", r"Bolt", r"Replit", r"Zapier", r"Databricks",
-    r"Nestlé", r"Nescafé", r"Dolce Gusto", r"Starbucks", r"FlightSP", r"p\.p\.", r"engenheiro", r"engineer",
+    r"Nestlé", r"Nescafé", r"Dolce Gusto", r"Starbucks", r"FlightSP", r"p\.p\.", r"engenheiro", r"engineer", r"GPT", r"FastAPI",
 ]
 # Sinais que a fonte do site não desenha ou que Vitor não quer no texto.
 SINAIS = "—→←↗≈≤≥✦"
