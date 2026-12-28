@@ -111,9 +111,9 @@ projetos:
       site: p/bit/
     criativa:
       nome: crIAtiva
-      estado: em_uso
-      dados: reais
-      stack: [LLMs via API]
+      estado: prototipo
+      dados: ficticios
+      stack: [TypeScript, React, Astro, Python, SigLIP 2]
       site: p/criativa/
 
 # Logos das instituições, mostrados ao lado do nome onde ele aparece na formação.

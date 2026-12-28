@@ -230,7 +230,7 @@ itens:
     chaves: [bit, projet bit, qui es-tu, assistant, chatbot, robot, es-tu une ia]
   criativa:
     q: Qu'est-ce que crIAtiva ?
-    a: "crIAtiva transforme un brief en références visuelles, avec la raison de chaque choix. Vitor a développé l'outil pour la routine de l'agence où il travaille et l'utilise au quotidien, pour réduire les allers-retours entre la relation client et la création. Il est en service, avec des données réelles et des LLM via API."
+    a: "crIAtiva lit un brief et montre ce qu'il demande en images, avec la raison de chaque choix. C'est un prototype, avec des briefs fictifs."
     variantes: [À quoi sert crIAtiva, Comment fonctionne crIAtiva]
     chaves: [criativa, crIAtiva, références visuelles, brief, moodboard, direction créative]
 

@@ -351,7 +351,7 @@ fatos:
   - id: bit.resumo.produto
     texto: {pt: "Bit é o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta."}
   - id: criativa.resumo.produto
-    texto: {pt: "crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor usa a ferramenta no dia a dia, para reduzir o retrabalho entre atendimento e criação."}
+    texto: {pt: "crIAtiva lê um briefing e mostra o que ele pede em imagem, com o motivo de cada escolha. É um protótipo, com briefings fictícios."}
 
   # ---------------------------------------------------------------- contato
   - id: contato.contato.email
