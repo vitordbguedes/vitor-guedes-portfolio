@@ -111,9 +111,9 @@ projetos:
       site: p/bit/
     criativa:
       nome: crIAtiva
-      estado: em_uso
-      dados: reais
-      stack: [LLMs via API]
+      estado: prototipo
+      dados: ficticios
+      stack: [TypeScript, React, Astro, Python, SigLIP 2]
       site: p/criativa/
 
 # Logos da área de formação: arquivo em site/imagens, nome e o que Vitor fez lá (chave de formacao.papeis).

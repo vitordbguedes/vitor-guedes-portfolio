@@ -925,7 +925,7 @@
   {
    "id": "criativa",
    "q": "O que é a crIAtiva?",
-   "a": "A crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor desenvolveu a ferramenta na Camila e a usa no dia a dia, para reduzir o retrabalho entre atendimento e criação. Está em uso, com dados reais e LLMs via API.",
+   "a": "crIAtiva lê um briefing e mostra o que ele pede em imagem, com o motivo de cada escolha. É um protótipo, com briefings fictícios.",
    "variantes": [
     "Para que serve a crIAtiva",
     "Como funciona a crIAtiva"

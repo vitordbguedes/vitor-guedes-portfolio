@@ -114,7 +114,7 @@ textos:
   flights.resumo.produto: "FlightS è un agente che segue le tariffe aeree, calcola il costo totale del viaggio e decide quando vale la pena avvisare su Telegram."
   flights.contexto.origem: "FlightS è nato per uso personale, per comprare un biglietto con data e fascia oraria precise, e poi è stato aperto a qualsiasi rotta."
   bit.resumo.produto: "Bit è l'assistente che risponde sul lavoro di Vitor e mostra il passaggio che sostiene ogni risposta."
-  criativa.resumo.produto: "crIAtiva trasforma un brief in riferimenti visivi, con il motivo di ogni scelta. Vitor usa lo strumento ogni giorno, per ridurre le rilavorazioni tra account e creativi."
+  criativa.resumo.produto: "crIAtiva legge un brief e mostra che cosa chiede in immagini, con il motivo di ogni scelta. È un prototipo, con brief fittizi."
   contato.contato.email: "L'e-mail di Vitor è vitordbguedes@gmail.com."
   contato.contato.whatsapp: "Il WhatsApp di Vitor è +55 71 98193-7734."
   contato.contato.linkedin: "Il LinkedIn di Vitor è linkedin.com/in/vitormbguedes e il GitHub è github.com/vitordbguedes."

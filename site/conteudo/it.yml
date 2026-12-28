@@ -386,7 +386,7 @@ projetos:
     quiz-de-capsulas: "Motore di raccomandazione deterministico che riduce il rischio di scelta in un catalogo di capsule di caffè. Senza marca e senza IA in esecuzione."
     flights: "Agente che segue le tariffe aeree, calcola il costo totale del viaggio e decide quando vale la pena avvisare su Telegram."
     bit: "Assistente che risponde sul mio lavoro e mostra il passaggio che sostiene ogni risposta."
-    criativa: "Trasforma un brief in riferimenti visivi, con il motivo di ogni scelta. Riduce le rilavorazioni tra account e creativi."
+    criativa: "Legge un brief e mostra che cosa chiede in immagini, con il motivo di ogni scelta."
 
 experiencia:
   titulo: Esperienza
@@ -459,7 +459,7 @@ competencias:
       itens:
         - ["Specifica di prodotto e regola di business", [comer-fora-ia, projeto-ant]]
         - ["Costruzione con Claude Code", [comer-fora-ia, quiz-de-capsulas]]
-        - ["LLM via API (Claude, GPT e Gemini)", [criativa, flights]]
+        - ["LLM via API (Claude, GPT e Gemini)", [flights]]
         - ["Automazione in n8n", [pulse, contraprova]]
         - ["React, API REST e GitHub Actions", [comer-fora-ia, flights]]
     - nome: Operations e gestione

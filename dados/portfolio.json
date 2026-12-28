@@ -2478,11 +2478,11 @@
    "tema": "criativa",
    "aspecto": "resumo",
    "texto": {
-    "pt": "crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor usa a ferramenta no dia a dia, para reduzir o retrabalho entre atendimento e criação.",
-    "en": "crIAtiva turns a brief into visual references, with the reason for each choice. Vitor uses it day to day, to cut rework between the account and creative teams.",
-    "es": "crIAtiva convierte un brief en referencias visuales, con el motivo de cada elección. Vitor usa la herramienta en el día a día, para reducir el retrabajo entre atención al cliente y creación.",
-    "it": "crIAtiva trasforma un brief in riferimenti visivi, con il motivo di ogni scelta. Vitor usa lo strumento ogni giorno, per ridurre le rilavorazioni tra account e creativi.",
-    "fr": "crIAtiva transforme un brief en références visuelles, avec la raison de chaque choix. Vitor l'utilise au quotidien, pour réduire les allers-retours entre la relation client et la création."
+    "pt": "crIAtiva lê um briefing e mostra o que ele pede em imagem, com o motivo de cada escolha. É um protótipo, com briefings fictícios.",
+    "en": "crIAtiva reads a brief and shows what it asks for in images, with the reason behind each choice. It is a prototype, with fictional briefs.",
+    "es": "crIAtiva lee un briefing y muestra lo que pide en imágenes, con el motivo de cada elección. Es un prototipo, con briefings ficticios.",
+    "it": "crIAtiva legge un brief e mostra che cosa chiede in immagini, con il motivo di ogni scelta. È un prototipo, con brief fittizi.",
+    "fr": "crIAtiva lit un brief et montre ce qu'il demande en images, avec la raison de chaque choix. C'est un prototype, avec des briefs fictifs."
    },
    "estado": "declarado",
    "fonte": {
