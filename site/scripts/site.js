@@ -23,103 +23,53 @@
     });
   });
 
-  // Títulos: a seleção cresce com a rolagem, como o cursor arrastado sobre o texto num editor.
-  const titulos = todos("main h2");
-  if (titulos.length && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    titulos.forEach((titulo) => {
-      const selecao = document.createElement("span");
-      selecao.className = "selecao";
-      selecao.append(...titulo.childNodes);
-      titulo.append(selecao);
-    });
-    let pedido = 0;
-    const medir = () => {
-      pedido = 0;
-      const altura = window.innerHeight;
-      titulos.forEach((titulo) => {
-        const topo = titulo.getBoundingClientRect().top;
-        const parte = Math.min(1, Math.max(0, (altura * 0.92 - topo) / (altura * 0.45)));
-        titulo.style.setProperty("--selecao", parte.toFixed(3));
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Filmes dos cases: tocam só enquanto estão na tela. Com movimento reduzido, fica a capa.
+  const filmes = todos(".filme");
+  if (filmes.length && !calmo && "IntersectionObserver" in window) {
+    const vigia = new IntersectionObserver((itens) => itens.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    }), { threshold: .35 });
+    filmes.forEach((filme) => vigia.observe(filme));
+  }
+
+  // Onde eu atuo: a frente no meio da tela escolhe a peça da cena.
+  const atuacao = um(".atuacao");
+  if (atuacao && "IntersectionObserver" in window) {
+    const cena = um("[data-cena]", atuacao), frentes = todos(".pilares > li", atuacao);
+    const largo = matchMedia("(min-width: 941px)");
+    const escolher = (li) => { cena.dataset.etapa = frentes.indexOf(li); frentes.forEach((f) => f.classList.toggle("ativa", f === li)); };
+    const vigiar = () => {
+      const faixa = largo.matches ? "-50% 0px -49% 0px" : "-70% 0px -29% 0px";
+      const vigia = new IntersectionObserver((itens) => itens.forEach((item) => item.isIntersecting && escolher(item.target)), { rootMargin: faixa });
+      frentes.forEach((f) => vigia.observe(f));
+      return vigia;
+    };
+    let vigia = vigiar();
+    largo.addEventListener("change", () => { vigia.disconnect(); vigia = vigiar(); });
+    escolher(frentes[0]);
+  }
+
+  // Como eu construo: a lista conduz a cena 3D. Anda sozinha enquanto está na tela e obedece a quem clica.
+  const oficina = um(".oficina");
+  if (oficina) {
+    const cena = um("[data-cena]", oficina), lista = um(".etapas", oficina), etapas = todos("li", lista);
+    let atual = 0, relogio = 0, solta = !calmo;
+    const ir = (n) => {
+      atual = (n + etapas.length) % etapas.length;
+      cena.dataset.etapa = atual;
+      etapas.forEach((li, i) => {
+        li.classList.toggle("ativa", i === atual);
+        um("button", li).setAttribute("aria-pressed", String(i === atual));
       });
     };
-    const agendar = () => { pedido ||= requestAnimationFrame(medir); };
-    window.addEventListener("scroll", agendar, { passive: true });
-    window.addEventListener("resize", agendar);
-    medir();
-  }
-
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ponteiroFino = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  // Blocos entram ao rolar. Sem observador, tudo já aparece.
-  const revelar = todos(".revelar");
-  if (revelar.length && !calmo && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js-revelar");
-    const vigia = new IntersectionObserver((itens) => itens.forEach((item) => {
-      if (!item.isIntersecting) return;
-      item.target.classList.add("visto");
-      vigia.unobserve(item.target);
-    }), { rootMargin: "0px 0px -8% 0px" });
-    revelar.forEach((bloco) => vigia.observe(bloco));
-    addEventListener("beforeprint", () => revelar.forEach((bloco) => bloco.classList.add("visto")));
-  }
-
-  // Números sobem do zero quando aparecem. O texto final é sempre o original.
-  const contar = todos("[data-contar]");
-  if (contar.length && !calmo && "IntersectionObserver" in window) {
-    const animar = (alvo) => {
-      const no = [...alvo.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue));
-      if (!no) return;
-      const original = no.nodeValue;
-      const achado = original.match(/\d+(?:[.,]\d+)?/);
-      const decimal = achado[0].match(/[.,](\d+)$/);
-      const casas = decimal ? decimal[1].length : 0;
-      const valor = parseFloat(achado[0].replace(",", "."));
-      const inicio = performance.now();
-      const passo = (agora) => {
-        const t = Math.min(1, (agora - inicio) / 1100);
-        const atual = (valor * (1 - Math.pow(1 - t, 3))).toFixed(casas);
-        no.nodeValue = original.replace(achado[0], decimal ? atual.replace(".", decimal[0][0]) : atual);
-        if (t < 1) requestAnimationFrame(passo);
-        else no.nodeValue = original;
-      };
-      requestAnimationFrame(passo);
-    };
-    const vigia = new IntersectionObserver((itens) => itens.forEach((item) => {
-      if (!item.isIntersecting) return;
-      vigia.unobserve(item.target);
-      animar(item.target);
-    }), { threshold: .6 });
-    contar.forEach((alvo) => vigia.observe(alvo));
-  }
-
-  // A luz dos painéis segue o ponteiro, e o que é clicável mostra uma bolha discreta ao lado do cursor.
-  if (ponteiroFino) {
-    const luz = ".pilares > li, .paineis article, .fatos li, .camadas article, .metodo > div, .projeto, .cargos > li, .lideranca article, .competencias > div, .formacao > div, .case-linha, .proximo";
-    document.addEventListener("pointermove", (evento) => {
-      const painel = evento.target.closest && evento.target.closest(luz);
-      if (!painel) return;
-      const caixa = painel.getBoundingClientRect();
-      painel.style.setProperty("--mx", `${evento.clientX - caixa.left}px`);
-      painel.style.setProperty("--my", `${evento.clientY - caixa.top}px`);
-    }, { passive: true });
-
-    const bolha = document.createElement("div");
-    bolha.className = "cta-cursor";
-    bolha.setAttribute("aria-hidden", "true");
-    document.body.append(bolha);
-    let ativo = null;
-    document.addEventListener("pointermove", (evento) => {
-      const alvo = evento.target.closest && evento.target.closest("[data-cta]");
-      bolha.style.setProperty("--cx", `${evento.clientX}px`);
-      bolha.style.setProperty("--cy", `${evento.clientY}px`);
-      if (alvo !== ativo) {
-        ativo = alvo;
-        if (alvo) bolha.textContent = alvo.dataset.cta;
-        bolha.classList.toggle("ativo", Boolean(alvo));
-      }
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => { ativo = null; bolha.classList.remove("ativo"); });
+    const parar = () => { clearInterval(relogio); relogio = 0; lista.classList.remove("corre"); };
+    const andar = () => { if (solta && !relogio) { lista.classList.add("corre"); relogio = setInterval(() => ir(atual + 1), 3600); } };
+    etapas.forEach((li, i) => um("button", li).addEventListener("click", () => { solta = false; parar(); ir(i); }));
+    ir(0);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([item]) => (item.isIntersecting ? andar() : parar()), { threshold: .3 }).observe(oficina);
   }
 
   // Menu do celular: fecha ao escolher uma seção, ao tocar fora e com Esc.

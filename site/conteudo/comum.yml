@@ -55,6 +55,9 @@ ancoras_antigas:
   "#case-mc": cases/mcdonalds-grammys/
   "#case-prisma": cases/premio-prisma/
 
+# Telas que aparecem nos aparelhos da abertura 3D.
+telas_abertura: [contraprova, flights, projeto-ant, comer-fora-ia]
+
 projetos:
   grupos:
     - [contraprova, projeto-ant, pulse]
@@ -134,5 +137,5 @@ formacao_logos:
   certificados: [[santander], [santander, miami], [fasouza], [fundacao-bradesco], [udemy]]
   ingles: [ef]
 
-# Ferramentas em uso nos cases e projetos, na faixa que corre sob a abertura.
+# Ferramentas em uso nos cases e projetos, listadas em Como eu construo.
 stack: [Claude Code, Claude, GPT, Gemini, n8n, Python, SQL, PostgreSQL, React, TypeScript, Vite, GitHub Actions, APIs REST, Buzzmonitor, Meta Business Suite, Google Analytics, Power BI, three.js, D3]

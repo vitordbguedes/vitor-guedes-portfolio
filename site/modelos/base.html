@@ -9,7 +9,7 @@
 <meta name="author" content="{{ t.meta.autor }}">
 <meta name="copyright" content="© 2026 Vitor Guedes">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#08090c">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="{{ c.endereco }}{{ caminho_publico }}">
 {% for l in c.idiomas %}<link rel="alternate" hreflang="{{ textos[l].html }}" href="{{ c.endereco }}{{ publico(l, pagina) }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ c.endereco }}{{ publico('en', pagina) }}">
@@ -25,12 +25,10 @@
 <link rel="icon" href="{{ raiz }}assets/img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ raiz }}assets/img/icone-180.png">
 <link rel="preload" href="{{ raiz }}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ raiz }}assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ raiz }}assets/css/site.css?v={{ versao }}">
 {% block cabeca %}{% endblock %}
 </head>
 <body data-idioma="{{ t.codigo }}" data-pagina="{{ pagina }}">
-<div class="ambiente" aria-hidden="true"><span class="brilho um"></span><span class="brilho dois"></span><span class="brilho tres"></span><span class="grao"></span></div>
 <a class="pular" href="#conteudo">{{ t.nav.pular }}</a>
 {% import "icones.html" as ic %}
 {{ ic.sprite() }}
@@ -46,7 +44,7 @@
 {% endfor %}
 {% endmacro %}
 <header class="topo">
-  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="Vitor Guedes">{{ ic.selo() }}</a>
+  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="Vitor Guedes">{{ ic.selo(true) }}</a>
   <nav class="secoes" aria-label="{{ t.nav.principal }}"><ul>{{ itens() }}</ul></nav>
   <nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav>
   <details class="gaveta">
@@ -61,10 +59,6 @@
 {% block conteudo %}{% endblock %}
 </main>
 <footer class="rodape">
-  <div class="rodape-selo">
-    <p class="rodape-marca" aria-hidden="true">Vitor Guedes<span class="estrela">✦</span></p>
-    <p class="rodape-frase">{{ t.rodape.autoral }}. {{ t.rodape.frase }}</p>
-  </div>
   <div class="rodape-linha">
     {{ ic.canais(c, t) }}
     <ul class="rodape-links">
@@ -74,7 +68,8 @@
       <li><a href="#conteudo">{{ t.rodape.topo }}</a></li>
     </ul>
   </div>
-  <p class="direitos">{{ ic.selo() }}<span>{{ t.rodape.direitos }}</span></p>
+  <p class="direitos">{{ ic.selo(true) }}<span>{{ t.rodape.direitos }}</span></p>
+  <p class="rodape-marca" aria-hidden="true">Vitor Guedes</p>
 </footer>
 <script src="{{ raiz }}assets/js/site.js?v={{ versao }}" defer></script>
 <script src="{{ raiz }}assets/js/bit.js?v={{ versao }}" data-dados="{{ raiz }}dados/bit-{{ t.codigo }}.json?v={{ versao }}" data-raiz="{{ raiz }}" data-estilo="{{ raiz }}assets/css/bit.css?v={{ versao }}" data-rotulo="{{ t.nav.bit }}" data-contato="{{ inicio }}#contact" defer></script>

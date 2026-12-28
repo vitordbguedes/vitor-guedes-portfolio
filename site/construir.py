@@ -437,11 +437,11 @@ def copiar_arquivos(destino, extras=()):
     A versão resume estilos, scripts e os textos em `extras` (as respostas do Bit).
     As pastas de imagens são só do gerador: o que saiu de site/ também sai de lá.
     """
-    pastas = {"estilos": "css", "scripts": "js", "fontes": "fonts", "imagens": "img", "projetos": "projetos"}
+    pastas = {"estilos": "css", "scripts": "js", "fontes": "fonts", "imagens": "img", "projetos": "projetos", "filmes": "filmes"}
     resumo = hashlib.sha256()
     for origem, nome in pastas.items():
         arquivos = sorted((AQUI / origem).glob("*"))
-        if origem in ("imagens", "projetos"):
+        if origem in ("imagens", "projetos", "filmes"):
             atuais = {arquivo.name for arquivo in arquivos}
             for antigo in (destino / "assets" / nome).glob("*"):
                 if antigo.is_file() and antigo.name not in atuais:

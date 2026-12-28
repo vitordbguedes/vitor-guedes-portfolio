@@ -1,8 +1,8 @@
-/* Bit, o robô do canto da tela (bit.js). Preto, branco e azul do site; o verde-limão só nos olhos.
+/* Bit, o robô do canto da tela (bit.js). Preto, branco e laranja do site; os olhos em laranja claro.
    Ordem: personagem, humores, botão de abrir, painel, conversa, sugestões, campo, celular, movimento reduzido. */
 
 .bit {
-  --bit-acento: var(--acento, #dcf35a);
+  --bit-acento: #ffb37a;
   --bit-visor: #0b0e11;
   --bit-olhar-x: 0px;
   --bit-olhar-y: 0px;
@@ -20,8 +20,8 @@
 .bit-corpo { animation: bit-flutua 3.6s ease-in-out infinite; }
 .bit-cabeca { transform-box: view-box; transform-origin: 32px 58px; transition: transform .45s cubic-bezier(.34, 1.4, .64, 1); }
 .bit-antena { stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; }
-.bit-luz { fill: var(--azul); transform-box: fill-box; transform-origin: center; transition: fill .2s; }
-.bit-orelha { fill: var(--azul); }
+.bit-luz { fill: var(--brasa); transform-box: fill-box; transform-origin: center; transition: fill .2s; }
+.bit-orelha { fill: var(--brasa); }
 .bit-pescoco { fill: var(--tinta); }
 .bit-rosto { fill: color-mix(in srgb, var(--papel) 90%, var(--tinta)); stroke: var(--tinta); stroke-width: 2.4; }
 .bit-visor { fill: var(--bit-visor); }
@@ -155,19 +155,19 @@
 .bit-msg { max-width: 90%; padding: 10px 13px; overflow-wrap: anywhere; animation: bit-entra .3s cubic-bezier(.22, 1, .36, 1) both; }
 .bit-msg p + p, .bit-msg p + ul, .bit-msg ul + p, .bit-msg p + .bit-opcoes { margin-top: 8px; }
 .bit-voce { align-self: flex-end; background: var(--tinta); color: var(--papel); }
-.bit-ele { align-self: flex-start; background: var(--fundo); color: var(--texto); border-left: 2px solid var(--azul); }
+.bit-ele { align-self: flex-start; background: var(--fundo); color: var(--texto); border-left: 2px solid var(--brasa); }
 .bit-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .bit-links a {
   display: inline-block;
   padding: 4px 9px;
-  border: 1px solid color-mix(in srgb, var(--azul) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brasa) 40%, transparent);
   background: var(--papel);
-  color: var(--azul);
+  color: var(--brasa);
   font-size: 13.5px;
   font-weight: 560;
   text-decoration: none;
 }
-.bit-links a:hover { border-color: var(--azul); }
+.bit-links a:hover { border-color: var(--brasa); }
 .bit-opcoes { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .bit-palavra { animation: bit-palavra .3s ease-out both; }
 .bit-digitando { display: flex; gap: 5px; padding: 14px 15px; }
@@ -211,7 +211,7 @@
   animation: bit-entra .3s cubic-bezier(.22, 1, .36, 1) both;
   animation-delay: calc(var(--n, 0) * 25ms);
 }
-.bit-chip:hover { border-color: var(--azul); color: var(--azul); }
+.bit-chip:hover { border-color: var(--brasa); color: var(--brasa); }
 .bit-chip.bit-feita { color: var(--apoio); }
 
 /* ------------------------------------------------------------ campo */
@@ -229,10 +229,10 @@
   font-size: 16px;
 }
 .bit-campo input:focus { border-color: var(--tinta); outline: 0; }
-.bit-campo input:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+.bit-campo input:focus-visible { outline: 2px solid var(--brasa); outline-offset: 1px; }
 .bit-campo input::placeholder { color: var(--apoio); }
 .bit-enviar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: var(--tinta); color: var(--papel); cursor: pointer; }
-.bit-enviar:hover { background: var(--azul); color: #fff; }
+.bit-enviar:hover { background: var(--brasa); color: #fff; }
 .bit-campo[aria-busy] .bit-enviar { opacity: .5; cursor: progress; }
 .bit-nota { padding: 0 14px 10px; color: var(--apoio); font-size: 11.5px; line-height: 1.4; }
 

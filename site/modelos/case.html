@@ -9,8 +9,9 @@
     <h1>{{ k.titulo }}</h1>
     <p class="case-resumo">{{ k.descricao }}</p>
     <p class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></p>
-    <p class="assinado">{{ ic.selo() }}<span>{{ t.rodape.case_autoral }}</span></p>
+    <p class="assinado">{{ ic.selo(true) }}<span>{{ t.rodape.case_autoral }}</span></p>
   </header>
+  <figure class="case-filme"><span class="moldura">{{ ic.filme(id, raiz, t) }}</span><figcaption>{{ t.cases.filme }}</figcaption></figure>
 
   {% if id == 'smart-fit' %}
   <div class="faixa">{{ fig.campo(desenho) }}<p class="campo-legenda">{{ t.abertura.legenda }}</p></div>
@@ -62,9 +63,10 @@
   </div>
 
   <nav class="proximo" aria-label="{{ t.cases.proximo }}">
-    <p>{{ t.cases.proximo }}</p>
-    <a href="{{ ir(t.codigo, 'cases/' ~ seguinte) }}" data-cta="{{ t.cases.abrir }}">{{ t.cases[seguinte].titulo }}</a>
-    <span>{{ t.cases[seguinte].marca }}</span>
+    <a class="case-cartao" href="{{ ir(t.codigo, 'cases/' ~ seguinte) }}">
+      <span class="moldura">{{ ic.filme(seguinte, raiz, t) }}{{ ic.aba(t.cases.abrir) }}</span>
+      <span class="case-meio"><span class="origem"><b>{{ t.cases.proximo }}</b> {{ t.cases[seguinte].marca }}</span><span class="case-titulo"><span>{{ t.cases[seguinte].titulo }}</span></span></span>
+    </a>
   </nav>
 </article>
 {% endblock %}

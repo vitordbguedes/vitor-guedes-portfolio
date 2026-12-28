@@ -201,7 +201,7 @@ async function criar({ cena, camera, mat, dados, quadro }) {
   passos.forEach((m, i) => {
     const alt = .55 + i * .42, x = -1.95 + i * 1.24, g = new THREE.Group();
     g.add(malha(bloco(larg, 2.5, alt, { raio: .09, quina: .045, deitado: true }), i === 3 ? mat.laranja : i === 2 ? mat.areia : mat.grafite, 0, alt / 2, 0));
-    const txt = gravado(m.valor, { altura: .38, largura: 1.02, peso: 750, alinhar: "center", cor: i === 2 ? "#1a1512" : "#ffffff", brilho: i === 2 ? .05 : .85 });
+    const txt = gravado(m, { altura: .38, largura: 1.02, peso: 750, alinhar: "center", cor: i === 2 ? "#1a1512" : "#ffffff", brilho: i === 2 ? .05 : .85 });
     txt.position.set(0, alt - .29, 1.262); g.add(txt);
     g.position.set(x, topo, .9); placas[4].add(g); degraus.push({ g, alt, x });
   });
