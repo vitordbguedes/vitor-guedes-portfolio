@@ -8,6 +8,8 @@
 </svg>
 {% endmacro %}
 
+{% macro selo() %}<span class="selo"><i>V</i>itor<span class="estrela" aria-hidden="true">✦</span></span>{% endmacro %}
+
 {% macro canais(c, t, classe='icones') %}
 <ul class="{{ classe }}" aria-label="{{ t.abertura.fale }}">
   <li><a href="https://wa.me/{{ c.contato.whatsapp }}" target="_blank" rel="noopener" aria-label="{{ t.contato.canais.whatsapp }}" title="{{ t.contato.canais.whatsapp }}"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>

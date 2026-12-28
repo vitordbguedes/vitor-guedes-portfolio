@@ -116,14 +116,23 @@ projetos:
       stack: [LLMs via API]
       site: p/criativa/
 
-# Logos da área de formação: arquivo em site/imagens, nome e o que Vitor fez lá (chave de formacao.papeis).
-instituicoes:
-  - {logo: logo-unijorge.svg, l: 160, a: 40, nome: "UNIJORGE", papel: graduacao}
-  - {logo: logo-stac.png, l: 640, a: 141, nome: "St. Thomas Aquinas College", papel: bolsa}
-  - {logo: logo-laverne.svg, l: 101, a: 36, nome: "University of La Verne", papel: bolsa}
-  - {logo: logo-santander.svg, l: 235, a: 22, nome: "Santander Open Academy", papel: certificacao}
-  - {logo: logo-miami.svg, l: 250, a: 120, nome: "University of Miami", papel: certificacao}
-  - {logo: logo-fasouza.png, l: 640, a: 128, nome: "FaSouza", papel: certificacao}
-  - {logo: logo-fundacao-bradesco.svg, l: 220, a: 34, nome: "Fundação Bradesco", papel: certificacao}
-  - {logo: logo-udemy.svg, l: 102, a: 38, nome: "Udemy", papel: certificacao}
-  - {logo: logo-ef.svg, l: 103, a: 24, nome: "EF SET", papel: idioma}
+# Logos das instituições, mostrados ao lado do nome onde ele aparece na formação.
+logos:
+  unijorge: {arquivo: logo-unijorge.svg, l: 160, a: 40, nome: "UNIJORGE"}
+  stac: {arquivo: logo-stac.png, l: 640, a: 141, nome: "St. Thomas Aquinas College"}
+  laverne: {arquivo: logo-laverne.svg, l: 101, a: 36, nome: "University of La Verne"}
+  santander: {arquivo: logo-santander.svg, l: 235, a: 22, nome: "Santander Open Academy"}
+  miami: {arquivo: logo-miami.svg, l: 250, a: 120, nome: "University of Miami"}
+  fasouza: {arquivo: logo-fasouza.png, l: 640, a: 128, nome: "FaSouza"}
+  fundacao-bradesco: {arquivo: logo-fundacao-bradesco.svg, l: 220, a: 34, nome: "Fundação Bradesco"}
+  udemy: {arquivo: logo-udemy.svg, l: 102, a: 38, nome: "Udemy"}
+  ef: {arquivo: logo-ef.svg, l: 103, a: 24, nome: "EF SET"}
+# certificados segue a ordem de formacao.certificados; ingles vai na linha do idioma com o teste EF.
+formacao_logos:
+  curso: [unijorge]
+  bolsas: [stac, laverne]
+  certificados: [[santander], [santander, miami], [fasouza], [fundacao-bradesco], [udemy]]
+  ingles: [ef]
+
+# Ferramentas em uso nos cases e projetos, na faixa que corre sob a abertura.
+stack: [Claude Code, Claude, GPT, Gemini, n8n, Python, SQL, PostgreSQL, React, TypeScript, Vite, GitHub Actions, APIs REST, Buzzmonitor, Meta Business Suite, Google Analytics, Power BI, three.js, D3]

@@ -66,17 +66,34 @@ await teste("o campo tem um quadro para cada uma das 762 academias", async (pagi
   }
 });
 
-await teste("a abertura desenha a animação de martech e não usa fotos", async (pagina) => {
+await teste("a abertura desenha a cena 3D, ou a animação de reserva, e não usa fotos", async (pagina) => {
   await pagina.goto(BASE);
-  await pagina.waitForTimeout(400);
-  const pintado = await pagina.$eval("[data-martech]", (tela) => {
+  await pagina.waitForFunction(() => {
+    const quadro = document.querySelector('[data-cena="abertura"]');
+    if (quadro.classList.contains("cena-viva")) {
+      const tela = quadro.querySelector("canvas:not(.cena-reserva)");
+      return tela && tela.width > 0 && tela.height > 0;
+    }
+    const tela = quadro.querySelector("[data-martech]");
+    if (!tela.width) return false;
     const dados = tela.getContext("2d").getImageData(0, 0, tela.width, tela.height).data;
     let acesos = 0;
     for (let i = 3; i < dados.length; i += 4) if (dados[i] > 0) acesos++;
-    return tela.width > 0 && acesos > 500;
-  });
-  assert.ok(pintado, "a tela da abertura ficou vazia");
+    return acesos > 500;
+  }, null, { timeout: 15000 });
   assert.equal(await pagina.locator(".abertura img").count(), 0);
+  assert.ok(!(await pagina.textContent(".abertura")).includes("Camila"));
+});
+
+await teste("site e cases levam o selo e o copyright do autor", async (pagina) => {
+  for (const caminho of ["", "en/cases/smart-fit/"]) {
+    await pagina.goto(BASE + caminho);
+    assert.match(await pagina.textContent(".direitos"), /© 2026 Vitor Guedes/);
+    assert.ok(await pagina.locator(".topo .selo").count());
+  }
+  assert.ok(await pagina.locator(".assinado .selo").count());
+  await pagina.goto(BASE);
+  assert.equal(await pagina.locator(".projeto .autoria .selo").count(), await pagina.locator(".projeto").count());
 });
 
 await teste("os projetos abrem o site numa guia nova", async (pagina) => {
@@ -89,13 +106,15 @@ await teste("os projetos abrem o site numa guia nova", async (pagina) => {
   }
 });
 
-await teste("a formação mostra a carta e os logos das instituições", async (pagina) => {
+await teste("a formação mostra a carta e o logo de cada instituição ao lado do nome", async (pagina) => {
   await pagina.goto(BASE + "#education");
   const carta = pagina.locator(".carta img");
   await carta.scrollIntoViewIfNeeded();
   assert.ok(await carta.evaluate((img) => img.complete && img.naturalWidth > 0));
-  const logos = pagina.locator(".instituicoes img");
-  assert.ok((await logos.count()) >= 8);
+  assert.equal(await pagina.locator(".instituicoes").count(), 0);
+  assert.equal(await pagina.locator(".certificados li").count(), await pagina.locator(".certificados li .logos img").evaluateAll((imgs) => new Set(imgs.map((i) => i.closest("li"))).size));
+  const logos = pagina.locator("#education img.logo");
+  assert.ok((await logos.count()) >= 9);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
     await logo.evaluate((img) => img.decode());

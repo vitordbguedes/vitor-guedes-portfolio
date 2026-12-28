@@ -48,6 +48,80 @@
     medir();
   }
 
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ponteiroFino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Blocos entram ao rolar. Sem observador, tudo já aparece.
+  const revelar = todos(".revelar");
+  if (revelar.length && !calmo && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-revelar");
+    const vigia = new IntersectionObserver((itens) => itens.forEach((item) => {
+      if (!item.isIntersecting) return;
+      item.target.classList.add("visto");
+      vigia.unobserve(item.target);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    revelar.forEach((bloco) => vigia.observe(bloco));
+    addEventListener("beforeprint", () => revelar.forEach((bloco) => bloco.classList.add("visto")));
+  }
+
+  // Números sobem do zero quando aparecem. O texto final é sempre o original.
+  const contar = todos("[data-contar]");
+  if (contar.length && !calmo && "IntersectionObserver" in window) {
+    const animar = (alvo) => {
+      const no = [...alvo.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue));
+      if (!no) return;
+      const original = no.nodeValue;
+      const achado = original.match(/\d+(?:[.,]\d+)?/);
+      const decimal = achado[0].match(/[.,](\d+)$/);
+      const casas = decimal ? decimal[1].length : 0;
+      const valor = parseFloat(achado[0].replace(",", "."));
+      const inicio = performance.now();
+      const passo = (agora) => {
+        const t = Math.min(1, (agora - inicio) / 1100);
+        const atual = (valor * (1 - Math.pow(1 - t, 3))).toFixed(casas);
+        no.nodeValue = original.replace(achado[0], decimal ? atual.replace(".", decimal[0][0]) : atual);
+        if (t < 1) requestAnimationFrame(passo);
+        else no.nodeValue = original;
+      };
+      requestAnimationFrame(passo);
+    };
+    const vigia = new IntersectionObserver((itens) => itens.forEach((item) => {
+      if (!item.isIntersecting) return;
+      vigia.unobserve(item.target);
+      animar(item.target);
+    }), { threshold: .6 });
+    contar.forEach((alvo) => vigia.observe(alvo));
+  }
+
+  // A luz dos painéis segue o ponteiro, e o que é clicável mostra uma bolha discreta ao lado do cursor.
+  if (ponteiroFino) {
+    const luz = ".pilares > li, .paineis article, .fatos li, .camadas article, .metodo > div, .projeto, .cargos > li, .lideranca article, .competencias > div, .formacao > div, .case-linha, .proximo";
+    document.addEventListener("pointermove", (evento) => {
+      const painel = evento.target.closest && evento.target.closest(luz);
+      if (!painel) return;
+      const caixa = painel.getBoundingClientRect();
+      painel.style.setProperty("--mx", `${evento.clientX - caixa.left}px`);
+      painel.style.setProperty("--my", `${evento.clientY - caixa.top}px`);
+    }, { passive: true });
+
+    const bolha = document.createElement("div");
+    bolha.className = "cta-cursor";
+    bolha.setAttribute("aria-hidden", "true");
+    document.body.append(bolha);
+    let ativo = null;
+    document.addEventListener("pointermove", (evento) => {
+      const alvo = evento.target.closest && evento.target.closest("[data-cta]");
+      bolha.style.setProperty("--cx", `${evento.clientX}px`);
+      bolha.style.setProperty("--cy", `${evento.clientY}px`);
+      if (alvo !== ativo) {
+        ativo = alvo;
+        if (alvo) bolha.textContent = alvo.dataset.cta;
+        bolha.classList.toggle("ativo", Boolean(alvo));
+      }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { ativo = null; bolha.classList.remove("ativo"); });
+  }
+
   // Menu do celular: fecha ao escolher uma seção, ao tocar fora e com Esc.
   const gaveta = um(".gaveta");
   if (gaveta) {

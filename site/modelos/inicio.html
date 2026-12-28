@@ -5,68 +5,118 @@
 <script type="application/ld+json">{{ dados_pessoa }}</script>
 {% if t.codigo == 'pt' %}<script>{{ redirecionar }}</script>{% endif %}
 {% endblock %}
+{% macro logo(id, classe='logo') %}{% set l = c.logos[id] %}<img class="{{ classe }}" src="{{ raiz }}assets/img/{{ l.arquivo }}" width="{{ l.l }}" height="{{ l.a }}" alt="{{ l.nome }}" loading="lazy">{% endmacro %}
 {% block conteudo %}
 
 <section class="abertura">
   <div class="fala">
-    <p class="rotulo">{{ t.abertura.rotulo }}</p>
+    <p class="rotulo pilula">{{ t.abertura.rotulo }}</p>
     <h1>{{ t.abertura.titulo }}</h1>
-    <p>{{ t.abertura.texto }}</p>
+    <p class="abertura-texto">{{ t.abertura.texto }}</p>
     <div class="acoes">
-      <a class="botao" href="#cases">{{ t.abertura.cases }}</a>
+      <a class="botao" href="#cases">{{ t.abertura.cases }} <span class="seta" aria-hidden="true">↓</span></a>
       <a class="botao vazado" href="#projects">{{ t.abertura.projetos }}</a>
     </div>
     {{ ic.canais(c, t) }}
   </div>
-  <figure class="martech" role="img" aria-label="{{ t.abertura.animacao }}">
-    <canvas data-martech></canvas>
-    <ol class="camadas" aria-hidden="true">{% for camada in t.abertura.camadas %}<li><span>{{ '%02d' % loop.index }}</span>{{ camada }}</li>{% endfor %}</ol>
+  <figure class="cena cena-abertura" data-cena="abertura" role="img" aria-label="{{ t.abertura.animacao }}">
+    <script type="application/json">{{ t.abertura.cena | tojson }}</script>
+    <canvas class="cena-reserva" data-martech></canvas>
   </figure>
+  <ol class="disciplinas">
+    {% for nome, texto in t.abertura.disciplinas %}
+    <li><span class="indice">#{{ '%02d' % loop.index }}</span><b>{{ nome }}</b><span>{{ texto }}</span></li>
+    {% endfor %}
+  </ol>
+  <div class="faixa-stack" aria-label="{{ t.abertura.stack }}">
+    <p>{{ t.abertura.stack }}</p>
+    <div class="trilho"><ul>{% for s in c.stack %}<li>{{ s }}</li>{% endfor %}</ul><ul aria-hidden="true">{% for s in c.stack %}<li>{{ s }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+
+<section class="secao" id="focus" aria-labelledby="t-focus">
+  <header><p class="rotulo">{{ t.pilares.rotulo }}</p><h2 id="t-focus">{{ t.pilares.titulo }}</h2><p>{{ t.pilares.texto }}</p></header>
+  <ol class="pilares">
+    {% for p in t.pilares['itens'] %}
+    <li class="revelar" style="--i:{{ loop.index0 }}">
+      <span class="indice">{{ '%02d' % loop.index }}</span>
+      <h3>{{ p.nome }}</h3>
+      <p>{{ p.texto }}</p>
+      <p class="provas">{% for o in p.provas %}{{ prova(o) }}{% endfor %}</p>
+    </li>
+    {% endfor %}
+  </ol>
 </section>
 
 <section class="secao" id="impact" aria-labelledby="t-impact">
-  <header><h2 id="t-impact">{{ t.resultados.titulo }}</h2><p>{{ t.resultados.texto }}</p></header>
+  <header><p class="rotulo">01</p><h2 id="t-impact">{{ t.resultados.titulo }}</h2><p>{{ t.resultados.texto }}</p></header>
+  <figure class="cena cena-resultados" data-cena="resultados" role="img" aria-label="{% for p in t.resultados.paineis %}{{ p.nome }}: {{ t.resultados.antes }} {{ p.antes }}, {{ t.resultados.depois }} {{ p.depois }}. {% endfor %}">
+    <script type="application/json">{"antes": {{ t.resultados.antes | tojson }}, "depois": {{ t.resultados.depois | tojson }}, "paineis": [{% for p in t.resultados.paineis %}{% set v = c.paineis[loop.index0] %}{"nome": {{ p.nome | tojson }}, "antes": {{ v.antes }}, "depois": {{ v.depois }}, "teto": {{ v.teto }}, "rotulo_antes": {{ p.antes | tojson }}, "rotulo_depois": {{ p.depois | tojson }}, "valor": {{ (p.valor ~ (' ' ~ p.unidade if p.unidade else '')) | tojson }}}{{ ',' if not loop.last }}{% endfor %}]}</script>
+  </figure>
   <div class="paineis">
     {% for p in t.resultados.paineis %}
-    <article>
+    <article class="revelar" style="--i:{{ loop.index0 }}">
       <h3>{{ p.nome }}</h3>
       {{ fig.barras(p, c.paineis[loop.index0], t) }}
-      <p class="numero">{{ p.valor }}{% if p.unidade %} <small>{{ p.unidade }}</small>{% endif %}</p>
+      <p class="numero" data-contar>{{ p.valor }}{% if p.unidade %} <small>{{ p.unidade }}</small>{% endif %}</p>
       <p class="contexto">{{ p.contexto | notas }}</p>
     </article>
     {% endfor %}
   </div>
   <ul class="fatos">
     {% for f in t.resultados.fatos %}
-    <li><b class="numero">{{ f.valor }}</b><span>{{ f.texto | notas }}</span></li>
+    <li class="revelar" style="--i:{{ loop.index0 }}"><b class="numero" data-contar>{{ f.valor }}</b><span>{{ f.texto | notas }}</span></li>
     {% endfor %}
   </ul>
 </section>
 
 <section class="secao" id="cases" aria-labelledby="t-cases">
-  <header><h2 id="t-cases">{{ t.cases.titulo }}</h2><p>{{ t.cases.texto }}</p></header>
-  <div class="lista-cases">
+  <header><p class="rotulo">02</p><h2 id="t-cases">{{ t.cases.titulo }}</h2><p>{{ t.cases.texto }}</p></header>
+  <ol class="lista-cases">
     {% for id in c.cases %}{% set k = t.cases[id] %}
-    <article{% if loop.first %} class="primeiro"{% endif %}>
-      <p class="origem"><b>{{ k.marca }}</b><br>{{ k.onde_curto }}</p>
-      <div>
-        <h3><a href="{{ ir(t.codigo, 'cases/' ~ id) }}">{{ k.titulo }}</a></h3>
-        <p>{{ k.resumo }}</p>
-      </div>
-      <p class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></p>
+    <li class="revelar" style="--i:{{ loop.index0 }}">
+      <a class="case-linha" href="{{ ir(t.codigo, 'cases/' ~ id) }}" data-cta="{{ t.cases.abrir }}">
+        <span class="indice">{{ '%02d' % loop.index }}</span>
+        <span class="origem"><b>{{ k.marca }}</b>{{ k.onde_curto }}</span>
+        <span class="case-meio"><span class="case-titulo">{{ k.titulo }}</span><span class="case-resumo">{{ k.resumo }}</span></span>
+        <span class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></span>
+        <span class="case-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="secao" id="how" aria-labelledby="t-how">
+  <header><p class="rotulo">03</p><h2 id="t-how">{{ t.construo.titulo }}</h2><p>{{ t.construo.texto }}</p></header>
+  <figure class="cena cena-processo" data-cena="processo" role="img" aria-label="{{ t.construo.cena }}">
+    <script type="application/json">{"etapas": [{% for a, b in t.construo.etapas %}{"titulo": {{ a | tojson }}, "texto": {{ b | tojson }}}{{ ',' if not loop.last }}{% endfor %}]}</script>
+    <ol class="cena-reserva etapas">{% for a, b in t.construo.etapas %}<li><span class="indice">{{ '%02d' % loop.index }}</span><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ol>
+  </figure>
+  <div class="camadas">
+    {% for camada in t.construo.camadas %}
+    <article class="revelar" style="--i:{{ loop.index0 }}">
+      <h3><span class="indice">{{ '%02d' % loop.index }}</span>{{ camada.nome }}</h3>
+      <ul>{% for x in camada['itens'] %}<li>{{ x }}</li>{% endfor %}</ul>
     </article>
     {% endfor %}
   </div>
+  <h3 class="sub">{{ t.construo.principios }}</h3>
+  <dl class="metodo">
+    {% for a, b in t.metodo.itens %}
+    <div class="revelar" style="--i:{{ loop.index0 }}"><dt>{{ a }}</dt><dd>{{ b }}</dd></div>
+    {% endfor %}
+  </dl>
 </section>
 
 <section class="secao" id="projects" aria-labelledby="t-projects">
-  <header><h2 id="t-projects">{{ t.projetos.titulo }}</h2><p>{{ t.projetos.texto | notas }} {{ t.projetos['todos_no_ar' if todos_no_ar else 'entrando_no_ar'] }}</p></header>
+  <header><p class="rotulo">04</p><h2 id="t-projects">{{ t.projetos.titulo }}</h2><p>{{ t.projetos.texto | notas }} {{ t.projetos['todos_no_ar' if todos_no_ar else 'entrando_no_ar'] }}</p></header>
   {% for g in t.projetos.grupos %}
   <div class="grupo">
-    <div class="grupo-nome"><h3>{{ g.nome }}</h3><p>{{ g.texto }}</p></div>
+    <div class="grupo-nome"><span class="indice">{{ '%02d' % loop.index }}</span><h3>{{ g.nome }}</h3><p>{{ g.texto }}</p></div>
     <div class="grupo-itens">
       {% for id in c.projetos.grupos[loop.index0] %}{% set p = projetos[id] %}
-      <article class="projeto{{ '' if p.tela else ' so-texto' }}" id="p-{{ id }}">
+      <article class="projeto revelar{{ '' if p.tela else ' so-texto' }}" id="p-{{ id }}" style="--i:{{ loop.index0 }}"{% if p.site %} data-cta="{{ t.projetos.abrir }}"{% endif %}>
         {% if p.tela %}<div class="tela"><img src="{{ raiz }}assets/projetos/{{ id }}.webp" width="960" height="600" alt="" loading="lazy"></div>{% endif %}
         <div class="sobre-projeto">
           <h4>{% if p.site %}<a href="{{ p.site | endereco_projeto(t.codigo, raiz) }}" target="_blank" rel="noopener">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h4>
@@ -76,8 +126,7 @@
             <div><dt>{{ t.projetos.dados }}</dt><dd>{{ t.projetos.tipos_dados[p.dados] }}</dd></div>
             {% if p.stack %}<div><dt>{{ t.projetos.stack }}</dt><dd>{{ p.stack | join(', ') }}</dd></div>{% endif %}
           </dl>
-          {% if p.site %}<p class="abrir" aria-hidden="true"><span class="botao">{{ t.projetos.abrir }} <span class="seta">↗</span></span></p>{% endif %}
-          {% if p.repo %}<p class="repo"><a href="{{ p.repo }}">{{ t.projetos.codigo }}</a></p>{% endif %}
+          <p class="projeto-pe"><span class="autoria">{{ ic.selo() }}</span>{% if p.repo %}<a class="repo" href="{{ p.repo }}">{{ t.projetos.codigo }}</a>{% endif %}{% if p.site %}<span class="abrir" aria-hidden="true">{{ t.projetos.abrir }} <span class="seta">↗</span></span>{% endif %}</p>
         </div>
       </article>
       {% endfor %}
@@ -87,39 +136,31 @@
 </section>
 
 <section class="secao" id="experience" aria-labelledby="t-experience">
-  <header><h2 id="t-experience">{{ t.experiencia.titulo }}</h2><p>{{ t.experiencia.texto }}</p></header>
+  <header><p class="rotulo">05</p><h2 id="t-experience">{{ t.experiencia.titulo }}</h2><p>{{ t.experiencia.texto }}</p></header>
   <ol class="cargos">
     {% for e in t.experiencia.itens %}
-    <li>
+    <li class="revelar">
       <div class="cargo-onde"><p class="quando">{{ e.quando }}</p><h3>{{ e.onde }}</h3><p>{{ e.setor }}</p></div>
       <div class="cargo-corpo">
         <h4>{{ e.cargo }}</h4>
-        <ul>{% for x in e.lista %}<li>{{ x }}</li>{% endfor %}</ul>
-        <p class="cargo-resultado"><b>{{ t.experiencia.resultado }}</b> {{ e.resultado }} <a href="{{ ir(t.codigo, 'cases/' ~ e.case) }}">{{ t.cases.abrir }}</a></p>
+        <ul class="cargo-metricas">{% for v, x in e.metricas %}<li><b class="numero" data-contar>{{ v }}</b><span>{{ x }}</span></li>{% endfor %}</ul>
+        <ul class="cargo-lista">{% for x in e.lista %}<li>{{ x }}</li>{% endfor %}</ul>
+        <p class="cargo-resultado"><b>{{ t.experiencia.resultado }}</b> {{ e.resultado }} <a class="mais" href="{{ ir(t.codigo, 'cases/' ~ e.case) }}">{{ t.cases.abrir }} <span class="seta" aria-hidden="true">→</span></a></p>
       </div>
     </li>
     {% endfor %}
   </ol>
 </section>
 
-<section class="secao" id="how" aria-labelledby="t-how">
-  <header><h2 id="t-how">{{ t.metodo.titulo }}</h2><p>{{ t.metodo.texto }}</p></header>
-  <dl class="metodo">
-    {% for a, b in t.metodo.itens %}
-    <div><dt>{{ a }}</dt><dd>{{ b }}</dd></div>
-    {% endfor %}
-  </dl>
-</section>
-
 <section class="secao" id="leadership" aria-labelledby="t-leadership">
   <header><h2 id="t-leadership">{{ t.lideranca.titulo }}</h2><p>{{ t.lideranca.texto }}</p></header>
   <div class="lideranca">
     {% for l in t.lideranca.itens %}
-    <article>
-      <p class="numero">{{ l.valor }} <small>{{ l.unidade }}</small></p>
+    <article class="revelar" style="--i:{{ loop.index0 }}">
+      <p class="numero" data-contar>{{ l.valor }} <small>{{ l.unidade }}</small></p>
       <h3>{{ l.onde }}</h3>
       <p class="cargo">{{ l.cargo }}</p>
-      <p>{{ l.texto }}{% if l.case is defined %} <a href="{{ ir(t.codigo, 'cases/' ~ l.case) }}">{{ t.cases.abrir }}</a>{% endif %}</p>
+      <p>{{ l.texto }}{% if l.case is defined %} <a class="mais" href="{{ ir(t.codigo, 'cases/' ~ l.case) }}">{{ t.cases.abrir }} <span class="seta" aria-hidden="true">→</span></a>{% endif %}</p>
     </article>
     {% endfor %}
   </div>
@@ -129,11 +170,12 @@
   <header><h2 id="t-skills">{{ t.competencias.titulo }}</h2><p>{{ t.competencias.texto }}</p></header>
   <div class="competencias">
     {% for g in t.competencias.grupos %}
-    <div>
-      <h3>{{ g.nome }}</h3>
+    <div class="revelar" style="--i:{{ loop.index0 }}">
+      <h3><span class="indice">{{ '%02d' % loop.index }}</span>{{ g.nome }}</h3>
+      <p class="resumo">{{ g.resumo }}</p>
       <ul>
         {% for nome, onde in g['itens'] %}
-        <li>{{ nome }}<span>{% for o in onde %}{{ prova(o) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
+        <li><b>{{ nome }}</b><span>{% for o in onde %}{{ prova(o) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
         {% endfor %}
       </ul>
     </div>
@@ -143,13 +185,14 @@
 </section>
 
 <section class="secao" id="education" aria-labelledby="t-education">
-  <header><h2 id="t-education">{{ t.formacao.titulo }}</h2><p>{{ t.formacao.curso }}<br>{{ t.formacao.instituicao }}</p></header>
+  <header><h2 id="t-education">{{ t.formacao.titulo }}</h2><p class="curso">{% for id in c.formacao_logos.curso %}{{ logo(id) }}{% endfor %}<span>{{ t.formacao.curso }}<br>{{ t.formacao.instituicao }}</span></p></header>
   <div class="formacao">
     <figure class="pb"><img src="{{ raiz }}assets/img/tcc.jpg" width="1400" height="1084" alt="{{ t.formacao.tcc_foto }}" loading="lazy"><figcaption>{{ t.formacao.tcc_legenda }}</figcaption></figure>
     <div>
       <h3>{{ t.formacao.tcc_titulo }}</h3>
       <p>{{ t.formacao.tcc_texto }}</p>
       <h3>{{ t.formacao.bolsas_titulo }}</h3>
+      <p class="logos-linha">{% for id in c.formacao_logos.bolsas %}{{ logo(id) }}{% endfor %}</p>
       <p>{{ t.formacao.bolsas_texto }}</p>
       <figure class="carta">
         <a href="{{ raiz }}assets/img/admissao-stac.jpg" target="_blank" rel="noopener" aria-label="{{ t.formacao.carta_abrir }}"><img src="{{ raiz }}assets/img/admissao-stac.jpg" width="1100" height="1551" alt="{{ t.formacao.bolsas_carta }}" loading="lazy"></a>
@@ -158,16 +201,10 @@
     </div>
     <div>
       <h3 id="certificados">{{ t.formacao.certificados_titulo }}</h3>
-      <ul class="pares">{% for a, b in t.formacao.certificados %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ul>
+      <ul class="pares certificados">{% for a, b in t.formacao.certificados %}<li><span class="logos">{% for id in c.formacao_logos.certificados[loop.index0] %}{{ logo(id) }}{% endfor %}</span><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ul>
       <h3>{{ t.competencias.idiomas_titulo }}</h3>
-      <ul class="pares">{% for a, b, d in t.competencias.idiomas %}<li><b>{{ a }}</b><span>{{ b }}{% if d %}<br>{{ d }}{% endif %}</span></li>{% endfor %}</ul>
+      <ul class="pares">{% for a, b, d in t.competencias.idiomas %}<li>{% if 'EF' in d %}<span class="logos">{% for id in c.formacao_logos.ingles %}{{ logo(id) }}{% endfor %}</span>{% endif %}<b>{{ a }}</b><span>{{ b }}{% if d %}<br>{{ d }}{% endif %}</span></li>{% endfor %}</ul>
     </div>
-  </div>
-  <div class="instituicoes">
-    <h3>{{ t.formacao.instituicoes_titulo }}</h3>
-    <ul>{% for i in c.instituicoes %}
-      <li><img src="{{ raiz }}assets/img/{{ i.logo }}" width="{{ i.l }}" height="{{ i.a }}" alt="{{ i.nome }}" loading="lazy"><span>{{ i.nome }}<br>{{ t.formacao.papeis[i.papel] }}</span></li>{% endfor %}
-    </ul>
   </div>
 </section>
 
@@ -210,4 +247,5 @@
   </ol>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ raiz }}assets/js/martech.js?v={{ versao }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ raiz }}assets/js/martech.js?v={{ versao }}" defer></script>
+<script type="module" src="{{ raiz }}assets/js/cenas.js?v={{ versao }}"></script>{% endblock %}

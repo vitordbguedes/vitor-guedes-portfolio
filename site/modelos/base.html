@@ -7,9 +7,9 @@
 {% if previa %}<meta name="claude:search" content="{{ t.meta.descricao }}">
 {% endif %}<meta name="description" content="{{ descricao }}">
 <meta name="author" content="{{ t.meta.autor }}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
+<meta name="copyright" content="© 2026 Vitor Guedes">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090c">
 <link rel="canonical" href="{{ c.endereco }}{{ caminho_publico }}">
 {% for l in c.idiomas %}<link rel="alternate" hreflang="{{ textos[l].html }}" href="{{ c.endereco }}{{ publico(l, pagina) }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ c.endereco }}{{ publico('en', pagina) }}">
@@ -25,16 +25,18 @@
 <link rel="icon" href="{{ raiz }}assets/img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ raiz }}assets/img/icone-180.png">
 <link rel="preload" href="{{ raiz }}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ raiz }}assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ raiz }}assets/css/site.css?v={{ versao }}">
 {% block cabeca %}{% endblock %}
 </head>
 <body data-idioma="{{ t.codigo }}" data-pagina="{{ pagina }}">
+<div class="ambiente" aria-hidden="true"><span class="brilho um"></span><span class="brilho dois"></span><span class="brilho tres"></span><span class="grao"></span></div>
 <a class="pular" href="#conteudo">{{ t.nav.pular }}</a>
 {% import "icones.html" as ic %}
 {{ ic.sprite() }}
 {% set inicio = '' if not pagina else ir(t.codigo, '') %}
 {% macro itens() %}
-{% for alvo, chave in [('impact', 'resultados'), ('cases', 'cases'), ('projects', 'projetos'), ('experience', 'experiencia'), ('about', 'sobre'), ('contact', 'contato')] %}
+{% for alvo, chave in [('focus', 'atuacao'), ('impact', 'resultados'), ('cases', 'cases'), ('projects', 'projetos'), ('experience', 'experiencia'), ('contact', 'contato')] %}
 <li><a href="{{ inicio }}#{{ alvo }}">{{ t.nav[chave] }}</a></li>
 {% endfor %}
 {% endmacro %}
@@ -44,7 +46,7 @@
 {% endfor %}
 {% endmacro %}
 <header class="topo">
-  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}">Vitor Guedes</a>
+  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="Vitor Guedes">{{ ic.selo() }}</a>
   <nav class="secoes" aria-label="{{ t.nav.principal }}"><ul>{{ itens() }}</ul></nav>
   <nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav>
   <details class="gaveta">
@@ -59,14 +61,20 @@
 {% block conteudo %}{% endblock %}
 </main>
 <footer class="rodape">
-  <p class="assinatura"><b>Vitor Guedes</b><span>{{ t.rodape.frase }}</span></p>
-  {{ ic.canais(c, t) }}
-  <ul>
-    <li><a href="{{ inicio }}#notes">{{ t.nav.notas }}</a></li>
-    {% if not previa %}<li><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.rodape.pdf }}</a></li>{% endif %}
-    <li><a href="{{ c.repositorio }}">{{ t.rodape.codigo }}</a></li>
-    <li><a href="#conteudo">{{ t.rodape.topo }}</a></li>
-  </ul>
+  <div class="rodape-selo">
+    <p class="rodape-marca" aria-hidden="true">Vitor Guedes<span class="estrela">✦</span></p>
+    <p class="rodape-frase">{{ t.rodape.autoral }}. {{ t.rodape.frase }}</p>
+  </div>
+  <div class="rodape-linha">
+    {{ ic.canais(c, t) }}
+    <ul class="rodape-links">
+      <li><a href="{{ inicio }}#notes">{{ t.nav.notas }}</a></li>
+      {% if not previa %}<li><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.rodape.pdf }}</a></li>{% endif %}
+      <li><a href="{{ c.repositorio }}">{{ t.rodape.codigo }}</a></li>
+      <li><a href="#conteudo">{{ t.rodape.topo }}</a></li>
+    </ul>
+  </div>
+  <p class="direitos">{{ ic.selo() }}<span>{{ t.rodape.direitos }}</span></p>
 </footer>
 <script src="{{ raiz }}assets/js/site.js?v={{ versao }}" defer></script>
 <script src="{{ raiz }}assets/js/bit.js?v={{ versao }}" data-dados="{{ raiz }}dados/bit-{{ t.codigo }}.json?v={{ versao }}" data-raiz="{{ raiz }}" data-estilo="{{ raiz }}assets/css/bit.css?v={{ versao }}" data-rotulo="{{ t.nav.bit }}" data-contato="{{ inicio }}#contact" defer></script>

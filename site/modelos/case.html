@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "figuras.html" as fig %}
+{% import "icones.html" as ic %}
 {% block conteudo %}
 {% set k = t.cases[id] %}
 <article class="case">
@@ -8,6 +9,7 @@
     <h1>{{ k.titulo }}</h1>
     <p class="case-resumo">{{ k.descricao }}</p>
     <p class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></p>
+    <p class="assinado">{{ ic.selo() }}<span>{{ t.rodape.case_autoral }}</span></p>
   </header>
 
   {% if id == 'smart-fit' %}
@@ -61,7 +63,7 @@
 
   <nav class="proximo" aria-label="{{ t.cases.proximo }}">
     <p>{{ t.cases.proximo }}</p>
-    <a href="{{ ir(t.codigo, 'cases/' ~ seguinte) }}">{{ t.cases[seguinte].titulo }}</a>
+    <a href="{{ ir(t.codigo, 'cases/' ~ seguinte) }}" data-cta="{{ t.cases.abrir }}">{{ t.cases[seguinte].titulo }}</a>
     <span>{{ t.cases[seguinte].marca }}</span>
   </nav>
 </article>
