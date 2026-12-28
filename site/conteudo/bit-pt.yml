@@ -1,0 +1,301 @@
+# Bit em português. Mesmos ids de bit.yml; a estrutura e os links ficam lá.
+# Cada item: q (a pergunta do chip), a (a resposta), variantes (outras formas de perguntar)
+# e chaves (palavras que levam ao item). Só fatos que já estão no site.
+
+ui:
+  nome: Bit
+  papel: Responde sobre a carreira e a formação de Vitor
+  fechar: Fechar
+  recomecar: Recomeçar a conversa
+  enviar: Enviar
+  campo: Sua pergunta
+  exemplo: Pergunte sobre a carreira de Vitor
+  nota: Respostas tiradas só do que está publicado neste portfólio.
+  temas: Temas
+  sugestoes: Perguntas sugeridas
+  voce: Você
+  digitando: Bit está escrevendo
+  ola: "Oi, eu sou o Bit. Respondo sobre a carreira e a formação de Vitor: experiência, cases, projetos de IA, estudos, idiomas e competências. Escolha uma pergunta ou escreva a sua."
+  oi: "Oi! Pode perguntar sobre a experiência, os cases, os projetos, a formação, os idiomas ou as competências de Vitor."
+  obrigado: "De nada. Se quiser falar com Vitor, é só usar um destes canais."
+  talvez: "Não tenho certeza se entendi. Você quis dizer:"
+  sem_resposta: "Não encontrei isso no que sei sobre a carreira e a formação de Vitor. Para outras perguntas, o melhor é falar direto com ele."
+  fora: "Esse assunto eu não respondo: só falo da carreira e da formação de Vitor. Para qualquer outra coisa, fale direto com ele."
+  ver_tambem: "Ou veja no portfólio:"
+  erro: "Não consegui carregar as respostas agora. Os contatos de Vitor estão na seção Contato."
+  rotulo_case: "Case {nome}"
+  rotulo_secao: "Ver {nome}"
+  rotulo_projeto: "Abrir {nome}"
+
+bancos:
+  trajetoria: Trajetória
+  resultados: Resultados e cases
+  projetos: Projetos de IA
+  formacao: Formação
+  idiomas: Idiomas
+  competencias: Competências e ferramentas
+  contato: Contato
+
+# Palavras que Bit reconhece sem consultar os bancos. "fora" é o que ele recusa e encaminha para Vitor.
+termos:
+  oi: [oi, olá, ola, oie, opa, bom dia, boa tarde, boa noite, e aí, eai]
+  obrigado: [obrigado, obrigada, valeu, brigado, agradeço, muito obrigado]
+  fora: [salário, salario, salarial, pretensão, remuneração, quanto ganha, quanto ele ganha, ganha quanto,
+         idade, aniversário, casado, namorada, namorado, esposa, marido, filhos, religião, igreja,
+         política, partido, eleição, voto, futebol, signo, onde mora, música, músicas, filme, filmes,
+         série, séries, hobby, hobbies, carro, carros, curiosidade, curiosidades]
+
+itens:
+  # ---------------------------------------------------------------- trajetória
+  resumo:
+    q: Quem é o Vitor?
+    a: "Vitor Guedes é profissional de marketing. Trabalha com MarTech, brand strategy, operações e produto com IA: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Hoje responde por três contas na Camila e mantém nove projetos próprios de IA."
+    variantes: [Quem é Vitor Guedes, Me fala sobre o Vitor, Qual o perfil profissional dele, Faz um resumo da carreira dele]
+    chaves: [quem é, perfil, resumo, apresentação, sobre ele, apresente, profissional de marketing]
+  hoje:
+    q: O que ele faz hoje?
+    a: "Desde julho de 2026, Vitor trabalha na Camila, uma agência de marketing, branding e comunicação integrada, em Brand Strategy, Atendimento e Planejamento. Responde pelo ciclo completo de três contas ao mesmo tempo: diagnóstico, briefing, execução, KPIs e aprovação com o cliente."
+    variantes: [Onde ele trabalha hoje, Qual o cargo atual dele, Em que empresa ele está agora, Qual o emprego atual dele]
+    chaves: [hoje, atual, atualmente, cargo atual, trabalha hoje, emprego atual, onde trabalha, empresa atual, agora]
+  camila:
+    q: O que ele faz na Camila?
+    a: "Na Camila, Vitor estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês. Criou o relatório de performance que virou modelo semestral para todos os clientes da agência e desenvolveu a crIAtiva, ferramenta interna que transforma direcionamento criativo em referências visuais. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses."
+    variantes: [Quais são as responsabilidades dele na Camila, Que resultados ele teve na Camila, Como é o trabalho dele na Camila]
+    chaves: [camila, agência atual, régua de conteúdo, relatório de performance, ativos por mês, três contas]
+  como-entrou:
+    q: Como ele conseguiu cada trabalho?
+    a: "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho atual em brand strategy, na Camila, nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
+    variantes: [Como ele entrou na Elife, Como ele chegou à Camila, Como ele foi contratado, Como ele entrou na Hoom]
+    chaves: [como entrou, como conseguiu, contratado, candidatura, quarta candidatura, contratação, chegou na camila, entrou na elife, processo seletivo]
+  elife:
+    q: O que ele fez na Elife?
+    a: "De abril de 2024 a janeiro de 2025, Vitor fez estágio em Customer Relationship Management (CRM) na Elife, uma consultoria de inteligência de mercado, CRM e dados. Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco para liderança e cliente. Os cases Smart Fit e McDonald's são dessa época."
+    variantes: [Como foi o estágio na Elife, Qual era o papel dele na Elife, Quando ele trabalhou na Elife]
+    chaves: [elife, estágio de crm, estágio em crm, buzzmonitor, oito marcas, consultoria, análise de sentimento]
+  hoom:
+    q: O que ele fez na Agência Hoom Interativa?
+    a: "De dezembro de 2023 a dezembro de 2024, Vitor fez estágio em Coordenação de Projetos e Copywriting na Agência Hoom Interativa, de comunicação digital e projetos interativos. Coordenou demandas, prazos e controle de qualidade de vários clientes junto à direção, implantou o checklist de revisão pré-veiculação e o ponto único de aprovação, e redigiu campanhas, headlines e apresentações."
+    variantes: [Como foi o estágio na Hoom, Qual era o papel dele na Hoom, Quando ele trabalhou na Hoom]
+    chaves: [hoom, hoom interativa, agência hoom, coordenação de projetos, copywriting, redação publicitária]
+  linha-do-tempo:
+    q: Qual é a linha do tempo da carreira dele?
+    a: "Na ordem: estágio em Coordenação de Projetos e Copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024; estágio em CRM na Elife, de abril de 2024 a janeiro de 2025; e, desde julho de 2026, Brand Strategy, Atendimento e Planejamento na Camila. Em paralelo, a graduação na UNIJORGE, de 2023 a 2026, e a Agência Farol, que ele cofundou no primeiro semestre da faculdade."
+    variantes: [Onde ele já trabalhou, Por quais empresas ele passou, Qual é a experiência profissional dele, Quanto tempo de experiência ele tem]
+    chaves: [experiência, experiência profissional, trajetória, carreira, empresas, onde trabalhou, histórico, períodos, linha do tempo, tempo de experiência]
+  farol:
+    q: O que é a Agência Farol?
+    a: "É uma agência de comunicação e marketing que Vitor cofundou com sete colegas no primeiro semestre da faculdade. Ele é cofundador e líder. Estruturou o posicionamento, o modelo de operação e o processo de entrega, com IA generativa da pesquisa à edição. A agência tem oito integrantes e atendeu nove clientes, e o TCC dele foi feito com ela."
+    variantes: [Ele fundou alguma agência, O que ele faz na Agência Farol, Ele tem empresa própria]
+    chaves: [farol, agência farol, cofundador, cofundou, fundou, fundador, agência própria, empreendedor]
+  galaxia:
+    q: O que ele fez na Galáxia Comunicação?
+    a: "Na Galáxia Comunicação, Vitor foi produtor. Liderou a operação de um time de 30 pessoas ao lado das discentes orientadoras, com gestão da demanda e coordenação da produção de campanhas."
+    variantes: [Qual foi o papel dele na Galáxia, O que é a Galáxia Comunicação]
+    chaves: [galáxia, galaxia, galáxia comunicação, produtor, 30 pessoas]
+  lideranca:
+    q: Ele tem experiência de liderança?
+    a: "Tem, construída em paralelo à faculdade e ao trabalho. É cofundador e líder da Agência Farol, com oito integrantes e nove clientes. Na Galáxia Comunicação, liderou uma operação de 30 pessoas. No Prêmio Prisma, conduziu dez jurados e palestrantes e codirigiu a programação. E, sem autoridade formal, levou a proposta da Smart Fit do líder direto até o cliente."
+    variantes: [Ele já liderou equipes, Ele já foi líder, Ele sabe gerir pessoas]
+    chaves: [liderança, líder, liderou, liderar, equipe, equipes, gestão de pessoas, gerir pessoas, coordenar time]
+  metodo:
+    q: Como ele trabalha?
+    a: "Seis hábitos aparecem no trabalho dele: lê o conteúdo antes do gráfico, procura a causa antes da ação, leva opções com risco declarado, usa o que já existe antes de pedir verba, deixa a regra em código e a linguagem com a IA, e transforma correção em processo. Cada hábito tem um exemplo real na seção Como eu trabalho."
+    variantes: [Qual é o jeito de trabalhar dele, Qual é o método dele, Como ele toma decisões]
+    chaves: [método, como trabalha, jeito de trabalhar, hábitos, forma de trabalhar, estilo de trabalho, tomar decisões]
+  destaques:
+    q: Quais são os principais destaques dele?
+    a: "Eu mostro os fatos e deixo a avaliação com você. Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, com rollout em 762 academias e R$ 0 de mídia incremental; alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila; e TCC com nota 10 e distinção."
+    variantes: [Por que contratar o Vitor, O que ele tem de diferente, Quais são as maiores conquistas dele]
+    chaves: [destaques, diferencial, por que contratar, contratar, pontos fortes, conquistas, se destaca, vale a pena]
+
+  # ---------------------------------------------------------------- resultados e cases
+  smart-fit:
+    q: Como foi o case Smart Fit?
+    a: "Durante as Olimpíadas de Paris 2024, 80% das menções à Smart Fit no social listening eram negativas. Vitor, estagiário de CRM na Elife havia cerca de quatro meses, leu o conteúdo e viu que os alunos queriam ver os Jogos nas telas da academia. A primeira proposta foi recusada; a segunda tinha quatro frentes de custo zero, com as TVs que já existiam, e passou pelo líder direto, pelo time de qualidade e pelo cliente. Resultado: rollout em 762 academias, com R$ 0 de mídia incremental, e detração de 80% para menos de 20%, uma queda de 60 pontos percentuais."
+    variantes: [O que aconteceu na Smart Fit, Qual foi o resultado na Smart Fit, Me conta o case das Olimpíadas]
+    chaves: [smart fit, smartfit, olimpíadas, paris 2024, detração, 762, academias, tvs das academias]
+  refresh-de-marca:
+    q: Como foi o case de refresh de marca na Camila?
+    a: "Em julho de 2026, o alcance de uma conta do setor de saúde ficou 57,5% abaixo de junho, e cada conta alcançada via o conteúdo 8,7 vezes. Vitor conduziu uma nova expressão visual, pessoas reais no centro das peças e uma grade de publicação nos picos de audiência. De julho a setembro, o alcance mensal foi de 3,1 mil para 9,7 mil contas (+213%), as interações de 238 para 1,9 mil (+698%) e as visualizações de 27,1 mil para 45,6 mil (+68%). O limite está no próprio case: julho era o ponto mais baixo."
+    variantes: [Como ele aumentou o alcance da conta, Qual foi o resultado do refresh de marca, Me conta o case do alcance]
+    chaves: [refresh, refresh de marca, alcance, 213, expressão visual, redes sociais, seguidores, meta business suite, conta de saúde]
+  mcdonalds-grammys:
+    q: Como foi o case McDonald's × GRAMMYs?
+    a: "Sabrina Carpenter, com seis indicações ao GRAMMY, contou que guardava a primeira ida ao McDonald's para depois de ganhar o prêmio, e o fandom brasileiro se mobilizou. A conta era de outro time da Elife, fora do escopo do time de Vitor. Ele viu a janela de trendjacking, avaliou o risco de marca e levou três caminhos, cada um com um nível de ousadia e um limite claro. As três respostas foram aprovadas no primeiro envio, sem ajuste de texto. Os cerca de 490 comentários da conversa de origem não são resultado dele."
+    variantes: [O que ele fez com a Sabrina Carpenter, Me conta o case do McDonald's, Como foi o trendjacking dos GRAMMYs]
+    chaves: [mcdonald's, mcdonalds, mc donalds, méqui, sabrina carpenter, sabrina, grammy, grammys, trendjacking]
+  campanha-internacional:
+    q: Como foi a campanha internacional na Hoom?
+    a: "Poucas horas antes de ir ao ar, uma campanha internacional estava toda em português e precisava sair em inglês no mesmo dia, com a mídia já comprada. Vitor era a única pessoa fluente disponível. Alinhou com quem aprovava o que não podia mudar e adaptou o material, com uma única versão em circulação. 100% das entregas saíram no prazo, sem replanejar a mídia, e no dia seguinte ele criou um checklist de pré-veiculação com conferência obrigatória de idioma. O case mede prazo e processo, não resultado comercial."
+    variantes: [Me conta o case da campanha em inglês, O que aconteceu na campanha da Hoom]
+    chaves: [campanha internacional, campanha em inglês, idioma errado, go-live, prazo, checklist, pré-veiculação]
+  premio-prisma:
+    q: O que ele fez no Prêmio Prisma?
+    a: "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar. Vitor cuidou dos dez jurados e palestrantes, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação. A programação foi cumprida por inteiro, e uma das relações construídas ali originou o trabalho atual dele em brand strategy."
+    variantes: [Me conta o case do Prêmio Prisma, Como foi o evento Prisma]
+    chaves: [prisma, prêmio prisma, jurados, palestrantes, evento, premiação, convidados]
+  numeros:
+    q: Quais são os principais números?
+    a: "Na Smart Fit: detração de 80% para menos de 20% (60 pontos percentuais), interações por analista de 60 para 120 por dia, 762 academias e R$ 0 de mídia incremental. Na Camila: alcance mensal de 3,1 mil para 9,7 mil (+213%), interações de 238 para 1,9 mil (+698%) e visualizações de 27,1 mil para 45,6 mil (+68%). No McDonald's: 3 de 3 respostas aprovadas no primeiro envio. Na Hoom: 100% das entregas no prazo."
+    variantes: [Quais resultados ele já entregou, Quais são as métricas dele, Que impacto ele gerou]
+    chaves: [números, resultados, métricas, kpis, impacto, entregou, resultado medido, percentual]
+  fontes:
+    q: De onde vêm os números?
+    a: "Cada número tem fonte, período e limite em Notas e fontes. A detração da Smart Fit vem da classificação de interações no Buzzmonitor e mede a conversa pública, não a opinião de todos os alunos. 762 é o número de unidades onde a ação rodou, não de pessoas alcançadas. Os números da Camila vêm do Meta Business Suite, e julho foi o mês mais baixo do período."
+    variantes: [Os números são confiáveis, Como os resultados foram medidos, Qual o limite desses dados]
+    chaves: [fonte, fontes, de onde vêm, confiável, comprovar, comprovação, limite, metodologia, notas, medido]
+
+  # ---------------------------------------------------------------- projetos de ia
+  projetos:
+    q: Quais projetos de IA ele tem?
+    a: "São nove projetos próprios, em três grupos. Dados e decisão: Contraprova, Projeto ANT e Pulse. Experiência do cliente: A mesa compartilhada, Isca e Quiz de Cápsulas. Agentes e assistentes: FlightS, Bit e crIAtiva. Cada um tem site próprio e declara se os dados são reais, públicos, simulados ou fictícios."
+    variantes: [O que ele já construiu com IA, Quais produtos ele criou, Me mostra os projetos dele]
+    chaves: [projetos, projetos de ia, produtos, o que construiu, aplicativos, apps, portfólio de projetos]
+  construcao-com-ia:
+    q: Como ele constrói com IA?
+    a: "Quando a ferramenta certa não existe, Vitor especifica, constrói com Claude Code e coloca no ar. A regra de negócio, a decisão de produto e a validação são dele. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo interpreta e escreve, e há alternativa pronta para quando ele falha. Ele usa LLMs via API (Claude, GPT e Gemini), automação em n8n, React e GitHub Actions."
+    variantes: [Como ele usa inteligência artificial, Ele programa, Ele sabe usar IA]
+    chaves: [ia, inteligência artificial, claude code, claude, llm, llms, gpt, chatgpt, gemini, programar, programa, vibe coding]
+  contraprova:
+    q: O que é o Contraprova?
+    a: "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. Está em construção, feito em n8n e SQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist."
+    variantes: [Para que serve o Contraprova, Como funciona o Contraprova]
+    chaves: [contraprova, contra prova, indicador fora do esperado, anomalia, olist, causa de indicador]
+  projeto-ant:
+    q: O que é o Projeto ANT?
+    a: "São três ferramentas de apoio à decisão que nasceram do case da Smart Fit: risco de execução de campanha, causa raiz da detração e auditoria de recomendações. É um conjunto de MVPs em desenvolvimento, com dados simulados e sempre rotulados. Ainda não tem usuários em produção nem resultado validado."
+    variantes: [Para que serve o Projeto ANT, O ANT já está em produção]
+    chaves: [ant, projeto ant, mvp, mvps, apoio à decisão, risco de campanha, causa raiz]
+  pulse:
+    q: O que é o Pulse?
+    a: "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira. O fluxo foi testado com dados de exemplo."
+    variantes: [Para que serve o Pulse, Como funciona o Pulse]
+    chaves: [pulse, relatório semanal, relatório de segunda, indicadores da semana, ruído]
+  comer-fora-ia:
+    q: O que é A mesa compartilhada?
+    a: "É uma IA anfitriã para pedidos em grupo no restaurante. Alergia e restrição são tratadas por regras em código, sem depender do modelo. É um conceito de Vitor pensado para o iFood, mas não oficial: um protótipo independente, com dados fictícios e sem vínculo com a empresa."
+    variantes: [O que é o Comer Fora, Ele trabalhou para o iFood, Para que serve A mesa compartilhada]
+    chaves: [mesa compartilhada, a mesa compartilhada, comer fora, ifood, restaurante, pedido em grupo, alergia]
+  isca:
+    q: O que é o Isca?
+    a: "Isca lê mensagens suspeitas e mostra o que elas pedem, que gatilho usam e o que não dá para comprovar. Para marcas, confere se a própria campanha parece golpe. Está em construção, com dados reais e públicos."
+    variantes: [Para que serve o Isca, Como funciona o Isca]
+    chaves: [isca, golpe, golpes, phishing, mensagem suspeita, fraude]
+  quiz-de-capsulas:
+    q: O que é o Quiz de Cápsulas?
+    a: "É um motor de recomendação determinístico que reduz o risco de escolha em um catálogo de cápsulas de café. É um protótipo autoral, com dados fictícios, sem vínculo com nenhuma marca e sem IA em tempo de execução."
+    variantes: [Para que serve o Quiz de Cápsulas, O quiz é de alguma marca]
+    chaves: [quiz, quiz de cápsulas, cápsulas, cápsula, café, recomendação de café]
+  flights:
+    q: O que é o FlightS?
+    a: "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram. Nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota. Está em uso, com dados reais, feito com Python, GitHub Actions, Gemini e Telegram."
+    variantes: [Para que serve o FlightS, Como funciona o FlightS]
+    chaves: [flights, flight, passagem, passagens, voo, voos, tarifa aérea, telegram, viagem]
+  bit:
+    q: O que é o projeto Bit?
+    a: "Bit é o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta. O projeto completo tem site próprio e está em construção. Aqui no portfólio, eu sou a versão de bolso: respondo só a partir de um banco de perguntas e respostas sobre a carreira e a formação dele."
+    variantes: [Quem é você, Você é uma IA, O que é o Bit]
+    chaves: [bit, projeto bit, quem é você, assistente, chatbot, robô, você é uma ia]
+  criativa:
+    q: O que é a crIAtiva?
+    a: "A crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor desenvolveu a ferramenta na Camila e a usa no dia a dia, para reduzir o retrabalho entre atendimento e criação. Está em uso, com dados reais e LLMs via API."
+    variantes: [Para que serve a crIAtiva, Como funciona a crIAtiva]
+    chaves: [criativa, crIAtiva, referências visuais, briefing, moodboard, direcionamento criativo]
+
+  # ---------------------------------------------------------------- formação
+  curso:
+    q: Qual é a formação dele?
+    a: "A formação de Vitor é o bacharelado em Comunicação Social, Publicidade e Propaganda no Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026. O TCC teve nota 10 e distinção."
+    variantes: [O que ele estudou, Qual faculdade ele fez, Onde ele estudou, Qual é o curso dele]
+    chaves: [formação, faculdade, graduação, curso, universidade, estudou, estudos, unijorge, publicidade, bacharelado, diploma]
+  tcc:
+    q: Como foi o TCC dele?
+    a: "O TCC teve nota 10 e distinção, a primeira dada a um TCC do curso desde 2022. Foi o planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol. Vitor liderou quatro das cinco frentes (pesquisa, comunicação e campanha, mídia e promoção de vendas) e escreveu as seções de branding, marketing de experiência e neuromarketing."
+    variantes: [Qual foi o tema do TCC, Qual foi a nota do TCC]
+    chaves: [tcc, trabalho de conclusão, monografia, barraca do lôro, nota 10, distinção, banca]
+  bolsas:
+    q: Ele tem bolsas de estudo no exterior?
+    a: "Sim. Vitor foi aprovado com bolsa por mérito para Major em Marketing na St. Thomas Aquinas College, em Nova York, e na University of La Verne, na Califórnia. A carta de admissão está na seção Formação."
+    variantes: [Ele foi aprovado em alguma universidade fora, Ele estudou nos Estados Unidos]
+    chaves: [bolsa, bolsas, bolsa de estudo, exterior, estados unidos, eua, st thomas aquinas, la verne, intercâmbio, admissão]
+  certificacoes:
+    q: Quais certificações ele tem?
+    a: "Liderança (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy e University of Miami), Marketing Digital (FaSouza), Excel (Fundação Bradesco) e Power BI (Udemy)."
+    variantes: [Que cursos complementares ele fez, Ele tem certificados]
+    chaves: [certificação, certificações, certificado, certificados, cursos complementares, curso online, santander, udemy]
+
+  # ---------------------------------------------------------------- idiomas
+  idiomas:
+    q: Que idiomas ele fala?
+    a: "Inglês fluente, nível C2, com 100% no EF English Test. Espanhol intermediário, B1. Francês e italiano básicos, A1."
+    variantes: [Quais línguas ele fala, Qual é o nível de espanhol dele]
+    chaves: [idiomas, idioma, línguas, língua, fala, espanhol, francês, italiano, nível]
+  ingles:
+    q: Ele é fluente em inglês?
+    a: "Sim. O inglês de Vitor é fluente, nível C2, com 100% no EF English Test. Na Hoom, ele foi a única pessoa fluente disponível para adaptar uma campanha internacional para o inglês no mesmo dia do go-live."
+    variantes: [Ele fala inglês, Qual é o nível de inglês dele]
+    chaves: [inglês, ingles, fluente, fluência, english, c2, ef english test]
+  idiomas-de-contato:
+    q: Em que idiomas posso falar com ele?
+    a: "Vitor responde em português, inglês e espanhol. Os contatos estão na seção Contato."
+    variantes: [Posso escrever em inglês, Ele responde em espanhol]
+    chaves: [responde em, escrever em inglês, escrever em espanhol, idioma do contato, entrevista em inglês]
+
+  # ---------------------------------------------------------------- competências e ferramentas
+  estrategia:
+    q: Quais são as competências em estratégia e marketing?
+    a: "Brand strategy e planejamento, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, e copywriting. Na seção Competências, cada uma aponta para o case em que foi usada."
+    variantes: [O que ele sabe de marketing, Quais são as habilidades de marketing dele]
+    chaves: [estratégia, marketing, brand strategy, branding, planejamento, consumer insights, social listening, crm, customer experience, copywriting, brand safety]
+  dados:
+    q: O que ele sabe de dados?
+    a: "KPIs, causa raiz e plano de ação, Google Analytics e Meta Business Suite, Buzzmonitor, Python e SQL, Power BI e Excel avançado. KPIs e causa raiz aparecem no case de refresh de marca e no Contraprova; Python e SQL, no FlightS e no Projeto ANT."
+    variantes: [Ele sabe analisar dados, Ele sabe Python, Ele sabe SQL]
+    chaves: [dados, análise de dados, analytics, python, sql, power bi, excel, google analytics, kpi, kpis]
+  ia-e-produto:
+    q: Quais são as competências em IA e produto?
+    a: "Especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions. Tudo isso aparece nos projetos de IA."
+    variantes: [O que ele sabe de produto, Ele sabe fazer automação]
+    chaves: [produto, especificação, regra de negócio, react, api, apis rest, github actions, automação, automações, n8n]
+  operacoes:
+    q: Quais são as competências em operações e gestão?
+    a: "Business case e influência sem autoridade, gestão de stakeholders, gestão de crise e de risco, e processos, QA e SLA. Os exemplos estão nos cases Smart Fit, McDonald's, campanha internacional e Prêmio Prisma."
+    variantes: [O que ele sabe de gestão, Ele sabe lidar com crise]
+    chaves: [operações, gestão, stakeholders, business case, crise, gestão de crise, risco, processos, qa, sla, gestão de projetos]
+  ferramentas:
+    q: Quais ferramentas ele usa?
+    a: "No marketing e nos dados: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI e Excel. Na construção de produto: Claude Code, LLMs via API (Claude, GPT e Gemini), n8n, Python, SQL, React e GitHub Actions."
+    variantes: [Que softwares ele domina, Qual é a stack dele]
+    chaves: [ferramentas, ferramenta, softwares, software, stack, tecnologias, tecnologia, programas, domina]
+  repertorio:
+    q: O que mais está no repertório dele?
+    a: "Também no repertório: planejamento de mídia (online, OOH e DOOH), pesquisa de mercado, neuromarketing, gestão de budget, engenharia de prompt, PostgreSQL, Scrum e Kanban."
+    variantes: [Ele sabe planejamento de mídia, Ele conhece metodologias ágeis]
+    chaves: [mídia, planejamento de mídia, ooh, dooh, pesquisa de mercado, neuromarketing, budget, prompt, postgresql, scrum, kanban, ágil]
+
+  # ---------------------------------------------------------------- contato
+  contato:
+    q: Como falo com o Vitor?
+    a: "Pelo e-mail vitordbguedes@gmail.com, pelo WhatsApp +55 71 98193-7734, pelo LinkedIn ou pelo formulário da seção Contato. Ele responde em português, inglês e espanhol."
+    variantes: [Qual é o e-mail dele, Qual é o WhatsApp dele, Qual é o LinkedIn dele]
+    chaves: [contato, falar com, email, e-mail, whatsapp, linkedin, telefone, contatar, entrar em contato, mandar mensagem]
+  vaga:
+    q: Tenho uma vaga para ele. Como sigo?
+    a: "Para uma vaga, um projeto ou uma pergunta sobre algum dos cases, o caminho é escrever direto para Vitor, pelo formulário da seção Contato ou pelo canal que preferir. Eu não falo por ele sobre condições de trabalho."
+    variantes: [Ele está aberto a propostas, Quero oferecer uma oportunidade, Sou recrutador]
+    chaves: [vaga, vagas, oportunidade, proposta, propostas, entrevista, recrutador, recrutadora, freelance, disponível, disponibilidade]
+  pdf:
+    q: Tem currículo ou portfólio em PDF?
+    a: "Tem. O portfólio inteiro existe em PDF, em cada uma das cinco línguas do site. O link abaixo abre a versão deste idioma."
+    variantes: [Posso baixar o currículo, Onde está o CV dele]
+    chaves: [pdf, currículo, curriculo, cv, baixar, download, imprimir]
+  codigo:
+    q: Onde vejo o código dele?
+    a: "No GitHub, em github.com/vitordbguedes. O código deste portfólio também é aberto, e cada projeto de IA tem site próprio na seção Projetos."
+    variantes: [Ele tem GitHub, Posso ver os repositórios]
+    chaves: [github, código, repositório, repositórios, repo, código aberto, open source]
+  o-que-o-bit-sabe:
+    q: O que você sabe responder?
+    a: "Respondo só sobre a carreira e a formação de Vitor, a partir do que está publicado neste portfólio: trajetória, resultados e cases, projetos de IA, formação, idiomas, competências e contato. Não invento nada e não uso IA generativa para responder. O que eu não souber, encaminho para ele."
+    variantes: [O que posso perguntar, Como você funciona, Me ajuda]
+    chaves: [o que posso perguntar, que perguntas, ajuda, socorro, como funciona, como você funciona, opções, temas, menu]
