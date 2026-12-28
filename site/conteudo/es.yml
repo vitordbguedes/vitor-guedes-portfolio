@@ -35,31 +35,13 @@ abertura:
   escrever: Escribirme
   linkedin: LinkedIn
   legenda: "762 gimnasios, un cuadro para cada uno"
-  animacao: "Animación 3D: los datos de clientes entran, pasan por estrategia, arquitectura y producto con IA, y salen como decisión de negocio, métricas e impacto en las personas."
+  animacao: "Animación 3D: cinco placas apiladas. Los datos de clientes entran por la base, pasan por estrategia y arquitectura, por un procesador de IA y por las pantallas de los proyectos, y llegan arriba como resultado de negocio, con personas encima."
   fale: "Habla conmigo"
   disciplinas: [["Producto con IA", "del problema al deploy"], ["MarTech y CRM", "datos de clientes en recorridos"], [Datos, "causa antes de la acción"], [Negocio, "business case con riesgo declarado"]]
   stack: "Stack en uso"
   cena:
-    etapas:
-      dados: "Datos de clientes"
-      estrategia: Estrategia
-      arquitetura: Arquitectura
-      ia: "Producto con IA"
-      martech: "MarTech y CRM"
-      negocio: "Decisión de negocio"
-      metricas: Métricas
-      pessoas: "Impacto en las personas"
-    metricas:
-    - valor: −60
-      texto: "puntos de detracción"
-    - valor: 2×
-      texto: "interacciones por analista"
-    - valor: +213%
-      texto: "alcance mensual"
-    - valor: '762'
-      texto: gimnasios
-    - valor: 100%
-      texto: "a tiempo"
+    camadas: [["Datos de clientes", "MarTech y CRM"], [Estrategia, Arquitectura], ["Inteligencia artificial", "Regla de negocio"], ["Producto digital", Tech], ["Resultado de negocio", "Impacto en las personas"]]
+    metricas: ["2×", "+68%", "+213%", "−60"]
 
 pilares:
   rotulo: Posicionamiento
@@ -77,7 +59,7 @@ pilares:
     provas: [projeto-ant, quiz-de-capsulas]
   - nome: IA
     texto: "LLMs (Claude, GPT y Gemini) donde pesa el lenguaje; reglas en código donde el error sale caro. Siempre con alternativa para cuando el modelo falla."
-    provas: [comer-fora-ia, criativa, bit]
+    provas: [comer-fora-ia, flights, bit]
   - nome: MarTech
     texto: "CRM, social listening y automatización conectados: la interacción se vuelve dato, el dato se vuelve segmento y el segmento, acción."
     provas: [smart-fit, pulse]
@@ -93,7 +75,7 @@ pilares:
 
 resultados:
   titulo: Resultados
-  texto: "Antes en gris, después en azul. La fuente, el período y el límite de cada número están en las notas."
+  texto: "Antes en gris, después en naranja. La fuente, el período y el límite de cada número están en las notas."
   antes: antes
   depois: después
   paineis:
@@ -140,6 +122,7 @@ cases:
   texto: "Cinco problemas reales. Cada página muestra la situación, la decisión, el resultado y el límite de lo que el dato permite afirmar."
   abrir: Leer el caso
   proximo: Siguiente caso
+  filme: "Animación propia que representa el caso. No es una pieza del cliente."
   todos: Todos los casos
   ficha: Ficha del caso
   campos:
@@ -401,7 +384,7 @@ cases:
 
 projetos:
   titulo: "Proyectos de IA"
-  texto: "Mantengo 20 proyectos propios; aquí hay nueve. Cuando la herramienta adecuada no existe, la especifico, la construyo con Claude Code y la pongo en línea. La regla de negocio, la decisión de producto y la validación son mías. [n:projetos]"
+  texto: "Mantengo 20 proyectos propios. Estos nueve son la selección que mejor muestra cómo trabajo. Cuando la herramienta adecuada no existe, la especifico, la construyo con Claude Code y la pongo en línea. La regla de negocio, la decisión de producto y la validación son mías. [n:projetos]"
   abrir: "Abrir el sitio"
   codigo: Código
   estado: Estado
@@ -474,6 +457,7 @@ experiencia:
 
 construo:
   titulo: "Cómo construyo"
+  escolher: "Elegir la etapa"
   texto: "Tech, IA y MarTech en la práctica. Del problema a la métrica, en ocho pasos: así nacieron mis 20 proyectos propios, y así llevo la tecnología a una operación de marketing."
   cena: "Animación 3D: un producto se arma en ocho estaciones, del problema a la métrica."
   etapas: [[Problema, "lo que hoy sale caro y para quién"], [Datos, "lo que existe y lo que falta medir"], ["Regla de negocio", "criterio de éxito, riesgo y límite"], ["Regla en código", "score, ranking y restricciones auditables"], ["IA en el lenguaje", "el modelo interpreta y escribe"], ["Prueba y evaluación", "casos reales y fallas previstas"], [Deploy, "en producción, versionado y con alternativa"], [Métrica, "el número que dice si valió la pena"]]

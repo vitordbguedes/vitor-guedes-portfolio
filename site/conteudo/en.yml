@@ -35,31 +35,13 @@ abertura:
   escrever: "Write to me"
   linkedin: LinkedIn
   legenda: "762 gyms, one square for each"
-  animacao: "3D animation: customer data comes in, goes through strategy, architecture and AI products, and comes out as business decisions, metrics and impact on people."
+  animacao: "3D animation: five stacked plates. Customer data comes in at the base, goes through strategy and architecture, an AI processor and the project screens, and reaches the top as business results, with people standing on them."
   fale: "Talk to me"
   disciplinas: [["AI products", "from problem to deployment"], ["MarTech and CRM", "customer data into journeys"], [Data, "cause before action"], [Business, "business cases with stated risk"]]
   stack: "Stack in use"
   cena:
-    etapas:
-      dados: "Customer data"
-      estrategia: Strategy
-      arquitetura: Architecture
-      ia: "AI products"
-      martech: "MarTech and CRM"
-      negocio: "Business decision"
-      metricas: Metrics
-      pessoas: "Impact on people"
-    metricas:
-    - valor: −60
-      texto: "detraction points"
-    - valor: 2×
-      texto: "interactions per analyst"
-    - valor: +213%
-      texto: "monthly reach"
-    - valor: '762'
-      texto: gyms
-    - valor: 100%
-      texto: "on time"
+    camadas: [["Customer data", "MarTech and CRM"], [Strategy, Architecture], ["Artificial intelligence", "Business rules"], ["Digital product", Tech], ["Business results", "Impact on people"]]
+    metricas: ["2×", "+68%", "+213%", "−60"]
 
 pilares:
   rotulo: Positioning
@@ -77,7 +59,7 @@ pilares:
     provas: [projeto-ant, quiz-de-capsulas]
   - nome: AI
     texto: "LLMs (Claude, GPT and Gemini) where language matters; rules in code where mistakes are expensive. Always with a fallback for when the model fails."
-    provas: [comer-fora-ia, criativa, bit]
+    provas: [comer-fora-ia, flights, bit]
   - nome: MarTech
     texto: "CRM, social listening and automation wired together: interaction becomes data, data becomes a segment, a segment becomes action."
     provas: [smart-fit, pulse]
@@ -93,7 +75,7 @@ pilares:
 
 resultados:
   titulo: Results
-  texto: "Before in grey, after in blue. The source, the period and the limits of each number are in the notes."
+  texto: "Before in grey, after in orange. The source, the period and the limits of each number are in the notes."
   antes: before
   depois: after
   paineis:
@@ -140,6 +122,7 @@ cases:
   texto: "Five real problems. Each page covers the situation, the decision, the result and the limit of what the data can support."
   abrir: Read the case
   proximo: Next case
+  filme: "Original animation that represents the case. It is not client material."
   todos: All cases
   ficha: Case facts
   campos:
@@ -401,7 +384,7 @@ cases:
 
 projetos:
   titulo: "AI projects"
-  texto: "I maintain 20 projects of my own; nine of them are here. When the right tool doesn't exist, I specify it, build it with Claude Code and put it online. The business rules, the product decisions and the validation are mine. [n:projetos]"
+  texto: "I maintain 20 projects of my own. These nine are the selection that best shows how I work. When the right tool doesn't exist, I specify it, build it with Claude Code and put it online. The business rules, the product decisions and the validation are mine. [n:projetos]"
   abrir: "Open the site"
   codigo: Code
   estado: Status
@@ -474,6 +457,7 @@ experiencia:
 
 construo:
   titulo: "How I build"
+  escolher: "Choose the step"
   texto: "Tech, AI and MarTech in practice. From problem to metric, in eight steps: this is how my 20 own projects were born, and how I bring technology into a marketing operation."
   cena: "3D animation: a product is assembled across eight stations, from problem to metric."
   etapas: [[Problem, "what is expensive today, and for whom"], [Data, "what exists and what still needs measuring"], ["Business rule", "success criterion, risk and limits"], ["Rule in code", "auditable score, ranking and constraints"], ["AI for language", "the model interprets and writes"], ["Testing and evaluation", "real cases and expected failures"], [Deploy, "live, versioned, with a fallback"], [Metric, "the number that says if it was worth it"]]

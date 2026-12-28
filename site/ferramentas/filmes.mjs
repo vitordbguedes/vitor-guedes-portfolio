@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const SAIDA = join(RAIZ, "site/filmes");
 const TODOS = ["smart-fit", "refresh-de-marca", "mcdonalds-grammys", "campanha-internacional", "premio-prisma"];
-const CICLO = 6, RITMO = 24, LARGURA = 1120, ALTURA = 700, CAPA = 3.9;
+const CICLO = 6, RITMO = 24, LARGURA = 1056, ALTURA = 660, CAPA = 3.9;
 
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".woff2": "font/woff2" };
 const servidor = createServer(async (pedido, resposta) => {
@@ -40,8 +40,8 @@ async function filmar(id) {
     document.querySelector("[data-cena]").cena.instante(s).toDataURL("image/jpeg", q), [t, qualidade])).split(",")[1], "base64");
   await quadro(0, .5);
   const fim = rodar(["-f", "image2pipe", "-framerate", String(RITMO), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-movflags", "+faststart", join(SAIDA, `${id}.mp4`),
-    "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-cpu-used", "3", "-row-mt", "1", "-pix_fmt", "yuv420p", join(SAIDA, `${id}.webm`)]);
+    "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart", join(SAIDA, `${id}.mp4`),
+    "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "45", "-cpu-used", "4", "-row-mt", "1", "-pix_fmt", "yuv420p", join(SAIDA, `${id}.webm`)]);
   const entrada = rodar.entrada;
   for (let i = 0; i < CICLO * RITMO; i++) {
     const pronto = entrada.write(await quadro(i / RITMO, .93));

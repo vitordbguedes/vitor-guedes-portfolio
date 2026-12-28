@@ -44,16 +44,16 @@ float nuvem(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a
 const VERTICE_TELA = `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, .9999, 1.); }`;
 
 // Fundo da cena: o degradê varre a tela numa direção. Antes de `inicio` fica escuro, para o texto respirar.
-export function fundoTermico({ angulo = .35, inicio = .4, largura = .75, curva = .5, forca = .8 } = {}) {
+export function fundoTermico({ angulo = .35, inicio = .4, largura = .75, curva = .5, forca = .8, grao = 1 } = {}) {
   const material = new THREE.ShaderMaterial({
     depthWrite: false, depthTest: false, toneMapped: false,
     uniforms: {
       tempo: { value: 0 }, razao: { value: 1.6 }, angulo: { value: angulo }, inicio: { value: inicio },
-      largura: { value: largura }, curva: { value: curva }, forca: { value: forca },
+      largura: { value: largura }, curva: { value: curva }, forca: { value: forca }, grao: { value: grao },
     },
     vertexShader: VERTICE_TELA,
     fragmentShader: `
-      varying vec2 vUv; uniform float tempo, razao, angulo, inicio, largura, curva, forca;
+      varying vec2 vUv; uniform float tempo, razao, angulo, inicio, largura, curva, forca, grao;
       ${RUIDO} ${RAMPA}
       void main() {
         vec2 eixo = vec2(cos(angulo), sin(angulo)), p = vUv;
@@ -63,7 +63,7 @@ export function fundoTermico({ angulo = .35, inicio = .4, largura = .75, curva =
         float d = (ao - inicio + curva * por * por + .1 * sin(por * 3.4 + tempo * .1) + onda) / largura;
         vec3 cor = rampa(d) * forca;
         float g = acaso(floor(gl_FragCoord.xy) * .7131 + floor(mod(tempo, 8.) * 14.) * 3.7) - .5;
-        cor += g * (.004 + .3 * cor * (1.1 - cor));
+        cor += grao * g * (.004 + .3 * cor * (1.1 - cor));
         gl_FragColor = vec4(max(cor, 0.), 1.);
         #include <colorspace_fragment>
       }`,

@@ -218,4 +218,4 @@ const FUNDOS = {
 };
 const nome = new URLSearchParams(location.search).get("case");
 palco(document.querySelector("[data-cena]"), async (p) => { luzes(p.cena, { sombra: 24 }); return CENAS[nome](p); },
-  { campo: 34, densidade: 1, ciclo: CICLO, exposicao: 1.05, fundo: fundoTermico(FUNDOS[nome]) });
+  { campo: 34, densidade: 1, ciclo: CICLO, exposicao: 1.05, fundo: fundoTermico({ ...FUNDOS[nome], grao: 0 }) });
