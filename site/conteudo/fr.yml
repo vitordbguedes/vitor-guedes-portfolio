@@ -413,6 +413,12 @@ projetos:
     texto: "Pour réduire le risque et la friction à l'achat."
   - nome: "Agents et assistants"
     texto: "Pour suivre, répondre et créer sans perdre le contrôle."
+  medidas:
+    flights: ["6,5 %", "de moins qu'un achat le premier jour, en moyenne sur 2 000 voyages simulés"]
+    contraprova: ["99 k", "commandes réelles et publiques dans la base de test"]
+    projeto-ant: ["92,8 %", "des crises simulées signalées en 3 jours ; un seuil fixe de 30 % en signale 36,1 %"]
+    comer-fora-ia: ["43", "règles décident qui reçoit chaque plat, sans modèle"]
+    quiz-de-capsulas: ["88 %", "des personnes simulées aiment la capsule recommandée ; au hasard, ce serait 20 %"]
   itens:
     contraprova: "Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
     projeto-ant: "Trois outils d'aide à la décision nés du cas Smart Fit : risque d'exécution d'une campagne, cause racine de la détraction et audit des recommandations."

@@ -125,6 +125,7 @@
         {% if p.tela %}<div class="moldura"><img src="{{ raiz }}assets/projetos/{{ id }}.webp" width="960" height="600" alt="" loading="lazy">{% if p.site %}{{ ic.aba(t.projetos.abrir) }}{% endif %}</div>{% endif %}
         <h4>{% if p.site %}<a href="{{ p.site | endereco_projeto(t.codigo, raiz) }}" target="_blank" rel="noopener">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}<span class="autoria">{{ ic.selo() }}</span></h4>
         <p>{{ t.projetos.itens[id] }}</p>
+        {% if t.projetos.medidas[id] is defined %}<p class="medida"><b>{{ t.projetos.medidas[id][0] }}</b> {{ t.projetos.medidas[id][1] }}</p>{% endif %}
         <dl>
           <div><dt>{{ t.projetos.estado }}</dt><dd>{{ t.projetos.estados[p.estado] }}</dd></div>
           <div><dt>{{ t.projetos.dados }}</dt><dd>{{ t.projetos.tipos_dados[p.dados] }}</dd></div>

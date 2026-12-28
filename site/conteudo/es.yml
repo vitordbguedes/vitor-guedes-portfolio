@@ -413,6 +413,12 @@ projetos:
     texto: "Para reducir el riesgo y la fricción de quien compra."
   - nome: "Agentes y asistentes"
     texto: "Para acompañar, responder y crear sin perder el control."
+  medidas:
+    flights: ["6,5%", "menos que comprar el primer día, en el promedio de 2.000 viajes simulados"]
+    contraprova: ["99 mil", "pedidos reales y públicos en la base de prueba"]
+    projeto-ant: ["92,8%", "de las crisis simuladas avisadas en hasta 3 días; un límite fijo del 30% avisa el 36,1%"]
+    comer-fora-ia: ["43", "reglas deciden quién recibe cada plato, sin modelo"]
+    quiz-de-capsulas: ["88%", "de las personas simuladas disfrutan la cápsula recomendada; al azar sería el 20%"]
   itens:
     contraprova: "Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe."
     projeto-ant: "Tres herramientas de apoyo a la decisión que nacieron del caso de Smart Fit: riesgo de ejecución de campañas, causa raíz de la detracción y auditoría de recomendaciones."

@@ -66,7 +66,7 @@ itens:
     chaves: [digital product, deploy, problem to deploy, typescript, vite, product development, idea to launch]
   foco-ia:
     q: What are his AI products like?
-    a: "In his AI products, Vitor separates rules from language. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model, called via API (Claude or Gemini), interprets and writes. When the model fails, a fallback is ready. In A mesa compartilhada, allergies and restrictions don't depend on the model. FlightS uses Gemini and is in use with real data. Quiz de Cápsulas is deterministic, with no AI at runtime. Everything is built with Claude Code."
+    a: "In his AI products, Vitor separates rules from language. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model, called via API (Claude or Gemini), interprets and writes. When the model fails, a fallback is ready. In A mesa compartilhada, allergies and restrictions don't depend on the model. FlightS uses Gemini and is an MVP. Quiz de Cápsulas is deterministic, with no AI at runtime. Everything is built with Claude Code."
     variantes: [How does he use LLMs in his products, What happens when the model gets it wrong, Does he trust AI to decide]
     chaves: [ai products, llm via api, model fails, model gets it wrong, fallback, rules in code, audit, hallucination]
   foco-martech:
@@ -219,7 +219,7 @@ itens:
     chaves: [quiz, quiz de capsulas, capsule quiz, capsules, capsule, coffee, coffee recommendation]
   flights:
     q: What is FlightS?
-    a: "FlightS is an agent that tracks airfares, works out the total cost of the trip and decides when it's worth sending a Telegram alert. It started as a personal tool, to buy one ticket on a specific date and time of day, and was later opened to any route. It's in use, with real data, built with Python, GitHub Actions, Gemini and Telegram."
+    a: "FlightS is an agent that tracks airfares, works out the total cost of the trip and decides when it's worth sending a Telegram alert. It started as a personal tool, to buy one ticket on a specific date and time of day, and was later opened to any route. It's an MVP built with Python, GitHub Actions, Gemini and Telegram. The first version logged real prices; the public demo uses simulated prices."
     variantes: [What is FlightS for, How does FlightS work]
     chaves: [flights, flight, ticket, tickets, airfare, airfares, telegram, travel, plane]
   bit:

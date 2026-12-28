@@ -102,8 +102,8 @@ projetos:
       site: p/quiz-de-capsulas/
     flights:
       nome: FlightS
-      estado: em_uso
-      dados: reais
+      estado: mvp
+      dados: simulados
       stack: [Python, GitHub Actions, Gemini, Telegram]
       site: p/flights/
     bit:

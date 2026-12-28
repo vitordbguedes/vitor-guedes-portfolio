@@ -411,6 +411,12 @@ projetos:
     texto: "Para reduzir risco e atrito de quem compra."
   - nome: "Agentes e assistentes"
     texto: "Para acompanhar, responder e criar sem perder o controle."
+  medidas:
+    flights: ["6,5%", "a menos que comprar no primeiro dia, na média de 2.000 viagens simuladas"]
+    contraprova: ["99 mil", "pedidos reais e públicos na base de teste"]
+    projeto-ant: ["92,8%", "das crises simuladas avisadas em até 3 dias; um limite fixo de 30% avisa 36,1%"]
+    comer-fora-ia: ["43", "regras decidem quem recebe cada prato, sem modelo"]
+    quiz-de-capsulas: ["88%", "das pessoas simuladas gostam da cápsula indicada; num sorteio seriam 20%"]
   itens:
     contraprova: "Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar."
     projeto-ant: "Três ferramentas de apoio à decisão que nasceram do case da Smart Fit: risco de execução de campanha, causa raiz da detração e auditoria de recomendações."

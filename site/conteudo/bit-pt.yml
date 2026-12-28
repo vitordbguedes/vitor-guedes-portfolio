@@ -70,7 +70,7 @@ itens:
     chaves: [produto digital, deploy, do problema ao deploy, typescript, vite, tirar do papel, desenvolvimento de produto]
   foco-ia:
     q: Como são os produtos dele com IA?
-    a: "Nos produtos com IA, Vitor separa regra de linguagem. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo, chamado via API (Claude ou Gemini), interpreta e escreve. Quando o modelo falha, há alternativa pronta. Na A mesa compartilhada, alergia e restrição não dependem do modelo. O FlightS usa Gemini e está em uso com dados reais. O Quiz de Cápsulas é determinístico, sem IA em tempo de execução. Tudo é construído com Claude Code."
+    a: "Nos produtos com IA, Vitor separa regra de linguagem. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo, chamado via API (Claude ou Gemini), interpreta e escreve. Quando o modelo falha, há alternativa pronta. Na A mesa compartilhada, alergia e restrição não dependem do modelo. O FlightS usa Gemini e é um MVP. O Quiz de Cápsulas é determinístico, sem IA em tempo de execução. Tudo é construído com Claude Code."
     variantes: [Como ele usa LLMs nos produtos, O que acontece quando o modelo erra, Ele confia na IA para decidir]
     chaves: [produtos com ia, llm via api, modelo falha, modelo erra, alternativa pronta, fallback, regra em código, auditar, alucinação]
   foco-martech:
@@ -226,7 +226,7 @@ itens:
     chaves: [quiz, quiz de cápsulas, cápsulas, cápsula, café, recomendação de café]
   flights:
     q: O que é o FlightS?
-    a: "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram. Nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota. Está em uso, com dados reais, feito com Python, GitHub Actions, Gemini e Telegram."
+    a: "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram. Nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota. É um MVP em Python, GitHub Actions, Gemini e Telegram. A primeira versão registrou preços reais; a demonstração pública usa preços simulados."
     variantes: [Para que serve o FlightS, Como funciona o FlightS]
     chaves: [flights, flight, passagem, passagens, voo, voos, tarifa aérea, telegram, viagem]
   bit:

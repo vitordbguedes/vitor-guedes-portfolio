@@ -67,7 +67,7 @@ itens:
     chaves: [produit digital, déploiement, deploy, typescript, vite, développement produit, de l'idée au lancement]
   foco-ia:
     q: Comment sont ses produits avec l'IA ?
-    a: "Dans ses produits avec l'IA, Vitor sépare la règle du langage. Scores, classements et règles de sécurité, comme les allergies, restent dans du code vérifiable ; le modèle, appelé via API (Claude ou Gemini), interprète et rédige. Quand le modèle échoue, une solution de repli est prête. Dans A mesa compartilhada, les allergies et les restrictions ne dépendent pas du modèle. FlightS utilise Gemini et est en service avec des données réelles. Quiz de Cápsulas est déterministe, sans IA à l'exécution. Tout est construit avec Claude Code."
+    a: "Dans ses produits avec l'IA, Vitor sépare la règle du langage. Scores, classements et règles de sécurité, comme les allergies, restent dans du code vérifiable ; le modèle, appelé via API (Claude ou Gemini), interprète et rédige. Quand le modèle échoue, une solution de repli est prête. Dans A mesa compartilhada, les allergies et les restrictions ne dépendent pas du modèle. FlightS utilise Gemini et est un MVP. Quiz de Cápsulas est déterministe, sans IA à l'exécution. Tout est construit avec Claude Code."
     variantes: [Comment utilise-t-il les LLM dans ses produits, Que se passe-t-il quand le modèle se trompe, Fait-il confiance à l'IA pour décider]
     chaves: [produits avec l'ia, llm via api, le modèle échoue, le modèle se trompe, solution de repli, fallback, règle dans le code, vérifiable, hallucination]
   foco-martech:
@@ -220,7 +220,7 @@ itens:
     chaves: [quiz, quiz de cápsulas, capsules, capsule, café, recommandation de café]
   flights:
     q: Qu'est-ce que FlightS ?
-    a: "FlightS est un agent qui suit les tarifs aériens, calcule le coût total du voyage et décide quand il vaut la peine d'alerter sur Telegram. Il est né d'un usage personnel, pour acheter un billet à une date et à un moment précis de la journée, puis il a été ouvert à toutes les lignes. Il est en service, avec des données réelles, fait avec Python, GitHub Actions, Gemini et Telegram."
+    a: "FlightS est un agent qui suit les tarifs aériens, calcule le coût total du voyage et décide quand il vaut la peine d'alerter sur Telegram. Il est né d'un usage personnel, pour acheter un billet à une date et à un moment précis de la journée, puis il a été ouvert à toutes les lignes. C'est un MVP fait avec Python, GitHub Actions, Gemini et Telegram. La première version a enregistré des prix réels ; la démonstration publique utilise des prix simulés."
     variantes: [À quoi sert FlightS, Comment fonctionne FlightS]
     chaves: [flights, flight, billet d'avion, billets, vol, vols, tarif aérien, telegram, voyage]
   bit:
