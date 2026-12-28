@@ -1,0 +1,117 @@
+# O que não muda de um idioma para o outro: endereços, valores dos gráficos,
+# ordem dos cases e a lista de projetos.
+
+endereco: https://vitordbguedes.github.io/vitor-guedes-portfolio/
+repositorio: https://github.com/vitordbguedes/vitor-guedes-portfolio
+# Um por idioma, na pasta da página inicial de cada um. Feito por site/ferramentas/pdf.mjs.
+pdf: Vitor-Guedes-Portfolio.pdf
+idiomas: [pt, en, es, it, fr]
+
+contato:
+  email: vitordbguedes@gmail.com
+  whatsapp: "5571981937734"
+  whatsapp_texto: "+55 71 98193-7734"
+  linkedin: https://www.linkedin.com/in/vitormbguedes
+  linkedin_texto: linkedin.com/in/vitormbguedes
+  github: https://github.com/vitordbguedes
+  github_texto: github.com/vitordbguedes
+  formulario: https://formsubmit.co/ajax/vitordbguedes@gmail.com
+
+# Altura das barras. Cada painel tem a própria escala, sempre a partir de zero.
+paineis:
+  - {antes: 80, depois: 20, teto: 100}
+  - {antes: 60, depois: 120, teto: 120}
+  - {antes: 3.1, depois: 9.7, teto: 9.7}
+  - {antes: 238, depois: 1900, teto: 1900}
+  - {antes: 27.1, depois: 45.6, teto: 45.6}
+
+cases: [smart-fit, refresh-de-marca, mcdonalds-grammys, campanha-internacional, premio-prisma]
+cases_curto:
+  smart-fit: Smart Fit
+  refresh-de-marca: Camila
+  mcdonalds-grammys: McDonald's
+  campanha-internacional: Hoom
+  premio-prisma: Prisma
+
+# Largura e altura das fotos usadas nas páginas de case.
+fotos_case:
+  smartfit-aluno-1.jpg: [505, 673]
+
+graficos:
+  smart-fit:
+    barras: [0, 1]
+  refresh-de-marca:
+    meses: [7.3, 3.1, 7.5, 9.7]
+    calculados: [0, 2]
+
+# Endereços antigos (âncoras e parâmetros) que já circularam em candidaturas e no LinkedIn.
+ancoras_antigas:
+  "#case-01": cases/smart-fit/
+  "#case-02": cases/refresh-de-marca/
+  "#case-03": cases/mcdonalds-grammys/
+  "#case-05": cases/premio-prisma/
+  "#case-sf": cases/smart-fit/
+  "#case-feed": cases/refresh-de-marca/
+  "#case-mc": cases/mcdonalds-grammys/
+  "#case-prisma": cases/premio-prisma/
+
+projetos:
+  grupos:
+    - [contraprova, projeto-ant, pulse]
+    - [comer-fora-ia, isca, quiz-de-capsulas]
+    - [flights, bit, criativa]
+  itens:
+    contraprova:
+      nome: Contraprova
+      estado: construcao
+      dados: publicos
+      stack: [n8n, JavaScript, SQL]
+      site: p/contraprova/
+    projeto-ant:
+      nome: Projeto ANT
+      estado: mvp
+      dados: simulados
+      stack: [React, TypeScript, Vite]
+      site: p/projeto-ant/
+    pulse:
+      nome: Pulse
+      estado: testado
+      dados: exemplo
+      stack: [n8n, TypeScript, LLM via API]
+      site: p/pulse/
+    comer-fora-ia:
+      nome: A mesa compartilhada
+      estado: prototipo_independente
+      dados: ficticios
+      stack: [React, TypeScript, Vite]
+      site: https://comer-fora-ia.vercel.app
+    isca:
+      nome: Isca
+      estado: construcao
+      dados: publicos
+      stack: [React, TypeScript, Vite, Tesseract.js]
+      site: p/isca/
+    quiz-de-capsulas:
+      nome: Quiz de Cápsulas
+      estado: prototipo
+      dados: ficticios
+      stack: [React, TypeScript, Vite, D3]
+      site: p/quiz-de-capsulas/
+    flights:
+      nome: FlightS
+      estado: em_uso
+      dados: reais
+      stack: [Python, GitHub Actions, Gemini, Telegram]
+      site: p/flights/
+    bit:
+      nome: Bit
+      estado: construcao
+      dados: portfolio
+      stack: [React, TypeScript, Vite]
+      site: p/bit/
+      embutir: p/bit/embed.js
+    criativa:
+      nome: crIAtiva
+      estado: em_uso
+      dados: reais
+      stack: [LLMs via API]

@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% import "figuras.html" as fig %}
+{% block cabeca %}
+<link rel="preload" href="{{ raiz }}assets/img/retrato.webp" as="image" type="image/webp">
+<script type="application/ld+json">{{ dados_pessoa }}</script>
+{% if t.codigo == 'pt' %}<script>{{ redirecionar }}</script>{% endif %}
+{% endblock %}
+{% block conteudo %}
+
+<section class="abertura">
+  <div class="fala">
+    <h1>{{ t.abertura.titulo }}</h1>
+    <p>{{ t.abertura.texto }}</p>
+    <div class="acoes">
+      <a class="botao" href="#cases">{{ t.abertura.cases }}</a>
+      <a href="#projects">{{ t.abertura.projetos }}</a>
+      <a href="#contact">{{ t.abertura.escrever }}</a>
+      <a href="{{ c.contato.linkedin }}">{{ t.abertura.linkedin }}</a>
+    </div>
+  </div>
+  <div class="retrato">
+    <p class="campo-legenda"><a href="{{ ir(t.codigo, 'cases/smart-fit') }}" title="{{ t.abertura.legenda_longa }}">{{ t.abertura.legenda }}</a></p>
+    <img src="{{ raiz }}assets/img/retrato.webp" width="760" height="1205" alt="{{ t.abertura.retrato }}" fetchpriority="high">
+    {{ fig.campo(desenho) }}
+  </div>
+</section>
+
+<section class="secao" id="impact" aria-labelledby="t-impact">
+  <header><h2 id="t-impact">{{ t.resultados.titulo }}</h2><p>{{ t.resultados.texto }}</p></header>
+  <div class="paineis">
+    {% for p in t.resultados.paineis %}
+    <article>
+      <h3>{{ p.nome }}</h3>
+      {{ fig.barras(p, c.paineis[loop.index0], t) }}
+      <p class="numero">{{ p.valor }}{% if p.unidade %} <small>{{ p.unidade }}</small>{% endif %}</p>
+      <p class="contexto">{{ p.contexto | notas }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <ul class="fatos">
+    {% for f in t.resultados.fatos %}
+    <li><b class="numero">{{ f.valor }}</b><span>{{ f.texto | notas }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="secao" id="cases" aria-labelledby="t-cases">
+  <header><h2 id="t-cases">{{ t.cases.titulo }}</h2><p>{{ t.cases.texto }}</p></header>
+  <div class="lista-cases">
+    {% for id in c.cases %}{% set k = t.cases[id] %}
+    <article{% if loop.first %} class="primeiro"{% endif %}>
+      <p class="origem"><b>{{ k.marca }}</b><br>{{ k.onde_curto }}</p>
+      <div>
+        <h3><a href="{{ ir(t.codigo, 'cases/' ~ id) }}">{{ k.titulo }}</a></h3>
+        <p>{{ k.resumo }}</p>
+      </div>
+      <p class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="secao" id="projects" aria-labelledby="t-projects">
+  <header><h2 id="t-projects">{{ t.projetos.titulo }}</h2><p>{{ t.projetos.texto | notas }} {{ t.projetos['todos_no_ar' if todos_no_ar else 'entrando_no_ar'] }}</p></header>
+  {% for g in t.projetos.grupos %}
+  <div class="grupo">
+    <div class="grupo-nome"><h3>{{ g.nome }}</h3><p>{{ g.texto }}</p></div>
+    <div class="grupo-itens">
+      {% for id in c.projetos.grupos[loop.index0] %}{% set p = projetos[id] %}
+      <article class="projeto{{ '' if p.tela else ' so-texto' }}" id="p-{{ id }}">
+        {% if p.tela %}<div class="tela"><img src="{{ raiz }}assets/projetos/{{ id }}.webp" width="960" height="600" alt="" loading="lazy"></div>{% endif %}
+        <div class="sobre-projeto">
+          <h4>{% if p.site %}<a href="{{ p.site | endereco_projeto(t.codigo, raiz) }}">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h4>
+          <p>{{ t.projetos.itens[id] }}</p>
+          <dl>
+            <div><dt>{{ t.projetos.estado }}</dt><dd>{{ t.projetos.estados[p.estado] }}</dd></div>
+            <div><dt>{{ t.projetos.dados }}</dt><dd>{{ t.projetos.tipos_dados[p.dados] }}</dd></div>
+            {% if p.stack %}<div><dt>{{ t.projetos.stack }}</dt><dd>{{ p.stack | join(', ') }}</dd></div>{% endif %}
+          </dl>
+          {% if p.site %}<p class="abrir" aria-hidden="true"><span class="botao">{{ t.projetos.abrir }} <span class="seta">↗</span></span></p>{% endif %}
+          {% if p.repo %}<p class="repo"><a href="{{ p.repo }}">{{ t.projetos.codigo }}</a></p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="secao" id="experience" aria-labelledby="t-experience">
+  <header><h2 id="t-experience">{{ t.experiencia.titulo }}</h2><p>{{ t.experiencia.texto }}</p></header>
+  <ol class="cargos">
+    {% for e in t.experiencia.itens %}
+    <li>
+      <div class="cargo-onde"><p class="quando">{{ e.quando }}</p><h3>{{ e.onde }}</h3><p>{{ e.setor }}</p></div>
+      <div class="cargo-corpo">
+        <h4>{{ e.cargo }}</h4>
+        <ul>{% for x in e.lista %}<li>{{ x }}</li>{% endfor %}</ul>
+        <p class="cargo-resultado"><b>{{ t.experiencia.resultado }}</b> {{ e.resultado }} <a href="{{ ir(t.codigo, 'cases/' ~ e.case) }}">{{ t.cases.abrir }}</a></p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="secao" id="how" aria-labelledby="t-how">
+  <header><h2 id="t-how">{{ t.metodo.titulo }}</h2><p>{{ t.metodo.texto }}</p></header>
+  <dl class="metodo">
+    {% for a, b in t.metodo.itens %}
+    <div><dt>{{ a }}</dt><dd>{{ b }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="secao" id="leadership" aria-labelledby="t-leadership">
+  <header><h2 id="t-leadership">{{ t.lideranca.titulo }}</h2><p>{{ t.lideranca.texto }}</p></header>
+  <div class="lideranca">
+    {% for l in t.lideranca.itens %}
+    <article>
+      <p class="numero">{{ l.valor }} <small>{{ l.unidade }}</small></p>
+      <h3>{{ l.onde }}</h3>
+      <p class="cargo">{{ l.cargo }}</p>
+      <p>{{ l.texto }}{% if l.case is defined %} <a href="{{ ir(t.codigo, 'cases/' ~ l.case) }}">{{ t.cases.abrir }}</a>{% endif %}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="secao" id="skills" aria-labelledby="t-skills">
+  <header><h2 id="t-skills">{{ t.competencias.titulo }}</h2><p>{{ t.competencias.texto }}</p></header>
+  <div class="competencias">
+    {% for g in t.competencias.grupos %}
+    <div>
+      <h3>{{ g.nome }}</h3>
+      <ul>
+        {% for nome, onde in g['itens'] %}
+        <li>{{ nome }}<span>{% for o in onde %}{{ prova(o) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="tambem">{{ t.competencias.tambem }}</p>
+</section>
+
+<section class="secao" id="education" aria-labelledby="t-education">
+  <header><h2 id="t-education">{{ t.formacao.titulo }}</h2><p>{{ t.formacao.curso }}<br>{{ t.formacao.instituicao }}</p></header>
+  <div class="formacao">
+    <figure class="pb"><img src="{{ raiz }}assets/img/tcc.jpg" width="1400" height="1084" alt="{{ t.formacao.tcc_foto }}" loading="lazy"><figcaption>{{ t.formacao.tcc_legenda }}</figcaption></figure>
+    <div>
+      <h3>{{ t.formacao.tcc_titulo }}</h3>
+      <p>{{ t.formacao.tcc_texto }}</p>
+      <h3>{{ t.formacao.bolsas_titulo }}</h3>
+      <p>{{ t.formacao.bolsas_texto }} <a href="{{ raiz }}assets/img/admissao-stac.jpg">{{ t.formacao.bolsas_carta }}</a></p>
+    </div>
+    <div>
+      <h3 id="certificados">{{ t.formacao.certificados_titulo }}</h3>
+      <ul class="pares">{% for a, b in t.formacao.certificados %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ul>
+      <h3>{{ t.competencias.idiomas_titulo }}</h3>
+      <ul class="pares">{% for a, b, d in t.competencias.idiomas %}<li><b>{{ a }}</b><span>{{ b }}{% if d %}<br>{{ d }}{% endif %}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="about" aria-labelledby="t-about">
+  <header><h2 id="t-about">{{ t.sobre.titulo }}</h2></header>
+  <div class="sobre">
+    <div class="sobre-texto">{% for p in t.sobre.texto %}<p>{{ p }}</p>{% endfor %}</div>
+    {% for f in t.sobre.fotos %}
+    <figure class="pb"><img src="{{ raiz }}assets/img/{{ f.arquivo }}" width="900" height="900" alt="{{ f.alt }}" loading="lazy"><figcaption>{{ f.legenda }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="secao" id="contact" aria-labelledby="t-contact">
+  <header><h2 id="t-contact">{{ t.contato.titulo }}</h2><p>{{ t.contato.texto }}</p></header>
+  <div class="contato">
+    <ul class="canais">
+      <li><b>{{ t.contato.canais.email }}</b><span><a href="mailto:{{ c.contato.email }}">{{ c.contato.email }}</a> <button type="button" class="copiar" data-copiar="{{ c.contato.email }}" data-feito="{{ t.contato.copiado }}">{{ t.contato.copiar }}</button></span></li>
+      <li><b>{{ t.contato.canais.whatsapp }}</b><span><a href="https://wa.me/{{ c.contato.whatsapp }}">{{ c.contato.whatsapp_texto }}</a></span></li>
+      <li><b>{{ t.contato.canais.linkedin }}</b><span><a href="{{ c.contato.linkedin }}">{{ c.contato.linkedin_texto }}</a></span></li>
+      <li><b>{{ t.contato.canais.github }}</b><span><a href="{{ c.contato.github }}">{{ c.contato.github_texto }}</a></span></li>
+      {% if not previa %}<li class="em-tela"><b>{{ t.contato.canais.pdf }}</b><span><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.contato.canais.pdf_texto }}</a></span></li>{% endif %}
+    </ul>
+    <form class="mensagem" id="form" action="{{ c.contato.formulario }}" method="post" novalidate
+      data-enviando="{{ t.contato.form.enviando }}" data-ok="{{ t.contato.form.ok }}" data-erro="{{ t.contato.form.erro }}"
+      data-email="{{ t.contato.form.invalido_email }}" data-assunto="{{ t.contato.form.invalido_assunto }}" data-mensagem="{{ t.contato.form.invalido_mensagem }}">
+      <p><label for="f-email">{{ t.contato.form.email }}</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="{{ t.contato.form.email_exemplo }}" required></p>
+      <p><label for="f-assunto">{{ t.contato.form.assunto }}</label><input id="f-assunto" name="assunto" type="text" required></p>
+      <p><label for="f-mensagem">{{ t.contato.form.mensagem }}</label><textarea id="f-mensagem" name="mensagem" rows="6" required></textarea></p>
+      <p class="mel" aria-hidden="true"><label for="f-mel">_honey</label><input id="f-mel" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
+      <p class="envio"><button class="botao" type="submit">{{ t.contato.form.enviar }}</button> <a href="mailto:{{ c.contato.email }}" data-app>{{ t.contato.form.abrir_app }}</a></p>
+      <p class="retorno" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="secao" id="notes" aria-labelledby="t-notes">
+  <header><h2 id="t-notes">{{ t.notas.titulo }}</h2><p>{{ t.notas.texto }}</p></header>
+  <ol class="notas">
+    {% for chave, texto in t.notas['itens'].items() %}
+    <li id="nota-{{ chave }}">{{ texto }}{% if chave in chamadas %} <a href="#ref-{{ chave }}">{{ t.notas.voltar }}</a>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

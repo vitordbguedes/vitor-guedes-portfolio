@@ -1,0 +1,362 @@
+# Fatos do portfólio, um por linha de raciocínio, para o Bit e para qualquer outro leitor automático.
+# Aqui ficam os fatos em português. As traduções ficam em fatos-<idioma>.yml, com os mesmos ids.
+# O gerador publica este arquivo como dados/portfolio.json. Os ids não mudam: outros projetos apontam para eles.
+# id = tema.aspecto.chave
+# estado: medido (tem número e fonte), declarado (relato de Vitor), simulado ou prototipo.
+
+temas:
+  perfil: {tipo: perfil, caminho: "#about"}
+  camila: {tipo: experiencia, caminho: "#experience"}
+  elife: {tipo: experiencia, caminho: "#experience"}
+  hoom: {tipo: experiencia, caminho: "#experience"}
+  farol: {tipo: lideranca, caminho: "#leadership"}
+  galaxia: {tipo: lideranca, caminho: "#leadership"}
+  formacao: {tipo: formacao, caminho: "#education"}
+  idiomas: {tipo: formacao, caminho: "#education"}
+  competencias: {tipo: competencias, caminho: "#skills"}
+  metodo: {tipo: perfil, caminho: "#how"}
+  contato: {tipo: contato, caminho: "#contact"}
+
+nomes:
+  perfil: {pt: Vitor Guedes}
+  camila: {pt: Camila}
+  elife: {pt: Elife}
+  hoom: {pt: Agência Hoom Interativa}
+  farol: {pt: Agência Farol}
+  galaxia: {pt: Galáxia Comunicação}
+  formacao: {pt: Formação}
+  idiomas: {pt: Idiomas}
+  competencias: {pt: Competências}
+  metodo: {pt: Como Vitor trabalha}
+  contato: {pt: Contato}
+
+fontes:
+  buzzmonitor: {pt: "Classificação de interações no Buzzmonitor e relatório mensal ao cliente"}
+  atendimento: {pt: "Média diária de interações tratadas por analista na operação de atendimento"}
+  operacao: {pt: "Registro do rollout com o cliente"}
+  meta: {pt: "Meta Business Suite"}
+  publicacoes: {pt: "Monitoramento de menções e acompanhamento das publicações"}
+  entregas: {pt: "Controle interno de entregas da agência"}
+  convites: {pt: "Controle interno de convites, grade e execução do prêmio"}
+  relato: {pt: "Relato de Vitor"}
+  instituicao: {pt: "Documento da instituição"}
+  repositorio: {pt: "Repositório do projeto"}
+
+fatos:
+  # ---------------------------------------------------------------- perfil
+  - id: perfil.resumo.atuacao
+    texto: {pt: "Vitor Guedes é profissional de marketing e trabalha com MarTech, brand strategy, operações e produto com IA."}
+  - id: perfil.resumo.tese
+    texto: {pt: "Transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam."}
+  - id: perfil.contexto.hoje
+    periodo: [2026-07, null]
+    texto: {pt: "Desde julho de 2026, responde por três contas na Camila, em brand strategy, atendimento e planejamento."}
+  - id: perfil.contexto.projetos
+    texto: {pt: "Mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva."}
+  - id: perfil.papel.construcao
+    texto: {pt: "Nos projetos de IA, a regra de negócio, a decisão de produto e a validação são de Vitor. O código é construído com Claude Code."}
+  - id: perfil.resultado.destaques
+    texto: {pt: "Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila e TCC com nota 10 e distinção."}
+  - id: perfil.contexto.interesses
+    texto: {pt: "Fora do trabalho, acompanha o mercado automotivo, vê muito cinema, ouve música com atenção de audiófilo, toca teclado, nada e corre."}
+
+  # ---------------------------------------------------------------- smart fit
+  - id: smart-fit.contexto.situacao
+    estado: medido
+    valor: {numero: 80, unidade: "%"}
+    periodo: [2024-07, 2024-09]
+    fonte: buzzmonitor
+    texto: {pt: "Durante as Olimpíadas de Paris 2024, 80% das menções à Smart Fit no social listening eram negativas."}
+  - id: smart-fit.contexto.causa
+    periodo: [2024-07, 2024-09]
+    fonte: buzzmonitor
+    texto: {pt: "A maior parte das menções negativas não era insatisfação com a academia. Eram alunos pedindo para ver os Jogos nas telas da unidade."}
+  - id: smart-fit.papel.conducao
+    texto: {pt: "Vitor fez o diagnóstico, montou o business case e conduziu a proposta até a aprovação do cliente. Estava havia cerca de quatro meses no estágio de CRM da Elife."}
+  - id: smart-fit.acao.primeira-proposta
+    texto: {pt: "A primeira proposta, com ativações físicas nas unidades, foi recusada por ser ousada demais para o momento."}
+  - id: smart-fit.acao.quatro-frentes
+    texto: {pt: "A segunda proposta tinha quatro frentes de custo zero, todas com as TVs que as academias já tinham."}
+  - id: smart-fit.acao.etapas
+    texto: {pt: "Sem autoridade formal, Vitor levou a proposta em três etapas: líder direto, time de qualidade e cliente."}
+  - id: smart-fit.acao.protocolo
+    texto: {pt: "Em paralelo, reescreveu o protocolo de resposta ao detrator no CRM, para padronizar e priorizar o atendimento."}
+  - id: smart-fit.resultado.detracao
+    estado: medido
+    valor: {numero: 60, unidade: pontos percentuais}
+    periodo: [2024-07, 2024-09]
+    fonte: buzzmonitor
+    texto: {pt: "A detração caiu de 80% para menos de 20%, uma queda de 60 pontos percentuais."}
+  - id: smart-fit.resultado.sentimento
+    estado: medido
+    valor: {numero: 90, unidade: "%"}
+    periodo: [2024-07, 2024-09]
+    fonte: buzzmonitor
+    texto: {pt: "O sentimento positivo chegou a cerca de 90%."}
+  - id: smart-fit.resultado.produtividade
+    estado: medido
+    valor: {numero: 120, unidade: interações por analista ao dia}
+    periodo: [2024-07, 2024-09]
+    fonte: atendimento
+    texto: {pt: "As interações tratadas por analista passaram de 60 para 120 por dia."}
+  - id: smart-fit.resultado.rollout
+    estado: medido
+    valor: {numero: 762, unidade: academias}
+    periodo: [2024-07, 2024-09]
+    fonte: operacao
+    texto: {pt: "A ação rodou em 762 academias, em rollout nacional."}
+  - id: smart-fit.resultado.midia
+    estado: medido
+    valor: {numero: 0, unidade: reais de mídia incremental}
+    periodo: [2024-07, 2024-09]
+    fonte: operacao
+    texto: {pt: "Não houve verba nova de mídia: foram R$ 0 de mídia incremental."}
+  - id: smart-fit.ferramenta.monitoramento
+    texto: {pt: "As ferramentas foram o Buzzmonitor, para social listening e classificação de sentimento, e o CRM do atendimento."}
+  - id: smart-fit.limite.social-listening
+    texto: {pt: "Social listening mede a conversa pública sobre a marca, não a opinião de todos os alunos."}
+  - id: smart-fit.limite.unidades
+    texto: {pt: "762 é o número de unidades onde a ação rodou, não o de pessoas alcançadas."}
+  - id: smart-fit.limite.controle
+    texto: {pt: "Como o rollout foi nacional, não há grupo de controle que isole o efeito de cada frente."}
+
+  # ---------------------------------------------------------------- refresh de marca
+  - id: refresh-de-marca.contexto.queda
+    estado: medido
+    valor: {numero: -57.5, unidade: "%"}
+    periodo: [2026-06, 2026-07]
+    fonte: meta
+    texto: {pt: "Em julho de 2026, o alcance de uma conta atendida por Vitor na Camila ficou 57,5% abaixo de junho, em 3,1 mil contas."}
+  - id: refresh-de-marca.contexto.causa
+    estado: medido
+    valor: {numero: 8.7, unidade: exibições por conta alcançada}
+    periodo: [2026-07, 2026-07]
+    fonte: meta
+    texto: {pt: "Cada conta alcançada via o conteúdo 8,7 vezes, em média. Era sinal de conteúdo girando entre as mesmas pessoas."}
+  - id: refresh-de-marca.papel.conducao
+    texto: {pt: "Vitor cuidou de brand strategy, atendimento, planejamento e analytics da conta. As decisões passavam pelo cliente e pela direção da agência."}
+  - id: refresh-de-marca.acao.expressao-visual
+    periodo: [2026-08, 2026-09]
+    texto: {pt: "A partir de agosto, conduziu uma nova expressão visual, com paleta, tipografia, fotografia e layout por tipo de conteúdo, e pessoas reais no centro das peças."}
+  - id: refresh-de-marca.acao.grade
+    periodo: [2026-08, 2026-09]
+    texto: {pt: "A grade de publicação passou a seguir os picos de audiência, às 9h, 12h, 15h e 18h."}
+  - id: refresh-de-marca.acao.nao-fazer
+    texto: {pt: "Uma limpeza da base de seguidores ficou de fora de propósito: esforço alto, risco de bloqueio na plataforma e pouco efeito sobre o alcance."}
+  - id: refresh-de-marca.acao.relatorio
+    texto: {pt: "O relatório que Vitor criou, com indicadores, o que funcionou, o que melhorar e prioridades por impacto e esforço, virou modelo semestral para todos os clientes da agência."}
+  - id: refresh-de-marca.resultado.alcance
+    estado: medido
+    valor: {numero: 213, unidade: "%"}
+    periodo: [2026-07, 2026-09]
+    fonte: meta
+    texto: {pt: "O alcance mensal foi de 3,1 mil para 9,7 mil contas entre julho e setembro de 2026, alta de 213%."}
+  - id: refresh-de-marca.resultado.interacoes
+    estado: medido
+    valor: {numero: 698, unidade: "%"}
+    periodo: [2026-07, 2026-09]
+    fonte: meta
+    texto: {pt: "As interações no mês foram de 238 para 1,9 mil, alta de 698%."}
+  - id: refresh-de-marca.resultado.visualizacoes
+    estado: medido
+    valor: {numero: 68, unidade: "%"}
+    periodo: [2026-07, 2026-09]
+    fonte: meta
+    texto: {pt: "As visualizações no mês foram de 27,1 mil para 45,6 mil, alta de 68%."}
+  - id: refresh-de-marca.resultado.semestre
+    estado: medido
+    valor: {numero: 206.2, unidade: mil visualizações}
+    periodo: [2026-07, 2026-12]
+    fonte: meta
+    texto: {pt: "No semestre, a conta somou 206,2 mil visualizações, 24,4 mil contas alcançadas e 5,7 mil interações, com a base de seguidores crescendo 4%."}
+  - id: refresh-de-marca.resultado.quarto-trimestre
+    estado: medido
+    valor: {numero: 20, unidade: "%"}
+    periodo: [2026-10, 2026-12]
+    fonte: meta
+    texto: {pt: "Na média diária do quarto trimestre sobre o terceiro, as visualizações subiram 20%, as visitas ao perfil 15%, os novos seguidores 12% e as interações 10%."}
+  - id: refresh-de-marca.ferramenta.analytics
+    texto: {pt: "As ferramentas foram Meta Business Suite e Google Analytics."}
+  - id: refresh-de-marca.limite.junho
+    estado: medido
+    fonte: meta
+    texto: {pt: "Julho era o ponto mais baixo. Sobre junho, antes da queda, setembro ficou cerca de um terço acima."}
+  - id: refresh-de-marca.limite.pico
+    estado: medido
+    valor: {numero: 1.1, unidade: mil interações em um dia}
+    periodo: [2026-09, 2026-09]
+    fonte: meta
+    texto: {pt: "Das 1,9 mil interações de setembro, 1,1 mil vieram de um único dia."}
+  - id: refresh-de-marca.limite.seguidores
+    estado: medido
+    periodo: [2026-07, 2026-12]
+    fonte: meta
+    texto: {pt: "O alcance não virou seguidor na mesma proporção: no semestre entraram 571 e saíram 367. Na segunda conta, a base recuou 4%."}
+  - id: refresh-de-marca.limite.cliente
+    texto: {pt: "O nome do cliente não é divulgado no portfólio."}
+
+  # ---------------------------------------------------------------- mcdonald's
+  - id: mcdonalds-grammys.contexto.janela
+    periodo: [2024-11, 2025-01]
+    texto: {pt: "Sabrina Carpenter, com seis indicações ao GRAMMY, contou que guardava a primeira ida ao McDonald's para depois de ganhar o prêmio. Os fãs brasileiros se mobilizaram e a marca entrou na conversa sem ter dito nada."}
+  - id: mcdonalds-grammys.papel.fora-do-escopo
+    texto: {pt: "A conta era de outro time da Elife. Vitor viu a janela, avaliou o risco de marca, fez a recomendação e escreveu os textos."}
+  - id: mcdonalds-grammys.acao.tres-caminhos
+    texto: {pt: "Em vez de pedir aprovação para uma ideia, levou três caminhos, com níveis diferentes de ousadia e de risco e um limite claro em cada um. O squad da conta escolheu e publicou."}
+  - id: mcdonalds-grammys.resultado.aprovacao
+    estado: medido
+    valor: {numero: 3, unidade: respostas aprovadas de 3}
+    periodo: [2024-11, 2025-01]
+    fonte: publicacoes
+    texto: {pt: "As três respostas foram aprovadas no primeiro envio e publicadas dentro da janela, sem ajuste de texto e sem repercussão negativa."}
+  - id: mcdonalds-grammys.limite.comentarios
+    texto: {pt: "Os cerca de 490 comentários são o volume da conversa no conteúdo de origem. Não são alcance nem resultado de Vitor."}
+
+  # ---------------------------------------------------------------- campanha internacional
+  - id: campanha-internacional.contexto.idioma
+    texto: {pt: "Na Agência Hoom Interativa, uma campanha internacional estava pronta em português e precisava ir ao ar em inglês no mesmo dia, com a mídia já comprada."}
+  - id: campanha-internacional.acao.adaptacao
+    texto: {pt: "Vitor, a única pessoa fluente disponível, alinhou com os aprovadores o que não podia mudar e adaptou o material, com uma única versão em circulação."}
+  - id: campanha-internacional.resultado.prazo
+    estado: medido
+    valor: {numero: 100, unidade: "%"}
+    fonte: entregas
+    texto: {pt: "Todas as entregas saíram no prazo, sem replanejamento de mídia e com o investimento do cliente preservado."}
+  - id: campanha-internacional.acao.checklist
+    texto: {pt: "No dia seguinte, criou um checklist de pré-veiculação com conferência obrigatória de idioma e um ponto único de aprovação por conta."}
+  - id: campanha-internacional.limite.comercial
+    texto: {pt: "O case mede prazo e processo. Não há dado sobre o resultado comercial da campanha."}
+
+  # ---------------------------------------------------------------- prêmio prisma
+  - id: premio-prisma.contexto.primeira-edicao
+    texto: {pt: "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar."}
+  - id: premio-prisma.papel.convidados
+    texto: {pt: "Vitor cuidou dos convidados, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação: grade, logística e execução no dia."}
+  - id: premio-prisma.resultado.convidados
+    estado: medido
+    valor: {numero: 10, unidade: jurados e palestrantes}
+    fonte: convites
+    texto: {pt: "A programação foi cumprida por inteiro, com dez jurados e palestrantes."}
+  - id: premio-prisma.resultado.relacao
+    texto: {pt: "Uma das relações construídas no prêmio originou o trabalho atual de Vitor em brand strategy."}
+  - id: premio-prisma.limite.patrocinio
+    texto: {pt: "Foi um evento acadêmico. Vitor não respondeu por patrocínio nem por parceria de marca."}
+
+  # ---------------------------------------------------------------- experiência
+  - id: camila.periodo.inicio
+    periodo: [2026-07, null]
+    texto: {pt: "Vitor trabalha na Camila desde julho de 2026, em Brand Strategy, Atendimento e Planejamento."}
+  - id: camila.papel.contas
+    estado: medido
+    valor: {numero: 3, unidade: contas simultâneas}
+    fonte: relato
+    texto: {pt: "Responde pelo ciclo completo de três contas simultâneas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente."}
+  - id: camila.resultado.ativos
+    estado: medido
+    valor: {numero: 60, unidade: ativos por mês}
+    fonte: relato
+    texto: {pt: "A régua de conteúdo e a rotina de analytics que Vitor estruturou sustentam cerca de 60 ativos por mês."}
+  - id: elife.periodo.estagio
+    periodo: [2024-04, 2025-01]
+    texto: {pt: "Vitor fez estágio em Customer Relationship Management (CRM) na Elife, de abril de 2024 a janeiro de 2025."}
+  - id: elife.papel.marcas
+    texto: {pt: "Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco."}
+  - id: elife.contexto.marcas
+    texto: {pt: "As oito marcas eram Smart Fit, Race Bootcamp, Jab House, Velocity, Vidya, Tonus Gym, Aera Pilates e Kore."}
+  - id: elife.contexto.quarta-candidatura
+    texto: {pt: "Entrou na Elife na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado."}
+  - id: hoom.periodo.estagio
+    periodo: [2023-12, 2024-12]
+    texto: {pt: "Vitor fez estágio em coordenação de projetos e copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024."}
+  - id: hoom.papel.coordenacao
+    texto: {pt: "Coordenou demandas, prazos e controle de qualidade de vários clientes junto à direção e redigiu campanhas, headlines e apresentações."}
+  - id: farol.papel.lideranca
+    texto: {pt: "Vitor cofundou e lidera a Agência Farol, criada com sete colegas no primeiro semestre da faculdade."}
+  - id: farol.resultado.clientes
+    estado: medido
+    valor: {numero: 9, unidade: clientes}
+    fonte: relato
+    texto: {pt: "A Agência Farol tem oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição."}
+  - id: galaxia.papel.producao
+    estado: medido
+    valor: {numero: 30, unidade: pessoas no time}
+    fonte: relato
+    texto: {pt: "Na Galáxia Comunicação, Vitor liderou uma operação de 30 pessoas ao lado das discentes orientadoras, com gestão da demanda e coordenação da produção de campanhas."}
+
+  # ---------------------------------------------------------------- formação e competências
+  - id: formacao.resumo.curso
+    periodo: [2023, 2026]
+    texto: {pt: "Bacharelado em Comunicação Social, Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026."}
+  - id: formacao.resultado.tcc
+    estado: medido
+    valor: {numero: 10, unidade: nota do TCC}
+    fonte: instituicao
+    texto: {pt: "TCC com nota 10 e distinção, a primeira dada a um TCC do curso desde 2022. O tema foi o planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol."}
+  - id: formacao.papel.tcc
+    texto: {pt: "No TCC, Vitor liderou quatro das cinco frentes: pesquisa, comunicação e campanha, mídia e promoção de vendas."}
+  - id: formacao.resultado.bolsas
+    estado: medido
+    fonte: instituicao
+    texto: {pt: "Recebeu aprovação com bolsa por mérito para cursar Marketing na St. Thomas Aquinas College (Nova York) e na University of La Verne (Califórnia)."}
+  - id: formacao.resumo.certificacoes
+    texto: {pt: "Certificações: Liderança (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy e University of Miami), Marketing Digital (FaSouza), Excel (Fundação Bradesco) e Power BI (Udemy)."}
+  - id: idiomas.resumo.niveis
+    texto: {pt: "Inglês fluente, C2, com 100% no EF English Test. Espanhol intermediário, B1. Francês e italiano básicos, A1."}
+  - id: competencias.resumo.estrategia
+    texto: {pt: "Estratégia e marketing: brand strategy e planejamento, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting."}
+  - id: competencias.ferramenta.dados
+    texto: {pt: "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI e Excel avançado."}
+  - id: competencias.ferramenta.ia
+    texto: {pt: "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions."}
+  - id: competencias.resumo.operacoes
+    texto: {pt: "Operações e gestão: business case e influência sem autoridade, gestão de stakeholders, gestão de crise e de risco, processos, QA e SLA."}
+  - id: metodo.resumo.habitos
+    texto: {pt: "Vitor lê o conteúdo antes do gráfico, procura a causa antes da ação, leva opções com risco declarado, usa o que já existe antes de pedir verba e transforma correção em processo."}
+  - id: metodo.resumo.ia
+    texto: {pt: "Nos projetos, score, ranking e regra de segurança ficam em código que dá para auditar. O modelo interpreta e escreve, e há alternativa pronta para quando ele falha."}
+
+  # ---------------------------------------------------------------- projetos
+  - id: contraprova.resumo.produto
+    texto: {pt: "Contraprova é um produto em n8n, Python e SQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar."}
+  - id: contraprova.contexto.dados
+    texto: {pt: "Contraprova usa uma base real e pública de comércio eletrônico, com 99 mil pedidos da Olist."}
+  - id: projeto-ant.resumo.produto
+    texto: {pt: "Projeto ANT reúne três ferramentas de apoio à decisão que nasceram do case da Smart Fit: risco de execução de campanha, causa raiz da detração e auditoria de recomendações."}
+  - id: projeto-ant.limite.estado
+    estado: prototipo
+    texto: {pt: "O Projeto ANT é um conjunto de MVPs em desenvolvimento, com dados simulados. Não tem usuários em produção nem resultado validado."}
+  - id: pulse.resumo.produto
+    texto: {pt: "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira."}
+  - id: pulse.limite.dados
+    estado: prototipo
+    texto: {pt: "O fluxo do Pulse foi testado com dados de exemplo."}
+  - id: comer-fora-ia.resumo.produto
+    texto: {pt: "A mesa compartilhada é uma IA anfitriã para pedidos em grupo no restaurante, um conceito de Vitor pensado para o iFood."}
+  - id: comer-fora-ia.acao.regras
+    texto: {pt: "Em A mesa compartilhada, alergia e restrição são tratadas por regras em código, sem depender do modelo."}
+  - id: comer-fora-ia.limite.independente
+    estado: prototipo
+    texto: {pt: "É um protótipo independente, com dados fictícios. Não é um produto oficial do iFood nem tem vínculo com a empresa."}
+  - id: isca.resumo.produto
+    texto: {pt: "Isca lê mensagens suspeitas e mostra o que elas pedem, que gatilho usam e o que não dá para comprovar. Para marcas, confere se a própria campanha parece golpe."}
+  - id: quiz-de-capsulas.resumo.produto
+    texto: {pt: "O Quiz de Cápsulas é um motor de recomendação determinístico que reduz o risco de escolha em um catálogo de cápsulas de café."}
+  - id: quiz-de-capsulas.limite.marca
+    estado: prototipo
+    texto: {pt: "O Quiz de Cápsulas é um protótipo autoral, sem vínculo com marca e sem IA em tempo de execução."}
+  - id: flights.resumo.produto
+    texto: {pt: "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram."}
+  - id: flights.contexto.origem
+    texto: {pt: "FlightS nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota."}
+  - id: bit.resumo.produto
+    texto: {pt: "Bit é o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta."}
+  - id: criativa.resumo.produto
+    texto: {pt: "crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor usa a ferramenta no dia a dia, para reduzir o retrabalho entre atendimento e criação."}
+
+  # ---------------------------------------------------------------- contato
+  - id: contato.contato.email
+    texto: {pt: "O e-mail de Vitor é vitordbguedes@gmail.com."}
+  - id: contato.contato.whatsapp
+    texto: {pt: "O WhatsApp de Vitor é +55 71 98193-7734."}
+  - id: contato.contato.linkedin
+    texto: {pt: "O LinkedIn de Vitor é linkedin.com/in/vitormbguedes e o GitHub é github.com/vitordbguedes."}

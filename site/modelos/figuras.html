@@ -1,0 +1,35 @@
+{# Figuras que aparecem em mais de uma página. Todas são HTML e CSS: leem-se sem script. #}
+
+{% macro barras(p, v, t) %}
+<div class="barras" role="img" aria-label="{{ p.nome }}: {{ t.resultados.antes }} {{ p.antes }}, {{ t.resultados.depois }} {{ p.depois }}">
+  <span class="barra" style="--v:{{ (100 * v.antes / v.teto) | round(2) }}%"><b>{{ p.antes }}</b></span>
+  <span class="barra depois" style="--v:{{ (100 * v.depois / v.teto) | round(2) }}%"><b>{{ p.depois }}</b></span>
+</div>
+{% endmacro %}
+
+{% macro campo(desenho) %}
+<div class="campo" data-campo="762">
+  <svg aria-hidden="true" focusable="false"></svg>
+  <script>{{ desenho }}desenharCampo(document.currentScript.parentNode)</script>
+</div>
+{% endmacro %}
+
+{% macro caminho(f) %}
+<figure class="caminho">
+  <figcaption>{{ f.legenda }}</figcaption>
+  <ol>
+    {% for p in f.passos %}
+    <li{% if loop.index0 == f.destaque %} class="chegada"{% endif %}><b>{{ p[0] }}</b><span>{{ p[1] }}</span></li>
+    {% endfor %}
+  </ol>
+</figure>
+{% endmacro %}
+
+{# Frases publicadas: ficam em português em todas as línguas, com a tradução embaixo. #}
+{% macro frases(f, t) %}
+<figure class="frases">
+  {% if f.legenda is defined %}<figcaption>{{ f.legenda }}</figcaption>{% endif %}
+  {% for frase in f['itens'] %}<blockquote lang="pt-BR"><p>{{ frase }}</p>{% if f.traducao %}<footer lang="{{ t.html }}">{{ f.traducao[loop.index0] }}</footer>{% endif %}</blockquote>{% endfor %}
+  {% if f.fonte is defined %}<figcaption class="fonte">{{ f.fonte }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
