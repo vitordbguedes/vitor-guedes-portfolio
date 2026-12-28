@@ -35,12 +35,12 @@ bancos:
   contato: Contatti
 
 termos:
-  oi: [ciao, salve, buongiorno, buonasera, ehi]
+  oi: [ciao, salve, buongiorno, buonasera, ehi, come stai]
   obrigado: [grazie, grazie mille, ti ringrazio, molte grazie]
   fora: [stipendio, salario, retribuzione, ral, compenso, pretesa economica, richiesta economica, quanto guadagna,
          età, compleanno, sposato, fidanzata, fidanzato, moglie, marito, figli, religione, chiesa,
-         politica, partito, elezioni, voto, calcio, segno zodiacale, dove abita, dove vive, musica, canzone, canzoni,
-         film, serie, hobby, passatempi, auto, macchina, macchine, curiosità]
+         politica, partito, elezioni, calcio, segno zodiacale, dove abita, dove vive, musica, canzone, canzoni,
+         film, hobby, passatempi, auto, macchina, macchine, curiosità]
 
 itens:
   resumo:
@@ -113,7 +113,7 @@ itens:
     q: Com'è andato il caso di refresh del brand in Camila?
     a: "A luglio 2026, la copertura di un cliente del settore sanitario era del 57,5% sotto giugno, e ogni account raggiunto vedeva i contenuti 8,7 volte. Vitor ha guidato una nuova espressione visiva, persone reali al centro dei materiali e una griglia di pubblicazione sui picchi di pubblico. Da luglio a settembre, la copertura mensile è passata da 3,1 mila a 9,7 mila account (+213%), le interazioni da 238 a 1,9 mila (+698%) e le visualizzazioni da 27,1 mila a 45,6 mila (+68%). Il limite è nel caso stesso: luglio era il punto più basso."
     variantes: [Come ha aumentato la copertura del cliente, Qual è stato il risultato del refresh del brand, Raccontami il caso della copertura]
-    chaves: [refresh, refresh del brand, copertura, 213, espressione visiva, social, follower, meta business suite, settore sanitario]
+    chaves: [refresh, refresh del brand, copertura, 213, espressione visiva, social, follower, meta business suite, settore sanitario, caso camila]
   mcdonalds-grammys:
     q: Com'è andato il caso McDonald's × GRAMMYs?
     a: "Sabrina Carpenter, con sei nomination ai GRAMMY, ha raccontato che teneva da parte la sua prima volta da McDonald's per dopo la vittoria, e i fan brasiliani si sono mobilitati. Il cliente era di un altro team di Elife, fuori dal perimetro del team di Vitor. Lui ha visto la finestra di trendjacking, ha valutato il rischio per la marca e ha portato tre strade, ognuna con un livello di audacia e un limite chiaro. Le tre risposte sono state approvate al primo invio, senza modifiche al testo. I circa 490 commenti della conversazione di origine non sono un suo risultato."
@@ -200,7 +200,7 @@ itens:
     q: Qual è la sua formazione?
     a: "La formazione di Vitor è la laurea in Comunicazione, Pubblicità e Marketing al Centro Universitário Jorge Amado (UNIJORGE), dal 2023 al 2026. La tesi ha avuto voto 10 e distinzione."
     variantes: [Che cosa ha studiato, Quale università ha fatto, Dove ha studiato, Qual è il suo corso di laurea]
-    chaves: [formazione, università, laurea, corso di laurea, ha studiato, studi, unijorge, pubblicità, titolo di studio]
+    chaves: [formazione, università, laurea, corso di laurea, ha studiato, studi, unijorge, pubblicità, titolo di studio, laureato, si è laureato]
   tcc:
     q: Com'è andata la sua tesi?
     a: "La tesi ha avuto voto 10 e distinzione, la prima assegnata a una tesi del corso dal 2022. Il tema era il piano strategico di comunicazione e marketing di Barraca do Lôro, realizzato con Agência Farol. Vitor ha guidato quattro dei cinque fronti (ricerca, comunicazione e campagna, media e promozione delle vendite) e ha scritto le sezioni di branding, marketing esperienziale e neuromarketing."
@@ -221,7 +221,7 @@ itens:
     q: Quali lingue parla?
     a: "Portoghese madrelingua. Inglese fluente, C2, con 100% all'EF English Test. Spagnolo intermedio, B1. Francese e italiano di base, A1."
     variantes: [Che lingue conosce, Qual è il suo livello di italiano]
-    chaves: [lingue, lingua, parla, spagnolo, francese, italiano, portoghese, livello]
+    chaves: [lingue, lingua, spagnolo, francese, italiano, portoghese, livello]
   ingles:
     q: Parla inglese fluentemente?
     a: "Sì. L'inglese di Vitor è fluente, C2, con 100% all'EF English Test. In Hoom, è stato l'unica persona disponibile con un inglese fluente per adattare una campagna internazionale in inglese il giorno stesso del lancio."

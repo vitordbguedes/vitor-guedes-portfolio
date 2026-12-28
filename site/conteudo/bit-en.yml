@@ -35,7 +35,7 @@ bancos:
   contato: Contact
 
 termos:
-  oi: [hi, hello, hey, good morning, good afternoon, good evening, yo]
+  oi: [hi, hello, hey, good morning, good afternoon, good evening, how are you]
   obrigado: [thanks, thank you, thx, cheers, much appreciated]
   fora: [salary, salaries, salary expectation, compensation, wage, wages, how much does he earn, how much does he make, paid,
          age, how old, birthday, married, girlfriend, boyfriend, wife, husband, kids, children, religion, church,
@@ -113,7 +113,7 @@ itens:
     q: How did the brand refresh case at Camila go?
     a: "In July 2026, the reach of a healthcare account was 57.5% below June, and each account reached saw the content 8.7 times. Vitor led a new visual expression, real people at the center of the pieces and a publishing schedule built around audience peaks. From July to September, monthly reach went from 3.1K to 9.7K accounts (+213%), interactions from 238 to 1.9K (+698%) and views from 27.1K to 45.6K (+68%). The limit is in the case itself: July was the lowest point."
     variantes: [How did he grow the account's reach, What was the result of the brand refresh, Tell me about the reach case]
-    chaves: [refresh, brand refresh, reach, 213, visual expression, social media, followers, meta business suite, healthcare account]
+    chaves: [refresh, brand refresh, reach, 213, visual expression, social media, followers, meta business suite, healthcare account, camila case]
   mcdonalds-grammys:
     q: How did the McDonald's × GRAMMYs case go?
     a: "Sabrina Carpenter, with six GRAMMY nominations, said she was saving her first trip to McDonald's for after winning the award, and her Brazilian fandom mobilized. The account belonged to another team at Elife, outside Vitor's team scope. He spotted the trendjacking window, assessed the brand risk and brought three paths, each with its own level of boldness and a clear limit. All three replies were approved on first submission, with no copy changes. The roughly 490 comments in the original conversation are not his result."
@@ -200,7 +200,7 @@ itens:
     q: What is his education?
     a: "Vitor's education is a bachelor's degree in Communications, Advertising and Marketing at Centro Universitário Jorge Amado (UNIJORGE), from 2023 to 2026. His capstone project was graded 10 with distinction."
     variantes: [What did he study, Which college did he go to, Where did he study, What is his degree]
-    chaves: [education, college, university, degree, bachelor, studied, studies, unijorge, advertising, major, diploma]
+    chaves: [education, college, university, degree, bachelor, studied, studies, unijorge, advertising, major, diploma, graduated, graduate]
   tcc:
     q: What was his capstone project?
     a: "His capstone project was graded 10 with distinction, the first distinction given to a capstone in the program since 2022. It was the communication and marketing strategy plan for Barraca do Lôro, developed with Agência Farol. Vitor led four of the five workstreams (research, communication and campaign, media, and sales promotion) and wrote the branding, experiential marketing and neuromarketing sections."

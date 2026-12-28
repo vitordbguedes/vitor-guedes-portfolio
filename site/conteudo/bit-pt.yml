@@ -38,12 +38,12 @@ bancos:
 
 # Palavras que Bit reconhece sem consultar os bancos. "fora" é o que ele recusa e encaminha para Vitor.
 termos:
-  oi: [oi, olá, ola, oie, opa, bom dia, boa tarde, boa noite, e aí, eai]
+  oi: [oi, olá, ola, oie, opa, bom dia, boa tarde, boa noite, e aí, eai, tudo bem, como vai]
   obrigado: [obrigado, obrigada, valeu, brigado, agradeço, muito obrigado]
   fora: [salário, salario, salarial, pretensão, remuneração, quanto ganha, quanto ele ganha, ganha quanto,
          idade, aniversário, casado, namorada, namorado, esposa, marido, filhos, religião, igreja,
-         política, partido, eleição, voto, futebol, signo, onde mora, música, músicas, filme, filmes,
-         série, séries, hobby, hobbies, carro, carros, curiosidade, curiosidades]
+         política, partido, eleição, voto, vota, votou, futebol, signo, onde mora, música, músicas, filme, filmes,
+         séries, hobby, hobbies, carro, carros, curiosidade, curiosidades]
 
 itens:
   # ---------------------------------------------------------------- trajetória
@@ -118,7 +118,7 @@ itens:
     q: Como foi o case de refresh de marca na Camila?
     a: "Em julho de 2026, o alcance de uma conta do setor de saúde ficou 57,5% abaixo de junho, e cada conta alcançada via o conteúdo 8,7 vezes. Vitor conduziu uma nova expressão visual, pessoas reais no centro das peças e uma grade de publicação nos picos de audiência. De julho a setembro, o alcance mensal foi de 3,1 mil para 9,7 mil contas (+213%), as interações de 238 para 1,9 mil (+698%) e as visualizações de 27,1 mil para 45,6 mil (+68%). O limite está no próprio case: julho era o ponto mais baixo."
     variantes: [Como ele aumentou o alcance da conta, Qual foi o resultado do refresh de marca, Me conta o case do alcance]
-    chaves: [refresh, refresh de marca, alcance, 213, expressão visual, redes sociais, seguidores, meta business suite, conta de saúde]
+    chaves: [refresh, refresh de marca, alcance, 213, expressão visual, redes sociais, seguidores, meta business suite, conta de saúde, case da camila]
   mcdonalds-grammys:
     q: Como foi o case McDonald's × GRAMMYs?
     a: "Sabrina Carpenter, com seis indicações ao GRAMMY, contou que guardava a primeira ida ao McDonald's para depois de ganhar o prêmio, e o fandom brasileiro se mobilizou. A conta era de outro time da Elife, fora do escopo do time de Vitor. Ele viu a janela de trendjacking, avaliou o risco de marca e levou três caminhos, cada um com um nível de ousadia e um limite claro. As três respostas foram aprovadas no primeiro envio, sem ajuste de texto. Os cerca de 490 comentários da conversa de origem não são resultado dele."
@@ -207,7 +207,7 @@ itens:
     q: Qual é a formação dele?
     a: "A formação de Vitor é o bacharelado em Comunicação Social, Publicidade e Propaganda no Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026. O TCC teve nota 10 e distinção."
     variantes: [O que ele estudou, Qual faculdade ele fez, Onde ele estudou, Qual é o curso dele]
-    chaves: [formação, faculdade, graduação, curso, universidade, estudou, estudos, unijorge, publicidade, bacharelado, diploma]
+    chaves: [formação, faculdade, graduação, curso, universidade, estudou, estudos, unijorge, publicidade, bacharelado, diploma, formado, se formou]
   tcc:
     q: Como foi o TCC dele?
     a: "O TCC teve nota 10 e distinção, a primeira dada a um TCC do curso desde 2022. Foi o planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol. Vitor liderou quatro das cinco frentes (pesquisa, comunicação e campanha, mídia e promoção de vendas) e escreveu as seções de branding, marketing de experiência e neuromarketing."
@@ -229,7 +229,7 @@ itens:
     q: Que idiomas ele fala?
     a: "Inglês fluente, nível C2, com 100% no EF English Test. Espanhol intermediário, B1. Francês e italiano básicos, A1."
     variantes: [Quais línguas ele fala, Qual é o nível de espanhol dele]
-    chaves: [idiomas, idioma, línguas, língua, fala, espanhol, francês, italiano, nível]
+    chaves: [idiomas, idioma, línguas, língua, espanhol, francês, italiano, nível]
   ingles:
     q: Ele é fluente em inglês?
     a: "Sim. O inglês de Vitor é fluente, nível C2, com 100% no EF English Test. Na Hoom, ele foi a única pessoa fluente disponível para adaptar uma campanha internacional para o inglês no mesmo dia do go-live."
@@ -277,7 +277,7 @@ itens:
   contato:
     q: Como falo com o Vitor?
     a: "Pelo e-mail vitordbguedes@gmail.com, pelo WhatsApp +55 71 98193-7734, pelo LinkedIn ou pelo formulário da seção Contato. Ele responde em português, inglês e espanhol."
-    variantes: [Qual é o e-mail dele, Qual é o WhatsApp dele, Qual é o LinkedIn dele]
+    variantes: [Qual é o e-mail dele, Qual é o WhatsApp dele, Qual é o LinkedIn dele, Como entro em contato com ele]
     chaves: [contato, falar com, email, e-mail, whatsapp, linkedin, telefone, contatar, entrar em contato, mandar mensagem]
   vaga:
     q: Tenho uma vaga para ele. Como sigo?

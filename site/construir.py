@@ -219,6 +219,85 @@ def base_de_fatos(comum, textos):
     }
 
 
+# Seções da página inicial que o Bit pode indicar, com o título que cada uma tem em <idioma>.yml.
+SECOES_DO_BIT = {
+    "impact": ("resultados", "titulo"), "cases": ("cases", "titulo"), "projects": ("projetos", "titulo"),
+    "experience": ("experiencia", "titulo"), "how": ("metodo", "titulo"), "leadership": ("lideranca", "titulo"),
+    "skills": ("competencias", "titulo"), "education": ("formacao", "titulo"),
+    "certificados": ("formacao", "certificados_titulo"), "about": ("sobre", "titulo"),
+    "contact": ("contato", "titulo"), "notes": ("notas", "titulo"),
+}
+
+
+def banco_do_bit(comum, textos, indice="", previa=False):
+    """dados/bit-<idioma>.json: perguntas, respostas e links do Bit. Id que falta ou sobra é erro.
+
+    Links internos saem relativos à raiz do site; a página soma o próprio prefixo.
+    """
+    estrutura = ler_yaml(AQUI / "conteudo" / "bit.yml")
+    ids = [id_ for lista in estrutura["bancos"].values() for id_ in lista]
+    if len(ids) != len(set(ids)):
+        raise ValueError("bit.yml repete uma pergunta em dois bancos")
+    if set(estrutura["links"]) - set(ids):
+        raise ValueError(f"bit.yml tem links de ids que não existem: {', '.join(set(estrutura['links']) - set(ids))}")
+
+    bancos = {}
+    for idioma, t in textos.items():
+        arquivo = AQUI / "conteudo" / f"bit-{idioma}.yml"
+        if not arquivo.exists():
+            continue
+        dados = ler_yaml(arquivo)
+        if set(dados["itens"]) != set(ids):
+            diferenca = set(dados["itens"]) ^ set(ids)
+            raise ValueError(f"bit-{idioma}.yml não bate com bit.yml: {', '.join(sorted(diferenca))}")
+        ui = tipografia(dados["ui"], idioma)
+        inicio = Enderecos.publico(idioma, "")
+
+        def ligar(alvo):
+            if alvo.startswith("#"):
+                grupo, chave = SECOES_DO_BIT[alvo[1:]]
+                return {"href": inicio + indice + alvo, "texto": ui["rotulo_secao"].format(nome=t[grupo][chave])}
+            tipo, _, id_ = alvo.partition(":")
+            if tipo == "case":
+                return {"href": Enderecos.publico(idioma, f"cases/{id_}") + indice,
+                        "texto": ui["rotulo_case"].format(nome=comum["cases_curto"][id_])}
+            if tipo == "projeto":
+                projeto = comum["projetos"]["itens"][id_]
+                href = endereco_projeto(projeto["site"], idioma, "") if projeto["site"] else f"{inicio}{indice}#p-{id_}"
+                return {"href": href, "texto": ui["rotulo_projeto"].format(nome=projeto["nome"])}
+            if tipo == "contato":
+                contato = comum["contato"]
+                href = {"email": f"mailto:{contato['email']}", "whatsapp": f"https://wa.me/{contato['whatsapp']}",
+                        "linkedin": contato["linkedin"], "github": contato["github"]}[id_]
+                return {"href": href, "texto": t["contato"]["canais"][id_]}
+            if alvo == "pdf":
+                return None if previa else {"href": inicio + comum["pdf"], "texto": t["rodape"]["pdf"]}
+            if alvo == "repositorio":
+                return {"href": comum["repositorio"], "texto": t["rodape"]["codigo"]}
+            raise ValueError(f"bit.yml: link desconhecido: {alvo}")
+
+        def ligar_todos(alvos):
+            return [link for link in map(ligar, alvos) if link]
+
+        bancos[idioma] = {
+            "versao": 1,
+            "idioma": idioma,
+            "ui": ui,
+            "bancos": [{"id": id_, "nome": tipografia(dados["bancos"][id_], idioma), "itens": lista}
+                       for id_, lista in estrutura["bancos"].items()],
+            "itens": [{"id": id_,
+                       "q": tipografia(dados["itens"][id_]["q"], idioma),
+                       "a": tipografia(dados["itens"][id_]["a"], idioma),
+                       "variantes": dados["itens"][id_]["variantes"],
+                       "chaves": [str(chave) for chave in dados["itens"][id_]["chaves"]],
+                       "links": ligar_todos(estrutura["links"].get(id_, []))}
+                      for id_ in ids],
+            "termos": {grupo: [str(termo) for termo in lista] for grupo, lista in dados["termos"].items()},
+            "redirecionar": {grupo: ligar_todos(alvos) for grupo, alvos in estrutura["redirecionar"].items()},
+        }
+    return bancos
+
+
 def ambiente():
     env = Environment(
         loader=FileSystemLoader(AQUI / "modelos"),
@@ -262,9 +341,13 @@ def construir(destino, previa=False):
     comum, textos = carregar()
     enderecos = Enderecos(previa)
     env = ambiente()
-    versao = copiar_arquivos(destino)
+    bit = {idioma: json.dumps(banco, ensure_ascii=False, indent=1) + "\n"
+           for idioma, banco in banco_do_bit(comum, textos, enderecos.indice, previa).items()}
+    versao = copiar_arquivos(destino, extras=bit.values())
     desenho = desenho_do_campo()
     escritos = []
+    for idioma, banco in bit.items():
+        escrever(destino / "dados" / f"bit-{idioma}.json", banco)
 
     for idioma, t in textos.items():
         for pagina, modelo in paginas(comum):
@@ -346,9 +429,10 @@ def escrever(caminho, texto):
     caminho.write_text(texto, encoding="utf-8")
 
 
-def copiar_arquivos(destino):
+def copiar_arquivos(destino, extras=()):
     """Copia estilos, scripts, fontes e imagens. Devolve a versão usada para renovar o cache.
 
+    A versão resume estilos, scripts e os textos em `extras` (as respostas do Bit).
     As pastas de imagens são só do gerador: o que saiu de site/ também sai de lá.
     """
     pastas = {"estilos": "css", "scripts": "js", "fontes": "fonts", "imagens": "img", "projetos": "projetos"}
@@ -366,6 +450,8 @@ def copiar_arquivos(destino):
             shutil.copyfile(arquivo, alvo)
             if origem in ("estilos", "scripts"):
                 resumo.update(arquivo.read_bytes())
+    for texto in extras:
+        resumo.update(texto.encode("utf-8"))
     return resumo.hexdigest()[:8]
 
 

@@ -35,12 +35,12 @@ bancos:
   contato: Contacto
 
 termos:
-  oi: [hola, buenas, buenos días, buenas tardes, buenas noches, qué tal]
+  oi: [hola, buenas, buenos días, buenas tardes, buenas noches, qué tal, cómo estás]
   obrigado: [gracias, muchas gracias, te agradezco, mil gracias]
   fora: [sueldo, salario, salarial, pretensión salarial, remuneración, cuánto gana, cuanto gana, cuánto cobra,
          edad, cumpleaños, casado, novia, novio, esposa, marido, hijos, religión, iglesia,
          política, partido político, elecciones, voto, fútbol, signo, dónde vive, música, canción, canciones,
-         película, películas, serie, series, hobby, hobbies, pasatiempo, coche, coches, auto, autos, curiosidad, curiosidades]
+         película, películas, series, hobby, hobbies, pasatiempo, coche, coches, auto, autos, curiosidad, curiosidades]
 
 itens:
   resumo:
@@ -113,7 +113,7 @@ itens:
     q: ¿Cómo fue el caso de refresh de marca en Camila?
     a: "En julio de 2026, el alcance de una cuenta del sector de salud quedó un 57,5% por debajo de junio, y cada cuenta alcanzada veía el contenido 8,7 veces. Vitor dirigió una nueva expresión visual, personas reales en el centro de las piezas y una grilla de publicación en los picos de audiencia. De julio a septiembre, el alcance mensual pasó de 3,1 mil a 9,7 mil cuentas (+213%), las interacciones de 238 a 1,9 mil (+698%) y las visualizaciones de 27,1 mil a 45,6 mil (+68%). El límite está en el propio caso: julio era el punto más bajo."
     variantes: [Cómo aumentó el alcance de la cuenta, Cuál fue el resultado del refresh de marca, Cuéntame el caso del alcance]
-    chaves: [refresh, refresh de marca, alcance, 213, expresión visual, redes sociales, seguidores, meta business suite, cuenta de salud]
+    chaves: [refresh, refresh de marca, alcance, 213, expresión visual, redes sociales, seguidores, meta business suite, cuenta de salud, caso camila]
   mcdonalds-grammys:
     q: ¿Cómo fue el caso McDonald's × GRAMMYs?
     a: "Sabrina Carpenter, con seis nominaciones al GRAMMY, contó que guardaba su primera visita a McDonald's para después de ganar el premio, y el fandom brasileño se movilizó. La cuenta era de otro equipo de Elife, fuera del alcance del equipo de Vitor. Él vio la ventana de trendjacking, evaluó el riesgo de marca y llevó tres caminos, cada uno con un nivel de audacia y un límite claro. Las tres respuestas se aprobaron en el primer envío, sin ajustes de texto. Los cerca de 490 comentarios de la conversación de origen no son resultado suyo."
@@ -200,7 +200,7 @@ itens:
     q: ¿Cuál es su formación?
     a: "La formación de Vitor es el grado en Comunicación Social, Publicidad y Propaganda en el Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026. Su trabajo final tuvo nota 10 y distinción."
     variantes: [Qué estudió, A qué universidad fue, Dónde estudió, Cuál es su carrera universitaria]
-    chaves: [formación, universidad, grado, carrera universitaria, estudió, estudios, unijorge, publicidad, licenciatura, título]
+    chaves: [formación, universidad, grado, carrera universitaria, estudió, estudios, unijorge, publicidad, licenciatura, título, graduado, se graduó]
   tcc:
     q: ¿Cómo fue su trabajo final de carrera?
     a: "Su trabajo final tuvo nota 10 y distinción, la primera otorgada a un trabajo final de la carrera desde 2022. Fue el plan estratégico de comunicación y marketing de Barraca do Lôro, hecho con Agência Farol. Vitor lideró cuatro de los cinco frentes (investigación, comunicación y campaña, medios y promoción de ventas) y escribió las secciones de branding, marketing de experiencia y neuromarketing."
@@ -221,7 +221,7 @@ itens:
     q: ¿Qué idiomas habla?
     a: "Portugués nativo. Inglés fluido, C2, con 100% en el EF English Test. Español intermedio, B1. Francés e italiano básicos, A1."
     variantes: [Qué lenguas habla, Cuál es su nivel de español]
-    chaves: [idiomas, idioma, lenguas, lengua, habla, español, francés, italiano, portugués, nivel]
+    chaves: [idiomas, idioma, lenguas, lengua, español, francés, italiano, portugués, nivel]
   ingles:
     q: ¿Habla inglés con fluidez?
     a: "Sí. El inglés de Vitor es fluido, C2, con 100% en el EF English Test. En Hoom, fue la única persona con inglés fluido disponible para adaptar una campaña internacional al inglés el mismo día del lanzamiento."

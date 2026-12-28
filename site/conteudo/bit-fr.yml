@@ -23,7 +23,7 @@ ui:
   ver_tambem: "Ou regarde dans le portfolio :"
   erro: "Je n'ai pas pu charger les réponses pour le moment. Les contacts de Vitor sont dans la section Contact."
   rotulo_case: "Cas {nome}"
-  rotulo_secao: "Voir {nome}"
+  rotulo_secao: "Voir la section {nome}"
   rotulo_projeto: "Ouvrir {nome}"
 
 bancos:
@@ -36,12 +36,12 @@ bancos:
   contato: Contact
 
 termos:
-  oi: [bonjour, salut, bonsoir, coucou, hello]
+  oi: [bonjour, salut, bonsoir, coucou, ça va]
   obrigado: [merci, merci beaucoup, je te remercie, je vous remercie]
   fora: [salaire, salarial, salariales, prétentions salariales, rémunération, combien gagne, combien il gagne,
          âge, anniversaire, marié, copine, copain, épouse, mari, enfants, religion, église,
          politique, parti politique, élection, élections, vote, football, foot, signe astrologique, où habite, musique,
-         chanson, chansons, film, films, série, séries, loisirs, hobby, hobbies, voiture, voitures, anecdote, anecdotes, curiosités]
+         chanson, chansons, film, films, séries, loisirs, hobby, hobbies, voiture, voitures, anecdote, anecdotes, curiosités]
 
 itens:
   resumo:
@@ -114,7 +114,7 @@ itens:
     q: Comment s'est passé le cas de refresh de marque chez Camila ?
     a: "En juillet 2026, la couverture d'un compte du secteur de la santé était inférieure de 57,5 % à celle de juin, et chaque compte touché voyait le contenu 8,7 fois. Vitor a dirigé une nouvelle expression visuelle, de vraies personnes au centre des créations et une grille de publication calée sur les pics d'audience. De juillet à septembre, la couverture mensuelle est passée de 3,1 k à 9,7 k comptes (+213 %), les interactions de 238 à 1,9 k (+698 %) et les vues de 27,1 k à 45,6 k (+68 %). La limite est dans le cas lui-même : juillet était le point le plus bas."
     variantes: [Comment a-t-il augmenté la couverture du compte, Quel a été le résultat du refresh de marque, Raconte-moi le cas de la couverture]
-    chaves: [refresh, refresh de marque, couverture, portée, 213, expression visuelle, réseaux sociaux, abonnés, meta business suite, secteur de la santé]
+    chaves: [refresh, refresh de marque, couverture, portée, 213, expression visuelle, réseaux sociaux, abonnés, meta business suite, secteur de la santé, cas camila]
   mcdonalds-grammys:
     q: Comment s'est passé le cas McDonald's × GRAMMYs ?
     a: "Sabrina Carpenter, nommée six fois aux GRAMMY, a raconté qu'elle gardait sa première visite chez McDonald's pour le jour où elle aurait gagné, et les fans brésiliens se sont mobilisés. Le compte était celui d'une autre équipe d'Elife, hors du périmètre de l'équipe de Vitor. Il a vu la fenêtre de trendjacking, évalué le risque de marque et apporté trois chemins, chacun avec un niveau d'audace et une limite claire. Les trois réponses ont été approuvées dès le premier envoi, sans modification du texte. Les quelque 490 commentaires de la conversation d'origine ne sont pas un résultat de Vitor."
@@ -201,7 +201,7 @@ itens:
     q: Quelle est sa formation ?
     a: "La formation de Vitor est une licence en Communication sociale, Publicité, au Centro Universitário Jorge Amado (UNIJORGE), de 2023 à 2026. Son mémoire a été noté 10 avec distinction."
     variantes: [Qu'a-t-il étudié, Dans quelle université est-il allé, Où a-t-il étudié, Quel est son diplôme]
-    chaves: [formation, université, licence, diplôme, études, a étudié, unijorge, publicité, cursus]
+    chaves: [formation, université, licence, diplôme, études, a étudié, unijorge, publicité, cursus, diplômé]
   tcc:
     q: Comment s'est passé son mémoire ?
     a: "Son mémoire a été noté 10 avec distinction, la première accordée à un mémoire de la formation depuis 2022. Le sujet était le plan stratégique de communication et de marketing de Barraca do Lôro, réalisé avec l'Agência Farol. Vitor a dirigé quatre des cinq volets (recherche, communication et campagne, médias et promotion des ventes) et a écrit les parties sur le branding, le marketing expérientiel et le neuromarketing."
@@ -222,7 +222,7 @@ itens:
     q: Quelles langues parle-t-il ?
     a: "Portugais langue maternelle. Anglais courant, C2, avec 100 % à l'EF English Test. Espagnol intermédiaire, B1. Français et italien débutants, A1."
     variantes: [Quelles langues connaît-il, Quel est son niveau de français]
-    chaves: [langues, langue, parle, espagnol, français, italien, portugais, niveau]
+    chaves: [langues, langue, espagnol, français, italien, portugais, niveau]
   ingles:
     q: Parle-t-il anglais couramment ?
     a: "Oui. L'anglais de Vitor est courant, C2, avec 100 % à l'EF English Test. Chez Hoom, il était la seule personne disponible à parler couramment anglais pour adapter une campagne internationale le jour même du lancement."
