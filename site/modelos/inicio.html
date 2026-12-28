@@ -77,6 +77,7 @@
             <div><dt>{{ t.projetos.dados }}</dt><dd>{{ t.projetos.tipos_dados[p.dados] }}</dd></div>
             {% if p.stack %}<div><dt>{{ t.projetos.stack }}</dt><dd>{{ p.stack | join(', ') }}</dd></div>{% endif %}
           </dl>
+          {% if p.site %}<p class="abrir" aria-hidden="true"><span class="botao">{{ t.projetos.abrir }} <span class="seta">↗</span></span></p>{% endif %}
           {% if p.repo %}<p class="repo"><a href="{{ p.repo }}">{{ t.projetos.codigo }}</a></p>{% endif %}
         </div>
       </article>

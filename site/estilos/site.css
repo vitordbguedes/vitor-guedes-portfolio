@@ -318,6 +318,10 @@ sup a:hover { color: var(--azul); text-decoration: underline; }
 .sobre-projeto dd { color: var(--tinta); }
 .so-texto .sobre-projeto { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; gap: 0 var(--vao); }
 .so-texto dl { grid-row: 1 / 4; grid-column: 2; margin-top: 3px; }
+.sobre-projeto .abrir { margin-top: 16px; }
+.abrir .botao { min-height: 42px; padding: 0 18px; font-size: 15px; gap: .45em; }
+.projeto:hover .abrir .botao { background: var(--campo); color: #fff; }
+.so-texto .abrir { grid-column: 1; }
 .sobre-projeto .repo { position: relative; z-index: 1; width: fit-content; font-size: 14.5px; }
 
 /* experiência */
