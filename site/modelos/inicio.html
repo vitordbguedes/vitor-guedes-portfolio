@@ -166,7 +166,7 @@
   <div class="instituicoes">
     <h3>{{ t.formacao.instituicoes_titulo }}</h3>
     <ul>{% for i in c.instituicoes %}
-      <li><img src="{{ raiz }}assets/img/{{ i.logo }}" alt="{{ i.nome }}" loading="lazy"><span>{{ i.nome }}<br>{{ t.formacao.papeis[i.papel] }}</span></li>{% endfor %}
+      <li><img src="{{ raiz }}assets/img/{{ i.logo }}" width="{{ i.l }}" height="{{ i.a }}" alt="{{ i.nome }}" loading="lazy"><span>{{ i.nome }}<br>{{ t.formacao.papeis[i.papel] }}</span></li>{% endfor %}
     </ul>
   </div>
 </section>

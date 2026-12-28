@@ -460,10 +460,9 @@ sup a:hover { color: var(--azul); text-decoration: underline; }
 
 .instituicoes { margin-top: clamp(36px, 4vw, 56px); padding: 22px 0 0; border-top: 1px solid var(--linha); }
 .instituicoes > h3 { margin-bottom: 18px; font-size: 1.15rem; font-weight: 600; }
-.instituicoes ul { display: flex; flex-wrap: wrap; gap: 1px; background: var(--linha); outline: 1px solid var(--linha); }
-.instituicoes li { flex: 1 1 150px; display: grid; grid-template-rows: 84px auto; align-items: center; gap: 10px; padding: 18px 16px 14px; background: #fff; }
-.instituicoes img { justify-self: center; width: auto; max-width: 100%; max-height: 64px; object-fit: contain; filter: grayscale(1) contrast(1.05); opacity: .86; transition: filter .3s, opacity .3s; }
-.instituicoes li:hover img { filter: none; opacity: 1; }
+.instituicoes ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1px; background: var(--linha); outline: 1px solid var(--linha); }
+.instituicoes li { display: grid; grid-template-rows: 84px auto; align-items: center; gap: 10px; padding: 18px 16px 14px; background: #fff; }
+.instituicoes img { justify-self: center; width: auto; max-width: 100%; max-height: 64px; object-fit: contain; }
 .instituicoes figcaption, .instituicoes span { color: #5b616c; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; line-height: 1.35; text-align: center; text-transform: uppercase; }
 
 .pb img { width: 100%; filter: grayscale(1) contrast(1.05); }
@@ -628,6 +627,7 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
   .competencias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .formacao { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .formacao figure.pb { grid-column: 1 / -1; }
+  .instituicoes ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 980px) {
@@ -687,7 +687,8 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14.5px; line-heig
   .ficha { position: static; }
   .trimestre ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meses li { grid-template-rows: 200px auto; }
-  .instituicoes li { flex-basis: 40%; }
+  .instituicoes li { grid-template-rows: 64px auto; padding: 14px 10px 12px; }
+  .instituicoes img { max-height: 48px; }
 }
 
 /* ------------------------------------------------------------ impressão */
