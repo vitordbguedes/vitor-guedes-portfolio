@@ -255,6 +255,8 @@ def banco_do_bit(comum, textos, indice="", previa=False):
 
         def ligar(alvo):
             if alvo.startswith("#"):
+                if alvo[1:] not in SECOES_DO_BIT:
+                    raise ValueError(f"bit.yml: seção desconhecida: {alvo}")
                 grupo, chave = SECOES_DO_BIT[alvo[1:]]
                 return {"href": inicio + indice + alvo, "texto": ui["rotulo_secao"].format(nome=t[grupo][chave])}
             tipo, _, id_ = alvo.partition(":")
