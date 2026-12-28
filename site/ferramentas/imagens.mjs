@@ -14,17 +14,19 @@ const navegador = await chromium.launch({ executablePath: process.env.CHROME || 
 for (const idioma of ["pt", "en", "es", "it", "fr"]) {
   const pagina = path.join(site, idioma === "pt" ? "" : idioma, "index.html");
   if (!existsSync(pagina)) continue;
-  const aba = await navegador.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: "light", reducedMotion: "reduce" });
+  const aba = await navegador.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: "dark", reducedMotion: "reduce" });
   await aba.route("**/*", (rota) => (rota.request().url().startsWith("file:") ? rota.continue() : rota.abort()));
   await aba.goto(pathToFileURL(pagina).href);
   await aba.addStyleTag({ content: `
-    .topo, .acoes, .icones, .fala > p:not(.rotulo), .perguntar, .camadas { display: none !important; }
-    .abertura { min-height: 0; height: 630px; grid-template-columns: 1.15fr 1fr; }
-    .fala { justify-content: flex-end; padding: 0 24px 56px 60px; }
-    .fala::before { content: "Vitor Guedes"; margin: 52px 0 auto; color: #fff; font-size: 30px; font-weight: 640; letter-spacing: -.01em; }
-    .fala h1 { margin: 0; font-size: 50px; }` });
+    .topo, .acoes, .icones, .abertura-texto, .disciplinas, .faixa-stack, .bit, .pular { display: none !important; }
+    .abertura { height: 630px; margin: 0; padding: 0 0 0 60px; grid-template-columns: 1.08fr 1fr; gap: 0 28px; }
+    .fala { justify-content: flex-end; padding: 0 0 56px; }
+    .fala::before { content: "Vitor Guedes"; margin: 52px 0 auto; color: #fff; font-family: "Instrument Serif", serif; font-size: 44px; line-height: 1; }
+    .fala .rotulo { margin-bottom: 22px; }
+    .fala h1 { margin: 0; font-size: 46px; }
+    .cena-abertura { min-height: 0; height: 630px; border: 0; border-radius: 0; box-shadow: none; }` });
   await aba.evaluate(async () => { await document.fonts.ready; });
-  await aba.waitForTimeout(300);
+  await aba.waitForTimeout(2500);
   await aba.screenshot({ path: path.join(destino, `compartilhar-${idioma}.jpg`), type: "jpeg", quality: 86 });
   await aba.close();
 }

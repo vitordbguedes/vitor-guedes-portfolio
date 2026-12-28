@@ -846,6 +846,10 @@ figcaption { margin-top: 10px; color: var(--apoio); font-size: 14px; line-height
   .paineis h3 { min-height: 0; }
   .paineis .numero { margin-top: 6px; }
   .cena-resultados, .cena-processo { height: 440px; }
+  .case-linha { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; }
+  .case-linha .indice, .case-linha .case-seta { display: none; }
+  .case-linha .origem, .case-linha .case-meio, .case-linha .chave { grid-column: 1; grid-row: auto; }
+  .cargos > li, .camadas article, .pilares > li, .formacao > div { padding-inline: 18px; }
   .etapas { grid-template-columns: minmax(0, 1fr); }
   .chave { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; }
   .chave .numero { margin: 0; }
