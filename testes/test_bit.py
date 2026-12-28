@@ -58,7 +58,7 @@ class Paridade(unittest.TestCase):
 
     def test_bancos_grandes_o_bastante(self):
         self.assertGreaterEqual(len(IDS), 40)
-        self.assertEqual(7, len(ESTRUTURA["bancos"]))
+        self.assertEqual(8, len(ESTRUTURA["bancos"]))
         for nome, lista in ESTRUTURA["bancos"].items():
             with self.subTest(banco=nome):
                 self.assertGreaterEqual(len(lista), 3)
@@ -138,6 +138,74 @@ class Regras(unittest.TestCase):
                 with self.subTest(idioma=idioma, chave=chave):
                     self.assertNotRegex(str(texto), fim)
                     self.assertNotRegex(str(texto), r"Camila (?:Marketing|Comunica)")
+
+    def test_camila_so_no_trabalho_atual_e_no_case(self):
+        """Camila aparece só onde a pergunta é sobre o trabalho atual, a linha do tempo ou o case de refresh."""
+        permitidos = {"hoje", "camila", "linha-do-tempo", "refresh-de-marca"}
+        for idioma in IDIOMAS:
+            banco = BANCOS[idioma]
+            for chave, texto in folhas(banco["ui"]):
+                with self.subTest(idioma=idioma, chave=chave):
+                    self.assertNotIn("Camila", str(texto))
+            for id_, item in banco["itens"].items():
+                with self.subTest(idioma=idioma, item=id_):
+                    if id_ not in permitidos:
+                        self.assertNotIn("Camila", item["q"] + item["a"])
+
+    def test_quem_e_e_hoje_comecam_pelo_posicionamento(self):
+        for idioma in IDIOMAS:
+            itens = BANCOS[idioma]["itens"]
+            with self.subTest(idioma=idioma):
+                self.assertNotIn("Camila", itens["resumo"]["a"])
+                self.assertIn("MarTech", itens["resumo"]["a"])
+                primeira_frase = re.split(r"(?<=[.:])\s", itens["hoje"]["a"])[0]
+                self.assertNotIn("Camila", primeira_frase)
+                self.assertIn("Camila", itens["hoje"]["a"])
+
+    def test_vinte_projetos_proprios_e_nove_no_portfolio(self):
+        nove = r"\b(?:nove|nine|nueve|neuf)\b"
+        mantem_nove = re.compile(r"(?:mantém|maintains|mantiene|porta avanti|fait vivre)\s+" + nove, re.IGNORECASE)
+        for idioma in IDIOMAS:
+            for id_ in ("resumo", "hoje", "projetos", "foco-produto"):
+                texto = BANCOS[idioma]["itens"][id_]["a"]
+                with self.subTest(idioma=idioma, item=id_):
+                    self.assertIn("20", numeros(texto))
+                    self.assertRegex(texto, re.compile(nove, re.IGNORECASE))
+            for chave, texto in textos_mostrados(idioma):
+                with self.subTest(idioma=idioma, chave=chave):
+                    self.assertNotRegex(str(texto), mantem_nove)
+
+    def test_cada_frente_do_foco_tem_evidencia_do_site(self):
+        """O banco que abre o Bit explica as frentes de Vitor, cada uma com o que o site mostra."""
+        self.assertEqual("foco", next(iter(ESTRUTURA["bancos"])))
+        self.assertEqual(["resumo", "hoje", "foco"], ESTRUTURA["bancos"]["foco"][:3])
+        evidencias = {
+            "foco": ["MarTech", "CRM", "762"],
+            "foco-produto": ["Claude Code", "React", "TypeScript", "GitHub Actions", "20"],
+            "foco-ia": ["Claude Code", "API", "Claude, GPT", "Gemini", "A mesa compartilhada"],
+            "foco-martech": ["Buzzmonitor", "CRM", "Meta Business Suite", "Google Analytics", "n8n", "120"],
+            "foco-dados": ["KPI", "SQL", "Python", "Power BI", "8,7"],
+            "foco-negocio": ["business case", "R$ 0", "762", "McDonald's"],
+            "foco-pessoas": ["Smart Fit", "120", "Agência Farol", "Galáxia Comunicação", "30"],
+        }
+        for idioma in IDIOMAS:
+            for id_, termos in evidencias.items():
+                self.assertIn(id_, ESTRUTURA["bancos"]["foco"])
+                texto = BANCOS[idioma]["itens"][id_]["a"].replace("8.7", "8,7")
+                for termo in termos:
+                    with self.subTest(idioma=idioma, item=id_, termo=termo):
+                        self.assertIn(termo, texto)
+
+    def test_smart_fit_em_pontos_percentuais_e_762_unidades(self):
+        pontos = r"60 (?:pontos percentuais|percentage points?|puntos porcentuales|punti percentuali|points de pourcentage)"
+        for idioma in IDIOMAS:
+            itens = BANCOS[idioma]["itens"]
+            for id_ in ("smart-fit", "destaques", "foco-pessoas"):
+                with self.subTest(idioma=idioma, item=id_):
+                    self.assertRegex(itens[id_]["a"], pontos)
+            for id_ in ("smart-fit", "foco", "foco-negocio"):
+                with self.subTest(idioma=idioma, item=id_):
+                    self.assertIn("762", itens[id_]["a"])
 
     def test_avisos_dos_projetos(self):
         """ANT tem dados simulados, A mesa compartilhada não é oficial e o quiz não é de marca nenhuma."""

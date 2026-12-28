@@ -15,8 +15,8 @@ ui:
   sugestoes: Perguntas sugeridas
   voce: Você
   digitando: Bit está escrevendo
-  ola: "Oi, eu sou o Bit. Respondo sobre a carreira e a formação de Vitor: experiência, cases, projetos de IA, estudos, idiomas e competências. Escolha uma pergunta ou escreva a sua."
-  oi: "Oi! Pode perguntar sobre a experiência, os cases, os projetos, a formação, os idiomas ou as competências de Vitor."
+  ola: "Oi, eu sou o Bit. Respondo sobre a carreira e a formação de Vitor: foco profissional, experiência, cases, projetos, estudos, idiomas e competências. Escolha uma pergunta ou escreva a sua."
+  oi: "Oi! Pode perguntar sobre o foco, a experiência, os cases, os projetos, a formação, os idiomas ou as competências de Vitor."
   obrigado: "De nada. Se quiser falar com Vitor, é só usar um destes canais."
   talvez: "Não tenho certeza se entendi. Você quis dizer:"
   sem_resposta: "Não encontrei isso no que sei sobre a carreira e a formação de Vitor. Para outras perguntas, o melhor é falar direto com ele."
@@ -28,6 +28,7 @@ ui:
   rotulo_projeto: "Abrir {nome}"
 
 bancos:
+  foco: Perfil e foco
   trajetoria: Trajetória
   resultados: Resultados e cases
   projetos: Projetos de IA
@@ -46,30 +47,67 @@ termos:
          séries, hobby, hobbies, carro, carros, curiosidade, curiosidades]
 
 itens:
-  # ---------------------------------------------------------------- trajetória
+  # ---------------------------------------------------------------- foco e posicionamento
   resumo:
     q: Quem é o Vitor?
-    a: "Vitor Guedes é profissional de marketing. Trabalha com MarTech, brand strategy, operações e produto com IA: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Hoje responde por três contas na Camila e mantém nove projetos próprios de IA."
+    a: "Vitor Guedes é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Mantém 20 projetos próprios; o portfólio mostra uma seleção de nove."
     variantes: [Quem é Vitor Guedes, Me fala sobre o Vitor, Qual o perfil profissional dele, Faz um resumo da carreira dele]
     chaves: [quem é, perfil, resumo, apresentação, sobre ele, apresente, profissional de marketing]
   hoje:
     q: O que ele faz hoje?
-    a: "Desde julho de 2026, Vitor trabalha na Camila, uma agência de marketing, branding e comunicação integrada, em Brand Strategy, Atendimento e Planejamento. Responde pelo ciclo completo de três contas ao mesmo tempo: diagnóstico, briefing, execução, KPIs e aprovação com o cliente."
-    variantes: [Onde ele trabalha hoje, Qual o cargo atual dele, Em que empresa ele está agora, Qual o emprego atual dele]
-    chaves: [hoje, atual, atualmente, cargo atual, trabalha hoje, emprego atual, onde trabalha, empresa atual, agora]
+    a: "Hoje Vitor trabalha onde marketing digital, tecnologia e produto se encontram: lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói com IA. No trabalho atual, na Camila, cuida de brand strategy, atendimento e planejamento de três contas. Em paralelo, mantém 20 projetos próprios, nove deles no portfólio."
+    variantes: [O que ele faz atualmente, Com o que ele trabalha hoje, Qual é a atuação dele hoje]
+    chaves: [hoje, atualmente, faz hoje, atuação atual, hoje em dia]
+  foco:
+    q: Qual é o foco profissional dele?
+    a: "O foco de Vitor tem oito frentes: digital, tecnologia, produto, IA, MarTech, negócio, dados e impacto nas pessoas. Elas funcionam juntas: ele lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói o produto com IA. No case Smart Fit, CRM, dados e negócio viraram um rollout em 762 academias; nos projetos próprios, produto e IA viram ferramentas no ar."
+    variantes: [Qual é o posicionamento dele, Em que ele é especialista, Qual é a área de atuação dele, Ele é de marketing ou de tecnologia]
+    chaves: [foco, posicionamento, área de atuação, especialidade, especialista, marketing e tecnologia, frentes]
+  foco-produto:
+    q: Como ele trabalha com digital, tecnologia e produto?
+    a: "Vitor leva produto digital do problema ao deploy. Especifica, define a regra de negócio, constrói com Claude Code e coloca no ar; a decisão de produto e a validação são dele. Mantém 20 projetos próprios, e os nove do portfólio têm site próprio e declaram o estado (em uso, MVP, protótipo, fluxo testado ou em construção) e o tipo de dado (real, público, simulado ou fictício). A stack inclui React, TypeScript, Vite, APIs REST, Python, SQL e GitHub Actions."
+    variantes: [Ele entende de produto digital, Ele sabe tirar um produto do papel, Ele trabalha com tecnologia]
+    chaves: [produto digital, deploy, do problema ao deploy, typescript, vite, tirar do papel, desenvolvimento de produto]
+  foco-ia:
+    q: Como são os produtos dele com IA?
+    a: "Nos produtos com IA, Vitor separa regra de linguagem. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo, chamado via API (Claude, GPT ou Gemini), interpreta e escreve. Quando o modelo falha, há alternativa pronta. Na A mesa compartilhada, alergia e restrição não dependem do modelo. O FlightS usa Gemini e está em uso com dados reais. O Quiz de Cápsulas é determinístico, sem IA em tempo de execução. Tudo é construído com Claude Code."
+    variantes: [Como ele usa LLMs nos produtos, O que acontece quando o modelo erra, Ele confia na IA para decidir]
+    chaves: [produtos com ia, llm via api, modelo falha, modelo erra, alternativa pronta, fallback, regra em código, auditar, alucinação]
+  foco-martech:
+    q: Qual é a experiência dele com MarTech e CRM?
+    a: "Em MarTech e CRM, o trabalho de Vitor começa na escuta do cliente e termina em processo. Na Elife, fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit. Reescreveu o protocolo de resposta ao detrator no CRM, e as interações tratadas por analista foram de 60 para 120 por dia. No case de refresh de marca, a leitura veio do Meta Business Suite e do Google Analytics. Nos projetos, automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado."
+    variantes: [Ele entende de MarTech, Ele sabe usar CRM, Ele já trabalhou com social listening, Ele faz automação de marketing]
+    chaves: [martech, mar tech, tecnologia de marketing, automação de marketing, protocolo de resposta, crm e social listening]
+  foco-dados:
+    q: Como ele usa dados para decidir?
+    a: "Para Vitor, dado serve para decidir. O caminho é KPI, causa raiz e plano de ação. Na conta do refresh de marca, 8,7 exibições por conta alcançada mostravam público repetido, e não falta de post; por isso a resposta foi mudar a expressão visual e os horários, não publicar mais. Na Smart Fit, ler as menções uma a uma mostrou que a reclamação era um pedido. Trabalha com SQL, Python, Power BI, Excel avançado, Google Analytics e Meta Business Suite, e cada número do portfólio tem fonte, período e limite."
+    variantes: [Ele toma decisão com base em dados, Como ele analisa um problema com dados, Ele sabe achar a causa de um problema]
+    chaves: [decisão com dados, orientado a dados, data driven, causa raiz, plano de ação, decidir]
+  foco-negocio:
+    q: Ele pensa em negócio?
+    a: "Pensa, e fala a língua de quem aprova: custo, risco e quem decide. Na Smart Fit, a primeira proposta foi recusada; ele perguntou o que travava (custo e risco) e voltou com um business case de quatro frentes de custo zero, apoiado nas TVs que já existiam. Sem autoridade formal, passou por líder direto, time de qualidade e cliente, e o rollout chegou a 762 academias com R$ 0 de mídia incremental. No McDonald's, levou três caminhos com risco declarado para o squad escolher o nível de risco. No refresh de marca, também decidiu o que não fazer: limpar a base de seguidores tinha esforço alto, risco de bloqueio e pouco efeito."
+    variantes: [Ele tem visão de negócio, Como ele convence quem decide, Ele entende de custo e risco]
+    chaves: [negócio, negócios, visão de negócio, custo zero, convencer, quem decide, custo]
+  foco-pessoas:
+    q: Qual é o impacto do trabalho dele nas pessoas?
+    a: "O impacto nas pessoas aparece em três lugares. Clientes: na Smart Fit, a solução saiu do pedido dos próprios alunos, que queriam ver os Jogos nas telas da academia, e a detração caiu 60 pontos percentuais. Times: com o novo protocolo de resposta no CRM, a média por analista passou de 60 para 120 interações por dia. Liderança: Vitor cofundou e lidera a Agência Farol, com oito integrantes e nove clientes, e na Galáxia Comunicação liderou uma operação de 30 pessoas. Nos produtos, a mesma lógica: na A mesa compartilhada, alergia é regra em código, e o Isca ajuda a reconhecer golpe."
+    variantes: [Como o trabalho dele afeta as pessoas, Ele pensa no cliente final, Que impacto ele teve em times]
+    chaves: [pessoas, impacto nas pessoas, impacto humano, alunos, cliente final, produtividade, analistas, consumidor]
+
+  # ---------------------------------------------------------------- trajetória
   camila:
     q: O que ele faz na Camila?
-    a: "Na Camila, Vitor estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês. Criou o relatório de performance que virou modelo semestral para todos os clientes da agência e desenvolveu a crIAtiva, ferramenta interna que transforma direcionamento criativo em referências visuais. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses."
-    variantes: [Quais são as responsabilidades dele na Camila, Que resultados ele teve na Camila, Como é o trabalho dele na Camila]
-    chaves: [camila, agência atual, régua de conteúdo, relatório de performance, ativos por mês, três contas]
+    a: "Na Camila, agência de marketing, branding e comunicação integrada, Vitor trabalha em Brand Strategy, Atendimento e Planejamento desde julho de 2026. Responde pelo ciclo completo de três contas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente. Estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês, criou o relatório de performance que virou modelo semestral para todos os clientes da agência e desenvolveu a crIAtiva. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses."
+    variantes: [Onde ele trabalha hoje, Qual o cargo atual dele, Em que empresa ele está agora, Qual o emprego atual dele, Quais são as responsabilidades dele na Camila, Que resultados ele teve na Camila]
+    chaves: [camila, agência atual, cargo atual, emprego atual, empresa atual, onde trabalha, régua de conteúdo, relatório de performance, ativos por mês, três contas]
   como-entrou:
     q: Como ele conseguiu cada trabalho?
-    a: "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho atual em brand strategy, na Camila, nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
+    a: "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho atual, em brand strategy, nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
     variantes: [Como ele entrou na Elife, Como ele chegou à Camila, Como ele foi contratado, Como ele entrou na Hoom]
     chaves: [como entrou, como conseguiu, contratado, candidatura, quarta candidatura, contratação, chegou na camila, entrou na elife, processo seletivo]
   elife:
     q: O que ele fez na Elife?
-    a: "De abril de 2024 a janeiro de 2025, Vitor fez estágio em Customer Relationship Management (CRM) na Elife, uma consultoria de inteligência de mercado, CRM e dados. Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco para liderança e cliente. Os cases Smart Fit e McDonald's são dessa época."
+    a: "De abril de 2024 a janeiro de 2025, Vitor fez estágio em Customer Relationship Management (CRM) na Elife, uma consultoria de inteligência de mercado, CRM e dados. Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco para liderança e cliente. Reescreveu o protocolo de resposta ao detrator no CRM, e as interações tratadas por analista passaram de 60 para 120 por dia. Os cases Smart Fit e McDonald's são dessa época."
     variantes: [Como foi o estágio na Elife, Qual era o papel dele na Elife, Quando ele trabalhou na Elife]
     chaves: [elife, estágio de crm, estágio em crm, buzzmonitor, oito marcas, consultoria, análise de sentimento]
   hoom:
@@ -104,7 +142,7 @@ itens:
     chaves: [método, como trabalha, jeito de trabalhar, hábitos, forma de trabalhar, estilo de trabalho, tomar decisões]
   destaques:
     q: Quais são os principais destaques dele?
-    a: "Eu mostro os fatos e deixo a avaliação com você. Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, com rollout em 762 academias e R$ 0 de mídia incremental; alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila; e TCC com nota 10 e distinção."
+    a: "Eu mostro os fatos e deixo a avaliação com você. Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, com rollout em 762 academias e R$ 0 de mídia incremental; alcance mensal de 3,1 mil para 9,7 mil contas no case de refresh de marca; e TCC com nota 10 e distinção."
     variantes: [Por que contratar o Vitor, O que ele tem de diferente, Quais são as maiores conquistas dele]
     chaves: [destaques, diferencial, por que contratar, contratar, pontos fortes, conquistas, se destaca, vale a pena]
 
@@ -115,8 +153,8 @@ itens:
     variantes: [O que aconteceu na Smart Fit, Qual foi o resultado na Smart Fit, Me conta o case das Olimpíadas]
     chaves: [smart fit, smartfit, olimpíadas, paris 2024, detração, 762, academias, tvs das academias]
   refresh-de-marca:
-    q: Como foi o case de refresh de marca na Camila?
-    a: "Em julho de 2026, o alcance de uma conta do setor de saúde ficou 57,5% abaixo de junho, e cada conta alcançada via o conteúdo 8,7 vezes. Vitor conduziu uma nova expressão visual, pessoas reais no centro das peças e uma grade de publicação nos picos de audiência. De julho a setembro, o alcance mensal foi de 3,1 mil para 9,7 mil contas (+213%), as interações de 238 para 1,9 mil (+698%) e as visualizações de 27,1 mil para 45,6 mil (+68%). O limite está no próprio case: julho era o ponto mais baixo."
+    q: Como foi o case de refresh de marca?
+    a: "Em julho de 2026, o alcance de uma conta do setor de saúde atendida na Camila ficou 57,5% abaixo de junho, e cada conta alcançada via o conteúdo 8,7 vezes: o conteúdo girava entre as mesmas pessoas, e publicar mais só aumentaria a repetição. Vitor conduziu uma nova expressão visual, pessoas reais no centro das peças e uma grade de publicação nos picos de audiência. De julho a setembro, o alcance mensal foi de 3,1 mil para 9,7 mil contas (+213%), as interações de 238 para 1,9 mil (+698%) e as visualizações de 27,1 mil para 45,6 mil (+68%). O limite está no próprio case: julho era o ponto mais baixo."
     variantes: [Como ele aumentou o alcance da conta, Qual foi o resultado do refresh de marca, Me conta o case do alcance]
     chaves: [refresh, refresh de marca, alcance, 213, expressão visual, redes sociais, seguidores, meta business suite, conta de saúde, case da camila]
   mcdonalds-grammys:
@@ -136,21 +174,21 @@ itens:
     chaves: [prisma, prêmio prisma, jurados, palestrantes, evento, premiação, convidados]
   numeros:
     q: Quais são os principais números?
-    a: "Na Smart Fit: detração de 80% para menos de 20% (60 pontos percentuais), interações por analista de 60 para 120 por dia, 762 academias e R$ 0 de mídia incremental. Na Camila: alcance mensal de 3,1 mil para 9,7 mil (+213%), interações de 238 para 1,9 mil (+698%) e visualizações de 27,1 mil para 45,6 mil (+68%). No McDonald's: 3 de 3 respostas aprovadas no primeiro envio. Na Hoom: 100% das entregas no prazo."
+    a: "Na Smart Fit: detração de 80% para menos de 20% (60 pontos percentuais), interações por analista de 60 para 120 por dia, 762 academias e R$ 0 de mídia incremental. No refresh de marca: alcance mensal de 3,1 mil para 9,7 mil (+213%), interações de 238 para 1,9 mil (+698%) e visualizações de 27,1 mil para 45,6 mil (+68%). No McDonald's: 3 de 3 respostas aprovadas no primeiro envio. Na Hoom: 100% das entregas no prazo."
     variantes: [Quais resultados ele já entregou, Quais são as métricas dele, Que impacto ele gerou]
     chaves: [números, resultados, métricas, kpis, impacto, entregou, resultado medido, percentual]
   fontes:
     q: De onde vêm os números?
-    a: "Cada número tem fonte, período e limite em Notas e fontes. A detração da Smart Fit vem da classificação de interações no Buzzmonitor e mede a conversa pública, não a opinião de todos os alunos. 762 é o número de unidades onde a ação rodou, não de pessoas alcançadas. Os números da Camila vêm do Meta Business Suite, e julho foi o mês mais baixo do período."
+    a: "Cada número tem fonte, período e limite em Notas e fontes. A detração da Smart Fit vem da classificação de interações no Buzzmonitor e mede a conversa pública, não a opinião de todos os alunos. 762 é o número de unidades onde a ação rodou, não de pessoas alcançadas. Os números do refresh de marca vêm do Meta Business Suite, e julho foi o mês mais baixo do período."
     variantes: [Os números são confiáveis, Como os resultados foram medidos, Qual o limite desses dados]
     chaves: [fonte, fontes, de onde vêm, confiável, comprovar, comprovação, limite, metodologia, notas, medido]
 
   # ---------------------------------------------------------------- projetos de ia
   projetos:
     q: Quais projetos de IA ele tem?
-    a: "São nove projetos próprios, em três grupos. Dados e decisão: Contraprova, Projeto ANT e Pulse. Experiência do cliente: A mesa compartilhada, Isca e Quiz de Cápsulas. Agentes e assistentes: FlightS, Bit e crIAtiva. Cada um tem site próprio e declara se os dados são reais, públicos, simulados ou fictícios."
-    variantes: [O que ele já construiu com IA, Quais produtos ele criou, Me mostra os projetos dele]
-    chaves: [projetos, projetos de ia, produtos, o que construiu, aplicativos, apps, portfólio de projetos]
+    a: "Vitor mantém 20 projetos próprios. O portfólio mostra uma seleção de nove, em três grupos. Dados e decisão: Contraprova, Projeto ANT e Pulse. Experiência do cliente: A mesa compartilhada, Isca e Quiz de Cápsulas. Agentes e assistentes: FlightS, Bit e crIAtiva. Cada um tem site próprio e declara se os dados são reais, públicos, simulados ou fictícios."
+    variantes: [O que ele já construiu com IA, Quais produtos ele criou, Me mostra os projetos dele, Quantos projetos ele tem]
+    chaves: [projetos, projetos de ia, projetos próprios, quantos projetos, produtos, o que construiu, aplicativos, apps, portfólio de projetos]
   construcao-com-ia:
     q: Como ele constrói com IA?
     a: "Quando a ferramenta certa não existe, Vitor especifica, constrói com Claude Code e coloca no ar. A regra de negócio, a decisão de produto e a validação são dele. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo interpreta e escreve, e há alternativa pronta para quando ele falha. Ele usa LLMs via API (Claude, GPT e Gemini), automação em n8n, React e GitHub Actions."
@@ -198,7 +236,7 @@ itens:
     chaves: [bit, projeto bit, quem é você, assistente, chatbot, robô, você é uma ia]
   criativa:
     q: O que é a crIAtiva?
-    a: "A crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor desenvolveu a ferramenta na Camila e a usa no dia a dia, para reduzir o retrabalho entre atendimento e criação. Está em uso, com dados reais e LLMs via API."
+    a: "A crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor desenvolveu a ferramenta para a rotina da agência em que trabalha e a usa no dia a dia, para reduzir o retrabalho entre atendimento e criação. Está em uso, com dados reais e LLMs via API."
     variantes: [Para que serve a crIAtiva, Como funciona a crIAtiva]
     chaves: [criativa, crIAtiva, referências visuais, briefing, moodboard, direcionamento criativo]
 
@@ -296,6 +334,6 @@ itens:
     chaves: [github, código, repositório, repositórios, repo, código aberto, open source]
   o-que-o-bit-sabe:
     q: O que você sabe responder?
-    a: "Respondo só sobre a carreira e a formação de Vitor, a partir do que está publicado neste portfólio: trajetória, resultados e cases, projetos de IA, formação, idiomas, competências e contato. Não invento nada e não uso IA generativa para responder. O que eu não souber, encaminho para ele."
+    a: "Respondo só sobre a carreira e a formação de Vitor, a partir do que está publicado neste portfólio: foco profissional, trajetória, resultados e cases, projetos de IA, formação, idiomas, competências e contato. Não invento nada e não uso IA generativa para responder. O que eu não souber, encaminho para ele."
     variantes: [O que posso perguntar, Como você funciona, Me ajuda]
     chaves: [o que posso perguntar, que perguntas, ajuda, socorro, como funciona, como você funciona, opções, temas, menu]
