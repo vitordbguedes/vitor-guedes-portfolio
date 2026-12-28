@@ -8,7 +8,7 @@ import path from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const site = path.resolve(process.argv[2] ?? ".");
 const destino = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../imagens");
-const navegador = await chromium.launch({ args: ["--allow-file-access-from-files"] });
+const navegador = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--allow-file-access-from-files"] });
 
 // Capas: a própria abertura do site, em 1200 × 630, sem menu nem botões.
 for (const idioma of ["pt", "en", "es", "it", "fr"]) {
@@ -18,12 +18,12 @@ for (const idioma of ["pt", "en", "es", "it", "fr"]) {
   await aba.route("**/*", (rota) => (rota.request().url().startsWith("file:") ? rota.continue() : rota.abort()));
   await aba.goto(pathToFileURL(pagina).href);
   await aba.addStyleTag({ content: `
-    .topo, .acoes, .fala p, .campo-legenda { display: none !important; }
-    .abertura { min-height: 0; height: 630px; }
-    .fala { justify-content: flex-end; padding: 0 48px 52px 60px; }
-    .fala::before { content: "Vitor Guedes"; margin: 54px 0 auto; color: var(--tinta); font-size: 30px; font-weight: 640; letter-spacing: -.01em; }
+    .topo, .acoes, .icones, .fala > p:not(.rotulo), .perguntar, .camadas { display: none !important; }
+    .abertura { min-height: 0; height: 630px; grid-template-columns: 1.15fr 1fr; }
+    .fala { justify-content: flex-end; padding: 0 24px 56px 60px; }
+    .fala::before { content: "Vitor Guedes"; margin: 52px 0 auto; color: #fff; font-size: 30px; font-weight: 640; letter-spacing: -.01em; }
     .fala h1 { margin: 0; font-size: 50px; }` });
-  await aba.evaluate(async () => { await document.fonts.ready; window.desenharCampo(document.querySelector(".campo")); });
+  await aba.evaluate(async () => { await document.fonts.ready; });
   await aba.waitForTimeout(300);
   await aba.screenshot({ path: path.join(destino, `compartilhar-${idioma}.jpg`), type: "jpeg", quality: 86 });
   await aba.close();
