@@ -1,0 +1,1572 @@
+{
+ "versao": 1,
+ "idioma": "en",
+ "ui": {
+  "nome": "Bit",
+  "papel": "Answers questions about Vitor’s career and education",
+  "fechar": "Close",
+  "recomecar": "Start over",
+  "enviar": "Send",
+  "campo": "Your question",
+  "exemplo": "Ask about Vitor’s career",
+  "nota": "Answers come only from what is published in this portfolio.",
+  "temas": "Topics",
+  "sugestoes": "Suggested questions",
+  "voce": "You",
+  "digitando": "Bit is typing",
+  "ola": "Hi, I’m Bit. I answer questions about Vitor’s career and education: experience, cases, AI projects, studies, languages and skills. Pick a question or type your own.",
+  "oi": "Hi! You can ask about Vitor’s experience, cases, projects, education, languages or skills.",
+  "obrigado": "You’re welcome. If you’d like to talk to Vitor, any of these channels works.",
+  "talvez": "I’m not sure I got that. Did you mean:",
+  "sem_resposta": "I couldn’t find that in what I know about Vitor’s career and education. For anything else, it’s best to ask him directly.",
+  "fora": "That’s not something I answer: I only talk about Vitor’s career and education. For anything else, please reach out to him directly.",
+  "ver_tambem": "Or see it in the portfolio:",
+  "erro": "I couldn’t load the answers right now. Vitor’s contact details are in the Contact section.",
+  "rotulo_case": "{nome} case",
+  "rotulo_secao": "See {nome}",
+  "rotulo_projeto": "Open {nome}"
+ },
+ "bancos": [
+  {
+   "id": "trajetoria",
+   "nome": "Career path",
+   "itens": [
+    "resumo",
+    "hoje",
+    "camila",
+    "como-entrou",
+    "elife",
+    "hoom",
+    "linha-do-tempo",
+    "farol",
+    "galaxia",
+    "lideranca",
+    "metodo",
+    "destaques"
+   ]
+  },
+  {
+   "id": "resultados",
+   "nome": "Results and cases",
+   "itens": [
+    "smart-fit",
+    "refresh-de-marca",
+    "mcdonalds-grammys",
+    "campanha-internacional",
+    "premio-prisma",
+    "numeros",
+    "fontes"
+   ]
+  },
+  {
+   "id": "projetos",
+   "nome": "AI projects",
+   "itens": [
+    "projetos",
+    "construcao-com-ia",
+    "contraprova",
+    "projeto-ant",
+    "pulse",
+    "comer-fora-ia",
+    "isca",
+    "quiz-de-capsulas",
+    "flights",
+    "bit",
+    "criativa"
+   ]
+  },
+  {
+   "id": "formacao",
+   "nome": "Education",
+   "itens": [
+    "curso",
+    "tcc",
+    "bolsas",
+    "certificacoes"
+   ]
+  },
+  {
+   "id": "idiomas",
+   "nome": "Languages",
+   "itens": [
+    "idiomas",
+    "ingles",
+    "idiomas-de-contato"
+   ]
+  },
+  {
+   "id": "competencias",
+   "nome": "Skills and tools",
+   "itens": [
+    "estrategia",
+    "dados",
+    "ia-e-produto",
+    "operacoes",
+    "ferramentas",
+    "repertorio"
+   ]
+  },
+  {
+   "id": "contato",
+   "nome": "Contact",
+   "itens": [
+    "contato",
+    "vaga",
+    "pdf",
+    "codigo",
+    "o-que-o-bit-sabe"
+   ]
+  }
+ ],
+ "itens": [
+  {
+   "id": "resumo",
+   "q": "Who is Vitor?",
+   "a": "Vitor Guedes is a marketing professional. He works across MarTech, brand strategy, operations and AI products: he turns customer data into business decisions and uses AI to build the tools that are missing. Today he runs three accounts at Camila and maintains nine AI projects of his own.",
+   "variantes": [
+    "Who is Vitor Guedes",
+    "Tell me about Vitor",
+    "What is his professional profile",
+    "Give me a summary of his career"
+   ],
+   "chaves": [
+    "who is",
+    "profile",
+    "summary",
+    "introduction",
+    "about him",
+    "introduce",
+    "background",
+    "marketing professional"
+   ],
+   "links": [
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    },
+    {
+     "href": "en/#cases",
+     "texto": "See Cases"
+    },
+    {
+     "href": "en/#projects",
+     "texto": "See AI projects"
+    }
+   ]
+  },
+  {
+   "id": "hoje",
+   "q": "What does he do today?",
+   "a": "Since July 2026, Vitor has worked at Camila, an integrated marketing, branding and communications agency, in Brand Strategy, Account Management and Planning. He owns the full cycle of three accounts at once: diagnosis, brief, execution, KPIs and client approval.",
+   "variantes": [
+    "Where does he work now",
+    "What is his current role",
+    "Which company is he at now",
+    "What is his current job"
+   ],
+   "chaves": [
+    "today",
+    "current",
+    "currently",
+    "current role",
+    "current job",
+    "works now",
+    "where does he work",
+    "current company",
+    "now"
+   ],
+   "links": [
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    },
+    {
+     "href": "en/cases/refresh-de-marca/",
+     "texto": "Camila case"
+    }
+   ]
+  },
+  {
+   "id": "camila",
+   "q": "What does he do at Camila?",
+   "a": "At Camila, Vitor set up the content cadence and the analytics routine that sustain about 60 assets a month. He created the performance report that became the semiannual template for every client at the agency and built crIAtiva, an internal tool that turns creative direction into visual references. On the main account, monthly reach went from 3.1K to 9.7K in three months.",
+   "variantes": [
+    "What are his responsibilities at Camila",
+    "What results did he get at Camila",
+    "What is his work at Camila like"
+   ],
+   "chaves": [
+    "camila",
+    "current agency",
+    "content cadence",
+    "performance report",
+    "assets a month",
+    "three accounts"
+   ],
+   "links": [
+    {
+     "href": "en/cases/refresh-de-marca/",
+     "texto": "Camila case"
+    },
+    {
+     "href": "p/criativa/?lang=en",
+     "texto": "Open crIAtiva"
+    },
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    }
+   ]
+  },
+  {
+   "id": "como-entrou",
+   "q": "How did he get each job?",
+   "a": "At Elife, Vitor got in on his fourth application. Each time, he came back with the previous feedback applied. His current work in brand strategy, at Camila, came from one of the relationships he built at Prêmio Prisma, where he looked after the ten judges and speakers. The portfolio doesn’t say how he joined Agência Hoom Interativa; that one is worth asking him directly.",
+   "variantes": [
+    "How did he get into Elife",
+    "How did he end up at Camila",
+    "How was he hired",
+    "How did he join Hoom"
+   ],
+   "chaves": [
+    "how did he get",
+    "how was he hired",
+    "hired",
+    "application",
+    "fourth application",
+    "hiring",
+    "joined camila",
+    "got into elife",
+    "selection process"
+   ],
+   "links": [
+    {
+     "href": "en/cases/premio-prisma/",
+     "texto": "Prisma case"
+    },
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    }
+   ]
+  },
+  {
+   "id": "elife",
+   "q": "What did he do at Elife?",
+   "a": "From April 2024 to January 2025, Vitor was a Customer Relationship Management (CRM) intern at Elife, a market intelligence, CRM and data consultancy. He did social listening, sentiment analysis and interaction classification in Buzzmonitor for eight brands in the Smart Fit ecosystem, with real-time crisis management and risk reporting to leadership and the client. The Smart Fit and McDonald’s cases come from that time.",
+   "variantes": [
+    "What was his internship at Elife like",
+    "What was his role at Elife",
+    "When did he work at Elife"
+   ],
+   "chaves": [
+    "elife",
+    "crm internship",
+    "crm intern",
+    "buzzmonitor",
+    "eight brands",
+    "consultancy",
+    "sentiment analysis"
+   ],
+   "links": [
+    {
+     "href": "en/cases/smart-fit/",
+     "texto": "Smart Fit case"
+    },
+    {
+     "href": "en/cases/mcdonalds-grammys/",
+     "texto": "McDonald's case"
+    },
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    }
+   ]
+  },
+  {
+   "id": "hoom",
+   "q": "What did he do at Agência Hoom Interativa?",
+   "a": "From December 2023 to December 2024, Vitor was a Project Coordination and Copywriting intern at Agência Hoom Interativa, a digital communications and interactive projects agency. He coordinated requests, deadlines and quality control for several clients alongside management, introduced the pre-launch review checklist and the single point of approval, and wrote campaigns, headlines and presentations.",
+   "variantes": [
+    "What was his internship at Hoom like",
+    "What was his role at Hoom",
+    "When did he work at Hoom"
+   ],
+   "chaves": [
+    "hoom",
+    "hoom interativa",
+    "agencia hoom",
+    "project coordination",
+    "copywriting",
+    "copywriter"
+   ],
+   "links": [
+    {
+     "href": "en/cases/campanha-internacional/",
+     "texto": "Hoom case"
+    },
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    }
+   ]
+  },
+  {
+   "id": "linha-do-tempo",
+   "q": "What is his career timeline?",
+   "a": "In order: Project Coordination and Copywriting intern at Agência Hoom Interativa, from December 2023 to December 2024; CRM intern at Elife, from April 2024 to January 2025; and, since July 2026, Brand Strategy, Account Management and Planning at Camila. Alongside that, his degree at UNIJORGE, from 2023 to 2026, and Agência Farol, which he co-founded in his first semester of college.",
+   "variantes": [
+    "Where has he worked",
+    "Which companies has he worked for",
+    "What is his work experience",
+    "How much experience does he have"
+   ],
+   "chaves": [
+    "experience",
+    "work experience",
+    "career path",
+    "career",
+    "companies",
+    "where has he worked",
+    "work history",
+    "timeline",
+    "years of experience"
+   ],
+   "links": [
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    },
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  },
+  {
+   "id": "farol",
+   "q": "What is Agência Farol?",
+   "a": "It’s a communications and marketing agency Vitor co-founded with seven classmates in their first semester of college. He is co-founder and lead. He set up the positioning, the operating model and the delivery process, with generative AI from research to editing. The agency has eight members and has served nine clients, and his capstone project was done with it.",
+   "variantes": [
+    "Did he found an agency",
+    "What does he do at Agência Farol",
+    "Does he have his own company"
+   ],
+   "chaves": [
+    "farol",
+    "agencia farol",
+    "co-founder",
+    "cofounder",
+    "co-founded",
+    "founded",
+    "founder",
+    "own agency",
+    "entrepreneur"
+   ],
+   "links": [
+    {
+     "href": "en/#leadership",
+     "texto": "See Leadership"
+    },
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  },
+  {
+   "id": "galaxia",
+   "q": "What did he do at Galáxia Comunicação?",
+   "a": "At Galáxia Comunicação, Vitor was a producer. He led the operation of a 30-person team alongside the student advisors, managing demand and coordinating campaign production.",
+   "variantes": [
+    "What was his role at Galáxia",
+    "What is Galáxia Comunicação"
+   ],
+   "chaves": [
+    "galaxia",
+    "galaxia comunicacao",
+    "producer",
+    "30 people"
+   ],
+   "links": [
+    {
+     "href": "en/#leadership",
+     "texto": "See Leadership"
+    }
+   ]
+  },
+  {
+   "id": "lideranca",
+   "q": "Does he have leadership experience?",
+   "a": "Yes, built alongside college and work. He is co-founder and lead of Agência Farol, with eight members and nine clients. At Galáxia Comunicação, he led a 30-person operation. At Prêmio Prisma, he hosted ten judges and speakers and co-directed the program. And, with no formal authority, he took the Smart Fit proposal from his direct lead all the way to the client.",
+   "variantes": [
+    "Has he led teams",
+    "Has he been a leader",
+    "Can he manage people"
+   ],
+   "chaves": [
+    "leadership",
+    "leader",
+    "led",
+    "lead",
+    "team",
+    "teams",
+    "people management",
+    "manage people",
+    "managed a team"
+   ],
+   "links": [
+    {
+     "href": "en/#leadership",
+     "texto": "See Leadership"
+    },
+    {
+     "href": "en/cases/premio-prisma/",
+     "texto": "Prisma case"
+    }
+   ]
+  },
+  {
+   "id": "metodo",
+   "q": "How does he work?",
+   "a": "Six habits show up in his work: he reads the content before the chart, looks for the cause before the action, brings options with stated risk, uses what exists before asking for budget, keeps rules in code and language in AI, and turns corrections into process. Each habit has a real example in the How I work section.",
+   "variantes": [
+    "What is his way of working",
+    "What is his method",
+    "How does he make decisions"
+   ],
+   "chaves": [
+    "method",
+    "how does he work",
+    "way of working",
+    "habits",
+    "working style",
+    "approach",
+    "decision making"
+   ],
+   "links": [
+    {
+     "href": "en/#how",
+     "texto": "See How I work"
+    }
+   ]
+  },
+  {
+   "id": "destaques",
+   "q": "What are his main highlights?",
+   "a": "I show the facts and leave the judgment to you. Three results sum up Vitor’s work: a 60 percentage point drop in detraction at Smart Fit, with a rollout in 762 gyms and R$ 0 in incremental media; monthly reach from 3.1K to 9.7K accounts on a Camila account; and a capstone project graded 10 with distinction.",
+   "variantes": [
+    "Why hire Vitor",
+    "What sets him apart",
+    "What are his biggest achievements"
+   ],
+   "chaves": [
+    "highlights",
+    "differentiator",
+    "why hire",
+    "hire",
+    "strengths",
+    "achievements",
+    "stand out",
+    "worth it"
+   ],
+   "links": [
+    {
+     "href": "en/#impact",
+     "texto": "See Results"
+    },
+    {
+     "href": "en/#cases",
+     "texto": "See Cases"
+    }
+   ]
+  },
+  {
+   "id": "smart-fit",
+   "q": "How did the Smart Fit case go?",
+   "a": "During the Paris 2024 Olympics, 80% of the mentions of Smart Fit in social listening were negative. Vitor, about four months into a CRM internship at Elife, read the content and saw that members wanted to watch the Games on the gym screens. The first proposal was rejected; the second had four zero-cost fronts using the TVs already there, and went through his direct lead, the quality team and the client. Result: a rollout in 762 gyms, with R$ 0 in incremental media, and detraction from 80% to under 20%, a drop of 60 percentage points.",
+   "variantes": [
+    "What happened at Smart Fit",
+    "What was the result at Smart Fit",
+    "Tell me about the Olympics case"
+   ],
+   "chaves": [
+    "smart fit",
+    "smartfit",
+    "olympics",
+    "paris 2024",
+    "detraction",
+    "762",
+    "gyms",
+    "gym tvs"
+   ],
+   "links": [
+    {
+     "href": "en/cases/smart-fit/",
+     "texto": "Smart Fit case"
+    }
+   ]
+  },
+  {
+   "id": "refresh-de-marca",
+   "q": "How did the brand refresh case at Camila go?",
+   "a": "In July 2026, the reach of a healthcare account was 57.5% below June, and each account reached saw the content 8.7 times. Vitor led a new visual expression, real people at the center of the pieces and a publishing schedule built around audience peaks. From July to September, monthly reach went from 3.1K to 9.7K accounts (+213%), interactions from 238 to 1.9K (+698%) and views from 27.1K to 45.6K (+68%). The limit is in the case itself: July was the lowest point.",
+   "variantes": [
+    "How did he grow the account's reach",
+    "What was the result of the brand refresh",
+    "Tell me about the reach case"
+   ],
+   "chaves": [
+    "refresh",
+    "brand refresh",
+    "reach",
+    "213",
+    "visual expression",
+    "social media",
+    "followers",
+    "meta business suite",
+    "healthcare account",
+    "camila case"
+   ],
+   "links": [
+    {
+     "href": "en/cases/refresh-de-marca/",
+     "texto": "Camila case"
+    }
+   ]
+  },
+  {
+   "id": "mcdonalds-grammys",
+   "q": "How did the McDonald’s × GRAMMYs case go?",
+   "a": "Sabrina Carpenter, with six GRAMMY nominations, said she was saving her first trip to McDonald’s for after winning the award, and her Brazilian fandom mobilized. The account belonged to another team at Elife, outside Vitor’s team scope. He spotted the trendjacking window, assessed the brand risk and brought three paths, each with its own level of boldness and a clear limit. All three replies were approved on first submission, with no copy changes. The roughly 490 comments in the original conversation are not his result.",
+   "variantes": [
+    "What did he do with Sabrina Carpenter",
+    "Tell me about the McDonald's case",
+    "How did the GRAMMYs trendjacking go"
+   ],
+   "chaves": [
+    "mcdonald's",
+    "mcdonalds",
+    "mc donalds",
+    "sabrina carpenter",
+    "sabrina",
+    "grammy",
+    "grammys",
+    "trendjacking"
+   ],
+   "links": [
+    {
+     "href": "en/cases/mcdonalds-grammys/",
+     "texto": "McDonald's case"
+    }
+   ]
+  },
+  {
+   "id": "campanha-internacional",
+   "q": "How did the international campaign at Hoom go?",
+   "a": "A few hours before going live, an international campaign was entirely in Portuguese and had to go out in English the same day, with the media already bought. Vitor was the only fluent person available. He agreed with the approvers on what couldn’t change and adapted the material, keeping a single version in circulation. 100% of the deliverables went out on time, with no media replanning, and the next day he created a pre-launch checklist with a mandatory language check. The case measures deadline and process, not commercial results.",
+   "variantes": [
+    "Tell me about the English campaign case",
+    "What happened with the Hoom campaign"
+   ],
+   "chaves": [
+    "international campaign",
+    "campaign in english",
+    "wrong language",
+    "go-live",
+    "deadline",
+    "checklist",
+    "pre-launch"
+   ],
+   "links": [
+    {
+     "href": "en/cases/campanha-internacional/",
+     "texto": "Hoom case"
+    }
+   ]
+  },
+  {
+   "id": "premio-prisma",
+   "q": "What did he do at Prêmio Prisma?",
+   "a": "Prêmio Prisma is a university award. In its first edition, it needed industry professionals to agree to judge and speak with no track record to show. Vitor looked after the ten judges and speakers, from invitation to post-event, and co-directed the Programming Office. The program was delivered in full, and one of the relationships built there led to his current work in brand strategy.",
+   "variantes": [
+    "Tell me about the Prêmio Prisma case",
+    "How did the Prisma event go"
+   ],
+   "chaves": [
+    "prisma",
+    "premio prisma",
+    "prisma award",
+    "judges",
+    "speakers",
+    "event",
+    "award",
+    "guests"
+   ],
+   "links": [
+    {
+     "href": "en/cases/premio-prisma/",
+     "texto": "Prisma case"
+    }
+   ]
+  },
+  {
+   "id": "numeros",
+   "q": "What are the key numbers?",
+   "a": "At Smart Fit: detraction from 80% to under 20% (60 percentage points), interactions per analyst from 60 to 120 a day, 762 gyms and R$ 0 in incremental media. At Camila: monthly reach from 3.1K to 9.7K (+213%), interactions from 238 to 1.9K (+698%) and views from 27.1K to 45.6K (+68%). For McDonald’s: 3 of 3 replies approved on first submission. At Hoom: 100% of deliverables on time.",
+   "variantes": [
+    "What results has he delivered",
+    "What are his metrics",
+    "What impact has he had"
+   ],
+   "chaves": [
+    "numbers",
+    "results",
+    "metrics",
+    "kpis",
+    "impact",
+    "delivered",
+    "measured results",
+    "percentage"
+   ],
+   "links": [
+    {
+     "href": "en/#impact",
+     "texto": "See Results"
+    },
+    {
+     "href": "en/#notes",
+     "texto": "See Notes and sources"
+    }
+   ]
+  },
+  {
+   "id": "fontes",
+   "q": "Where do the numbers come from?",
+   "a": "Every number has a source, a period and a limit in Notes and sources. Smart Fit’s detraction comes from interaction classification in Buzzmonitor and measures the public conversation, not the opinion of every member. 762 is the number of gyms where the action ran, not of people reached. Camila’s numbers come from Meta Business Suite, and July was the lowest month of the period.",
+   "variantes": [
+    "Are the numbers reliable",
+    "How were the results measured",
+    "What are the limits of this data"
+   ],
+   "chaves": [
+    "source",
+    "sources",
+    "where do they come from",
+    "reliable",
+    "proof",
+    "evidence",
+    "limit",
+    "methodology",
+    "notes",
+    "measured"
+   ],
+   "links": [
+    {
+     "href": "en/#notes",
+     "texto": "See Notes and sources"
+    }
+   ]
+  },
+  {
+   "id": "projetos",
+   "q": "What AI projects does he have?",
+   "a": "Nine projects of his own, in three groups. Data and decisions: Contraprova, Projeto ANT and Pulse. Customer experience: A mesa compartilhada, Isca and Quiz de Cápsulas. Agents and assistants: FlightS, Bit and crIAtiva. Each one has its own site and states whether its data is real, public, simulated or fictional.",
+   "variantes": [
+    "What has he built with AI",
+    "Which products has he created",
+    "Show me his projects"
+   ],
+   "chaves": [
+    "projects",
+    "ai projects",
+    "products",
+    "what has he built",
+    "applications",
+    "apps",
+    "project portfolio"
+   ],
+   "links": [
+    {
+     "href": "en/#projects",
+     "texto": "See AI projects"
+    }
+   ]
+  },
+  {
+   "id": "construcao-com-ia",
+   "q": "How does he build with AI?",
+   "a": "When the right tool doesn’t exist, Vitor specifies it, builds it with Claude Code and puts it online. The business rules, the product decisions and the validation are his. Scores, rankings and safety rules, like allergies, live in code that can be audited; the model interprets and writes, and there is a fallback ready for when it fails. He uses LLMs via API (Claude, GPT and Gemini), automation in n8n, React and GitHub Actions.",
+   "variantes": [
+    "How does he use artificial intelligence",
+    "Does he code",
+    "Does he know how to use AI"
+   ],
+   "chaves": [
+    "ai",
+    "artificial intelligence",
+    "claude code",
+    "claude",
+    "llm",
+    "llms",
+    "gpt",
+    "chatgpt",
+    "gemini",
+    "coding",
+    "code",
+    "vibe coding"
+   ],
+   "links": [
+    {
+     "href": "en/#projects",
+     "texto": "See AI projects"
+    },
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    }
+   ]
+  },
+  {
+   "id": "contraprova",
+   "q": "What is Contraprova?",
+   "a": "When an indicator leaves its expected range, Contraprova checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve. It’s under construction, built with n8n and SQL, on a real, public e-commerce dataset with 99 thousand Olist orders.",
+   "variantes": [
+    "What is Contraprova for",
+    "How does Contraprova work"
+   ],
+   "chaves": [
+    "contraprova",
+    "indicator out of range",
+    "anomaly",
+    "olist",
+    "kpi cause"
+   ],
+   "links": [
+    {
+     "href": "p/contraprova/?lang=en",
+     "texto": "Open Contraprova"
+    }
+   ]
+  },
+  {
+   "id": "projeto-ant",
+   "q": "What is Projeto ANT?",
+   "a": "It’s three decision-support tools born from the Smart Fit case: campaign execution risk, root cause of detraction and an audit of recommendations. It’s a set of MVPs in development, with simulated data that is always labeled. It has no users in production and no validated results yet.",
+   "variantes": [
+    "What is Project ANT for",
+    "Is ANT in production"
+   ],
+   "chaves": [
+    "ant",
+    "projeto ant",
+    "project ant",
+    "mvp",
+    "mvps",
+    "decision support",
+    "campaign risk",
+    "root cause"
+   ],
+   "links": [
+    {
+     "href": "p/projeto-ant/?lang=en",
+     "texto": "Open Projeto ANT"
+    },
+    {
+     "href": "en/cases/smart-fit/",
+     "texto": "Smart Fit case"
+    }
+   ]
+  },
+  {
+   "id": "pulse",
+   "q": "What is Pulse?",
+   "a": "Pulse is an n8n workflow that reads the week’s indicators, separates what changed from what is noise and writes the Monday report. The workflow was tested with sample data.",
+   "variantes": [
+    "What is Pulse for",
+    "How does Pulse work"
+   ],
+   "chaves": [
+    "pulse",
+    "weekly report",
+    "monday report",
+    "weekly indicators",
+    "noise"
+   ],
+   "links": [
+    {
+     "href": "p/pulse/?lang=en",
+     "texto": "Open Pulse"
+    }
+   ]
+  },
+  {
+   "id": "comer-fora-ia",
+   "q": "What is A mesa compartilhada?",
+   "a": "It’s an AI host for group orders at restaurants. Allergies and restrictions are handled by rules in code, without depending on the model. It’s a concept Vitor designed for iFood, but unofficial: an independent prototype with fictional data and no ties to the company.",
+   "variantes": [
+    "What is Comer Fora",
+    "Did he work for iFood",
+    "What is the shared table project"
+   ],
+   "chaves": [
+    "mesa compartilhada",
+    "a mesa compartilhada",
+    "shared table",
+    "comer fora",
+    "ifood",
+    "restaurant",
+    "group order",
+    "allergy"
+   ],
+   "links": [
+    {
+     "href": "https://comer-fora-ia.vercel.app?lang=en",
+     "texto": "Open A mesa compartilhada"
+    }
+   ]
+  },
+  {
+   "id": "isca",
+   "q": "What is Isca?",
+   "a": "Isca reads suspicious messages and shows what they ask for, which triggers they use and what can’t be verified. For brands, it checks whether their own campaign looks like a scam. It’s under construction, with real, public data.",
+   "variantes": [
+    "What is Isca for",
+    "How does Isca work"
+   ],
+   "chaves": [
+    "isca",
+    "scam",
+    "scams",
+    "phishing",
+    "suspicious message",
+    "fraud"
+   ],
+   "links": [
+    {
+     "href": "p/isca/?lang=en",
+     "texto": "Open Isca"
+    }
+   ]
+  },
+  {
+   "id": "quiz-de-capsulas",
+   "q": "What is Quiz de Cápsulas?",
+   "a": "It’s a deterministic recommendation engine that lowers the risk of choosing from a catalog of coffee capsules. It’s an original prototype with fictional data, no ties to any brand and no AI at runtime.",
+   "variantes": [
+    "What is the capsule quiz for",
+    "Is the quiz from a brand"
+   ],
+   "chaves": [
+    "quiz",
+    "quiz de capsulas",
+    "capsule quiz",
+    "capsules",
+    "capsule",
+    "coffee",
+    "coffee recommendation"
+   ],
+   "links": [
+    {
+     "href": "p/quiz-de-capsulas/?lang=en",
+     "texto": "Open Quiz de Cápsulas"
+    }
+   ]
+  },
+  {
+   "id": "flights",
+   "q": "What is FlightS?",
+   "a": "FlightS is an agent that tracks airfares, works out the total cost of the trip and decides when it’s worth sending a Telegram alert. It started as a personal tool, to buy one ticket on a specific date and time of day, and was later opened to any route. It’s in use, with real data, built with Python, GitHub Actions, Gemini and Telegram.",
+   "variantes": [
+    "What is FlightS for",
+    "How does FlightS work"
+   ],
+   "chaves": [
+    "flights",
+    "flight",
+    "ticket",
+    "tickets",
+    "airfare",
+    "airfares",
+    "telegram",
+    "travel",
+    "plane"
+   ],
+   "links": [
+    {
+     "href": "p/flights/?lang=en",
+     "texto": "Open FlightS"
+    }
+   ]
+  },
+  {
+   "id": "bit",
+   "q": "What is the Bit project?",
+   "a": "Bit is the assistant that answers questions about Vitor’s work and shows the passage that supports each answer. The full project has its own site and is under construction. Here in the portfolio, I’m the pocket version: I answer only from a bank of questions and answers about his career and education.",
+   "variantes": [
+    "Who are you",
+    "Are you an AI",
+    "What is Bit"
+   ],
+   "chaves": [
+    "bit",
+    "bit project",
+    "who are you",
+    "assistant",
+    "chatbot",
+    "robot",
+    "are you an ai"
+   ],
+   "links": [
+    {
+     "href": "p/bit/?lang=en",
+     "texto": "Open Bit"
+    }
+   ]
+  },
+  {
+   "id": "criativa",
+   "q": "What is crIAtiva?",
+   "a": "crIAtiva turns a brief into visual references, with the reason for each choice. Vitor built the tool at Camila and uses it day to day, to cut rework between the account and creative teams. It’s in use, with real data and LLMs via API.",
+   "variantes": [
+    "What is crIAtiva for",
+    "How does crIAtiva work"
+   ],
+   "chaves": [
+    "criativa",
+    "crIAtiva",
+    "visual references",
+    "brief",
+    "moodboard",
+    "creative direction"
+   ],
+   "links": [
+    {
+     "href": "p/criativa/?lang=en",
+     "texto": "Open crIAtiva"
+    }
+   ]
+  },
+  {
+   "id": "curso",
+   "q": "What is his education?",
+   "a": "Vitor’s education is a bachelor’s degree in Communications, Advertising and Marketing at Centro Universitário Jorge Amado (UNIJORGE), from 2023 to 2026. His capstone project was graded 10 with distinction.",
+   "variantes": [
+    "What did he study",
+    "Which college did he go to",
+    "Where did he study",
+    "What is his degree"
+   ],
+   "chaves": [
+    "education",
+    "college",
+    "university",
+    "degree",
+    "bachelor",
+    "studied",
+    "studies",
+    "unijorge",
+    "advertising",
+    "major",
+    "diploma",
+    "graduated",
+    "graduate"
+   ],
+   "links": [
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  },
+  {
+   "id": "tcc",
+   "q": "What was his capstone project?",
+   "a": "His capstone project was graded 10 with distinction, the first distinction given to a capstone in the program since 2022. It was the communication and marketing strategy plan for Barraca do Lôro, developed with Agência Farol. Vitor led four of the five workstreams (research, communication and campaign, media, and sales promotion) and wrote the branding, experiential marketing and neuromarketing sections.",
+   "variantes": [
+    "What was the topic of his thesis",
+    "What grade did his capstone get"
+   ],
+   "chaves": [
+    "capstone",
+    "thesis",
+    "final project",
+    "dissertation",
+    "barraca do loro",
+    "grade 10",
+    "distinction",
+    "tcc"
+   ],
+   "links": [
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  },
+  {
+   "id": "bolsas",
+   "q": "Does he have scholarships abroad?",
+   "a": "Yes. Vitor was admitted with merit scholarships as a Marketing major to St. Thomas Aquinas College, in New York, and the University of La Verne, in California. The admission letter is in the Education section.",
+   "variantes": [
+    "Was he admitted to a university abroad",
+    "Did he study in the United States"
+   ],
+   "chaves": [
+    "scholarship",
+    "scholarships",
+    "abroad",
+    "united states",
+    "usa",
+    "st thomas aquinas",
+    "la verne",
+    "exchange",
+    "admission"
+   ],
+   "links": [
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  },
+  {
+   "id": "certificacoes",
+   "q": "What certifications does he have?",
+   "a": "Leadership (Santander Open Academy), Consumer Behavior Essentials (Santander Open Academy and University of Miami), Digital Marketing (FaSouza), Excel (Fundação Bradesco) and Power BI (Udemy).",
+   "variantes": [
+    "What extra courses has he taken",
+    "Does he have certificates"
+   ],
+   "chaves": [
+    "certification",
+    "certifications",
+    "certificate",
+    "certificates",
+    "courses",
+    "online course",
+    "santander",
+    "udemy"
+   ],
+   "links": [
+    {
+     "href": "en/#certificados",
+     "texto": "See Certifications"
+    }
+   ]
+  },
+  {
+   "id": "idiomas",
+   "q": "What languages does he speak?",
+   "a": "Native Portuguese. Fluent English, C2, with 100% on the EF English Test. Intermediate Spanish, B1. Basic French and Italian, A1.",
+   "variantes": [
+    "Which languages does he know",
+    "What is his level of Spanish"
+   ],
+   "chaves": [
+    "languages",
+    "language",
+    "speak",
+    "speaks",
+    "spanish",
+    "french",
+    "italian",
+    "portuguese",
+    "level"
+   ],
+   "links": [
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  },
+  {
+   "id": "ingles",
+   "q": "Is he fluent in English?",
+   "a": "Yes. Vitor’s English is fluent, C2, with 100% on the EF English Test. At Hoom, he was the only fluent person available to adapt an international campaign into English on the day it went live.",
+   "variantes": [
+    "Does he speak English",
+    "What is his level of English"
+   ],
+   "chaves": [
+    "english",
+    "fluent",
+    "fluency",
+    "c2",
+    "ef english test",
+    "english level"
+   ],
+   "links": [
+    {
+     "href": "en/cases/campanha-internacional/",
+     "texto": "Hoom case"
+    }
+   ]
+  },
+  {
+   "id": "idiomas-de-contato",
+   "q": "In which languages can I talk to him?",
+   "a": "Vitor replies in Portuguese, English and Spanish. His contact details are in the Contact section.",
+   "variantes": [
+    "Can I write in English",
+    "Does he reply in Spanish"
+   ],
+   "chaves": [
+    "reply in",
+    "write in english",
+    "write in spanish",
+    "contact language",
+    "interview in english"
+   ],
+   "links": [
+    {
+     "href": "en/#contact",
+     "texto": "See Contact"
+    }
+   ]
+  },
+  {
+   "id": "estrategia",
+   "q": "What are his strategy and marketing skills?",
+   "a": "Brand strategy and planning, consumer insights and social listening, CRM and customer experience, trendjacking and brand safety, and copywriting. In the Skills section, each one points to the case where it was used.",
+   "variantes": [
+    "What does he know about marketing",
+    "What are his marketing skills"
+   ],
+   "chaves": [
+    "strategy",
+    "marketing",
+    "brand strategy",
+    "branding",
+    "planning",
+    "consumer insights",
+    "social listening",
+    "crm",
+    "customer experience",
+    "copywriting",
+    "brand safety"
+   ],
+   "links": [
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    }
+   ]
+  },
+  {
+   "id": "dados",
+   "q": "What does he know about data?",
+   "a": "KPIs, root cause and action plans, Google Analytics and Meta Business Suite, Buzzmonitor, Python and SQL, Power BI and advanced Excel. KPIs and root cause show up in the brand refresh case and in Contraprova; Python and SQL, in FlightS and Projeto ANT.",
+   "variantes": [
+    "Can he analyze data",
+    "Does he know Python",
+    "Does he know SQL"
+   ],
+   "chaves": [
+    "data",
+    "data analysis",
+    "analytics",
+    "python",
+    "sql",
+    "power bi",
+    "excel",
+    "google analytics",
+    "kpi",
+    "kpis"
+   ],
+   "links": [
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    }
+   ]
+  },
+  {
+   "id": "ia-e-produto",
+   "q": "What are his AI and product skills?",
+   "a": "Product specification and business rules, building with Claude Code, LLMs via API (Claude, GPT and Gemini), automation in n8n, React, REST APIs and GitHub Actions. All of it shows up in the AI projects.",
+   "variantes": [
+    "What does he know about product",
+    "Can he build automations"
+   ],
+   "chaves": [
+    "product",
+    "specification",
+    "business rules",
+    "react",
+    "api",
+    "rest apis",
+    "github actions",
+    "automation",
+    "automations",
+    "n8n"
+   ],
+   "links": [
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    },
+    {
+     "href": "en/#projects",
+     "texto": "See AI projects"
+    }
+   ]
+  },
+  {
+   "id": "operacoes",
+   "q": "What are his operations and management skills?",
+   "a": "Business cases and influence without authority, stakeholder management, crisis and risk management, and process, QA and SLA. The examples are in the Smart Fit, McDonald’s, international campaign and Prêmio Prisma cases.",
+   "variantes": [
+    "What does he know about management",
+    "Can he handle a crisis"
+   ],
+   "chaves": [
+    "operations",
+    "management",
+    "stakeholders",
+    "business case",
+    "crisis",
+    "crisis management",
+    "risk",
+    "process",
+    "qa",
+    "sla",
+    "project management"
+   ],
+   "links": [
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    }
+   ]
+  },
+  {
+   "id": "ferramentas",
+   "q": "What tools does he use?",
+   "a": "In marketing and data: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI and Excel. In product building: Claude Code, LLMs via API (Claude, GPT and Gemini), n8n, Python, SQL, React and GitHub Actions.",
+   "variantes": [
+    "Which software does he master",
+    "What is his stack"
+   ],
+   "chaves": [
+    "tools",
+    "tool",
+    "software",
+    "stack",
+    "technologies",
+    "technology",
+    "programs",
+    "toolkit"
+   ],
+   "links": [
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    }
+   ]
+  },
+  {
+   "id": "repertorio",
+   "q": "What else is in his toolkit?",
+   "a": "Also in the toolkit: media planning (online, OOH and DOOH), market research, neuromarketing, budget management, prompt engineering, PostgreSQL, Scrum and Kanban.",
+   "variantes": [
+    "Does he know media planning",
+    "Does he know agile methods"
+   ],
+   "chaves": [
+    "media",
+    "media planning",
+    "ooh",
+    "dooh",
+    "market research",
+    "neuromarketing",
+    "budget",
+    "prompt",
+    "postgresql",
+    "scrum",
+    "kanban",
+    "agile"
+   ],
+   "links": [
+    {
+     "href": "en/#skills",
+     "texto": "See Skills"
+    }
+   ]
+  },
+  {
+   "id": "contato",
+   "q": "How can I contact Vitor?",
+   "a": "By email at vitordbguedes@gmail.com, on WhatsApp at +55 71 98193-7734, on LinkedIn or through the form in the Contact section. He replies in Portuguese, English and Spanish.",
+   "variantes": [
+    "What is his email",
+    "What is his WhatsApp",
+    "What is his LinkedIn"
+   ],
+   "chaves": [
+    "contact",
+    "reach",
+    "talk to",
+    "email",
+    "e-mail",
+    "whatsapp",
+    "linkedin",
+    "phone",
+    "get in touch",
+    "send a message"
+   ],
+   "links": [
+    {
+     "href": "mailto:vitordbguedes@gmail.com",
+     "texto": "Email"
+    },
+    {
+     "href": "https://wa.me/5571981937734",
+     "texto": "WhatsApp"
+    },
+    {
+     "href": "https://www.linkedin.com/in/vitormbguedes",
+     "texto": "LinkedIn"
+    },
+    {
+     "href": "https://github.com/vitordbguedes",
+     "texto": "GitHub"
+    },
+    {
+     "href": "en/#contact",
+     "texto": "See Contact"
+    }
+   ]
+  },
+  {
+   "id": "vaga",
+   "q": "I have a role for him. What’s next?",
+   "a": "For a role, a project or a question about any of the cases, the way forward is to write to Vitor directly, through the form in the Contact section or the channel you prefer. I don’t speak for him about job terms.",
+   "variantes": [
+    "Is he open to offers",
+    "I want to offer him an opportunity",
+    "I'm a recruiter"
+   ],
+   "chaves": [
+    "role",
+    "job opening",
+    "opening",
+    "opportunity",
+    "offer",
+    "offers",
+    "interview",
+    "recruiter",
+    "freelance",
+    "available",
+    "availability"
+   ],
+   "links": [
+    {
+     "href": "en/#contact",
+     "texto": "See Contact"
+    },
+    {
+     "href": "mailto:vitordbguedes@gmail.com",
+     "texto": "Email"
+    },
+    {
+     "href": "https://www.linkedin.com/in/vitormbguedes",
+     "texto": "LinkedIn"
+    }
+   ]
+  },
+  {
+   "id": "pdf",
+   "q": "Is there a resume or portfolio PDF?",
+   "a": "Yes. The whole portfolio is available as a PDF, in each of the site’s five languages. The link below opens the version in this language.",
+   "variantes": [
+    "Can I download his resume",
+    "Where is his CV"
+   ],
+   "chaves": [
+    "pdf",
+    "resume",
+    "cv",
+    "download",
+    "print",
+    "curriculum"
+   ],
+   "links": [
+    {
+     "href": "en/Vitor-Guedes-Portfolio.pdf",
+     "texto": "Portfolio as PDF"
+    }
+   ]
+  },
+  {
+   "id": "codigo",
+   "q": "Where can I see his code?",
+   "a": "On GitHub, at github.com/vitordbguedes. The code of this portfolio is open too, and each AI project has its own site in the Projects section.",
+   "variantes": [
+    "Does he have GitHub",
+    "Can I see his repositories"
+   ],
+   "chaves": [
+    "github",
+    "code",
+    "repository",
+    "repositories",
+    "repo",
+    "open source",
+    "source code"
+   ],
+   "links": [
+    {
+     "href": "https://github.com/vitordbguedes",
+     "texto": "GitHub"
+    },
+    {
+     "href": "https://github.com/vitordbguedes/vitor-guedes-portfolio",
+     "texto": "This site’s code"
+    }
+   ]
+  },
+  {
+   "id": "o-que-o-bit-sabe",
+   "q": "What can you answer?",
+   "a": "I only answer about Vitor’s career and education, based on what is published in this portfolio: career path, results and cases, AI projects, education, languages, skills and contact. I don’t make anything up and I don’t use generative AI to answer. Whatever I don’t know, I send to him.",
+   "variantes": [
+    "What can I ask",
+    "How do you work",
+    "Help me"
+   ],
+   "chaves": [
+    "what can i ask",
+    "which questions",
+    "help",
+    "how do you work",
+    "options",
+    "topics",
+    "menu"
+   ],
+   "links": [
+    {
+     "href": "en/#cases",
+     "texto": "See Cases"
+    },
+    {
+     "href": "en/#projects",
+     "texto": "See AI projects"
+    },
+    {
+     "href": "en/#experience",
+     "texto": "See Experience"
+    },
+    {
+     "href": "en/#education",
+     "texto": "See Education"
+    }
+   ]
+  }
+ ],
+ "termos": {
+  "oi": [
+   "hi",
+   "hello",
+   "hey",
+   "good morning",
+   "good afternoon",
+   "good evening",
+   "how are you"
+  ],
+  "obrigado": [
+   "thanks",
+   "thank you",
+   "thx",
+   "cheers",
+   "much appreciated"
+  ],
+  "fora": [
+   "salary",
+   "salaries",
+   "salary expectation",
+   "compensation",
+   "wage",
+   "wages",
+   "how much does he earn",
+   "how much does he make",
+   "paid",
+   "age",
+   "how old",
+   "birthday",
+   "married",
+   "girlfriend",
+   "boyfriend",
+   "wife",
+   "husband",
+   "kids",
+   "children",
+   "religion",
+   "church",
+   "politics",
+   "political",
+   "election",
+   "vote",
+   "football",
+   "soccer",
+   "zodiac",
+   "where does he live",
+   "music",
+   "song",
+   "songs",
+   "movie",
+   "movies",
+   "film",
+   "films",
+   "hobby",
+   "hobbies",
+   "car",
+   "cars",
+   "fun fact",
+   "fun facts"
+  ]
+ },
+ "redirecionar": {
+  "contato": [
+   {
+    "href": "https://wa.me/5571981937734",
+    "texto": "WhatsApp"
+   },
+   {
+    "href": "mailto:vitordbguedes@gmail.com",
+    "texto": "Email"
+   },
+   {
+    "href": "https://www.linkedin.com/in/vitormbguedes",
+    "texto": "LinkedIn"
+   },
+   {
+    "href": "https://github.com/vitordbguedes",
+    "texto": "GitHub"
+   }
+  ],
+  "secoes": [
+   {
+    "href": "en/#cases",
+    "texto": "See Cases"
+   },
+   {
+    "href": "en/#projects",
+    "texto": "See AI projects"
+   },
+   {
+    "href": "en/#experience",
+    "texto": "See Experience"
+   },
+   {
+    "href": "en/#education",
+    "texto": "See Education"
+   },
+   {
+    "href": "en/#contact",
+    "texto": "See Contact"
+   }
+  ]
+ }
+}
