@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "figuras.html" as fig %}
+{% import "icones.html" as ic %}
 {% block cabeca %}
-<link rel="preload" href="{{ raiz }}assets/img/retrato.webp" as="image" type="image/webp">
 <script type="application/ld+json">{{ dados_pessoa }}</script>
 {% if t.codigo == 'pt' %}<script>{{ redirecionar }}</script>{% endif %}
 {% endblock %}
@@ -9,20 +9,19 @@
 
 <section class="abertura">
   <div class="fala">
+    <p class="rotulo">{{ t.abertura.rotulo }}</p>
     <h1>{{ t.abertura.titulo }}</h1>
     <p>{{ t.abertura.texto }}</p>
     <div class="acoes">
       <a class="botao" href="#cases">{{ t.abertura.cases }}</a>
-      <a href="#projects">{{ t.abertura.projetos }}</a>
-      <a href="#contact">{{ t.abertura.escrever }}</a>
-      <a href="{{ c.contato.linkedin }}">{{ t.abertura.linkedin }}</a>
+      <a class="botao vazado" href="#projects">{{ t.abertura.projetos }}</a>
     </div>
+    {{ ic.canais(c, t) }}
   </div>
-  <div class="retrato">
-    <p class="campo-legenda"><a href="{{ ir(t.codigo, 'cases/smart-fit') }}" title="{{ t.abertura.legenda_longa }}">{{ t.abertura.legenda }}</a></p>
-    <img src="{{ raiz }}assets/img/retrato.webp" width="760" height="1205" alt="{{ t.abertura.retrato }}" fetchpriority="high">
-    {{ fig.campo(desenho) }}
-  </div>
+  <figure class="martech" role="img" aria-label="{{ t.abertura.animacao }}">
+    <canvas data-martech></canvas>
+    <ol class="camadas" aria-hidden="true">{% for camada in t.abertura.camadas %}<li><span>{{ '%02d' % loop.index }}</span>{{ camada }}</li>{% endfor %}</ol>
+  </figure>
 </section>
 
 <section class="secao" id="impact" aria-labelledby="t-impact">
@@ -70,7 +69,7 @@
       <article class="projeto{{ '' if p.tela else ' so-texto' }}" id="p-{{ id }}">
         {% if p.tela %}<div class="tela"><img src="{{ raiz }}assets/projetos/{{ id }}.webp" width="960" height="600" alt="" loading="lazy"></div>{% endif %}
         <div class="sobre-projeto">
-          <h4>{% if p.site %}<a href="{{ p.site | endereco_projeto(t.codigo, raiz) }}">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h4>
+          <h4>{% if p.site %}<a href="{{ p.site | endereco_projeto(t.codigo, raiz) }}" target="_blank" rel="noopener">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h4>
           <p>{{ t.projetos.itens[id] }}</p>
           <dl>
             <div><dt>{{ t.projetos.estado }}</dt><dd>{{ t.projetos.estados[p.estado] }}</dd></div>
@@ -151,7 +150,11 @@
       <h3>{{ t.formacao.tcc_titulo }}</h3>
       <p>{{ t.formacao.tcc_texto }}</p>
       <h3>{{ t.formacao.bolsas_titulo }}</h3>
-      <p>{{ t.formacao.bolsas_texto }} <a href="{{ raiz }}assets/img/admissao-stac.jpg">{{ t.formacao.bolsas_carta }}</a></p>
+      <p>{{ t.formacao.bolsas_texto }}</p>
+      <figure class="carta">
+        <a href="{{ raiz }}assets/img/admissao-stac.jpg" target="_blank" rel="noopener" aria-label="{{ t.formacao.carta_abrir }}"><img src="{{ raiz }}assets/img/admissao-stac.jpg" width="1100" height="1551" alt="{{ t.formacao.bolsas_carta }}" loading="lazy"></a>
+        <figcaption>{{ t.formacao.carta_legenda }}</figcaption>
+      </figure>
     </div>
     <div>
       <h3 id="certificados">{{ t.formacao.certificados_titulo }}</h3>
@@ -160,15 +163,18 @@
       <ul class="pares">{% for a, b, d in t.competencias.idiomas %}<li><b>{{ a }}</b><span>{{ b }}{% if d %}<br>{{ d }}{% endif %}</span></li>{% endfor %}</ul>
     </div>
   </div>
+  <div class="instituicoes">
+    <h3>{{ t.formacao.instituicoes_titulo }}</h3>
+    <ul>{% for i in c.instituicoes %}
+      <li><img src="{{ raiz }}assets/img/{{ i.logo }}" alt="{{ i.nome }}" loading="lazy"><span>{{ i.nome }}<br>{{ t.formacao.papeis[i.papel] }}</span></li>{% endfor %}
+    </ul>
+  </div>
 </section>
 
 <section class="secao" id="about" aria-labelledby="t-about">
   <header><h2 id="t-about">{{ t.sobre.titulo }}</h2></header>
   <div class="sobre">
     <div class="sobre-texto">{% for p in t.sobre.texto %}<p>{{ p }}</p>{% endfor %}</div>
-    {% for f in t.sobre.fotos %}
-    <figure class="pb"><img src="{{ raiz }}assets/img/{{ f.arquivo }}" width="900" height="900" alt="{{ f.alt }}" loading="lazy"><figcaption>{{ f.legenda }}</figcaption></figure>
-    {% endfor %}
   </div>
 </section>
 
@@ -176,10 +182,10 @@
   <header><h2 id="t-contact">{{ t.contato.titulo }}</h2><p>{{ t.contato.texto }}</p></header>
   <div class="contato">
     <ul class="canais">
-      <li><b>{{ t.contato.canais.email }}</b><span><a href="mailto:{{ c.contato.email }}">{{ c.contato.email }}</a> <button type="button" class="copiar" data-copiar="{{ c.contato.email }}" data-feito="{{ t.contato.copiado }}">{{ t.contato.copiar }}</button></span></li>
-      <li><b>{{ t.contato.canais.whatsapp }}</b><span><a href="https://wa.me/{{ c.contato.whatsapp }}">{{ c.contato.whatsapp_texto }}</a></span></li>
-      <li><b>{{ t.contato.canais.linkedin }}</b><span><a href="{{ c.contato.linkedin }}">{{ c.contato.linkedin_texto }}</a></span></li>
-      <li><b>{{ t.contato.canais.github }}</b><span><a href="{{ c.contato.github }}">{{ c.contato.github_texto }}</a></span></li>
+      <li><svg aria-hidden="true"><use href="#i-email"/></svg><b>{{ t.contato.canais.email }}</b><span><a href="mailto:{{ c.contato.email }}">{{ c.contato.email }}</a> <button type="button" class="copiar" data-copiar="{{ c.contato.email }}" data-feito="{{ t.contato.copiado }}">{{ t.contato.copiar }}</button></span></li>
+      <li><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><b>{{ t.contato.canais.whatsapp }}</b><span><a href="https://wa.me/{{ c.contato.whatsapp }}" target="_blank" rel="noopener">{{ c.contato.whatsapp_texto }}</a></span></li>
+      <li><svg aria-hidden="true"><use href="#i-linkedin"/></svg><b>{{ t.contato.canais.linkedin }}</b><span><a href="{{ c.contato.linkedin }}" target="_blank" rel="noopener">{{ c.contato.linkedin_texto }}</a></span></li>
+      <li><svg aria-hidden="true"><use href="#i-github"/></svg><b>{{ t.contato.canais.github }}</b><span><a href="{{ c.contato.github }}" target="_blank" rel="noopener">{{ c.contato.github_texto }}</a></span></li>
       {% if not previa %}<li class="em-tela"><b>{{ t.contato.canais.pdf }}</b><span><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.contato.canais.pdf_texto }}</a></span></li>{% endif %}
     </ul>
     <form class="mensagem" id="form" action="{{ c.contato.formulario }}" method="post" novalidate
@@ -204,3 +210,4 @@
   </ol>
 </section>
 {% endblock %}
+{% block scripts %}<script src="{{ raiz }}assets/js/martech.js?v={{ versao }}" defer></script>{% endblock %}

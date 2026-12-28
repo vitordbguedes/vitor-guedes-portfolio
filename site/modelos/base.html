@@ -30,6 +30,8 @@
 </head>
 <body data-idioma="{{ t.codigo }}" data-pagina="{{ pagina }}">
 <a class="pular" href="#conteudo">{{ t.nav.pular }}</a>
+{% import "icones.html" as ic %}
+{{ ic.sprite() }}
 {% set inicio = '' if not pagina else ir(t.codigo, '') %}
 {% macro itens() %}
 {% for alvo, chave in [('impact', 'resultados'), ('cases', 'cases'), ('projects', 'projetos'), ('experience', 'experiencia'), ('about', 'sobre'), ('contact', 'contato')] %}
@@ -57,7 +59,8 @@
 {% block conteudo %}{% endblock %}
 </main>
 <footer class="rodape">
-  <p><b>Vitor Guedes</b><br>{{ t.rodape.frase }}</p>
+  <p class="assinatura"><b>Vitor Guedes</b><span>{{ t.rodape.frase }}</span></p>
+  {{ ic.canais(c, t) }}
   <ul>
     <li><a href="{{ inicio }}#notes">{{ t.nav.notas }}</a></li>
     {% if not previa %}<li><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.rodape.pdf }}</a></li>{% endif %}
@@ -70,5 +73,6 @@
 <a class="perguntar" href="{{ bit.site | endereco_projeto(t.codigo, raiz) }}" data-bit="{{ bit.embutir if '://' in bit.embutir else raiz ~ bit.embutir }}">{{ t.nav.bit }}</a>
 {% endif %}
 <script src="{{ raiz }}assets/js/site.js?v={{ versao }}" defer></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

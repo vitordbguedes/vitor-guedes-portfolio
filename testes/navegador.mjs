@@ -57,12 +57,49 @@ await teste("nenhuma página rola para o lado, de 320 a 1920 px", async (pagina)
 });
 
 await teste("o campo tem um quadro para cada uma das 762 academias", async (pagina) => {
-  await pagina.goto(BASE);
+  await pagina.goto(BASE + "cases/smart-fit/");
   for (const largura of [390, 1024, 1440]) {
     await pagina.setViewportSize({ width: largura, height: 900 });
     await pagina.waitForTimeout(80);
     const quadros = await pagina.$eval("[data-campo] path", (traco) => traco.getAttribute("d").split("M").length - 1);
     assert.equal(quadros, 762);
+  }
+});
+
+await teste("a abertura desenha a animação de martech e não usa fotos", async (pagina) => {
+  await pagina.goto(BASE);
+  await pagina.waitForTimeout(400);
+  const pintado = await pagina.$eval("[data-martech]", (tela) => {
+    const dados = tela.getContext("2d").getImageData(0, 0, tela.width, tela.height).data;
+    let acesos = 0;
+    for (let i = 3; i < dados.length; i += 4) if (dados[i] > 0) acesos++;
+    return tela.width > 0 && acesos > 500;
+  });
+  assert.ok(pintado, "a tela da abertura ficou vazia");
+  assert.equal(await pagina.locator(".abertura img").count(), 0);
+});
+
+await teste("os projetos abrem o site numa guia nova", async (pagina) => {
+  await pagina.goto(BASE);
+  const links = await pagina.$$eval(".projeto h4 a", (as) => as.map((a) => [a.target, a.rel]));
+  assert.ok(links.length > 0);
+  for (const [alvo, rel] of links) {
+    assert.equal(alvo, "_blank");
+    assert.ok(rel.includes("noopener"));
+  }
+});
+
+await teste("a formação mostra a carta e os logos das instituições", async (pagina) => {
+  await pagina.goto(BASE + "#education");
+  const carta = pagina.locator(".carta img");
+  await carta.scrollIntoViewIfNeeded();
+  assert.ok(await carta.evaluate((img) => img.complete && img.naturalWidth > 0));
+  const logos = pagina.locator(".instituicoes img");
+  assert.ok((await logos.count()) >= 8);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await logo.evaluate((img) => img.decode());
+    assert.ok(await logo.evaluate((img) => img.naturalWidth > 0), await logo.getAttribute("src"));
   }
 });
 

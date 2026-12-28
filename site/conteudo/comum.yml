@@ -116,3 +116,15 @@ projetos:
       dados: reais
       stack: [LLMs via API]
       site: p/criativa/
+
+# Logos da área de formação: arquivo em site/imagens, nome e o que Vitor fez lá (chave de formacao.papeis).
+instituicoes:
+  - {logo: unijorge, nome: "UNIJORGE", papel: graduacao}
+  - {logo: stac, nome: "St. Thomas Aquinas College", papel: bolsa}
+  - {logo: laverne, nome: "University of La Verne", papel: bolsa}
+  - {logo: santander, nome: "Santander Open Academy", papel: certificacao}
+  - {logo: miami, nome: "University of Miami", papel: certificacao}
+  - {logo: fasouza, nome: "FaSouza", papel: certificacao}
+  - {logo: fundacao-bradesco, nome: "Fundação Bradesco", papel: certificacao}
+  - {logo: udemy, nome: "Udemy", papel: certificacao}
+  - {logo: ef, nome: "EF Education First", papel: idioma}
