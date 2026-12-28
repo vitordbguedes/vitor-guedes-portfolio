@@ -1,1 +1,0 @@
-import{k as e}from"./index-CeUgDMoy.js";var t=e;export{t as fr};

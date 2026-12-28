@@ -8,6 +8,18 @@
   --linha: #d5d9dd;
   --azul: #1a36ad;
   --aviso: #f4efe4;
+  --maq-chao: #ecebe6;
+  --maq-borda: #d3d0c8;
+  --maq-linha: #dddad3;
+  --maq-baixo: #e2e6ed;
+  --maq-alto: #1a2f86;
+  --maq-tinta: #101316;
+  --maq-apoio: #565d65;
+  --maq-papel: #ffffff;
+  --maq-sombra: rgb(30 32 40 / 0.13);
+  --maq-promessa: #b4532a;
+  --maq-transito: #c48f22;
+  --maq-preparo: #5b7d50;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -20,6 +32,18 @@
     --linha: #2c3137;
     --azul: #93a9ff;
     --aviso: #2a261c;
+    --maq-chao: #1c2025;
+    --maq-borda: #2e333a;
+    --maq-linha: #272c32;
+    --maq-baixo: #2b3241;
+    --maq-alto: #a7b8ff;
+    --maq-tinta: #f1f3f5;
+    --maq-apoio: #9aa2aa;
+    --maq-papel: #0f1113;
+    --maq-sombra: rgb(0 0 0 / 0.38);
+    --maq-promessa: #e0805a;
+    --maq-transito: #e2b24f;
+    --maq-preparo: #93b583;
   }
 }
 * { box-sizing: border-box; }
@@ -40,8 +64,34 @@ html, body { margin: 0; background: var(--papel); color: var(--texto); font: 16p
 }
 .lang button[aria-current="true"] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--azul); }
 main { padding: 24px max(20px, 4vw) 48px; max-width: 1100px; }
+/* Os textos entram pelo script: o conteúdo só aparece quando já estão no lugar, para nada pular. */
+main.esperando { visibility: hidden; animation: mostrar 0s 2s forwards; }
+@keyframes mostrar { to { visibility: visible; } }
 .aviso { background: var(--aviso); padding: 12px 14px; border-radius: 8px; }
-.lede { color: var(--apoio); }
+.lede { color: var(--apoio); font-size: 1.08rem; max-width: 62ch; }
+.maquete { margin: 8px 0 28px; }
+.maquete-palco { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 72vh; touch-action: pan-y; }
+.maquete-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.maquete figcaption { font-size: 0.94rem; }
+.maquete-paradas { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.maquete-paradas button {
+  border: 1px solid var(--linha); background: var(--fundo); color: var(--texto);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.88rem; min-height: 36px;
+}
+.maquete-paradas button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.maquete-parada { display: grid; margin: 0 0 8px; }
+.maquete-parada > span { grid-area: 1 / 1; }
+.maquete-parada > [aria-hidden="true"] { visibility: hidden; }
+.maquete-parada strong { color: var(--tinta); }
+.maquete-legenda { color: var(--apoio); font-size: 0.86rem; margin: 0; }
+.maq-cor { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.3em; border-radius: 2px; vertical-align: 0; }
+.maq-cor-promessa { background: var(--maq-promessa); }
+.maq-cor-transito { background: var(--maq-transito); }
+.maq-cor-preparo { background: var(--maq-preparo); }
+.maq-cor.maq-vazado { background: none; outline: 1px dashed var(--apoio); outline-offset: -1px; }
+.aviso, .lede, .maquete-parada > span, .maquete-legenda, .painel > p, .laudo p:not(.meta), .laudo li {
+  text-align: justify; hyphens: auto; text-wrap: pretty;
+}
 .abas { display: flex; gap: 8px; margin: 20px 0 12px; }
 .abas button {
   border: 1px solid var(--linha); background: var(--fundo); color: var(--texto);
@@ -49,7 +99,7 @@ main { padding: 24px max(20px, 4vw) 48px; max-width: 1100px; }
 }
 .abas button[aria-selected="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .status { min-height: 1.5em; color: var(--apoio); }
-.resumo { font-variant-numeric: tabular-nums; }
+.resumo { font-variant-numeric: tabular-nums; min-height: 1.5em; }
 .grade { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 20px; }
 .lista { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; border: 1px solid var(--linha); border-radius: 8px; }
 .lista button {
@@ -70,4 +120,10 @@ footer { padding: 16px max(20px, 4vw) 32px; color: var(--apoio); border-top: 1px
 @media (max-width: 760px) {
   .grade { grid-template-columns: 1fr; }
   .lista { max-height: 240px; }
+  .maquete-palco { aspect-ratio: 4 / 3.4; }
+}
+@media (max-width: 380px) {
+  .topo { gap: 10px; padding-left: 14px; padding-right: 14px; }
+  .lang { gap: 0; }
+  .lang button { min-width: 34px; padding: 8px 4px; }
 }
