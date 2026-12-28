@@ -15,8 +15,10 @@
 #   repositorio       o código deste site
 
 # Ordem dos bancos e das perguntas em cada um. Cada banco vira um grupo de sugestões.
+# O primeiro banco é o que aparece aberto: começa pelo posicionamento.
 bancos:
-  trajetoria: [resumo, hoje, camila, como-entrou, elife, hoom, linha-do-tempo, farol, galaxia, lideranca, metodo, destaques]
+  foco: [resumo, hoje, foco, foco-produto, foco-ia, foco-martech, foco-dados, foco-negocio, foco-pessoas]
+  trajetoria: [linha-do-tempo, camila, elife, hoom, como-entrou, farol, galaxia, lideranca, metodo, destaques]
   resultados: [smart-fit, refresh-de-marca, mcdonalds-grammys, campanha-internacional, premio-prisma, numeros, fontes]
   projetos: [projetos, construcao-com-ia, contraprova, projeto-ant, pulse, comer-fora-ia, isca, quiz-de-capsulas, flights, bit, criativa]
   formacao: [curso, tcc, bolsas, certificacoes]
@@ -25,13 +27,21 @@ bancos:
   contato: [contato, vaga, pdf, codigo, o-que-o-bit-sabe]
 
 links:
-  resumo: ["#experience", "#cases", "#projects"]
-  hoje: ["#experience", case:refresh-de-marca]
-  camila: [case:refresh-de-marca, projeto:criativa, "#experience"]
+  resumo: ["#about", "#skills", "#projects"]
+  hoje: ["#skills", "#projects", "#experience"]
+  foco: ["#skills", "#how", "#projects"]
+  foco-produto: ["#projects", "#skills"]
+  foco-ia: ["#projects", "#how", projeto:comer-fora-ia]
+  foco-martech: [case:smart-fit, "#skills", projeto:pulse]
+  foco-dados: [case:refresh-de-marca, "#skills", projeto:contraprova]
+  foco-negocio: [case:smart-fit, case:mcdonalds-grammys]
+  foco-pessoas: [case:smart-fit, "#leadership"]
+
+  linha-do-tempo: ["#experience", "#education"]
+  camila: ["#experience", case:refresh-de-marca, projeto:criativa]
   como-entrou: [case:premio-prisma, "#experience"]
   elife: [case:smart-fit, case:mcdonalds-grammys, "#experience"]
   hoom: [case:campanha-internacional, "#experience"]
-  linha-do-tempo: ["#experience", "#education"]
   farol: ["#leadership", "#education"]
   galaxia: ["#leadership"]
   lideranca: ["#leadership", case:premio-prisma]
