@@ -208,7 +208,7 @@ await teste("Bit abre, responde por sugestão e por texto com erro, recusa salá
   const banco = await (await pagina.request.get(BASE + "dados/bit-pt.json")).json();
   const item = (id) => banco.itens.find((i) => i.id === id);
   await pagina.click(".bit-lancar");
-  await pagina.waitForSelector(".bit-painel", { state: "visible" });
+  await pagina.waitForSelector(".bit-lancar[aria-expanded=\"true\"]");
   assert.equal(await pagina.getAttribute(".bit-lancar", "aria-expanded"), "true");
   assert.equal(await pagina.getAttribute(".bit-painel", "role"), "dialog");
   assert.equal(await pagina.evaluate(() => document.activeElement.id), "bit-pergunta");
@@ -233,14 +233,14 @@ await teste("Bit abre, responde por sugestão e por texto com erro, recusa salá
   await pagina.waitForFunction(() => document.querySelector(".bit-ele:last-child:not(.bit-digitando) .bit-links"));
 
   await pagina.keyboard.press("Escape");
-  await pagina.waitForSelector(".bit-painel", { state: "hidden" });
+  await pagina.waitForSelector(".bit-lancar[aria-expanded=\"false\"]");
   assert.equal(await pagina.getAttribute(".bit-lancar", "aria-expanded"), "false");
   assert.equal(await pagina.evaluate(() => document.activeElement.className), "bit-lancar");
 
   // A conversa continua na outra página, no idioma dela, até alguém recomeçar.
   await pagina.goto(BASE + "en/cases/smart-fit/");
   await pagina.click(".bit-lancar");
-  await pagina.waitForSelector(".bit-painel", { state: "visible" });
+  await pagina.waitForSelector(".bit-lancar[aria-expanded=\"true\"]");
   const ingles = await (await pagina.request.get(BASE + "dados/bit-en.json")).json();
   const conversa = await pagina.textContent(".bit-conversa");
   assert.ok(conversa.includes(ingles.itens.find((i) => i.id === "hoje").q));
@@ -277,7 +277,7 @@ await teste("no celular, Bit ocupa a tela sem rolar para o lado e fecha com Esc"
   for (const largura of [320, 390]) {
     await pagina.setViewportSize({ width: largura, height: 740 });
     await pagina.click(".bit-lancar");
-    await pagina.waitForSelector(".bit-painel", { state: "visible" });
+    await pagina.waitForSelector(".bit-lancar[aria-expanded=\"true\"]");
     await pagina.waitForTimeout(400);
     const caixa = await pagina.$eval(".bit-painel", (p) => p.getBoundingClientRect().toJSON());
     assert.equal(Math.round(caixa.width), largura);
@@ -287,7 +287,7 @@ await teste("no celular, Bit ocupa a tela sem rolar para o lado e fecha com Esc"
       document.querySelector(".bit-painel").scrollWidth - document.querySelector(".bit-painel").clientWidth]);
     assert.deepEqual(sobra, [0, 0], `${largura} px`);
     await pagina.keyboard.press("Escape");
-    await pagina.waitForSelector(".bit-painel", { state: "hidden" });
+    await pagina.waitForSelector(".bit-lancar[aria-expanded=\"false\"]");
   }
 }, { viewport: { width: 390, height: 740 }, hasTouch: true });
 
