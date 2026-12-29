@@ -421,6 +421,8 @@ projetos:
     projeto-ant: ["92.8%", "of simulated crises flagged within 3 days; a fixed 30% limit flags 36.1%"]
     comer-fora-ia: ["43", "rules decide who gets each dish, with no model"]
     pulse: ["8%", "false alarms in simulated weeks with no change; the 20% rule gave 51%"]
+    bit: ["83.5%", "right decisions on 327 questions kept out of the tuning"]
+    criativa: ["96%", "of the mood cues it pointed to were right, across 24 held-out briefs"]
     isca: ["86.6%", "of 201 real scam texts raised an alert, in validation"]
     quiz-de-capsulas: ["88%", "of the simulated people like the recommended capsule; at random it would be 20%"]
   itens:

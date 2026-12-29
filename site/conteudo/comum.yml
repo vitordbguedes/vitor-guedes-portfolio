@@ -109,15 +109,15 @@ projetos:
       site: p/flights/
     bit:
       nome: Bit
-      estado: construcao
+      estado: prototipo
       dados: portfolio
-      stack: [React, TypeScript, Vite]
+      stack: [TypeScript, React, Three.js, Vite]
       site: p/bit/
     criativa:
       nome: crIAtiva
       estado: prototipo
       dados: ficticios
-      stack: [TypeScript, React, Astro, Python, SigLIP 2]
+      stack: [TypeScript, React, Three.js, Astro, Python, SigLIP 2]
       site: p/criativa/
 
 # Logos das instituições, mostrados ao lado do nome onde ele aparece na formação.

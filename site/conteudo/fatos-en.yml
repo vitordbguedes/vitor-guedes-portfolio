@@ -1,6 +1,7 @@
 # Fatos do portfólio em inglês. Mesmos ids de fatos.yml; o gerador recusa id que falta ou sobra.
 
 nomes:
+  foco: "Professional focus"
   formacao: Education
   idiomas: Languages
   competencias: Skills
@@ -20,13 +21,20 @@ fontes:
   repositorio: "Project repository"
 
 textos:
-  perfil.resumo.atuacao: "Vitor Guedes is a marketing professional who works across MarTech, brand strategy, operations and AI product."
+  perfil.resumo.atuacao: "Vitor Guedes is a marketing professional focused on digital, technology and product. He works where AI, MarTech, business and data meet, without losing sight of the impact on people."
   perfil.resumo.tese: "Vitor turns customer data into business decisions and uses AI to build the tools that are missing."
-  perfil.contexto.hoje: "Since July 2026, Vitor has been responsible for three accounts at Camila, in brand strategy, client service and planning."
+  perfil.contexto.hoje: "Today, Vitor maintains 20 projects of his own, nine of them in the portfolio, and works with brand strategy, client service and planning."
   perfil.contexto.projetos: "Vitor maintains 20 projects of his own. The portfolio shows a selection of nine: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit and crIAtiva."
   perfil.papel.construcao: "In the AI projects, the business rules, the product decisions and the validation are Vitor's. The code is built with Claude Code."
   perfil.resultado.destaques: "Three results sum up Vitor's work: a 60 percentage point drop in detraction at Smart Fit, monthly reach from 3.1K to 9.7K accounts on a Camila account, and a capstone project graded 10 with distinction."
   perfil.contexto.interesses: "Outside work, Vitor follows the car market, watches a lot of cinema, listens to music with an audiophile's attention, plays keyboard, swims and runs."
+  foco.resumo.frentes: "Vitor's focus has eight fronts: digital, technology, product, AI, MarTech, business, data and impact on people. They work together: he reads customer data, turns what he finds into business decisions and, when a tool is missing, builds the product with AI."
+  foco.acao.produto: "In digital product, Vitor goes from problem to deploy: he specifies, sets the business rule, builds with AI agents and ships, and the product decision and the validation are his. He maintains 20 projects of his own, with React, TypeScript, Vite, REST APIs, Python, SQL and GitHub Actions."
+  foco.acao.ia: "In AI products, Vitor uses LLMs through an API (Claude or Gemini) and builds with AI agents. The rule lives in code and the language stays with the model: in A mesa compartilhada, allergies and restrictions do not depend on the model, and when it fails there is a ready fallback. FlightS uses Gemini; Quiz de Cápsulas is deterministic, with no AI at run time."
+  foco.ferramenta.martech: "In MarTech and CRM, Vitor ran social listening and sentiment analysis in Buzzmonitor for eight brands in the Smart Fit ecosystem and rewrote the CRM response protocol for detractors; interactions handled per analyst went from 60 to 120 a day. He reads performance in Meta Business Suite and Google Analytics and automates in n8n: Pulse writes the weekly report and Contraprova investigates an indicator that moves off track."
+  foco.acao.dados: "For Vitor, data is there to decide: the path is KPI, root cause and action plan. In the brand refresh, 8.7 impressions per account reached showed a repeated audience, not a lack of posts. He works with SQL, Python, Power BI, advanced Excel, Google Analytics and Meta Business Suite."
+  foco.acao.negocio: "In business, Vitor speaks the language of whoever approves: cost, risk and who decides. At Smart Fit, after a rejection, he came back with a business case of four zero-cost fronts, took it through his direct lead, the quality team and the client without formal authority, and the action reached 762 gyms with R$ 0 in incremental media. At McDonald's, he brought three paths with declared risk for the squad to choose from."
+  foco.resultado.pessoas: "The impact on people shows in customers, teams and leadership. At Smart Fit, the solution came from the members' own request to watch the Games on the screens, and detraction fell 60 percentage points; interactions handled per analyst went from 60 to 120 a day. Vitor co-founded and led Agência Farol, with eight members, and at Galáxia Comunicação he led a 30-person operation."
   smart-fit.contexto.situacao: "During the Paris 2024 Olympics, 80% of the mentions of Smart Fit in social listening were negative."
   smart-fit.contexto.causa: "Most of the negative mentions weren't dissatisfaction with the gym. They were members asking to watch the Games on the gym's screens."
   smart-fit.papel.conducao: "Vitor made the diagnosis, built the business case and carried the proposal through to client approval, about four months into a CRM internship at Elife."

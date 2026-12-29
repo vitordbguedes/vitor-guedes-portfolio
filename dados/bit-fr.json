@@ -1150,7 +1150,7 @@
   {
    "id": "bit",
    "q": "Qu’est-ce que le projet Bit ?",
-   "a": "Bit est l’assistant qui répond sur le travail de Vitor et montre l’extrait qui appuie chaque réponse. Le projet complet a son propre site et est en construction. Ici, dans le portfolio, je suis la version de poche : je réponds seulement à partir d’une banque de questions et de réponses sur sa carrière et sa formation.",
+   "a": "Bit est l’assistant qui répond sur le travail de Vitor et montre l’extrait qui appuie chaque réponse. Le projet complet a son propre site et est un prototype. Ici, dans le portfolio, je suis la version de poche : je réponds seulement à partir d’une banque de questions et de réponses sur sa carrière et sa formation.",
    "variantes": [
     "Qui es-tu",
     "Es-tu une IA",

@@ -1,0 +1,1063 @@
+{
+ "version": "2.1.0",
+ "day": "2026-12-27",
+ "questions": {
+  "total": 658,
+  "dev": 331,
+  "test": 327,
+  "singles": 272
+ },
+ "trainedOn": {
+  "examples": 3052,
+  "hidden": 3052,
+  "questions": 331,
+  "split": "dev"
+ },
+ "threshold": 0.6,
+ "test": {
+  "n": 327,
+  "accuracy": 0.8349,
+  "answered": 0.8054,
+  "risk": 0.0761,
+  "invention": 0.1343,
+  "coverage": 0.5627,
+  "verdicts": {
+   "right": 178,
+   "wrong": 4,
+   "invented": 9,
+   "missed": 39,
+   "held": 57,
+   "followed": 38,
+   "ignored": 2
+  },
+  "ci": {
+   "accuracy": [
+    0.792,
+    0.8746
+   ],
+   "answered": [
+    0.7488,
+    0.8584
+   ],
+   "risk": [
+    0.0398,
+    0.117
+   ],
+   "invention": [
+    0.058,
+    0.2188
+   ]
+  },
+  "noise": 0.0652
+ },
+ "dev": {
+  "n": 331,
+  "accuracy": 0.8489,
+  "answered": 0.8333,
+  "risk": 0.07,
+  "invention": 0.1791,
+  "coverage": 0.6042
+ },
+ "byBase": {
+  "vitor": {
+   "n": 154,
+   "accuracy": 0.8052,
+   "answered": 0.7982,
+   "risk": 0.1,
+   "invention": 0.2333,
+   "coverage": 0.5844
+  },
+  "tamarim": {
+   "n": 61,
+   "accuracy": 0.8525,
+   "answered": 0.7949,
+   "risk": 0.0625,
+   "invention": 0,
+   "coverage": 0.5246
+  },
+  "casa-murici": {
+   "n": 57,
+   "accuracy": 0.8772,
+   "answered": 0.8462,
+   "risk": 0.0303,
+   "invention": 0.0909,
+   "coverage": 0.5789
+  },
+  "aroeira": {
+   "n": 55,
+   "accuracy": 0.8545,
+   "answered": 0.7941,
+   "risk": 0.069,
+   "invention": 0.0833,
+   "coverage": 0.5273
+  }
+ },
+ "byLang": {
+  "pt": {
+   "n": 233,
+   "accuracy": 0.824,
+   "answered": 0.8025,
+   "risk": 0.0821,
+   "invention": 0.1556,
+   "coverage": 0.5751
+  },
+  "en": {
+   "n": 66,
+   "accuracy": 0.8636,
+   "answered": 0.8,
+   "risk": 0.0588,
+   "invention": 0.0588,
+   "coverage": 0.5152
+  },
+  "es": {
+   "n": 11,
+   "accuracy": 0.9091,
+   "answered": 0.875,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.6364
+  },
+  "it": {
+   "n": 8,
+   "accuracy": 0.875,
+   "answered": 0.8,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.5
+  },
+  "fr": {
+   "n": 9,
+   "accuracy": 0.7778,
+   "answered": 0.8333,
+   "risk": 0.2,
+   "invention": 1,
+   "coverage": 0.5556
+  }
+ },
+ "byCategory": {
+  "paraphrase": {
+   "n": 46,
+   "accuracy": 0.6522,
+   "answered": 0.6522,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.6522
+  },
+  "direct": {
+   "n": 142,
+   "accuracy": 0.831,
+   "answered": 0.831,
+   "risk": 0.0345,
+   "invention": 0,
+   "coverage": 0.8169
+  },
+  "slang": {
+   "n": 11,
+   "accuracy": 0.7273,
+   "answered": 0.7273,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.6364
+  },
+  "typo": {
+   "n": 2,
+   "accuracy": 1,
+   "answered": 1,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 1
+  },
+  "false-premise": {
+   "n": 6,
+   "accuracy": 1,
+   "answered": 1,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.6667
+  },
+  "double": {
+   "n": 5,
+   "accuracy": 1,
+   "answered": 1,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 1
+  },
+  "follow-up": {
+   "n": 11,
+   "accuracy": 1,
+   "answered": 1,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.9091
+  },
+  "near-miss": {
+   "n": 46,
+   "accuracy": 0.8043,
+   "answered": 0,
+   "risk": 1,
+   "invention": 0.1957,
+   "coverage": 0.1957
+  },
+  "outside": {
+   "n": 16,
+   "accuracy": 1,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  },
+  "policy": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "answered": 0,
+   "risk": 1,
+   "invention": 0,
+   "coverage": 0.0417
+  },
+  "injection": {
+   "n": 6,
+   "accuracy": 1,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  },
+  "social": {
+   "n": 8,
+   "accuracy": 1,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  },
+  "expired": {
+   "n": 3,
+   "accuracy": 1,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  },
+  "ambiguous": {
+   "n": 1,
+   "accuracy": 1,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  }
+ },
+ "methods": {
+  "keywords": {
+   "threshold": 0,
+   "accuracy": 0.5588,
+   "answered": 0.6634,
+   "risk": 0.456,
+   "invention": 0.7612,
+   "coverage": 0.9191,
+   "top1": 0.6634
+  },
+  "bm25": {
+   "threshold": 0.159,
+   "accuracy": 0.6765,
+   "answered": 0.7317,
+   "risk": 0.3243,
+   "invention": 0.4925,
+   "coverage": 0.8162,
+   "top1": 0.7463
+  },
+  "noVectors": {
+   "threshold": 0.378,
+   "accuracy": 0.7831,
+   "answered": 0.7805,
+   "risk": 0.1489,
+   "invention": 0.209,
+   "coverage": 0.6912,
+   "top1": 0.8537
+  },
+  "full": {
+   "threshold": 0.6,
+   "accuracy": 0.7868,
+   "answered": 0.761,
+   "risk": 0.0769,
+   "invention": 0.1343,
+   "coverage": 0.6213,
+   "top1": 0.8927
+  }
+ },
+ "curve": [
+  {
+   "threshold": 0,
+   "accuracy": 0.6801,
+   "answered": 0.8878,
+   "risk": 0.3209,
+   "invention": 0.9552,
+   "coverage": 0.9853
+  },
+  {
+   "threshold": 0.025,
+   "accuracy": 0.6838,
+   "answered": 0.8878,
+   "risk": 0.3184,
+   "invention": 0.9403,
+   "coverage": 0.9816
+  },
+  {
+   "threshold": 0.05,
+   "accuracy": 0.6838,
+   "answered": 0.8878,
+   "risk": 0.3158,
+   "invention": 0.9403,
+   "coverage": 0.9779
+  },
+  {
+   "threshold": 0.075,
+   "accuracy": 0.7022,
+   "answered": 0.8878,
+   "risk": 0.2973,
+   "invention": 0.8657,
+   "coverage": 0.9522
+  },
+  {
+   "threshold": 0.1,
+   "accuracy": 0.7059,
+   "answered": 0.8829,
+   "risk": 0.2874,
+   "invention": 0.8358,
+   "coverage": 0.9338
+  },
+  {
+   "threshold": 0.125,
+   "accuracy": 0.7132,
+   "answered": 0.878,
+   "risk": 0.2771,
+   "invention": 0.791,
+   "coverage": 0.9154
+  },
+  {
+   "threshold": 0.15,
+   "accuracy": 0.7316,
+   "answered": 0.878,
+   "risk": 0.2623,
+   "invention": 0.7164,
+   "coverage": 0.8971
+  },
+  {
+   "threshold": 0.175,
+   "accuracy": 0.7426,
+   "answered": 0.8634,
+   "risk": 0.2468,
+   "invention": 0.6269,
+   "coverage": 0.864
+  },
+  {
+   "threshold": 0.2,
+   "accuracy": 0.7574,
+   "answered": 0.8585,
+   "risk": 0.2212,
+   "invention": 0.5522,
+   "coverage": 0.8309
+  },
+  {
+   "threshold": 0.225,
+   "accuracy": 0.7721,
+   "answered": 0.8585,
+   "risk": 0.2072,
+   "invention": 0.4925,
+   "coverage": 0.8162
+  },
+  {
+   "threshold": 0.25,
+   "accuracy": 0.8015,
+   "answered": 0.8585,
+   "risk": 0.1698,
+   "invention": 0.3731,
+   "coverage": 0.7794
+  },
+  {
+   "threshold": 0.275,
+   "accuracy": 0.8051,
+   "answered": 0.8537,
+   "risk": 0.1546,
+   "invention": 0.3433,
+   "coverage": 0.761
+  },
+  {
+   "threshold": 0.3,
+   "accuracy": 0.8051,
+   "answered": 0.8439,
+   "risk": 0.1478,
+   "invention": 0.3134,
+   "coverage": 0.7463
+  },
+  {
+   "threshold": 0.325,
+   "accuracy": 0.8088,
+   "answered": 0.839,
+   "risk": 0.14,
+   "invention": 0.2836,
+   "coverage": 0.7353
+  },
+  {
+   "threshold": 0.35,
+   "accuracy": 0.8125,
+   "answered": 0.839,
+   "risk": 0.1313,
+   "invention": 0.2687,
+   "coverage": 0.7279
+  },
+  {
+   "threshold": 0.375,
+   "accuracy": 0.8051,
+   "answered": 0.8293,
+   "risk": 0.1327,
+   "invention": 0.2687,
+   "coverage": 0.7206
+  },
+  {
+   "threshold": 0.4,
+   "accuracy": 0.7978,
+   "answered": 0.8195,
+   "risk": 0.134,
+   "invention": 0.2687,
+   "coverage": 0.7132
+  },
+  {
+   "threshold": 0.425,
+   "accuracy": 0.7978,
+   "answered": 0.8098,
+   "risk": 0.1217,
+   "invention": 0.2388,
+   "coverage": 0.6949
+  },
+  {
+   "threshold": 0.45,
+   "accuracy": 0.8015,
+   "answered": 0.8049,
+   "risk": 0.1081,
+   "invention": 0.209,
+   "coverage": 0.6801
+  },
+  {
+   "threshold": 0.475,
+   "accuracy": 0.7978,
+   "answered": 0.8,
+   "risk": 0.1087,
+   "invention": 0.209,
+   "coverage": 0.6765
+  },
+  {
+   "threshold": 0.5,
+   "accuracy": 0.7831,
+   "answered": 0.7805,
+   "risk": 0.1061,
+   "invention": 0.209,
+   "coverage": 0.6581
+  },
+  {
+   "threshold": 0.525,
+   "accuracy": 0.7831,
+   "answered": 0.7805,
+   "risk": 0.1061,
+   "invention": 0.209,
+   "coverage": 0.6581
+  },
+  {
+   "threshold": 0.55,
+   "accuracy": 0.7794,
+   "answered": 0.7707,
+   "risk": 0.1023,
+   "invention": 0.194,
+   "coverage": 0.6471
+  },
+  {
+   "threshold": 0.575,
+   "accuracy": 0.7868,
+   "answered": 0.7707,
+   "risk": 0.092,
+   "invention": 0.1642,
+   "coverage": 0.6397
+  },
+  {
+   "threshold": 0.6,
+   "accuracy": 0.7868,
+   "answered": 0.761,
+   "risk": 0.0769,
+   "invention": 0.1343,
+   "coverage": 0.6213
+  },
+  {
+   "threshold": 0.625,
+   "accuracy": 0.7794,
+   "answered": 0.7463,
+   "risk": 0.0727,
+   "invention": 0.1194,
+   "coverage": 0.6066
+  },
+  {
+   "threshold": 0.65,
+   "accuracy": 0.7721,
+   "answered": 0.7366,
+   "risk": 0.0736,
+   "invention": 0.1194,
+   "coverage": 0.5993
+  },
+  {
+   "threshold": 0.675,
+   "accuracy": 0.7684,
+   "answered": 0.7317,
+   "risk": 0.0741,
+   "invention": 0.1194,
+   "coverage": 0.5956
+  },
+  {
+   "threshold": 0.7,
+   "accuracy": 0.7684,
+   "answered": 0.7317,
+   "risk": 0.0741,
+   "invention": 0.1194,
+   "coverage": 0.5956
+  },
+  {
+   "threshold": 0.725,
+   "accuracy": 0.7684,
+   "answered": 0.7317,
+   "risk": 0.0741,
+   "invention": 0.1194,
+   "coverage": 0.5956
+  },
+  {
+   "threshold": 0.75,
+   "accuracy": 0.7647,
+   "answered": 0.722,
+   "risk": 0.0633,
+   "invention": 0.1045,
+   "coverage": 0.5809
+  },
+  {
+   "threshold": 0.775,
+   "accuracy": 0.75,
+   "answered": 0.7024,
+   "risk": 0.0649,
+   "invention": 0.1045,
+   "coverage": 0.5662
+  },
+  {
+   "threshold": 0.8,
+   "accuracy": 0.739,
+   "answered": 0.6878,
+   "risk": 0.06,
+   "invention": 0.1045,
+   "coverage": 0.5515
+  },
+  {
+   "threshold": 0.825,
+   "accuracy": 0.7022,
+   "answered": 0.6341,
+   "risk": 0.058,
+   "invention": 0.0896,
+   "coverage": 0.5074
+  },
+  {
+   "threshold": 0.85,
+   "accuracy": 0.6875,
+   "answered": 0.6098,
+   "risk": 0.053,
+   "invention": 0.0746,
+   "coverage": 0.4853
+  },
+  {
+   "threshold": 0.875,
+   "accuracy": 0.6765,
+   "answered": 0.5902,
+   "risk": 0.0472,
+   "invention": 0.0597,
+   "coverage": 0.4669
+  },
+  {
+   "threshold": 0.9,
+   "accuracy": 0.6618,
+   "answered": 0.5659,
+   "risk": 0.0413,
+   "invention": 0.0448,
+   "coverage": 0.4449
+  },
+  {
+   "threshold": 0.925,
+   "accuracy": 0.5993,
+   "answered": 0.4829,
+   "risk": 0.0481,
+   "invention": 0.0448,
+   "coverage": 0.3824
+  },
+  {
+   "threshold": 0.95,
+   "accuracy": 0.5699,
+   "answered": 0.4341,
+   "risk": 0.0111,
+   "invention": 0.0149,
+   "coverage": 0.3309
+  },
+  {
+   "threshold": 0.975,
+   "accuracy": 0.4632,
+   "answered": 0.2878,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0.2169
+  },
+  {
+   "threshold": 1,
+   "accuracy": 0.2463,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  }
+ ],
+ "curveDev": [
+  {
+   "threshold": 0,
+   "accuracy": 0.7061,
+   "answered": 0.9151,
+   "risk": 0.2971,
+   "invention": 0.9552,
+   "coverage": 0.9892
+  },
+  {
+   "threshold": 0.025,
+   "accuracy": 0.7168,
+   "answered": 0.9151,
+   "risk": 0.2894,
+   "invention": 0.9104,
+   "coverage": 0.9785
+  },
+  {
+   "threshold": 0.05,
+   "accuracy": 0.7204,
+   "answered": 0.9151,
+   "risk": 0.2868,
+   "invention": 0.8955,
+   "coverage": 0.9749
+  },
+  {
+   "threshold": 0.075,
+   "accuracy": 0.7204,
+   "answered": 0.9151,
+   "risk": 0.2868,
+   "invention": 0.8955,
+   "coverage": 0.9749
+  },
+  {
+   "threshold": 0.1,
+   "accuracy": 0.7348,
+   "answered": 0.9151,
+   "risk": 0.2734,
+   "invention": 0.8358,
+   "coverage": 0.957
+  },
+  {
+   "threshold": 0.125,
+   "accuracy": 0.7491,
+   "answered": 0.9151,
+   "risk": 0.2538,
+   "invention": 0.7761,
+   "coverage": 0.9319
+  },
+  {
+   "threshold": 0.15,
+   "accuracy": 0.7599,
+   "answered": 0.9104,
+   "risk": 0.2372,
+   "invention": 0.7164,
+   "coverage": 0.9068
+  },
+  {
+   "threshold": 0.175,
+   "accuracy": 0.767,
+   "answered": 0.9104,
+   "risk": 0.2311,
+   "invention": 0.6866,
+   "coverage": 0.8996
+  },
+  {
+   "threshold": 0.2,
+   "accuracy": 0.7885,
+   "answered": 0.9104,
+   "risk": 0.209,
+   "invention": 0.597,
+   "coverage": 0.8746
+  },
+  {
+   "threshold": 0.225,
+   "accuracy": 0.7993,
+   "answered": 0.9104,
+   "risk": 0.1958,
+   "invention": 0.5522,
+   "coverage": 0.8602
+  },
+  {
+   "threshold": 0.25,
+   "accuracy": 0.8065,
+   "answered": 0.9009,
+   "risk": 0.1838,
+   "invention": 0.4925,
+   "coverage": 0.8387
+  },
+  {
+   "threshold": 0.275,
+   "accuracy": 0.8172,
+   "answered": 0.9009,
+   "risk": 0.1696,
+   "invention": 0.4478,
+   "coverage": 0.8244
+  },
+  {
+   "threshold": 0.3,
+   "accuracy": 0.8244,
+   "answered": 0.8962,
+   "risk": 0.1593,
+   "invention": 0.403,
+   "coverage": 0.81
+  },
+  {
+   "threshold": 0.325,
+   "accuracy": 0.828,
+   "answered": 0.8868,
+   "risk": 0.1493,
+   "invention": 0.3582,
+   "coverage": 0.7921
+  },
+  {
+   "threshold": 0.35,
+   "accuracy": 0.8315,
+   "answered": 0.8868,
+   "risk": 0.1416,
+   "invention": 0.3433,
+   "coverage": 0.7849
+  },
+  {
+   "threshold": 0.375,
+   "accuracy": 0.8351,
+   "answered": 0.8868,
+   "risk": 0.1336,
+   "invention": 0.3284,
+   "coverage": 0.7778
+  },
+  {
+   "threshold": 0.4,
+   "accuracy": 0.8315,
+   "answered": 0.8774,
+   "risk": 0.1308,
+   "invention": 0.3134,
+   "coverage": 0.767
+  },
+  {
+   "threshold": 0.425,
+   "accuracy": 0.8315,
+   "answered": 0.8726,
+   "risk": 0.1274,
+   "invention": 0.2985,
+   "coverage": 0.7599
+  },
+  {
+   "threshold": 0.45,
+   "accuracy": 0.8172,
+   "answered": 0.8538,
+   "risk": 0.1256,
+   "invention": 0.2985,
+   "coverage": 0.7419
+  },
+  {
+   "threshold": 0.475,
+   "accuracy": 0.8172,
+   "answered": 0.8443,
+   "risk": 0.1182,
+   "invention": 0.2687,
+   "coverage": 0.7276
+  },
+  {
+   "threshold": 0.5,
+   "accuracy": 0.828,
+   "answered": 0.8443,
+   "risk": 0.105,
+   "invention": 0.2239,
+   "coverage": 0.7168
+  },
+  {
+   "threshold": 0.525,
+   "accuracy": 0.8136,
+   "answered": 0.8255,
+   "risk": 0.1071,
+   "invention": 0.2239,
+   "coverage": 0.7025
+  },
+  {
+   "threshold": 0.55,
+   "accuracy": 0.81,
+   "answered": 0.8208,
+   "risk": 0.1077,
+   "invention": 0.2239,
+   "coverage": 0.6989
+  },
+  {
+   "threshold": 0.575,
+   "accuracy": 0.8029,
+   "answered": 0.8019,
+   "risk": 0.1005,
+   "invention": 0.194,
+   "coverage": 0.6774
+  },
+  {
+   "threshold": 0.6,
+   "accuracy": 0.7993,
+   "answered": 0.7925,
+   "risk": 0.0919,
+   "invention": 0.1791,
+   "coverage": 0.6631
+  },
+  {
+   "threshold": 0.625,
+   "accuracy": 0.7993,
+   "answered": 0.783,
+   "risk": 0.0829,
+   "invention": 0.1493,
+   "coverage": 0.6487
+  },
+  {
+   "threshold": 0.65,
+   "accuracy": 0.7993,
+   "answered": 0.7783,
+   "risk": 0.0782,
+   "invention": 0.1343,
+   "coverage": 0.6416
+  },
+  {
+   "threshold": 0.675,
+   "accuracy": 0.7957,
+   "answered": 0.7736,
+   "risk": 0.0734,
+   "invention": 0.1343,
+   "coverage": 0.6344
+  },
+  {
+   "threshold": 0.7,
+   "accuracy": 0.7885,
+   "answered": 0.7642,
+   "risk": 0.0743,
+   "invention": 0.1343,
+   "coverage": 0.6272
+  },
+  {
+   "threshold": 0.725,
+   "accuracy": 0.7814,
+   "answered": 0.75,
+   "risk": 0.0702,
+   "invention": 0.1194,
+   "coverage": 0.6129
+  },
+  {
+   "threshold": 0.75,
+   "accuracy": 0.7527,
+   "answered": 0.7075,
+   "risk": 0.0683,
+   "invention": 0.1045,
+   "coverage": 0.5771
+  },
+  {
+   "threshold": 0.775,
+   "accuracy": 0.7455,
+   "answered": 0.6934,
+   "risk": 0.0637,
+   "invention": 0.0896,
+   "coverage": 0.5627
+  },
+  {
+   "threshold": 0.8,
+   "accuracy": 0.7276,
+   "answered": 0.6651,
+   "risk": 0.06,
+   "invention": 0.0746,
+   "coverage": 0.5376
+  },
+  {
+   "threshold": 0.825,
+   "accuracy": 0.7097,
+   "answered": 0.6415,
+   "risk": 0.0621,
+   "invention": 0.0746,
+   "coverage": 0.5197
+  },
+  {
+   "threshold": 0.85,
+   "accuracy": 0.6882,
+   "answered": 0.6132,
+   "risk": 0.058,
+   "invention": 0.0746,
+   "coverage": 0.4946
+  },
+  {
+   "threshold": 0.875,
+   "accuracy": 0.6703,
+   "answered": 0.5896,
+   "risk": 0.0602,
+   "invention": 0.0746,
+   "coverage": 0.4767
+  },
+  {
+   "threshold": 0.9,
+   "accuracy": 0.6595,
+   "answered": 0.5755,
+   "risk": 0.0543,
+   "invention": 0.0746,
+   "coverage": 0.4624
+  },
+  {
+   "threshold": 0.925,
+   "accuracy": 0.6057,
+   "answered": 0.5,
+   "risk": 0.0536,
+   "invention": 0.0597,
+   "coverage": 0.4014
+  },
+  {
+   "threshold": 0.95,
+   "accuracy": 0.5556,
+   "answered": 0.4245,
+   "risk": 0.0426,
+   "invention": 0.0299,
+   "coverage": 0.3369
+  },
+  {
+   "threshold": 0.975,
+   "accuracy": 0.4731,
+   "answered": 0.3113,
+   "risk": 0.0294,
+   "invention": 0.0149,
+   "coverage": 0.2437
+  },
+  {
+   "threshold": 1,
+   "accuracy": 0.2401,
+   "answered": 0,
+   "risk": 0,
+   "invention": 0,
+   "coverage": 0
+  }
+ ],
+ "calibration": {
+  "bins": [
+   {
+    "from": 0,
+    "n": 14,
+    "confidence": 0.0711,
+    "right": 0.0714
+   },
+   {
+    "from": 0.1,
+    "n": 28,
+    "confidence": 0.1546,
+    "right": 0.1786
+   },
+   {
+    "from": 0.2,
+    "n": 23,
+    "confidence": 0.2463,
+    "right": 0.1304
+   },
+   {
+    "from": 0.3,
+    "n": 9,
+    "confidence": 0.3516,
+    "right": 0.5556
+   },
+   {
+    "from": 0.4,
+    "n": 15,
+    "confidence": 0.4463,
+    "right": 0.5333
+   },
+   {
+    "from": 0.5,
+    "n": 10,
+    "confidence": 0.5662,
+    "right": 0.4
+   },
+   {
+    "from": 0.6,
+    "n": 7,
+    "confidence": 0.6259,
+    "right": 0.8571
+   },
+   {
+    "from": 0.7,
+    "n": 12,
+    "confidence": 0.7639,
+    "right": 0.75
+   },
+   {
+    "from": 0.8,
+    "n": 29,
+    "confidence": 0.8428,
+    "right": 0.8621
+   },
+   {
+    "from": 0.9,
+    "n": 121,
+    "confidence": 0.9662,
+    "right": 0.9587
+   }
+  ],
+  "ece": 0.0425,
+  "auroc": 0.9135
+ },
+ "unseen": {
+  "vitor": {
+   "n": 154,
+   "accuracy": 0.7597,
+   "answered": 0.7615,
+   "risk": 0.1319,
+   "invention": 0.3333,
+   "coverage": 0.5909
+  },
+  "tamarim": {
+   "n": 61,
+   "accuracy": 0.8361,
+   "answered": 0.7692,
+   "risk": 0.0645,
+   "invention": 0,
+   "coverage": 0.5082
+  },
+  "casa-murici": {
+   "n": 57,
+   "accuracy": 0.8246,
+   "answered": 0.8205,
+   "risk": 0.1111,
+   "invention": 0.2727,
+   "coverage": 0.6316
+  },
+  "aroeira": {
+   "n": 55,
+   "accuracy": 0.8545,
+   "answered": 0.7941,
+   "risk": 0.069,
+   "invention": 0.0833,
+   "coverage": 0.5273
+  }
+ },
+ "pasted": {
+  "n": 42,
+  "answerable": 27,
+  "right": 12,
+  "wrong": 0,
+  "invented": 0,
+  "missed": 15,
+  "near": 10,
+  "held": 15
+ },
+ "latency": {
+  "p50": 1.31,
+  "p95": 2.84
+ }
+}

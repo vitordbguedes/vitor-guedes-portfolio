@@ -224,7 +224,7 @@ itens:
     chaves: [flights, flight, ticket, tickets, airfare, airfares, telegram, travel, plane]
   bit:
     q: What is the Bit project?
-    a: "Bit is the assistant that answers questions about Vitor's work and shows the passage that supports each answer. The full project has its own site and is under construction. Here in the portfolio, I'm the pocket version: I answer only from a bank of questions and answers about his career and education."
+    a: "Bit is the assistant that answers questions about Vitor's work and shows the passage that supports each answer. The full project has its own site and is a prototype. Here in the portfolio, I'm the pocket version: I answer only from a bank of questions and answers about his career and education."
     variantes: [Who are you, Are you an AI, What is Bit]
     chaves: [bit, bit project, who are you, assistant, chatbot, robot, are you an ai]
   criativa:

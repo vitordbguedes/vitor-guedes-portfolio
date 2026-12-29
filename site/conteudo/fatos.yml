@@ -6,6 +6,7 @@
 
 temas:
   perfil: {tipo: perfil, caminho: "#about"}
+  foco: {tipo: perfil, caminho: "#skills"}
   camila: {tipo: experiencia, caminho: "#experience"}
   elife: {tipo: experiencia, caminho: "#experience"}
   hoom: {tipo: experiencia, caminho: "#experience"}
@@ -19,6 +20,7 @@ temas:
 
 nomes:
   perfil: {pt: Vitor Guedes}
+  foco: {pt: Foco profissional}
   camila: {pt: Camila}
   elife: {pt: Elife}
   hoom: {pt: Agência Hoom Interativa}
@@ -45,12 +47,12 @@ fontes:
 fatos:
   # ---------------------------------------------------------------- perfil
   - id: perfil.resumo.atuacao
-    texto: {pt: "Vitor Guedes é profissional de marketing e trabalha com MarTech, brand strategy, operações e produto com IA."}
+    texto: {pt: "Vitor Guedes é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas."}
   - id: perfil.resumo.tese
     texto: {pt: "Transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam."}
   - id: perfil.contexto.hoje
     periodo: [2026-07, null]
-    texto: {pt: "Desde julho de 2026, responde por três contas na Camila, em brand strategy, atendimento e planejamento."}
+    texto: {pt: "Hoje, Vitor mantém 20 projetos próprios, nove deles no portfólio, e trabalha com brand strategy, atendimento e planejamento."}
   - id: perfil.contexto.projetos
     texto: {pt: "Mantém 20 projetos próprios. O portfólio mostra uma seleção de nove: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva."}
   - id: perfil.papel.construcao
@@ -59,6 +61,22 @@ fatos:
     texto: {pt: "Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila e TCC com nota 10 e distinção."}
   - id: perfil.contexto.interesses
     texto: {pt: "Fora do trabalho, acompanha o mercado automotivo, vê muito cinema, ouve música com atenção de audiófilo, toca teclado, nada e corre."}
+
+  # ---------------------------------------------------------------- foco
+  - id: foco.resumo.frentes
+    texto: {pt: "O foco de Vitor tem oito frentes: digital, tecnologia, produto, IA, MarTech, negócio, dados e impacto nas pessoas. Elas funcionam juntas: ele lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói o produto com IA."}
+  - id: foco.acao.produto
+    texto: {pt: "Em produto digital, Vitor vai do problema ao deploy: especifica, define a regra de negócio, constrói com agentes de IA e coloca no ar, e a decisão de produto e a validação são dele. Mantém 20 projetos próprios, com React, TypeScript, Vite, APIs REST, Python, SQL e GitHub Actions."}
+  - id: foco.acao.ia
+    texto: {pt: "Nos produtos com IA, Vitor usa LLMs via API (Claude ou Gemini) e constrói com agentes de IA. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução."}
+  - id: foco.ferramenta.martech
+    texto: {pt: "Em MarTech e CRM, Vitor fez social listening e análise de sentimento no Buzzmonitor para oito marcas do ecossistema Smart Fit e reescreveu o protocolo de resposta ao detrator no CRM; as interações tratadas por analista foram de 60 para 120 por dia. Lê performance no Meta Business Suite e no Google Analytics e automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado."}
+  - id: foco.acao.dados
+    texto: {pt: "Para Vitor, dado serve para decidir: o caminho é KPI, causa raiz e plano de ação. No refresh de marca, 8,7 exibições por conta alcançada mostraram público repetido, e não falta de post. Trabalha com SQL, Python, Power BI, Excel avançado, Google Analytics e Meta Business Suite."}
+  - id: foco.acao.negocio
+    texto: {pt: "Em negócio, Vitor fala a língua de quem aprova: custo, risco e quem decide. Na Smart Fit, depois de uma recusa, voltou com um business case de quatro frentes de custo zero, levou a proposta sem autoridade formal por líder direto, time de qualidade e cliente, e a ação chegou a 762 academias com R$ 0 de mídia incremental. No McDonald's, levou três caminhos com risco declarado para o squad escolher."}
+  - id: foco.resultado.pessoas
+    texto: {pt: "O impacto nas pessoas aparece em clientes, times e liderança. Na Smart Fit, a solução saiu do pedido dos alunos, que queriam ver os Jogos nas telas, e a detração caiu 60 pontos percentuais; as interações tratadas por analista passaram de 60 para 120 por dia. Vitor cofundou e liderou a Agência Farol, com oito integrantes, e na Galáxia Comunicação liderou uma operação de 30 pessoas."}
 
   # ---------------------------------------------------------------- smart fit
   - id: smart-fit.contexto.situacao

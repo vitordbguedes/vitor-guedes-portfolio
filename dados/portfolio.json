@@ -22,6 +22,18 @@
    "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
   },
   {
+   "id": "foco",
+   "tipo": "perfil",
+   "nome": {
+    "pt": "Foco profissional",
+    "en": "Professional focus",
+    "es": "Enfoque profesional",
+    "it": "Focus professionale",
+    "fr": "Positionnement professionnel"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
    "id": "camila",
    "tipo": "experiencia",
    "nome": {
@@ -316,11 +328,11 @@
    "tema": "perfil",
    "aspecto": "resumo",
    "texto": {
-    "pt": "Vitor Guedes é profissional de marketing e trabalha com MarTech, brand strategy, operações e produto com IA.",
-    "en": "Vitor Guedes is a marketing professional who works across MarTech, brand strategy, operations and AI product.",
-    "es": "Vitor Guedes es profesional de marketing y trabaja con MarTech, brand strategy, operaciones y producto con IA.",
-    "it": "Vitor Guedes è un professionista del marketing e lavora con MarTech, brand strategy, operations e prodotto con l'IA.",
-    "fr": "Vitor Guedes est professionnel du marketing et travaille en MarTech, brand strategy, opérations et produit avec l'IA."
+    "pt": "Vitor Guedes é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas.",
+    "en": "Vitor Guedes is a marketing professional focused on digital, technology and product. He works where AI, MarTech, business and data meet, without losing sight of the impact on people.",
+    "es": "Vitor Guedes es profesional de marketing con enfoque en digital, tecnología y producto. Trabaja donde se cruzan IA, MarTech, negocio y datos, sin perder de vista el impacto en las personas.",
+    "it": "Vitor Guedes è un professionista del marketing con focus su digitale, tecnologia e prodotto. Lavora dove si incontrano IA, MarTech, business e dati, senza perdere di vista l'impatto sulle persone.",
+    "fr": "Vitor Guedes est un professionnel du marketing centré sur le digital, la technologie et le produit. Il travaille là où se rencontrent IA, MarTech, business et données, sans perdre de vue l'impact sur les personnes."
    },
    "estado": "declarado",
    "fonte": {
@@ -358,11 +370,11 @@
    "tema": "perfil",
    "aspecto": "contexto",
    "texto": {
-    "pt": "Desde julho de 2026, responde por três contas na Camila, em brand strategy, atendimento e planejamento.",
-    "en": "Since July 2026, Vitor has been responsible for three accounts at Camila, in brand strategy, client service and planning.",
-    "es": "Desde julio de 2026 responde por tres cuentas en Camila, en brand strategy, atención al cliente y planificación.",
-    "it": "Da luglio 2026 segue tre clienti in Camila, tra brand strategy, account management e pianificazione.",
-    "fr": "Depuis juillet 2026, Vitor gère trois comptes chez Camila, en brand strategy, relation client et planification."
+    "pt": "Hoje, Vitor mantém 20 projetos próprios, nove deles no portfólio, e trabalha com brand strategy, atendimento e planejamento.",
+    "en": "Today, Vitor maintains 20 projects of his own, nine of them in the portfolio, and works with brand strategy, client service and planning.",
+    "es": "Hoy, Vitor mantiene 20 proyectos propios, nueve de ellos en el portafolio, y trabaja con brand strategy, atención al cliente y planificación.",
+    "it": "Oggi Vitor porta avanti 20 progetti propri, nove dei quali nel portfolio, e lavora con brand strategy, account management e pianificazione.",
+    "fr": "Aujourd'hui, Vitor fait vivre 20 projets personnels, dont neuf dans le portfolio, et travaille en brand strategy, relation client et planification."
    },
    "estado": "declarado",
    "periodo": {
@@ -461,6 +473,153 @@
     "fr": "Récit de Vitor"
    },
    "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#about"
+  },
+  {
+   "id": "foco.resumo.frentes",
+   "tema": "foco",
+   "aspecto": "resumo",
+   "texto": {
+    "pt": "O foco de Vitor tem oito frentes: digital, tecnologia, produto, IA, MarTech, negócio, dados e impacto nas pessoas. Elas funcionam juntas: ele lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói o produto com IA.",
+    "en": "Vitor's focus has eight fronts: digital, technology, product, AI, MarTech, business, data and impact on people. They work together: he reads customer data, turns what he finds into business decisions and, when a tool is missing, builds the product with AI.",
+    "es": "El enfoque de Vitor tiene ocho frentes: digital, tecnología, producto, IA, MarTech, negocio, datos e impacto en las personas. Funcionan juntas: lee datos de clientes, convierte lo que encuentra en decisiones de negocio y, cuando falta una herramienta, construye el producto con IA.",
+    "it": "Il focus di Vitor ha otto fronti: digitale, tecnologia, prodotto, IA, MarTech, business, dati e impatto sulle persone. Funzionano insieme: legge i dati dei clienti, trasforma ciò che trova in decisioni di business e, quando manca uno strumento, costruisce il prodotto con l'IA.",
+    "fr": "Le positionnement de Vitor couvre huit axes : digital, technologie, produit, IA, MarTech, business, données et impact sur les personnes. Ils fonctionnent ensemble : il lit les données clients, transforme ce qu'il trouve en décisions business et, quand un outil manque, construit le produit avec l'IA."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "foco.acao.produto",
+   "tema": "foco",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Em produto digital, Vitor vai do problema ao deploy: especifica, define a regra de negócio, constrói com agentes de IA e coloca no ar, e a decisão de produto e a validação são dele. Mantém 20 projetos próprios, com React, TypeScript, Vite, APIs REST, Python, SQL e GitHub Actions.",
+    "en": "In digital product, Vitor goes from problem to deploy: he specifies, sets the business rule, builds with AI agents and ships, and the product decision and the validation are his. He maintains 20 projects of his own, with React, TypeScript, Vite, REST APIs, Python, SQL and GitHub Actions.",
+    "es": "En producto digital, Vitor va del problema al deploy: especifica, define la regla de negocio, construye con agentes de IA y lo pone en línea, y la decisión de producto y la validación son suyas. Mantiene 20 proyectos propios, con React, TypeScript, Vite, APIs REST, Python, SQL y GitHub Actions.",
+    "it": "Nel prodotto digitale, Vitor va dal problema al deploy: specifica, definisce la regola di business, costruisce con agenti di IA e pubblica, e la decisione di prodotto e la validazione sono sue. Porta avanti 20 progetti propri, con React, TypeScript, Vite, API REST, Python, SQL e GitHub Actions.",
+    "fr": "En produit digital, Vitor va du problème au déploiement : il spécifie, définit la règle métier, construit avec des agents d'IA et met en ligne, et la décision produit comme la validation lui reviennent. Il fait vivre 20 projets personnels, avec React, TypeScript, Vite, API REST, Python, SQL et GitHub Actions."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "foco.acao.ia",
+   "tema": "foco",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Nos produtos com IA, Vitor usa LLMs via API (Claude ou Gemini) e constrói com agentes de IA. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução.",
+    "en": "In AI products, Vitor uses LLMs through an API (Claude or Gemini) and builds with AI agents. The rule lives in code and the language stays with the model: in A mesa compartilhada, allergies and restrictions do not depend on the model, and when it fails there is a ready fallback. FlightS uses Gemini; Quiz de Cápsulas is deterministic, with no AI at run time.",
+    "es": "En los productos con IA, Vitor usa LLMs vía API (Claude o Gemini) y construye con agentes de IA. La regla queda en código y el lenguaje queda con el modelo: en A mesa compartilhada, alergias y restricciones no dependen del modelo, y cuando falla hay una alternativa lista. FlightS usa Gemini; Quiz de Cápsulas es determinístico, sin IA en tiempo de ejecución.",
+    "it": "Nei prodotti con l'IA, Vitor usa LLM via API (Claude o Gemini) e costruisce con agenti di IA. La regola sta nel codice e il linguaggio resta al modello: in A mesa compartilhada, allergie e restrizioni non dipendono dal modello, e quando sbaglia c'è un'alternativa pronta. FlightS usa Gemini; Quiz de Cápsulas è deterministico, senza IA in esecuzione.",
+    "fr": "Dans les produits avec IA, Vitor utilise des LLM via API (Claude ou Gemini) et construit avec des agents d'IA. La règle reste dans le code et le langage revient au modèle : dans A mesa compartilhada, allergies et restrictions ne dépendent pas du modèle, et quand il échoue une alternative est prête. FlightS utilise Gemini ; Quiz de Cápsulas est déterministe, sans IA à l'exécution."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "foco.ferramenta.martech",
+   "tema": "foco",
+   "aspecto": "ferramenta",
+   "texto": {
+    "pt": "Em MarTech e CRM, Vitor fez social listening e análise de sentimento no Buzzmonitor para oito marcas do ecossistema Smart Fit e reescreveu o protocolo de resposta ao detrator no CRM; as interações tratadas por analista foram de 60 para 120 por dia. Lê performance no Meta Business Suite e no Google Analytics e automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado.",
+    "en": "In MarTech and CRM, Vitor ran social listening and sentiment analysis in Buzzmonitor for eight brands in the Smart Fit ecosystem and rewrote the CRM response protocol for detractors; interactions handled per analyst went from 60 to 120 a day. He reads performance in Meta Business Suite and Google Analytics and automates in n8n: Pulse writes the weekly report and Contraprova investigates an indicator that moves off track.",
+    "es": "En MarTech y CRM, Vitor hizo social listening y análisis de sentimiento en Buzzmonitor para ocho marcas del ecosistema Smart Fit y reescribió el protocolo de respuesta al detractor en el CRM; las interacciones atendidas por analista pasaron de 60 a 120 por día. Lee el rendimiento en Meta Business Suite y Google Analytics y automatiza en n8n: Pulse escribe el informe semanal y Contraprova investiga el indicador que se sale de lo esperado.",
+    "it": "In MarTech e CRM, Vitor ha fatto social listening e analisi del sentiment su Buzzmonitor per otto marchi dell'ecosistema Smart Fit e ha riscritto il protocollo di risposta ai detrattori nel CRM; le interazioni gestite per analista sono passate da 60 a 120 al giorno. Legge le performance su Meta Business Suite e Google Analytics e automatizza in n8n: Pulse scrive il report settimanale e Contraprova indaga l'indicatore fuori dall'atteso.",
+    "fr": "En MarTech et CRM, Vitor a fait du social listening et de l'analyse de sentiment dans Buzzmonitor pour huit marques de l'écosystème Smart Fit et a réécrit le protocole de réponse aux détracteurs dans le CRM ; les interactions traitées par analyste sont passées de 60 à 120 par jour. Il lit la performance dans Meta Business Suite et Google Analytics et automatise dans n8n : Pulse rédige le rapport hebdomadaire et Contraprova enquête sur l'indicateur qui sort de l'attendu."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "foco.acao.dados",
+   "tema": "foco",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Para Vitor, dado serve para decidir: o caminho é KPI, causa raiz e plano de ação. No refresh de marca, 8,7 exibições por conta alcançada mostraram público repetido, e não falta de post. Trabalha com SQL, Python, Power BI, Excel avançado, Google Analytics e Meta Business Suite.",
+    "en": "For Vitor, data is there to decide: the path is KPI, root cause and action plan. In the brand refresh, 8.7 impressions per account reached showed a repeated audience, not a lack of posts. He works with SQL, Python, Power BI, advanced Excel, Google Analytics and Meta Business Suite.",
+    "es": "Para Vitor, el dato sirve para decidir: el camino es KPI, causa raíz y plan de acción. En el refresh de marca, 8,7 impresiones por cuenta alcanzada mostraron público repetido, y no falta de publicaciones. Trabaja con SQL, Python, Power BI, Excel avanzado, Google Analytics y Meta Business Suite.",
+    "it": "Per Vitor, il dato serve a decidere: il percorso è KPI, causa radice e piano d'azione. Nel refresh del marchio, 8,7 visualizzazioni per account raggiunto indicavano un pubblico ripetuto, non una mancanza di post. Lavora con SQL, Python, Power BI, Excel avanzato, Google Analytics e Meta Business Suite.",
+    "fr": "Pour Vitor, la donnée sert à décider : le chemin, c'est KPI, cause racine et plan d'action. Dans le refresh de marque, 8,7 impressions par compte touché montraient un public répété, pas un manque de publications. Il travaille avec SQL, Python, Power BI, Excel avancé, Google Analytics et Meta Business Suite."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "foco.acao.negocio",
+   "tema": "foco",
+   "aspecto": "acao",
+   "texto": {
+    "pt": "Em negócio, Vitor fala a língua de quem aprova: custo, risco e quem decide. Na Smart Fit, depois de uma recusa, voltou com um business case de quatro frentes de custo zero, levou a proposta sem autoridade formal por líder direto, time de qualidade e cliente, e a ação chegou a 762 academias com R$ 0 de mídia incremental. No McDonald's, levou três caminhos com risco declarado para o squad escolher.",
+    "en": "In business, Vitor speaks the language of whoever approves: cost, risk and who decides. At Smart Fit, after a rejection, he came back with a business case of four zero-cost fronts, took it through his direct lead, the quality team and the client without formal authority, and the action reached 762 gyms with R$ 0 in incremental media. At McDonald's, he brought three paths with declared risk for the squad to choose from.",
+    "es": "En negocio, Vitor habla el idioma de quien aprueba: costo, riesgo y quién decide. En Smart Fit, tras un rechazo, volvió con un business case de cuatro frentes de costo cero, llevó la propuesta sin autoridad formal por su líder directo, el equipo de calidad y el cliente, y la acción llegó a 762 gimnasios con R$ 0 de medios incrementales. En McDonald's, llevó tres caminos con riesgo declarado para que el squad eligiera.",
+    "it": "Nel business, Vitor parla la lingua di chi approva: costo, rischio e chi decide. In Smart Fit, dopo un rifiuto, è tornato con un business case di quattro fronti a costo zero, ha portato la proposta senza autorità formale al responsabile diretto, al team qualità e al cliente, e l'azione è arrivata in 762 palestre con R$ 0 di media incrementale. Per McDonald's, ha portato tre strade con rischio dichiarato perché lo squad scegliesse.",
+    "fr": "Côté business, Vitor parle la langue de ceux qui valident : coût, risque et qui décide. Chez Smart Fit, après un refus, il est revenu avec un business case de quatre axes à coût zéro, a porté la proposition sans autorité formelle auprès de son responsable direct, de l'équipe qualité et du client, et l'action a couvert 762 salles avec R$ 0 de média incrémental. Pour McDonald's, il a proposé trois pistes au risque déclaré pour que le squad choisisse."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
+  },
+  {
+   "id": "foco.resultado.pessoas",
+   "tema": "foco",
+   "aspecto": "resultado",
+   "texto": {
+    "pt": "O impacto nas pessoas aparece em clientes, times e liderança. Na Smart Fit, a solução saiu do pedido dos alunos, que queriam ver os Jogos nas telas, e a detração caiu 60 pontos percentuais; as interações tratadas por analista passaram de 60 para 120 por dia. Vitor cofundou e liderou a Agência Farol, com oito integrantes, e na Galáxia Comunicação liderou uma operação de 30 pessoas.",
+    "en": "The impact on people shows in customers, teams and leadership. At Smart Fit, the solution came from the members' own request to watch the Games on the screens, and detraction fell 60 percentage points; interactions handled per analyst went from 60 to 120 a day. Vitor co-founded and led Agência Farol, with eight members, and at Galáxia Comunicação he led a 30-person operation.",
+    "es": "El impacto en las personas aparece en clientes, equipos y liderazgo. En Smart Fit, la solución salió del pedido de los propios alumnos, que querían ver los Juegos en las pantallas, y la detracción cayó 60 puntos porcentuales; las interacciones atendidas por analista pasaron de 60 a 120 por día. Vitor cofundó y lideró la Agência Farol, con ocho integrantes, y en Galáxia Comunicação lideró una operación de 30 personas.",
+    "it": "L'impatto sulle persone si vede in clienti, team e leadership. In Smart Fit, la soluzione è nata dalla richiesta degli stessi iscritti, che volevano vedere i Giochi sugli schermi, e la detrazione è scesa di 60 punti percentuali; le interazioni gestite per analista sono passate da 60 a 120 al giorno. Vitor ha cofondato e guidato l'Agência Farol, con otto membri, e in Galáxia Comunicação ha guidato un'operazione di 30 persone.",
+    "fr": "L'impact sur les personnes se voit chez les clients, dans les équipes et dans le leadership. Chez Smart Fit, la solution est venue de la demande des adhérents eux-mêmes, qui voulaient voir les Jeux sur les écrans, et la détraction a baissé de 60 points de pourcentage ; les interactions traitées par analyste sont passées de 60 à 120 par jour. Vitor a cofondé et dirigé l'Agência Farol, avec huit membres, et chez Galáxia Comunicação il a dirigé une opération de 30 personnes."
+   },
+   "estado": "declarado",
+   "fonte": {
+    "pt": "Relato de Vitor",
+    "en": "Vitor's account",
+    "es": "Relato de Vitor",
+    "it": "Racconto di Vitor",
+    "fr": "Récit de Vitor"
+   },
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#skills"
   },
   {
    "id": "smart-fit.contexto.situacao",

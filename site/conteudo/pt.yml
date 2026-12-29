@@ -419,6 +419,8 @@ projetos:
     projeto-ant: ["92,8%", "das crises simuladas avisadas em até 3 dias; um limite fixo de 30% avisa 36,1%"]
     comer-fora-ia: ["43", "regras decidem quem recebe cada prato, sem modelo"]
     pulse: ["8%", "de alarme falso em semanas simuladas sem mudança; a regra de 20% dava 51%"]
+    bit: ["83,5%", "de decisões certas em 327 perguntas fora do ajuste"]
+    criativa: ["96%", "das pistas de clima apontadas estavam certas, em 24 briefings de prova"]
     isca: ["86,6%", "de 201 golpes reais por SMS receberam alerta, em validação"]
     quiz-de-capsulas: ["88%", "das pessoas simuladas gostam da cápsula indicada; num sorteio seriam 20%"]
   itens:

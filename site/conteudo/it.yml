@@ -421,6 +421,8 @@ projetos:
     projeto-ant: ["92,8%", "delle crisi simulate segnalate entro 3 giorni; una soglia fissa del 30% ne segnala il 36,1%"]
     comer-fora-ia: ["43", "regole decidono chi riceve ogni piatto, senza modello"]
     pulse: ["8%", "di falsi allarmi in settimane simulate senza cambiamenti; la regola del 20% dava 51%"]
+    bit: ["83,5%", "di decisioni giuste su 327 domande fuori dalla regolazione"]
+    criativa: ["96%", "degli indizi di atmosfera indicati erano giusti, su 24 brief di prova"]
     isca: ["86,6%", "di 201 truffe reali via SMS hanno generato un avviso, in validazione"]
     quiz-de-capsulas: ["88%", "delle persone simulate apprezza la capsula consigliata; a caso sarebbe il 20%"]
   itens:
