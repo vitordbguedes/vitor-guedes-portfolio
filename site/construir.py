@@ -61,6 +61,7 @@ def carregar():
     for id_, projeto in comum["projetos"]["itens"].items():
         projeto.setdefault("site", "")
         projeto.setdefault("repo", "")
+        projeto.setdefault("jogo", "")
         projeto["tela"] = (AQUI / "projetos" / f"{id_}.webp").exists()
     return comum, textos
 

@@ -88,6 +88,7 @@ projetos:
       dados: ficticios
       stack: [React, TypeScript, Vite]
       site: p/mesa-compartilhada/
+      jogo: https://comer-fora-ia.vercel.app/
     isca:
       nome: Isca
       estado: construcao

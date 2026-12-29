@@ -130,6 +130,7 @@
           <div><dt>{{ t.projetos.estado }}</dt><dd>{{ t.projetos.estados[p.estado] }}</dd></div>
           <div><dt>{{ t.projetos.dados }}</dt><dd>{{ t.projetos.tipos_dados[p.dados] }}</dd></div>
           {% if p.stack %}<div><dt>{{ t.projetos.stack }}</dt><dd>{{ p.stack | join(', ') }}</dd></div>{% endif %}
+          {% if p.jogo %}<div><dt>{{ t.projetos.jogo }}</dt><dd><a class="mais jogo" href="{{ p.jogo | endereco_projeto(t.codigo, raiz) }}" target="_blank" rel="noopener">{{ t.projetos.jogar }}{{ ic.seta() }}</a></dd></div>{% endif %}
           {% if p.repo %}<div><dt>{{ t.projetos.codigo }}</dt><dd><a class="repo" href="{{ p.repo }}">{{ p.repo | replace('https://github.com/', '') }}</a></dd></div>{% endif %}
         </dl>
       </article>

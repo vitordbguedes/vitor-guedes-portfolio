@@ -387,6 +387,8 @@ projetos:
   texto: "Mantengo 20 proyectos propios. Estos nueve son la selección que mejor muestra cómo trabajo. Cuando la herramienta adecuada no existe, la especifico, la construyo con Claude Code y la pongo en línea. La regla de negocio, la decisión de producto y la validación son mías. [n:projetos]"
   abrir: "Abrir el sitio"
   codigo: Código
+  jogo: Juego
+  jogar: "Jugar a Comer Fora"
   estado: Estado
   dados: Datos
   stack: Stack

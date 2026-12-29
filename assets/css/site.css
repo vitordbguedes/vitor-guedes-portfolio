@@ -353,7 +353,7 @@ sup a:hover { color: var(--brasa); text-decoration: underline; }
 .projeto dl { margin-top: auto; font-size: 14.5px; line-height: 1.45; }
 .projeto dl div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 0 8px; padding: 7px 0; border-top: 1px solid var(--linha); }
 .projeto dt { color: var(--apoio); }
-.projeto .repo { position: relative; z-index: 3; overflow-wrap: anywhere; }
+.projeto .repo, .projeto .jogo { position: relative; z-index: 3; overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------------ experiência e liderança, sobre papel claro */
 

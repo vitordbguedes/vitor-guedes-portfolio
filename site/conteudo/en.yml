@@ -387,6 +387,8 @@ projetos:
   texto: "I maintain 20 projects of my own. These nine are the selection that best shows how I work. When the right tool doesn't exist, I specify it, build it with Claude Code and put it online. The business rules, the product decisions and the validation are mine. [n:projetos]"
   abrir: "Open the site"
   codigo: Code
+  jogo: Game
+  jogar: "Play Comer Fora"
   estado: Status
   dados: Data
   stack: Stack
