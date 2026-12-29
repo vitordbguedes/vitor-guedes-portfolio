@@ -1,216 +1,16 @@
-// Bit, o robô do canto da tela. Responde sobre a carreira e a formação de Vitor com o banco publicado
-// em dados/bit-<idioma>.json: sem API e sem modelo de linguagem, então não inventa nada.
-// O que o banco não cobre vira um convite para falar direto com Vitor.
+// Bit, o robô do canto da tela. Aqui ficam o desenho, o painel e o humor dele. A conversa vem do projeto Bit,
+// publicado em p/bit/: p/bit/motor.js escolhe o que dizer, só com fatos do portfólio e sem modelo de linguagem.
+// Os textos do painel vêm de dados/bit-<idioma>.json.
 (() => {
   "use strict";
   const script = document.currentScript;
   if (!script || window.Bit) return;
-  const { dados: enderecoDados = "", raiz = "", estilo = "", rotulo = "Bit", contato = "#contact" } = script.dataset;
-  const CHAVE = "vg-bit";
+  const { dados: enderecoDados = "", raiz = "", estilo = "", rotulo = "Bit", contato = "#contact", motor: enderecoMotor = `${raiz}p/bit/motor.js` } = script.dataset;
+  const CHAVE = "vg-bit-conversa";
   const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
   const toque = matchMedia("(hover: none)");
   const celular = matchMedia("(max-width: 600px)");
   const um = (seletor, base = document) => base.querySelector(seletor);
-
-  // ------------------------------------------------------------------ busca
-
-  // Palavras que não dizem do que a pergunta trata, nos cinco idiomas, já sem acento.
-  const VAZIAS = new Set(`
-    a o as os um uma uns umas de da do das dos em no na nos nas num numa para pra pro por pelo pela pelos pelas com
-    sem ou que qual quais quem como onde quando quanto quanta porque pq se ele ela eles elas dele dela deles delas
-    seu sua seus suas lhe me mim meu minha voce voces vc tu te ti isso isto esse essa este esta aquele aquela ja tem
-    ter teve tinha foi ser sao era estao estava ao aos sobre algum alguma alguns algumas ate mais muito muita bem
-    tambem so nao sim entao la aqui mesmo cada todo toda todos todas outro outra faz fez fazer pode posso poderia
-    gostaria queria quero saber diga fale fala falar conte mostra mostre pouco favor dizer explicar explique contar detalhes fica
-    the an of in on at to for from by with and or but what which who whom whose how where when why is are was were
-    be been being am do does did has have had he him his she her they them their it its this that these those there
-    here about any some can could would should will may might my mine you your we our us tell show give know please
-    just also more most very not no yes than then as if into out up get got let little briefly something anything
-    thing things explain
-    el los las unas del al con por para cual cuales quien quienes donde cuando cuanto porque su sus le les lo mi mis
-    tu tus usted el ella ellos es son fue esta estan ha han hay tiene tener este estos estas ese esa eso aquel muy
-    mas ya si algun todo cada otro puede puedo quiero dime cuentame hace hizo poco decir explicar algo
-    il lo gli le di dello della dei degli delle dal dalla nel nella con sul sulla per tra fra ed che chi cui dove
-    quale quali perche suo suoi sue lui lei loro io noi voi hanno ho hai sono stato stata essere questo questa quello
-    quella piu anche gia non ci ne cosa fatto puo vorrei sapere dimmi raccontami parlami po poco favore dire qualcosa
-    les un une des du au aux dans sur avec sans et ou qu quoi qui quel quelle quels quelles comment quand combien
-    pourquoi est sont etait ete etre ai avons ont il elle ils elles leur leurs son sa ses ce cet cette ces ca cela je
-    toi vous nous moi mon ma mes ton ta tes ne pas plus tres aussi deja oui non fait faire peut peux puis voudrais
-    savoir dis raconte parle peu plait dire expliquer quelque chose til
-    vitor guedes
-  `.split(/\s+/).filter(Boolean));
-
-  const normalizar = (texto) => String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, " ").trim();
-  const pedacos = (texto) => normalizar(texto).split(" ").filter(Boolean);
-  const conteudo = (palavras) => palavras.filter((p) => p.length > 1 && !VAZIAS.has(p));
-
-  // Distância de edição com troca de letras vizinhas, parando cedo quando passa do limite.
-  function distancia(a, b, limite) {
-    if (Math.abs(a.length - b.length) > limite) return limite + 1;
-    let antes = null;
-    let linha = Array.from({ length: b.length + 1 }, (_, j) => j);
-    for (let i = 1; i <= a.length; i++) {
-      const nova = [i];
-      let menor = i;
-      for (let j = 1; j <= b.length; j++) {
-        const custo = a[i - 1] === b[j - 1] ? 0 : 1;
-        let valor = Math.min(linha[j] + 1, nova[j - 1] + 1, linha[j - 1] + custo);
-        if (antes && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) valor = Math.min(valor, antes[j - 2] + 1);
-        nova.push(valor);
-        menor = Math.min(menor, valor);
-      }
-      if (menor > limite) return limite + 1;
-      antes = linha;
-      linha = nova;
-    }
-    return linha[b.length];
-  }
-
-  // 1 para a mesma palavra, 0,9 para começo de palavra, 0,8 para erro de digitação. Palavra curta só vale igual.
-  function parecida(a, b) {
-    if (a === b) return 1;
-    if (a.length <= 3 || b.length <= 3) return 0;
-    const [curta, longa] = a.length <= b.length ? [a, b] : [b, a];
-    if (longa.startsWith(curta) && curta.length >= Math.max(4, longa.length / 2)) return 0.9;
-    return distancia(a, b, curta.length >= 8 ? 2 : 1) <= (curta.length >= 8 ? 2 : 1) ? 0.8 : 0;
-  }
-
-  // Erro de digitação numa palavra vazia ("wher", "qaul") também não diz nada.
-  const LONGAS_VAZIAS = [...VAZIAS].filter((p) => p.length >= 4);
-  const quaseVazia = (p) => p.length >= 4 && LONGAS_VAZIAS.some((vazia) => parecida(p, vazia) >= 0.8);
-
-  const melhor = (palavra, lista) => lista.reduce((maior, outra) => Math.max(maior, parecida(palavra, outra)), 0);
-
-  function trigramas(palavras) {
-    const texto = ` ${palavras.join(" ")} `;
-    const grupo = new Set();
-    for (let i = 0; i < texto.length - 2; i++) grupo.add(texto.slice(i, i + 3));
-    return grupo;
-  }
-
-  function dice(a, b) {
-    if (!a.size || !b.size) return 0;
-    let comum = 0;
-    a.forEach((g) => { if (b.has(g)) comum++; });
-    return (2 * comum) / (a.size + b.size);
-  }
-
-  // Quanto um termo encaixa na pergunta: 0 se falta alguma palavra, senão a média da semelhança.
-  // Palavra curta só vale igual; `minimo` é o tamanho a partir do qual se aceita erro de digitação.
-  function encaixe(palavras, termo, minimo) {
-    if (!termo.length) return 0;
-    let soma = 0;
-    for (const p of termo) {
-      const nota = palavras.reduce((maior, q) => Math.max(maior, q === p ? 1 : p.length >= minimo ? parecida(q, p) : 0), 0);
-      if (nota < 0.8) return 0;
-      soma += nota;
-    }
-    return soma / termo.length;
-  }
-
-  function indexar(banco) {
-    const itens = banco.itens.map((item) => {
-      const frases = [item.q, ...item.variantes].map((frase) => {
-        const cheias = pedacos(frase).filter((p) => p.length > 1);
-        const palavras = conteudo(cheias);
-        return { palavras, cheias, gramas: trigramas(palavras), gramasCheias: trigramas(cheias) };
-      });
-      const chaves = item.chaves.map(pedacos).filter((p) => p.length);
-      const vocabulario = [...new Set([...frases.flatMap((f) => f.cheias), ...chaves.flat()])];
-      return { item, frases, chaves, vocabulario };
-    });
-    const presenca = new Map();
-    itens.forEach((i) => {
-      new Set([...i.frases.flatMap((f) => f.palavras), ...conteudo(i.chaves.flat())])
-        .forEach((p) => presenca.set(p, (presenca.get(p) || 0) + 1));
-    });
-    const total = itens.length;
-    const raro = Math.log(1 + total);
-    const conhecidas = [...presenca.keys()];
-    const pesoDe = (p) => {
-      if (presenca.has(p)) return Math.log(1 + total / presenca.get(p));
-      let perto = null;
-      for (const outra of conhecidas) if (parecida(p, outra) >= 0.8 && (!perto || presenca.get(outra) < presenca.get(perto))) perto = outra;
-      return perto ? Math.log(1 + total / presenca.get(perto)) : raro * 0.75;
-    };
-    const grupos = (lista) => (lista || []).map(pedacos).filter((p) => p.length);
-    const conhecida = (p) => presenca.has(p) || conhecidas.some((outra) => parecida(p, outra) >= 0.8);
-    return {
-      itens, pesoDe, raro, conhecida,
-      fora: grupos(banco.termos.fora),
-      oi: grupos(banco.termos.oi),
-      obrigado: grupos(banco.termos.obrigado),
-    };
-  }
-
-  // Nota de 0 a 1 para cada item. Junta três sinais: palavras-chave encontradas, semelhança com as formas
-  // de perguntar (palavras com peso pela raridade, mais trigramas) e quanto da pergunta o item reconhece.
-  function pontuar(indice, todas, palavras) {
-    const vazia = !palavras.length;
-    const base = vazia ? todas.filter((p) => p.length > 1) : palavras;
-    const pesoDe = vazia ? () => 1 : indice.pesoDe;
-    const pesos = new Map(base.map((p) => [p, pesoDe(p)]));
-    const somaPergunta = base.reduce((soma, p) => soma + pesos.get(p), 0) || 1;
-    const gramas = trigramas(base);
-    const gramasCheias = trigramas(todas.filter((p) => p.length > 1));
-    return indice.itens.map(({ item, frases, chaves, vocabulario }) => {
-      let frase = 0;
-      let literal = 0;
-      for (const f of frases) {
-        literal = Math.max(literal, dice(gramasCheias, f.gramasCheias));
-        const alvo = vazia ? f.cheias : f.palavras;
-        if (!alvo.length || !base.length) continue;
-        const cobre = base.reduce((soma, p) => soma + pesos.get(p) * melhor(p, alvo), 0) / somaPergunta;
-        const pesoFrase = alvo.reduce((soma, p) => soma + pesoDe(p), 0) || 1;
-        const precisa = alvo.reduce((soma, p) => soma + pesoDe(p) * melhor(p, base), 0) / pesoFrase;
-        const f1 = cobre + precisa ? (2 * cobre * precisa) / (cobre + precisa) : 0;
-        frase = Math.max(frase, 0.6 * f1 + 0.4 * dice(gramas, vazia ? f.gramasCheias : f.gramas));
-      }
-      let especifica = 0;
-      const cobertas = new Set();
-      for (const chave of chaves) {
-        const qualidade = encaixe(todas, chave, 4);
-        if (!qualidade) continue;
-        const peso = chave.reduce((soma, p) => soma + (VAZIAS.has(p) || p.length < 2 ? 0.25 : indice.pesoDe(p)), 0);
-        especifica = Math.max(especifica, (0.6 + 0.35 * Math.min(1, peso / (1.6 * indice.raro))) * qualidade);
-        base.forEach((p) => { if (chave.some((c) => parecida(p, c) >= 0.8)) cobertas.add(p); });
-      }
-      const cobertura = [...cobertas].reduce((soma, p) => soma + pesos.get(p), 0) / somaPergunta;
-      const chave = especifica ? especifica * (0.5 + 0.5 * cobertura) : 0;
-      const reconhecida = base.length
-        ? base.reduce((soma, p) => soma + (melhor(p, vocabulario) >= 0.8 ? pesos.get(p) : 0), 0) / somaPergunta : 0;
-      // A semelhança literal, com as palavras vazias, desempata perguntas que só diferem nelas.
-      const nota = (0.88 * (1 - (1 - chave) * (1 - frase)) + 0.12 * literal) * (0.35 + 0.65 * reconhecida);
-      return { id: item.id, nota, reconhecida };
-    }).sort((a, b) => b.nota - a.nota);
-  }
-
-  // Devolve o que fazer com um texto livre: responder, sugerir, recusar ou cumprimentar.
-  function interpretar(indice, texto) {
-    const todas = pedacos(texto);
-    if (!todas.length) return { tipo: "vazio" };
-    if (indice.fora.some((t) => encaixe(todas, t, 6))) return { tipo: "fora" };
-    const cortesia = new Set();
-    let oi = false;
-    let obrigado = false;
-    indice.oi.forEach((t) => { if (encaixe(todas, t, 99)) { oi = true; t.forEach((p) => cortesia.add(p)); } });
-    indice.obrigado.forEach((t) => { if (encaixe(todas, t, 99)) { obrigado = true; t.forEach((p) => cortesia.add(p)); } });
-    const restantes = todas.filter((p) => !cortesia.has(p));
-    const palavras = conteudo(restantes).filter((p) => indice.conhecida(p) || !quaseVazia(p));
-    if (!palavras.length && (oi || obrigado)) return { tipo: obrigado ? "obrigado" : "oi" };
-    const notas = pontuar(indice, restantes, palavras);
-    const [primeira, segunda] = notas;
-    const resultado = { notas: notas.slice(0, 5) };
-    if (primeira.nota >= 0.55 && primeira.reconhecida >= 0.6 && (primeira.nota >= 0.8 || primeira.nota - segunda.nota >= 0.08)) {
-      return { ...resultado, tipo: "item", id: primeira.id };
-    }
-    if (primeira.nota >= 0.3 && primeira.reconhecida >= 0.4) {
-      const ids = notas.filter((n) => n.nota >= Math.max(0.25, primeira.nota - 0.2)).slice(0, 3).map((n) => n.id);
-      return { ...resultado, tipo: "talvez", ids };
-    }
-    return { ...resultado, tipo: "sem" };
-  }
 
   // ------------------------------------------------------------------ desenho
 
@@ -259,10 +59,6 @@
         <button type="button" class="bit-botao" data-acao="fechar">${ICONES.fechar}</button>
       </header>
       <div class="bit-conversa" role="log" aria-live="polite" aria-relevant="additions" tabindex="-1"></div>
-      <div class="bit-sugestoes">
-        <div class="bit-temas" role="group"></div>
-        <div class="bit-chips" role="group"></div>
-      </div>
       <form class="bit-campo" autocomplete="off">
         <label class="bit-oculto" for="bit-pergunta"></label>
         <input id="bit-pergunta" type="text" maxlength="300" enterkeyhint="send" spellcheck="true">
@@ -273,8 +69,6 @@
   const lancar = um(".bit-lancar", raizBit);
   const painel = um(".bit-painel", raizBit);
   const conversa = um(".bit-conversa", raizBit);
-  const temas = um(".bit-temas", raizBit);
-  const chips = um(".bit-chips", raizBit);
   const formulario = um(".bit-campo", raizBit);
   const campo = um("input", formulario);
   lancar.setAttribute("aria-label", rotulo);
@@ -285,12 +79,12 @@
   // ------------------------------------------------------------------ estado
 
   let banco = null;
-  let indice = null;
+  let motor = null;
   let carregando = null;
   let enderecoAtual = "";
   let aberto = false;
   let ocupado = false;
-  const estado = { tema: "", mensagens: [] };
+  const estado = { idioma: "", memoria: null, mensagens: [] };
 
   const idiomaDaPagina = () => document.body.dataset.idioma || "pt";
   const enderecoDoIdioma = (idioma) => enderecoDados.replace(/bit-[a-z]{2}\.json/, `bit-${idioma}.json`);
@@ -303,20 +97,46 @@
   }
   function guardarConversa() {
     estado.mensagens = estado.mensagens.slice(-40);
+    if (motor) estado.memoria = motor.memory();
     try { sessionStorage.setItem(CHAVE, JSON.stringify(estado)); } catch { /* sessão indisponível */ }
+  }
+
+  let scriptDoMotor = null;
+  function carregarMotor() {
+    if (window.BitMotor) return Promise.resolve(window.BitMotor);
+    scriptDoMotor ||= new Promise((pronto, falhou) => {
+      const novo = document.createElement("script");
+      novo.src = enderecoMotor;
+      novo.onload = () => pronto(window.BitMotor);
+      novo.onerror = () => { scriptDoMotor = null; novo.remove(); falhou(new Error("motor")); };
+      document.head.append(novo);
+    });
+    return scriptDoMotor;
+  }
+
+  const falaDele = (fala) => ({ de: "bit", desfecho: fala.outcome, texto: fala.text, convite: fala.next, links: fala.links, fontes: fala.sources });
+
+  function comecar(idioma) {
+    estado.idioma = idioma;
+    estado.mensagens = [falaDele(motor.open())];
+    guardarConversa();
   }
 
   function carregar() {
     const endereco = enderecoDoIdioma(idiomaDaPagina());
     if (carregando && endereco === enderecoAtual) return carregando;
     enderecoAtual = endereco;
-    carregando = fetch(endereco)
-      .then((resposta) => { if (!resposta.ok) throw new Error(String(resposta.status)); return resposta.json(); })
-      .then((json) => {
+    const idioma = idiomaDaPagina();
+    carregando = Promise.all([
+      fetch(endereco).then((resposta) => { if (!resposta.ok) throw new Error(String(resposta.status)); return resposta.json(); }),
+      carregarMotor(),
+    ])
+      .then(async ([json, fabrica]) => {
+        // A conversa guardada só continua no idioma em que começou.
+        const continua = estado.idioma === idioma && estado.memoria && estado.mensagens.length;
+        motor = await fabrica.criar(idioma, continua ? estado.memoria : undefined);
+        if (!continua) comecar(idioma);
         banco = json;
-        banco.porId = new Map(banco.itens.map((item) => [item.id, item]));
-        banco.bancoDe = new Map(banco.bancos.flatMap((b) => b.itens.map((id) => [id, b.id])));
-        indice = indexar(banco);
         aplicarTextos();
         return banco;
       })
@@ -366,7 +186,16 @@
     return novo;
   };
   const externo = (href) => /^(?:[a-z]+:)?\/\//i.test(href) || href.startsWith("mailto:");
-  const destino = (href) => (externo(href) ? href : raiz + href);
+  // Página do próprio portfólio abre na mesma aba, no caminho relativo desta página.
+  const CASA = "https://vitordbguedes.github.io/vitor-guedes-portfolio/";
+  function destino(href) {
+    if (!href.startsWith(CASA)) return href;
+    const caminho = href.slice(CASA.length);
+    const idioma = idiomaDaPagina();
+    // Seções e cases têm página em cada idioma; os projetos em p/ e a página do WhatsApp têm uma só.
+    const pasta = idioma === "pt" || /^(p|whatsapp)\//.test(caminho) ? "" : `${idioma}/`;
+    return `${raiz}${pasta}${caminho}`.replace(/^#/, "./#") || "./";
+  }
 
   function aplicarTextos() {
     const textos = ui();
@@ -381,49 +210,16 @@
     campo.placeholder = textos.exemplo;
     um(".bit-enviar", formulario).setAttribute("aria-label", textos.enviar);
     um(".bit-nota", raizBit).textContent = textos.nota;
-    temas.setAttribute("aria-label", textos.temas);
-    chips.setAttribute("aria-label", textos.sugestoes);
-    desenharTemas();
     desenharConversa();
-  }
-
-  function desenharTemas() {
-    if (!banco.bancos.some((b) => b.id === estado.tema)) estado.tema = banco.bancos[0].id;
-    temas.replaceChildren(...banco.bancos.map((b) => {
-      const botao = elemento("button", "bit-tema", b.nome);
-      botao.type = "button";
-      botao.dataset.tema = b.id;
-      botao.setAttribute("aria-pressed", String(b.id === estado.tema));
-      return botao;
-    }));
-    const ativo = um('[aria-pressed="true"]', temas);
-    const inicio = ativo.offsetLeft - temas.offsetLeft;
-    if (inicio < temas.scrollLeft || inicio + ativo.offsetWidth > temas.scrollLeft + temas.clientWidth) {
-      temas.scrollLeft = inicio - 12;
-    }
-    desenharChips();
-  }
-
-  function desenharChips() {
-    const perguntadas = new Set(estado.mensagens.filter((m) => m.tipo === "item").map((m) => m.id));
-    const tema = banco.bancos.find((b) => b.id === estado.tema);
-    chips.replaceChildren(...tema.itens.map((id, n) => {
-      const botao = elemento("button", "bit-chip", banco.porId.get(id).q);
-      botao.type = "button";
-      botao.dataset.item = id;
-      botao.style.setProperty("--n", n);
-      if (perguntadas.has(id)) botao.classList.add("bit-feita");
-      return botao;
-    }));
   }
 
   function listaDeLinks(links) {
     const lista = elemento("ul", "bit-links");
     links.forEach((link) => {
       const item = elemento("li");
-      const a = elemento("a", "", link.texto);
+      const a = elemento("a", "", link.text);
       a.href = destino(link.href);
-      if (externo(link.href) && !link.href.startsWith("mailto:")) {
+      if (externo(destino(link.href)) && !link.href.startsWith("mailto:")) {
         a.target = "_blank";
         a.rel = "noopener";
       }
@@ -433,50 +229,23 @@
     return lista;
   }
 
-  // Cada mensagem guardada é só um tipo e um id; o texto vem do banco do idioma da página.
   function montar(mensagem) {
     const textos = ui();
-    if (mensagem.tipo === "voce") {
-      const balao = elemento("div", "bit-msg bit-voce");
-      balao.append(elemento("span", "bit-oculto", `${textos.voce}: `), mensagem.id ? banco.porId.get(mensagem.id)?.q || "" : mensagem.texto);
+    const dele = mensagem.de === "bit";
+    const balao = elemento("div", `bit-msg ${dele ? "bit-ele" : "bit-voce"}`);
+    balao.append(elemento("span", "bit-oculto", `${dele ? textos.nome : textos.voce}: `));
+    if (!dele) {
+      balao.append(mensagem.texto);
       return balao;
     }
-    const balao = elemento("div", "bit-msg bit-ele");
-    balao.append(elemento("span", "bit-oculto", `${textos.nome}: `));
-    const paragrafo = (texto) => balao.append(elemento("p", "", texto));
-    if (mensagem.tipo === "item") {
-      const item = banco.porId.get(mensagem.id);
-      if (!item) return null;
-      paragrafo(item.a);
-      if (item.links.length) balao.append(listaDeLinks(item.links));
-    } else if (mensagem.tipo === "talvez") {
-      paragrafo(textos.talvez);
-      const opcoes = elemento("div", "bit-opcoes");
-      mensagem.ids.filter((id) => banco.porId.has(id)).forEach((id) => {
-        const botao = elemento("button", "bit-chip", banco.porId.get(id).q);
-        botao.type = "button";
-        botao.dataset.item = id;
-        opcoes.append(botao);
-      });
-      balao.append(opcoes);
-    } else if (mensagem.tipo === "fora" || mensagem.tipo === "sem") {
-      paragrafo(mensagem.tipo === "fora" ? textos.fora : textos.sem_resposta);
-      balao.append(listaDeLinks(banco.redirecionar.contato));
-      paragrafo(textos.ver_tambem);
-      balao.append(listaDeLinks(banco.redirecionar.secoes));
-    } else if (mensagem.tipo === "obrigado") {
-      paragrafo(textos.obrigado);
-      balao.append(listaDeLinks(banco.redirecionar.contato));
-    } else if (mensagem.tipo === "oi") {
-      paragrafo(textos.oi);
-    } else {
-      paragrafo(textos.ola);
-    }
+    balao.append(elemento("p", "", mensagem.texto));
+    const links = [...mensagem.links, ...mensagem.fontes];
+    if (links.length) balao.append(listaDeLinks(links));
+    if (mensagem.convite) balao.append(elemento("p", "", mensagem.convite));
     return balao;
   }
 
   function desenharConversa() {
-    if (!estado.mensagens.length) estado.mensagens.push({ tipo: "ola" });
     conversa.replaceChildren(...estado.mensagens.map(montar).filter(Boolean));
     conversa.scrollTop = conversa.scrollHeight;
   }
@@ -519,12 +288,11 @@
 
   const espera = (ms) => new Promise((pronto) => setTimeout(pronto, ms));
 
-  async function responder(pedido) {
-    if (ocupado || !banco) return;
+  async function responder(texto) {
+    if (ocupado || !motor) return;
     ocupado = true;
     formulario.setAttribute("aria-busy", "true");
-    acrescentar(pedido.id ? { tipo: "voce", id: pedido.id } : { tipo: "voce", texto: pedido.texto });
-    const resposta = pedido.id ? { tipo: "item", id: pedido.id } : interpretar(indice, pedido.texto);
+    acrescentar({ de: "voce", texto });
     const digitando = elemento("div", "bit-msg bit-ele bit-digitando");
     digitando.setAttribute("aria-label", ui().digitando);
     digitando.setAttribute("role", "status");
@@ -532,24 +300,13 @@
     conversa.append(digitando);
     requestAnimationFrame(descer);
     humor("pensa");
-    const tamanho = resposta.tipo === "item" ? banco.porId.get(resposta.id).a.length : 120;
-    await espera(movimento.matches ? 420 + Math.min(480, tamanho * 1.2) : 200);
+    const [fala] = await Promise.all([motor.ask(texto), espera(movimento.matches ? 650 : 200)]);
     digitando.remove();
-    const mensagem = { tipo: resposta.tipo };
-    if (resposta.id) mensagem.id = resposta.id;
-    if (resposta.ids) mensagem.ids = resposta.ids;
-    if (resposta.tipo === "vazio") mensagem.tipo = "sem";
     humor("fala");
+    const mensagem = falaDele(fala);
     const duracao = acrescentar(mensagem, true);
-    const final = { item: "feliz", obrigado: "feliz", oi: "feliz", talvez: "pensa", fora: "nao", sem: "nao" }[mensagem.tipo];
+    const final = { answer: "feliz", social: "feliz", partial: "pensa", clarify: "pensa" }[mensagem.desfecho] || "nao";
     setTimeout(() => humor(final, 1300), Math.max(400, duracao));
-    if (mensagem.tipo === "item") {
-      estado.tema = banco.bancoDe.get(mensagem.id);
-      guardarConversa();
-      desenharTemas();
-    } else {
-      desenharChips();
-    }
     formulario.removeAttribute("aria-busy");
     ocupado = false;
   }
@@ -599,10 +356,8 @@
   }
 
   function recomecar() {
-    estado.mensagens = [];
-    estado.tema = "";
-    guardarConversa();
-    desenharTemas();
+    if (!motor || ocupado) return;
+    comecar(estado.idioma);
     desenharConversa();
     campo.value = "";
     campo.focus({ preventScroll: true });
@@ -617,11 +372,6 @@
     const botao = evento.target.closest("button");
     if (botao?.dataset.acao === "fechar") fechar();
     else if (botao?.dataset.acao === "recomecar") recomecar();
-    else if (botao?.dataset.tema) {
-      estado.tema = botao.dataset.tema;
-      guardarConversa();
-      desenharTemas();
-    } else if (botao?.dataset.item) responder({ id: botao.dataset.item });
     const link = evento.target.closest("a[href]");
     if (link && celular.matches && !link.target) fechar();
   });
@@ -630,7 +380,7 @@
     const texto = campo.value.trim();
     if (!texto || ocupado) return;
     campo.value = "";
-    responder({ texto });
+    responder(texto);
   });
   document.addEventListener("keydown", (evento) => {
     if (!aberto) return;
@@ -679,12 +429,5 @@
 
   lerConversa();
 
-  window.Bit = {
-    abrir,
-    fechar,
-    async buscar(texto) {
-      await carregar();
-      return interpretar(indice, texto);
-    },
-  };
+  window.Bit = { abrir, fechar };
 })();

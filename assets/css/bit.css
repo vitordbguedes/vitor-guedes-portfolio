@@ -153,7 +153,7 @@
 }
 .bit-conversa:focus { outline: 0; }
 .bit-msg { max-width: 90%; padding: 10px 13px; overflow-wrap: anywhere; animation: bit-entra .3s cubic-bezier(.22, 1, .36, 1) both; }
-.bit-msg p + p, .bit-msg p + ul, .bit-msg ul + p, .bit-msg p + .bit-opcoes { margin-top: 8px; }
+.bit-msg p + p, .bit-msg p + ul, .bit-msg ul + p { margin-top: 8px; }
 .bit-voce { align-self: flex-end; background: var(--tinta); color: var(--papel); }
 .bit-ele { align-self: flex-start; background: var(--fundo); color: var(--texto); border-left: 2px solid var(--brasa); }
 .bit-links { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -168,7 +168,6 @@
   text-decoration: none;
 }
 .bit-links a:hover { border-color: var(--brasa); }
-.bit-opcoes { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .bit-palavra { animation: bit-palavra .3s ease-out both; }
 .bit-digitando { display: flex; gap: 5px; padding: 14px 15px; }
 .bit-digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--apoio); animation: bit-ponto 1s ease-in-out infinite; }
@@ -177,42 +176,6 @@
 
 @keyframes bit-entra { from { opacity: 0; transform: translateY(6px); } }
 @keyframes bit-palavra { from { opacity: 0; } }
-
-/* ------------------------------------------------------------ sugestões */
-
-.bit-sugestoes { padding: 10px 0 4px; border-top: 1px solid var(--linha); }
-.bit-temas { display: flex; gap: 4px; padding: 0 12px 8px; overflow-x: auto; scrollbar-width: none; }
-.bit-temas::-webkit-scrollbar { display: none; }
-.bit-tema {
-  flex: none;
-  padding: 4px 9px;
-  border: 0;
-  background: none;
-  color: var(--apoio);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 560;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.bit-tema:hover { color: var(--tinta); }
-.bit-tema[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
-.bit-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 98px; padding: 0 12px 4px; overflow-y: auto; overscroll-behavior: contain; }
-.bit-chip {
-  padding: 6px 10px;
-  border: 1px solid var(--linha);
-  background: var(--papel);
-  color: var(--tinta);
-  font: inherit;
-  font-size: 13.5px;
-  line-height: 1.3;
-  text-align: left;
-  cursor: pointer;
-  animation: bit-entra .3s cubic-bezier(.22, 1, .36, 1) both;
-  animation-delay: calc(var(--n, 0) * 25ms);
-}
-.bit-chip:hover { border-color: var(--brasa); color: var(--brasa); }
-.bit-chip.bit-feita { color: var(--apoio); }
 
 /* ------------------------------------------------------------ campo */
 
@@ -256,7 +219,6 @@
   .bit-topo { padding-top: max(12px, env(safe-area-inset-top)); }
   .bit-campo { margin-bottom: max(6px, env(safe-area-inset-bottom)); }
   .bit-nota { display: none; }
-  .bit-chips { max-height: 92px; }
   html.bit-tela-cheia, html.bit-tela-cheia body { overflow: hidden; }
 }
 

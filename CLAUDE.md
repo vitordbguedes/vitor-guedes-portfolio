@@ -13,6 +13,7 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 |---|---|
 | `site/conteudo/<idioma>.yml` | Todos os textos de um idioma. `[n:chave]` no texto vira a chamada da nota |
 | `site/conteudo/comum.yml` | O que não muda entre idiomas: contatos, valores dos gráficos, cases, projetos (estado, dados, stack, `site`, `repo`, `jogo`), endereços antigos |
+| `site/scripts/bit.js` | Desenho e painel do robô do site. A conversa vem de `p/bit/motor.js` e dos fatos em `p/bit/bases/vitor.json`, entregues pelo repositório `bit`; ao trocar `p/bit/`, confira se o link do WhatsApp passa por `whatsapp/` |
 | `site/conteudo/fatos.yml` e `fatos-<idioma>.yml` | Base de fatos do Bit, publicada em `dados/portfolio.json`. Os ids não mudam |
 | `site/conteudo/bit.yml` e `bit-<idioma>.yml` | Perguntas e respostas do robô do canto da tela (`site/scripts/bit.js`, `site/estilos/bit.css`), só sobre carreira e formação, publicadas em `dados/bit-<idioma>.json`. `bit.yml` tem os temas, os links de cada resposta e para onde mandar o que não é carreira. Sem API nem modelo: o que não está no banco vira convite para os contatos. Item novo entra nas 5 línguas com o mesmo id |
 | `site/modelos/` | Jinja2. `campo.js` desenha os 762 quadros e vai dentro da página |

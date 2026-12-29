@@ -377,6 +377,6 @@ fatos:
   - id: contato.contato.email
     texto: {pt: "O e-mail de Vitor é vitordbguedes@gmail.com."}
   - id: contato.contato.whatsapp
-    texto: {pt: "Para falar com Vitor pelo WhatsApp, use o botão da seção Contato."}
+    texto: {pt: "O telefone de Vitor não é público. Para falar com ele por mensagem, use o link do WhatsApp."}
   - id: contato.contato.linkedin
     texto: {pt: "O LinkedIn de Vitor é linkedin.com/in/vitormbguedes e o GitHub é github.com/vitordbguedes."}
