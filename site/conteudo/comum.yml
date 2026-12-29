@@ -97,14 +97,14 @@ projetos:
       estado: mvp
       dados: reais
       stack: [TypeScript, React, Three.js, scikit-learn, Tesseract, MCP]
-      site: p/isca/
+      site: https://vitordbguedes.github.io/isca/
       repo: https://github.com/vitordbguedes/isca
     quiz-de-capsulas:
       nome: Quiz de Cápsulas
       estado: prototipo
       dados: simulados
       stack: [TypeScript, React, Three.js, Canvas]
-      site: p/quiz-de-capsulas/
+      site: https://vitordbguedes.github.io/quiz-de-capsulas/
       repo: https://github.com/vitordbguedes/quiz-de-capsulas
     flights:
       nome: FlightS
