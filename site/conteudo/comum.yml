@@ -100,7 +100,8 @@ projetos:
       estado: mvp
       dados: reais
       stack: [TypeScript, React, Three.js, scikit-learn, Tesseract, MCP]
-      site: https://vitordbguedes.github.io/isca/
+      site: p/isca/
+      teste: p/isca/#/
       repo: https://github.com/vitordbguedes/isca
     quiz-de-capsulas:
       nome: Quiz de Cápsulas

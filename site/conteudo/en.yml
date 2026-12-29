@@ -390,6 +390,7 @@ projetos:
   conversar: "Talk to Bit"
   teste: "Try it"
   testes:
+    isca: "Paste a message I received"
     contraprova: "Try it with my spreadsheet"
     pulse: "Try it with my numbers"
     flights: "Use it for my trip"
