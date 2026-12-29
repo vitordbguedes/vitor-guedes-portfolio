@@ -6,7 +6,7 @@
   const script = document.currentScript;
   if (!script || window.Bit) return;
   const { dados: enderecoDados = "", raiz = "", estilo = "", rotulo = "Bit", contato = "#contact", motor: enderecoMotor = `${raiz}p/bit/motor.js` } = script.dataset;
-  const CHAVE = "vg-bit-conversa-2";
+  const CHAVE = "vg-bit-conversa-3";
   const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
   const toque = matchMedia("(hover: none)");
   const celular = matchMedia("(max-width: 600px)");
@@ -117,13 +117,13 @@
   const curto = (texto) => texto && texto.replaceAll("Vitor Guedes", "Vitor");
   const falaDele = (fala) => ({
     de: "bit", desfecho: fala.outcome, texto: curto(fala.text), convite: curto(fala.next),
-    links: fala.links, fontes: fala.sources.map((fonte) => ({ ...fonte, text: curto(fonte.text) })),
+    sugestoes: fala.asks, ir: fala.go, links: fala.links, fontes: fala.sources.map((fonte) => ({ ...fonte, text: curto(fonte.text) })),
   });
 
   // Saudação curta, do banco do site, e o convite que o motor abriu.
   function comecar(idioma, textos) {
     estado.idioma = idioma;
-    estado.mensagens = [{ ...falaDele(motor.open()), texto: textos.ola, links: [], fontes: [] }];
+    estado.mensagens = [{ ...falaDele(motor.open()), texto: textos.ola, ir: undefined, links: [], fontes: [] }];
     guardarConversa();
   }
 
@@ -244,12 +244,43 @@
     balao.append(elemento("p", "", mensagem.texto));
     const links = [...mensagem.links, ...mensagem.fontes];
     if (links.length) balao.append(listaDeLinks(links));
+    if (mensagem.ir && !estaAqui(mensagem.ir.href)) {
+      const ir = elemento("a", "bit-ir", mensagem.ir.text);
+      ir.href = destino(mensagem.ir.href);
+      if (externo(ir.getAttribute("href"))) {
+        ir.target = "_blank";
+        ir.rel = "noopener";
+      }
+      balao.append(ir);
+    }
     if (mensagem.convite) balao.append(elemento("p", "", mensagem.convite));
     return balao;
   }
 
+  // A página do case ou projeto que já está aberta não vira botão.
+  function estaAqui(href) {
+    const alvo = new URL(destino(href), location.href);
+    return !alvo.hash && alvo.origin === location.origin && alvo.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "");
+  }
+
+  // Perguntas prontas depois da última fala: um clique envia.
+  function sugerir() {
+    um(".bit-sugestoes", conversa)?.remove();
+    const ultima = estado.mensagens[estado.mensagens.length - 1];
+    if (ultima?.de !== "bit" || !ultima.sugestoes?.length) return;
+    const grupo = elemento("div", "bit-sugestoes");
+    ultima.sugestoes.forEach((pergunta) => {
+      const botao = elemento("button", "", pergunta);
+      botao.type = "button";
+      botao.dataset.pergunta = pergunta;
+      grupo.append(botao);
+    });
+    conversa.append(grupo);
+  }
+
   function desenharConversa() {
     conversa.replaceChildren(...estado.mensagens.map(montar).filter(Boolean));
+    sugerir();
     conversa.scrollTop = conversa.scrollHeight;
   }
 
@@ -285,6 +316,7 @@
     if (!balao) return 0;
     conversa.append(balao);
     const duracao = animar ? revelar(balao) : 0;
+    sugerir();
     requestAnimationFrame(descer);
     return duracao;
   }
@@ -375,6 +407,11 @@
     const botao = evento.target.closest("button");
     if (botao?.dataset.acao === "fechar") fechar();
     else if (botao?.dataset.acao === "recomecar") recomecar();
+    else if (botao?.dataset.pergunta && !ocupado) {
+      // O botão some com o clique; o foco vai para o campo, menos no toque, onde o teclado cobriria a resposta.
+      (toque.matches ? painel : campo).focus({ preventScroll: true });
+      responder(botao.dataset.pergunta);
+    }
     const link = evento.target.closest("a[href]");
     if (link && celular.matches && !link.target) fechar();
   });

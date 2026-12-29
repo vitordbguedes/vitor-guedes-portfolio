@@ -285,7 +285,7 @@ await teste("Bit abre, conversa, entende erro, recusa salário e fecha com Esc",
   assert.ok((await perguntar(pagina, "onde ele estudow?")).includes("UNIJORGE"));
   assert.ok((await perguntar(pagina, "me conta do contraprova")).includes("n8n"));
   assert.ok((await perguntar(pagina, "Quanto ele ganha na Camila?")).includes("não está publicada"));
-  const links = await pagina.$$eval(".bit-ele:last-child a", (as) => as.map((a) => a.getAttribute("href")));
+  const links = await pagina.$$eval(".bit-ele:nth-last-child(1 of .bit-ele) a", (as) => as.map((a) => a.getAttribute("href")));
   assert.ok(links.includes("whatsapp/") && links.includes("mailto:vitordbguedes@gmail.com"), links.join(" "));
   // O número não é público: nem no texto, nem no endereço.
   await perguntar(pagina, "qual o telefone dele?");
@@ -312,12 +312,25 @@ await teste("Bit responde e recusa nas cinco línguas, com links que existem", a
     await abrirBit(pagina);
     assert.ok((await perguntar(pagina, estudo)).includes("UNIJORGE"), idioma);
     await perguntar(pagina, salario);
-    const links = await pagina.$$eval(".bit-ele:last-child a", (as) => as.map((a) => a.href));
+    const links = await pagina.$$eval(".bit-ele:nth-last-child(1 of .bit-ele) a", (as) => as.map((a) => a.href));
     assert.ok(links.includes("mailto:vitordbguedes@gmail.com"), `${idioma} ${links}`);
     for (const link of links.filter((l) => l.startsWith(BASE))) {
       assert.equal((await pagina.request.get(link)).status(), 200, link);
     }
   }
+});
+
+await teste("Bit sugere perguntas prontas, que um clique envia, e aponta um case ou projeto", async (pagina) => {
+  await pagina.goto(BASE);
+  await abrirBit(pagina);
+  const pronta = pagina.locator(".bit-sugestoes button").nth(1), texto = await pronta.textContent();
+  assert.ok(await pagina.locator(".bit-sugestoes button").count() <= 3);
+  await pronta.click();
+  await pagina.waitForSelector(".bit-ir");
+  assert.ok((await pagina.textContent(".bit-conversa")).includes(texto));
+  const destino = await pagina.$eval(".bit-ir", (a) => a.href);
+  if (destino.startsWith(BASE)) assert.equal((await pagina.request.get(destino)).status(), 200, destino);
+  assert.equal(await pagina.locator(".bit-sugestoes").count(), 1);
 });
 
 await teste("no celular, Bit ocupa a tela sem rolar para o lado e fecha com Esc", async (pagina) => {

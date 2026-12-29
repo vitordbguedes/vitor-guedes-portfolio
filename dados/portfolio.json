@@ -1928,11 +1928,11 @@
    "tema": "elife",
    "aspecto": "contexto",
    "texto": {
-    "pt": "Entrou na Elife na quarta candidatura. Entre uma e outra, estudou e se desenvolveu por conta própria até entrar.",
-    "en": "Vitor joined Elife on the fourth application. Between one and the next, Vitor studied and improved independently until getting in.",
-    "es": "Entró en Elife en la cuarta candidatura. Entre una y otra, estudió y se desarrolló por su cuenta hasta entrar.",
-    "it": "Vitor ha ottenuto il posto in Elife alla quarta candidatura. Tra una e l'altra ha studiato ed è cresciuto da solo, fino a entrare.",
-    "fr": "Vitor a obtenu le poste chez Elife à la quatrième candidature. Entre chacune, il a étudié et progressé par lui-même jusqu'à y entrer."
+    "pt": "Entrou na Elife na quarta candidatura. As anteriores não tiveram retorno: entre uma e outra, estudou e se aprimorou por conta própria.",
+    "en": "Vitor joined Elife on the fourth application. The earlier ones brought no feedback: between one and the next, Vitor studied and improved independently.",
+    "es": "Entró en Elife en la cuarta candidatura. Las anteriores no tuvieron respuesta: entre una y otra, estudió y mejoró por cuenta propia.",
+    "it": "Vitor ha ottenuto il posto in Elife alla quarta candidatura. Le precedenti non hanno avuto riscontro: tra una e l'altra ha studiato e si è migliorato per conto proprio.",
+    "fr": "Vitor a obtenu le poste chez Elife à la quatrième candidature. Les précédentes étaient restées sans retour : entre-temps, Vitor a étudié et progressé par ses propres moyens."
    },
    "estado": "declarado",
    "fonte": {

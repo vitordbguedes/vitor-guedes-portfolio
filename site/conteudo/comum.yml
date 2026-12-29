@@ -126,6 +126,7 @@ projetos:
       dados: portfolio
       stack: [TypeScript, React, Three.js, Vite]
       site: https://vitordbguedes.github.io/bit/
+      teste: p/bit/#seu-texto
       repo: https://github.com/vitordbguedes/bit
       conversa: true
     criativa:

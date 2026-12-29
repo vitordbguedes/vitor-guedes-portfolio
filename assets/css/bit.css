@@ -167,6 +167,33 @@
   text-decoration: none;
 }
 .bit-links a:hover { border-color: var(--brasa); }
+.bit-ir {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 9px 13px;
+  background: var(--brasa);
+  color: var(--papel);
+  font-weight: 620;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.bit-ir:hover { background: var(--tinta); }
+.bit-ir + p { margin-top: 10px; }
+.bit-sugestoes { display: flex; flex-wrap: wrap; gap: 7px; animation: bit-entra .3s .15s cubic-bezier(.22, 1, .36, 1) both; }
+.bit-sugestoes button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--brasa) 55%, transparent);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.bit-sugestoes button:hover { border-color: var(--brasa); background: var(--fundo); }
 .bit-palavra { animation: bit-palavra .3s ease-out both; }
 .bit-digitando { display: flex; gap: 5px; padding: 14px 15px; }
 .bit-digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--apoio); animation: bit-ponto 1s ease-in-out infinite; }

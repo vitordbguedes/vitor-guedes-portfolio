@@ -391,6 +391,7 @@ projetos:
   conversar: "Parler à Bit"
   teste: "Essai"
   testes:
+    bit: "Essayer avec mon texte"
     projeto-ant: "Le monter avec mon opération"
     isca: "Coller le message que j'ai reçu"
     contraprova: "Essayer avec mon tableur"
@@ -430,7 +431,7 @@ projetos:
     projeto-ant: ["92,8 %", "des crises simulées signalées en 3 jours ; un seuil fixe de 30 % en signale 36,1 %"]
     comer-fora-ia: ["43", "règles décident qui reçoit chaque plat, sans modèle"]
     pulse: ["8 %", "de fausses alertes sur des semaines simulées sans changement ; la règle des 20 % donnait 51 %"]
-    bit: ["83,5 %", "de bonnes décisions sur 327 questions tenues à l'écart du réglage"]
+    bit: ["83,2 %", "de bonnes décisions sur 327 questions tenues à l'écart du réglage"]
     criativa: ["96 %", "des indices d'ambiance signalés étaient justes, sur 24 briefs d'épreuve"]
     isca: ["86,6 %", "de 201 arnaques réelles par SMS ont déclenché une alerte, en validation"]
     quiz-de-capsulas: ["88 %", "des personnes simulées aiment la capsule recommandée ; au hasard, ce serait 20 %"]
