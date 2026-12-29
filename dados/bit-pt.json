@@ -14,8 +14,8 @@
   "sugestoes": "Perguntas sugeridas",
   "voce": "Você",
   "digitando": "Bit está escrevendo",
-  "ola": "Oi, eu sou o Bit. Respondo sobre a carreira e a formação de Vitor: experiência, cases, projetos de IA, estudos, idiomas e competências. Escolha uma pergunta ou escreva a sua.",
-  "oi": "Oi! Pode perguntar sobre a experiência, os cases, os projetos, a formação, os idiomas ou as competências de Vitor.",
+  "ola": "Oi, eu sou o Bit. Respondo sobre a carreira e a formação de Vitor: foco profissional, experiência, cases, projetos, estudos, idiomas e competências. Escolha uma pergunta ou escreva a sua.",
+  "oi": "Oi! Pode perguntar sobre o foco, a experiência, os cases, os projetos, a formação, os idiomas ou as competências de Vitor.",
   "obrigado": "De nada. Se quiser falar com Vitor, é só usar um destes canais.",
   "talvez": "Não tenho certeza se entendi. Você quis dizer:",
   "sem_resposta": "Não encontrei isso no que sei sobre a carreira e a formação de Vitor. Para outras perguntas, o melhor é falar direto com ele.",
@@ -28,16 +28,29 @@
  },
  "bancos": [
   {
-   "id": "trajetoria",
-   "nome": "Trajetória",
+   "id": "foco",
+   "nome": "Perfil e foco",
    "itens": [
     "resumo",
     "hoje",
+    "foco",
+    "foco-produto",
+    "foco-ia",
+    "foco-martech",
+    "foco-dados",
+    "foco-negocio",
+    "foco-pessoas"
+   ]
+  },
+  {
+   "id": "trajetoria",
+   "nome": "Trajetória",
+   "itens": [
+    "linha-do-tempo",
     "camila",
-    "como-entrou",
     "elife",
     "hoom",
-    "linha-do-tempo",
+    "como-entrou",
     "farol",
     "galaxia",
     "lideranca",
@@ -122,7 +135,7 @@
   {
    "id": "resumo",
    "q": "Quem é o Vitor?",
-   "a": "Vitor Guedes é profissional de marketing. Trabalha com MarTech, brand strategy, operações e produto com IA: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Hoje responde por três contas na Camila e mantém nove projetos próprios de IA.",
+   "a": "Vitor Guedes é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Mantém 20 projetos próprios; o portfólio mostra uma seleção de nove.",
    "variantes": [
     "Quem é Vitor Guedes",
     "Me fala sobre o Vitor",
@@ -140,12 +153,12 @@
    ],
    "links": [
     {
-     "href": "#experience",
-     "texto": "Ver Experiência"
+     "href": "#about",
+     "texto": "Ver Sobre"
     },
     {
-     "href": "#cases",
-     "texto": "Ver Cases"
+     "href": "#skills",
+     "texto": "Ver Competências"
     },
     {
      "href": "#projects",
@@ -156,23 +169,277 @@
   {
    "id": "hoje",
    "q": "O que ele faz hoje?",
-   "a": "Desde julho de 2026, Vitor trabalha na Camila, uma agência de marketing, branding e comunicação integrada, em Brand Strategy, Atendimento e Planejamento. Responde pelo ciclo completo de três contas ao mesmo tempo: diagnóstico, briefing, execução, KPIs e aprovação com o cliente.",
+   "a": "Hoje Vitor trabalha onde marketing digital, tecnologia e produto se encontram: lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói com IA. Mantém 20 projetos próprios de produto, dados e IA, nove deles no portfólio, e trabalha com brand strategy, atendimento e planejamento em agência.",
    "variantes": [
-    "Onde ele trabalha hoje",
-    "Qual o cargo atual dele",
-    "Em que empresa ele está agora",
-    "Qual o emprego atual dele"
+    "O que ele faz atualmente",
+    "Com o que ele trabalha hoje",
+    "Qual é a atuação dele hoje"
    ],
    "chaves": [
     "hoje",
-    "atual",
     "atualmente",
-    "cargo atual",
-    "trabalha hoje",
-    "emprego atual",
-    "onde trabalha",
-    "empresa atual",
-    "agora"
+    "faz hoje",
+    "atuação atual",
+    "hoje em dia"
+   ],
+   "links": [
+    {
+     "href": "#skills",
+     "texto": "Ver Competências"
+    },
+    {
+     "href": "#projects",
+     "texto": "Ver Projetos de IA"
+    },
+    {
+     "href": "#experience",
+     "texto": "Ver Experiência"
+    }
+   ]
+  },
+  {
+   "id": "foco",
+   "q": "Qual é o foco profissional dele?",
+   "a": "O foco de Vitor tem oito frentes: digital, tecnologia, produto, IA, MarTech, negócio, dados e impacto nas pessoas. Elas funcionam juntas: ele lê dados de clientes, transforma o que encontra em decisão de negócio e, quando falta ferramenta, constrói o produto com IA. No case Smart Fit, CRM, dados e negócio viraram um rollout em 762 academias; nos projetos próprios, produto e IA viram ferramentas no ar.",
+   "variantes": [
+    "Qual é o posicionamento dele",
+    "Em que ele é especialista",
+    "Qual é a área de atuação dele",
+    "Ele é de marketing ou de tecnologia"
+   ],
+   "chaves": [
+    "foco",
+    "posicionamento",
+    "área de atuação",
+    "especialidade",
+    "especialista",
+    "marketing e tecnologia",
+    "frentes"
+   ],
+   "links": [
+    {
+     "href": "#skills",
+     "texto": "Ver Competências"
+    },
+    {
+     "href": "#how",
+     "texto": "Ver Como eu trabalho"
+    },
+    {
+     "href": "#projects",
+     "texto": "Ver Projetos de IA"
+    }
+   ]
+  },
+  {
+   "id": "foco-produto",
+   "q": "Como ele trabalha com digital, tecnologia e produto?",
+   "a": "Vitor leva produto digital do problema ao deploy. Especifica, define a regra de negócio, constrói com Claude Code e coloca no ar; a decisão de produto e a validação são dele. Mantém 20 projetos próprios, e os nove do portfólio têm site próprio e declaram o estado (MVP, protótipo, fluxo testado ou em construção) e o tipo de dado (real, público, simulado ou fictício). A stack inclui React, TypeScript, Vite, APIs REST, Python, SQL e GitHub Actions.",
+   "variantes": [
+    "Ele entende de produto digital",
+    "Ele sabe tirar um produto do papel",
+    "Ele trabalha com tecnologia"
+   ],
+   "chaves": [
+    "produto digital",
+    "deploy",
+    "do problema ao deploy",
+    "typescript",
+    "vite",
+    "tirar do papel",
+    "desenvolvimento de produto"
+   ],
+   "links": [
+    {
+     "href": "#projects",
+     "texto": "Ver Projetos de IA"
+    },
+    {
+     "href": "#skills",
+     "texto": "Ver Competências"
+    }
+   ]
+  },
+  {
+   "id": "foco-ia",
+   "q": "Como são os produtos dele com IA?",
+   "a": "Nos produtos com IA, Vitor separa regra de linguagem. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo, chamado via API (Claude ou Gemini), interpreta e escreve. Quando o modelo falha, há alternativa pronta. Na A mesa compartilhada, alergia e restrição não dependem do modelo. O FlightS usa Gemini e é um MVP. O Quiz de Cápsulas é determinístico, sem IA em tempo de execução. Tudo é construído com Claude Code.",
+   "variantes": [
+    "Como ele usa LLMs nos produtos",
+    "O que acontece quando o modelo erra",
+    "Ele confia na IA para decidir"
+   ],
+   "chaves": [
+    "produtos com ia",
+    "llm via api",
+    "modelo falha",
+    "modelo erra",
+    "alternativa pronta",
+    "fallback",
+    "regra em código",
+    "auditar",
+    "alucinação"
+   ],
+   "links": [
+    {
+     "href": "#projects",
+     "texto": "Ver Projetos de IA"
+    },
+    {
+     "href": "#how",
+     "texto": "Ver Como eu trabalho"
+    },
+    {
+     "href": "p/mesa-compartilhada/?lang=pt",
+     "texto": "Abrir A mesa compartilhada"
+    }
+   ]
+  },
+  {
+   "id": "foco-martech",
+   "q": "Qual é a experiência dele com MarTech e CRM?",
+   "a": "Em MarTech e CRM, o trabalho de Vitor começa na escuta do cliente e termina em processo. Na Elife, fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit. Reescreveu o protocolo de resposta ao detrator no CRM, e as interações tratadas por analista foram de 60 para 120 por dia. No case de refresh de marca, a leitura veio do Meta Business Suite e do Google Analytics. Nos projetos, automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado.",
+   "variantes": [
+    "Ele entende de MarTech",
+    "Ele sabe usar CRM",
+    "Ele já trabalhou com social listening",
+    "Ele faz automação de marketing"
+   ],
+   "chaves": [
+    "martech",
+    "mar tech",
+    "tecnologia de marketing",
+    "automação de marketing",
+    "protocolo de resposta",
+    "crm e social listening"
+   ],
+   "links": [
+    {
+     "href": "cases/smart-fit/",
+     "texto": "Case Smart Fit"
+    },
+    {
+     "href": "#skills",
+     "texto": "Ver Competências"
+    },
+    {
+     "href": "p/pulse/?lang=pt",
+     "texto": "Abrir Pulse"
+    }
+   ]
+  },
+  {
+   "id": "foco-dados",
+   "q": "Como ele usa dados para decidir?",
+   "a": "Para Vitor, dado serve para decidir. O caminho é KPI, causa raiz e plano de ação. Na conta do refresh de marca, 8,7 exibições por conta alcançada mostravam público repetido, e não falta de post; por isso a resposta foi mudar a expressão visual e os horários, não publicar mais. Na Smart Fit, ler as menções uma a uma mostrou que a reclamação era um pedido. Trabalha com SQL, Python, Power BI, Excel avançado, Google Analytics e Meta Business Suite, e cada número do portfólio tem fonte, período e limite.",
+   "variantes": [
+    "Ele toma decisão com base em dados",
+    "Como ele analisa um problema com dados",
+    "Ele sabe achar a causa de um problema"
+   ],
+   "chaves": [
+    "decisão com dados",
+    "orientado a dados",
+    "data driven",
+    "causa raiz",
+    "plano de ação",
+    "decidir"
+   ],
+   "links": [
+    {
+     "href": "cases/refresh-de-marca/",
+     "texto": "Case Camila"
+    },
+    {
+     "href": "#skills",
+     "texto": "Ver Competências"
+    },
+    {
+     "href": "p/contraprova/?lang=pt",
+     "texto": "Abrir Contraprova"
+    }
+   ]
+  },
+  {
+   "id": "foco-negocio",
+   "q": "Ele pensa em negócio?",
+   "a": "Pensa, e fala a língua de quem aprova: custo, risco e quem decide. Na Smart Fit, a primeira proposta foi recusada; ele perguntou o que travava (custo e risco) e voltou com um business case de quatro frentes de custo zero, apoiado nas TVs que já existiam. Sem autoridade formal, passou por líder direto, time de qualidade e cliente, e o rollout chegou a 762 academias com R$ 0 de mídia incremental. No McDonald’s, levou três caminhos com risco declarado para o squad escolher o nível de risco. No refresh de marca, também decidiu o que não fazer: limpar a base de seguidores tinha esforço alto, risco de bloqueio e pouco efeito.",
+   "variantes": [
+    "Ele tem visão de negócio",
+    "Como ele convence quem decide",
+    "Ele entende de custo e risco"
+   ],
+   "chaves": [
+    "negócio",
+    "negócios",
+    "visão de negócio",
+    "custo zero",
+    "convencer",
+    "quem decide",
+    "custo"
+   ],
+   "links": [
+    {
+     "href": "cases/smart-fit/",
+     "texto": "Case Smart Fit"
+    },
+    {
+     "href": "cases/mcdonalds-grammys/",
+     "texto": "Case McDonald's"
+    }
+   ]
+  },
+  {
+   "id": "foco-pessoas",
+   "q": "Qual é o impacto do trabalho dele nas pessoas?",
+   "a": "O impacto nas pessoas aparece em três lugares. Clientes: na Smart Fit, a solução saiu do pedido dos próprios alunos, que queriam ver os Jogos nas telas da academia, e a detração caiu 60 pontos percentuais. Times: com o novo protocolo de resposta no CRM, a média por analista passou de 60 para 120 interações por dia. Liderança: Vitor cofundou e liderou a Agência Farol, com oito integrantes e nove clientes, e na Galáxia Comunicação liderou uma operação de 30 pessoas. Nos produtos, a mesma lógica: na A mesa compartilhada, alergia é regra em código, e o Isca ajuda a reconhecer golpe.",
+   "variantes": [
+    "Como o trabalho dele afeta as pessoas",
+    "Ele pensa no cliente final",
+    "Que impacto ele teve em times"
+   ],
+   "chaves": [
+    "pessoas",
+    "impacto nas pessoas",
+    "impacto humano",
+    "alunos",
+    "cliente final",
+    "produtividade",
+    "analistas",
+    "consumidor"
+   ],
+   "links": [
+    {
+     "href": "cases/smart-fit/",
+     "texto": "Case Smart Fit"
+    },
+    {
+     "href": "#leadership",
+     "texto": "Ver Liderança"
+    }
+   ]
+  },
+  {
+   "id": "linha-do-tempo",
+   "q": "Qual é a linha do tempo da carreira dele?",
+   "a": "Na ordem: estágio em Coordenação de Projetos e Copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024; estágio em CRM na Elife, de abril de 2024 a janeiro de 2025; e, desde julho de 2026, Brand Strategy, Atendimento e Planejamento na Camila. Em paralelo, a graduação na UNIJORGE, de 2023 a 2026, e a Agência Farol, que ele cofundou no primeiro semestre da faculdade e liderou de fevereiro de 2023 a novembro de 2026.",
+   "variantes": [
+    "Onde ele já trabalhou",
+    "Por quais empresas ele passou",
+    "Qual é a experiência profissional dele",
+    "Quanto tempo de experiência ele tem"
+   ],
+   "chaves": [
+    "experiência",
+    "experiência profissional",
+    "trajetória",
+    "carreira",
+    "empresas",
+    "onde trabalhou",
+    "histórico",
+    "períodos",
+    "linha do tempo",
+    "tempo de experiência"
    ],
    "links": [
     {
@@ -180,23 +447,30 @@
      "texto": "Ver Experiência"
     },
     {
-     "href": "cases/refresh-de-marca/",
-     "texto": "Case Camila"
+     "href": "#education",
+     "texto": "Ver Formação"
     }
    ]
   },
   {
    "id": "camila",
    "q": "O que ele faz na Camila?",
-   "a": "Na Camila, Vitor estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês. Criou o relatório de performance que virou modelo semestral para todos os clientes da agência e desenvolveu a crIAtiva, ferramenta interna que transforma direcionamento criativo em referências visuais. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses.",
+   "a": "Na Camila, agência de marketing, branding e comunicação integrada, Vitor trabalha em Brand Strategy, Atendimento e Planejamento desde julho de 2026. Responde pelo ciclo completo de três contas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente. Estruturou a régua de conteúdo e a rotina de analytics que sustentam cerca de 60 ativos por mês e criou o relatório de performance que virou modelo semestral para todos os clientes da agência. Na conta principal, o alcance mensal foi de 3,1 mil para 9,7 mil em três meses.",
    "variantes": [
+    "Onde ele trabalha hoje",
+    "Qual o cargo atual dele",
+    "Em que empresa ele está agora",
+    "Qual o emprego atual dele",
     "Quais são as responsabilidades dele na Camila",
-    "Que resultados ele teve na Camila",
-    "Como é o trabalho dele na Camila"
+    "Que resultados ele teve na Camila"
    ],
    "chaves": [
     "camila",
     "agência atual",
+    "cargo atual",
+    "emprego atual",
+    "empresa atual",
+    "onde trabalha",
     "régua de conteúdo",
     "relatório de performance",
     "ativos por mês",
@@ -204,55 +478,23 @@
    ],
    "links": [
     {
+     "href": "#experience",
+     "texto": "Ver Experiência"
+    },
+    {
      "href": "cases/refresh-de-marca/",
      "texto": "Case Camila"
     },
     {
      "href": "p/criativa/?lang=pt",
      "texto": "Abrir crIAtiva"
-    },
-    {
-     "href": "#experience",
-     "texto": "Ver Experiência"
-    }
-   ]
-  },
-  {
-   "id": "como-entrou",
-   "q": "Como ele conseguiu cada trabalho?",
-   "a": "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho atual em brand strategy, na Camila, nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele.",
-   "variantes": [
-    "Como ele entrou na Elife",
-    "Como ele chegou à Camila",
-    "Como ele foi contratado",
-    "Como ele entrou na Hoom"
-   ],
-   "chaves": [
-    "como entrou",
-    "como conseguiu",
-    "contratado",
-    "candidatura",
-    "quarta candidatura",
-    "contratação",
-    "chegou na camila",
-    "entrou na elife",
-    "processo seletivo"
-   ],
-   "links": [
-    {
-     "href": "cases/premio-prisma/",
-     "texto": "Case Prisma"
-    },
-    {
-     "href": "#experience",
-     "texto": "Ver Experiência"
     }
    ]
   },
   {
    "id": "elife",
    "q": "O que ele fez na Elife?",
-   "a": "De abril de 2024 a janeiro de 2025, Vitor fez estágio em Customer Relationship Management (CRM) na Elife, uma consultoria de inteligência de mercado, CRM e dados. Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco para liderança e cliente. Os cases Smart Fit e McDonald’s são dessa época.",
+   "a": "De abril de 2024 a janeiro de 2025, Vitor fez estágio em Customer Relationship Management (CRM) na Elife, uma consultoria de inteligência de mercado, CRM e dados. Fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco para liderança e cliente. Reescreveu o protocolo de resposta ao detrator no CRM, e as interações tratadas por analista passaram de 60 para 120 por dia. Os cases Smart Fit e McDonald’s são dessa época.",
    "variantes": [
     "Como foi o estágio na Elife",
     "Qual era o papel dele na Elife",
@@ -311,45 +553,45 @@
    ]
   },
   {
-   "id": "linha-do-tempo",
-   "q": "Qual é a linha do tempo da carreira dele?",
-   "a": "Na ordem: estágio em Coordenação de Projetos e Copywriting na Agência Hoom Interativa, de dezembro de 2023 a dezembro de 2024; estágio em CRM na Elife, de abril de 2024 a janeiro de 2025; e, desde julho de 2026, Brand Strategy, Atendimento e Planejamento na Camila. Em paralelo, a graduação na UNIJORGE, de 2023 a 2026, e a Agência Farol, que ele cofundou no primeiro semestre da faculdade.",
+   "id": "como-entrou",
+   "q": "Como ele conseguiu cada trabalho?",
+   "a": "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho em brand strategy nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele.",
    "variantes": [
-    "Onde ele já trabalhou",
-    "Por quais empresas ele passou",
-    "Qual é a experiência profissional dele",
-    "Quanto tempo de experiência ele tem"
+    "Como ele entrou na Elife",
+    "Como ele chegou à Camila",
+    "Como ele foi contratado",
+    "Como ele entrou na Hoom"
    ],
    "chaves": [
-    "experiência",
-    "experiência profissional",
-    "trajetória",
-    "carreira",
-    "empresas",
-    "onde trabalhou",
-    "histórico",
-    "períodos",
-    "linha do tempo",
-    "tempo de experiência"
+    "como entrou",
+    "como conseguiu",
+    "contratado",
+    "candidatura",
+    "quarta candidatura",
+    "contratação",
+    "chegou na camila",
+    "entrou na elife",
+    "processo seletivo"
    ],
    "links": [
     {
-     "href": "#experience",
-     "texto": "Ver Experiência"
+     "href": "cases/premio-prisma/",
+     "texto": "Case Prisma"
     },
     {
-     "href": "#education",
-     "texto": "Ver Formação"
+     "href": "#experience",
+     "texto": "Ver Experiência"
     }
    ]
   },
   {
    "id": "farol",
-   "q": "O que é a Agência Farol?",
-   "a": "É uma agência de comunicação e marketing que Vitor cofundou com sete colegas no primeiro semestre da faculdade. Ele é cofundador e líder. Estruturou o posicionamento, o modelo de operação e o processo de entrega, com IA generativa da pesquisa à edição. A agência tem oito integrantes e atendeu nove clientes, e o TCC dele foi feito com ela.",
+   "q": "O que foi a Agência Farol?",
+   "a": "Foi uma agência de comunicação e marketing que Vitor cofundou com sete colegas no primeiro semestre da faculdade e liderou de fevereiro de 2023 a novembro de 2026. Estruturou o posicionamento, o modelo de operação e o processo de entrega, com IA generativa da pesquisa à edição. A agência tinha oito integrantes e atendeu nove clientes, e o TCC dele foi feito com ela.",
    "variantes": [
     "Ele fundou alguma agência",
-    "O que ele faz na Agência Farol",
+    "O que ele fez na Agência Farol",
+    "O que é a Agência Farol",
     "Ele tem empresa própria"
    ],
    "chaves": [
@@ -398,7 +640,7 @@
   {
    "id": "lideranca",
    "q": "Ele tem experiência de liderança?",
-   "a": "Tem, construída em paralelo à faculdade e ao trabalho. É cofundador e líder da Agência Farol, com oito integrantes e nove clientes. Na Galáxia Comunicação, liderou uma operação de 30 pessoas. No Prêmio Prisma, conduziu dez jurados e palestrantes e codirigiu a programação. E, sem autoridade formal, levou a proposta da Smart Fit do líder direto até o cliente.",
+   "a": "Tem, construída em paralelo à faculdade e ao trabalho. Cofundou e liderou a Agência Farol, de fevereiro de 2023 a novembro de 2026, com oito integrantes e nove clientes. Na Galáxia Comunicação, liderou uma operação de 30 pessoas. No Prêmio Prisma, de agosto a novembro de 2025, conduziu dez jurados e palestrantes e codirigiu a programação. E, sem autoridade formal, levou a proposta da Smart Fit do líder direto até o cliente.",
    "variantes": [
     "Ele já liderou equipes",
     "Ele já foi líder",
@@ -454,7 +696,7 @@
   {
    "id": "destaques",
    "q": "Quais são os principais destaques dele?",
-   "a": "Eu mostro os fatos e deixo a avaliação com você. Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, com rollout em 762 academias e R$ 0 de mídia incremental; alcance mensal de 3,1 mil para 9,7 mil contas em uma conta da Camila; e TCC com nota 10 e distinção.",
+   "a": "Eu mostro os fatos e deixo a avaliação com você. Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, com rollout em 762 academias e R$ 0 de mídia incremental; alcance mensal de 3,1 mil para 9,7 mil contas no case de refresh de marca; e TCC com nota 10 e distinção.",
    "variantes": [
     "Por que contratar o Vitor",
     "O que ele tem de diferente",
@@ -509,8 +751,8 @@
   },
   {
    "id": "refresh-de-marca",
-   "q": "Como foi o case de refresh de marca na Camila?",
-   "a": "Em julho de 2026, o alcance de uma conta do setor de saúde ficou 57,5% abaixo de junho, e cada conta alcançada via o conteúdo 8,7 vezes. Vitor conduziu uma nova expressão visual, pessoas reais no centro das peças e uma grade de publicação nos picos de audiência. De julho a setembro, o alcance mensal foi de 3,1 mil para 9,7 mil contas (+213%), as interações de 238 para 1,9 mil (+698%) e as visualizações de 27,1 mil para 45,6 mil (+68%). O limite está no próprio case: julho era o ponto mais baixo.",
+   "q": "Como foi o case de refresh de marca?",
+   "a": "Em julho de 2026, o alcance de uma conta do setor de saúde atendida na Camila ficou 57,5% abaixo de junho, e cada conta alcançada via o conteúdo 8,7 vezes: o conteúdo girava entre as mesmas pessoas, e publicar mais só aumentaria a repetição. Vitor conduziu uma nova expressão visual, pessoas reais no centro das peças e uma grade de publicação nos picos de audiência. De julho a setembro, o alcance mensal foi de 3,1 mil para 9,7 mil contas (+213%), as interações de 238 para 1,9 mil (+698%) e as visualizações de 27,1 mil para 45,6 mil (+68%). O limite está no próprio case: julho era o ponto mais baixo.",
    "variantes": [
     "Como ele aumentou o alcance da conta",
     "Qual foi o resultado do refresh de marca",
@@ -589,7 +831,7 @@
   {
    "id": "premio-prisma",
    "q": "O que ele fez no Prêmio Prisma?",
-   "a": "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar. Vitor cuidou dos dez jurados e palestrantes, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação. A programação foi cumprida por inteiro, e uma das relações construídas ali originou o trabalho atual dele em brand strategy.",
+   "a": "O Prêmio Prisma é um prêmio universitário. Na primeira edição, de agosto a novembro de 2025, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar. Vitor cuidou dos dez jurados e palestrantes, do convite ao pós-evento, e codirigiu a Coordenadoria de Programação. A programação foi cumprida por inteiro, e uma das relações construídas ali originou o trabalho dele em brand strategy.",
    "variantes": [
     "Me conta o case do Prêmio Prisma",
     "Como foi o evento Prisma"
@@ -613,7 +855,7 @@
   {
    "id": "numeros",
    "q": "Quais são os principais números?",
-   "a": "Na Smart Fit: detração de 80% para menos de 20% (60 pontos percentuais), interações por analista de 60 para 120 por dia, 762 academias e R$ 0 de mídia incremental. Na Camila: alcance mensal de 3,1 mil para 9,7 mil (+213%), interações de 238 para 1,9 mil (+698%) e visualizações de 27,1 mil para 45,6 mil (+68%). No McDonald’s: 3 de 3 respostas aprovadas no primeiro envio. Na Hoom: 100% das entregas no prazo.",
+   "a": "Na Smart Fit: detração de 80% para menos de 20% (60 pontos percentuais), interações por analista de 60 para 120 por dia, 762 academias e R$ 0 de mídia incremental. No refresh de marca: alcance mensal de 3,1 mil para 9,7 mil (+213%), interações de 238 para 1,9 mil (+698%) e visualizações de 27,1 mil para 45,6 mil (+68%). No McDonald’s: 3 de 3 respostas aprovadas no primeiro envio. Na Hoom: 100% das entregas no prazo.",
    "variantes": [
     "Quais resultados ele já entregou",
     "Quais são as métricas dele",
@@ -643,7 +885,7 @@
   {
    "id": "fontes",
    "q": "De onde vêm os números?",
-   "a": "Cada número tem fonte, período e limite em Notas e fontes. A detração da Smart Fit vem da classificação de interações no Buzzmonitor e mede a conversa pública, não a opinião de todos os alunos. 762 é o número de unidades onde a ação rodou, não de pessoas alcançadas. Os números da Camila vêm do Meta Business Suite, e julho foi o mês mais baixo do período.",
+   "a": "Cada número tem fonte, período e limite em Notas e fontes. A detração da Smart Fit vem da classificação de interações no Buzzmonitor e mede a conversa pública, não a opinião de todos os alunos. 762 é o número de unidades onde a ação rodou, não de pessoas alcançadas. Os números do refresh de marca vêm do Meta Business Suite, e julho foi o mês mais baixo do período.",
    "variantes": [
     "Os números são confiáveis",
     "Como os resultados foram medidos",
@@ -671,15 +913,18 @@
   {
    "id": "projetos",
    "q": "Quais projetos de IA ele tem?",
-   "a": "São nove projetos próprios, em três grupos. Dados e decisão: Contraprova, Projeto ANT e Pulse. Experiência do cliente: A mesa compartilhada, Isca e Quiz de Cápsulas. Agentes e assistentes: FlightS, Bit e crIAtiva. Cada um tem site próprio e declara se os dados são reais, públicos, simulados ou fictícios.",
+   "a": "Vitor mantém 20 projetos próprios. O portfólio mostra uma seleção de nove, em três grupos. Dados e decisão: Contraprova, Projeto ANT e Pulse. Experiência do cliente: A mesa compartilhada, Isca e Quiz de Cápsulas. Agentes e assistentes: FlightS, Bit e crIAtiva. Cada um tem site próprio e declara se os dados são reais, públicos, simulados ou fictícios.",
    "variantes": [
     "O que ele já construiu com IA",
     "Quais produtos ele criou",
-    "Me mostra os projetos dele"
+    "Me mostra os projetos dele",
+    "Quantos projetos ele tem"
    ],
    "chaves": [
     "projetos",
     "projetos de ia",
+    "projetos próprios",
+    "quantos projetos",
     "produtos",
     "o que construiu",
     "aplicativos",
@@ -696,7 +941,7 @@
   {
    "id": "construcao-com-ia",
    "q": "Como ele constrói com IA?",
-   "a": "Quando a ferramenta certa não existe, Vitor especifica, constrói com Claude Code e coloca no ar. A regra de negócio, a decisão de produto e a validação são dele. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo interpreta e escreve, e há alternativa pronta para quando ele falha. Ele usa LLMs via API (Claude, GPT e Gemini), automação em n8n, React e GitHub Actions.",
+   "a": "Quando a ferramenta certa não existe, Vitor especifica, constrói com Claude Code e coloca no ar. A regra de negócio, a decisão de produto e a validação são dele. Score, ranking e regras de segurança, como alergia, ficam em código que dá para auditar; o modelo interpreta e escreve, e há alternativa pronta para quando ele falha. Ele usa LLMs via API (Claude e Gemini), automação em n8n, React e GitHub Actions.",
    "variantes": [
     "Como ele usa inteligência artificial",
     "Ele programa",
@@ -730,7 +975,7 @@
   {
    "id": "contraprova",
    "q": "O que é o Contraprova?",
-   "a": "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. Está em construção, feito em n8n e SQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist.",
+   "a": "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. Está em construção, feito em n8n, SQL e PostgreSQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist.",
    "variantes": [
     "Para que serve o Contraprova",
     "Como funciona o Contraprova"
@@ -820,7 +1065,7 @@
    ],
    "links": [
     {
-     "href": "https://comer-fora-ia.vercel.app?lang=pt",
+     "href": "p/mesa-compartilhada/?lang=pt",
      "texto": "Abrir A mesa compartilhada"
     }
    ]
@@ -874,7 +1119,7 @@
   {
    "id": "flights",
    "q": "O que é o FlightS?",
-   "a": "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram. Nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota. Está em uso, com dados reais, feito com Python, GitHub Actions, Gemini e Telegram.",
+   "a": "FlightS é um agente que acompanha tarifas aéreas, calcula o custo total da viagem e decide quando vale avisar no Telegram. Nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota. É um MVP em Python, GitHub Actions, Gemini e Telegram. A primeira versão registrou preços reais; a demonstração pública usa preços simulados.",
    "variantes": [
     "Para que serve o FlightS",
     "Como funciona o FlightS"
@@ -1155,7 +1400,7 @@
   {
    "id": "dados",
    "q": "O que ele sabe de dados?",
-   "a": "KPIs, causa raiz e plano de ação, Google Analytics e Meta Business Suite, Buzzmonitor, Python e SQL, Power BI e Excel avançado. KPIs e causa raiz aparecem no case de refresh de marca e no Contraprova; Python e SQL, no FlightS e no Projeto ANT.",
+   "a": "KPIs, causa raiz e plano de ação, Google Analytics e Meta Business Suite, Buzzmonitor, SQL e PostgreSQL, Python, Power BI e Excel avançado. KPIs e causa raiz aparecem no case de refresh de marca e no Contraprova; SQL e PostgreSQL, no Contraprova; Python, no FlightS e na crIAtiva.",
    "variantes": [
     "Ele sabe analisar dados",
     "Ele sabe Python",
@@ -1183,7 +1428,7 @@
   {
    "id": "ia-e-produto",
    "q": "Quais são as competências em IA e produto?",
-   "a": "Especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions. Tudo isso aparece nos projetos de IA.",
+   "a": "Especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude e Gemini), automação em n8n, React, APIs REST e GitHub Actions. Tudo isso aparece nos projetos de IA.",
    "variantes": [
     "O que ele sabe de produto",
     "Ele sabe fazer automação"
@@ -1242,7 +1487,7 @@
   {
    "id": "ferramentas",
    "q": "Quais ferramentas ele usa?",
-   "a": "No marketing e nos dados: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI e Excel. Na construção de produto: Claude Code, LLMs via API (Claude, GPT e Gemini), n8n, Python, SQL, React e GitHub Actions.",
+   "a": "No marketing e nos dados: Buzzmonitor, CRM, Meta Business Suite, Google Analytics, Power BI e Excel. Na construção de produto: Claude Code, LLMs via API (Claude e Gemini), n8n, Python, SQL, React e GitHub Actions.",
    "variantes": [
     "Que softwares ele domina",
     "Qual é a stack dele"
@@ -1268,7 +1513,7 @@
   {
    "id": "repertorio",
    "q": "O que mais está no repertório dele?",
-   "a": "Também no repertório: planejamento de mídia (online, OOH e DOOH), pesquisa de mercado, neuromarketing, gestão de budget, engenharia de prompt, PostgreSQL, Scrum e Kanban.",
+   "a": "Também no repertório: planejamento de mídia (online, OOH e DOOH), pesquisa de mercado, neuromarketing, gestão de budget, engenharia de prompt, Scrum e Kanban.",
    "variantes": [
     "Ele sabe planejamento de mídia",
     "Ele conhece metodologias ágeis"
@@ -1431,7 +1676,7 @@
   {
    "id": "o-que-o-bit-sabe",
    "q": "O que você sabe responder?",
-   "a": "Respondo só sobre a carreira e a formação de Vitor, a partir do que está publicado neste portfólio: trajetória, resultados e cases, projetos de IA, formação, idiomas, competências e contato. Não invento nada e não uso IA generativa para responder. O que eu não souber, encaminho para ele.",
+   "a": "Respondo só sobre a carreira e a formação de Vitor, a partir do que está publicado neste portfólio: foco profissional, trajetória, resultados e cases, projetos de IA, formação, idiomas, competências e contato. Não invento nada e não uso IA generativa para responder. O que eu não souber, encaminho para ele.",
    "variantes": [
     "O que posso perguntar",
     "Como você funciona",

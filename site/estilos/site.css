@@ -178,7 +178,7 @@ h2 { font-size: clamp(2.35rem, 1.4rem + 3.1vw, 4.4rem); font-weight: 600; line-h
   margin: 22px auto -80px;
   padding: 0 8px 0 20px;
   border-radius: 999px;
-  background: rgb(11 11 12 / .9);
+  background: rgb(11 11 12 / .97);
   box-shadow: 0 0 0 1px rgb(244 242 238 / .1), 0 18px 50px rgb(0 0 0 / .4);
   color: var(--texto);
   font-size: 15px;
@@ -573,7 +573,7 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
   .abertura { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: 0; padding: 112px 24px 34px; background: linear-gradient(180deg, #0e0e0f 42%, #3d0d08 52%, #c53a14 64%, #dd8b43 78%, #174a60); }
   .cena-abertura > .capa { position: absolute; inset: auto 0 0; height: 62%; object-position: 76% 50%; }
   .fala { grid-row: 1; padding: 0; }
-  .abertura-palco { grid-column: 1; grid-row: 2; height: min(118vw, 620px); margin: 0 -12px; }
+  .abertura-palco { grid-column: 1; grid-row: 2; height: min(118vw, 620px); margin: 0 -12px 20px; }
   .disciplinas { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .cena-abertura::after { height: 300px; }
   .atuacao { grid-template-columns: minmax(0, 1fr); }
@@ -609,7 +609,8 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
   .abertura-texto { margin-bottom: 26px; font-size: 1.03rem; }
   .acoes .botao { flex: 1 1 100%; justify-content: space-between; }
   .acoes .vazado { justify-content: center; }
-  .sobre-texto p, .case-texto section > p { text-align: left; }
+  .sobre-texto p, .case-texto section > p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  .curso span { text-align: center; }
   .fatos, .grupo-itens, .competencias ul, .sobre-texto, .mensagem, .par-barras, .publicacoes { grid-template-columns: minmax(0, 1fr); }
   .sobre-texto p:first-child { text-align: left; }
   .grupo-nome { grid-template-columns: auto minmax(0, 1fr); }
@@ -662,6 +663,8 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
   .topo, .pular, .mensagem, .copiar, .proximo, .acoes, .icones, .cena, .abertura-palco, .trilha, .em-tela, .aba, .seta,
   .rodape-linha, .rodape-marca, .provas, .bit, .case-filme, .lista-cases .moldura, #cases > .obs, .repo { display: none !important; }
   .abertura { display: block; min-height: 0; margin: 0; padding: 0; border-radius: 0; background: none; }
+  .impresso-capa { display: block; width: 100%; height: 640px; margin-bottom: 34px; border-radius: 14px; object-fit: cover; }
+  #cases { break-before: page; }
   .fala { padding: 0 0 20px; }
   .fala .rotulo { color: var(--brasa); }
   .fala h1 { font-size: 2.7rem; }
@@ -715,8 +718,8 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
   .cargo-lista li { padding: 6px 0; }
   .cargo-onde h3 { font-size: 1.6rem; }
   .lideranca .numero { margin-bottom: 10px; font-size: 2.6rem; }
-  .competencias > div { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); padding: 16px 0; }
-  .competencias ul { gap: 10px var(--vao); }
+  .competencias > div { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); padding: 11px 0; }
+  .competencias ul { gap: 7px var(--vao); }
   .competencia-nome h3 { font-size: 1.3rem; }
   .curso { justify-content: flex-start; }
   .logo { border: 1px solid var(--linha); }
@@ -736,7 +739,7 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
   .lideranca article, .competencias > div, .formacao > *, .notas li, .ficha div, .camadas article { break-inside: avoid; }
   .notas a[href^="#ref"] { display: none; }
   .case { padding-top: 0; }
-  .case-topo { justify-items: start; max-width: none; padding: 0 0 26px; gap: 14px; text-align: left; }
+  .case-topo { justify-items: start; max-width: none; padding: 0 0 18px; gap: 10px; text-align: left; }
   .case-topo .chave { justify-content: flex-start; }
   .case-topo .chave .numero { font-size: 3.6rem; }
   .case-topo h1 { font-size: 2.9rem; }
@@ -745,12 +748,12 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
   .campo .azul { animation: none; }
   .case-corpo { gap: 24px 36px; grid-template-columns: minmax(0, 14em) minmax(0, 1fr); }
   .ficha { position: static; }
-  .case-texto { max-width: none; font-size: 1rem; line-height: 1.5; }
-  .case-texto section + section { margin-top: 24px; }
+  .case-texto { max-width: none; font-size: 1rem; line-height: 1.42; }
+  .case-texto section + section { margin-top: 15px; }
   .case-texto h2 { margin-bottom: 6px; font-size: 1.35rem; }
   .case-texto figure { margin-top: 20px; }
   .par-barras .barras { height: 170px; }
-  .meses li { grid-template-rows: 180px auto; }
+  .meses li { grid-template-rows: 80px auto; }
   .publicacoes { max-width: 84%; }
   .impresso { break-before: page; }
 }

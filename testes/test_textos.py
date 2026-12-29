@@ -19,7 +19,7 @@ PROIBIDAS = [
     r"trainee", r"monitor(?:es|a|as|i)?", r"tut(?:or|ora|orial|orials)", r"São Paulo", r"Sao Paulo",
     r"Vamos Trabalhar", r"Publicitário formado", r"Cold Crew", r"Ginga", r"Petromed", r"Sertão Vivo",
     r"Camila Marketing", r"ROTA", r"Cursor", r"v0", r"Bolt", r"Replit", r"Zapier", r"Databricks",
-    r"Nestlé", r"Nescafé", r"Dolce Gusto", r"Starbucks", r"FlightSP", r"p\.p\.", r"engenheiro", r"engineer", r"GPT", r"FastAPI",
+    r"Nestlé", r"Nescafé", r"Dolce Gusto", r"Starbucks", r"FlightSP", r"p\.p\.", r"engenheiro", r"engineer",
 ]
 # Sinais que a fonte do site não desenha ou que Vitor não quer no texto.
 SINAIS = "—→←↗≈≤≥✦"
@@ -96,6 +96,12 @@ class Regras(unittest.TestCase):
                     if achado.lower() in sensivel and achado == achado.lower():
                         continue
                     self.fail(f"{arquivo.name} {chave}: {achado}")
+
+    def test_so_tecnologia_que_esta_no_codigo_dos_projetos(self):
+        for idioma in IDIOMAS:
+            for chave, texto in FOLHAS[idioma].items():
+                with self.subTest(idioma=idioma, chave=chave):
+                    self.assertNotRegex(str(texto), r"(?i)\b(?:gpt|fastapi)\b")
 
     def test_sinais(self):
         for idioma, itens in FOLHAS.items():

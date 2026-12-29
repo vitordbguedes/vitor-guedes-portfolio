@@ -17,11 +17,15 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 | `site/conteudo/bit.yml` e `bit-<idioma>.yml` | Perguntas e respostas do robô do canto da tela (`site/scripts/bit.js`, `site/estilos/bit.css`), só sobre carreira e formação, publicadas em `dados/bit-<idioma>.json`. `bit.yml` tem os temas, os links de cada resposta e para onde mandar o que não é carreira. Sem API nem modelo: o que não está no banco vira convite para os contatos. Item novo entra nas 5 línguas com o mesmo id |
 | `site/modelos/` | Jinja2. `campo.js` desenha os 762 quadros e vai dentro da página |
 | `site/projetos/<id>.webp` | Tela do projeto, 1600 x 1000. Sem o arquivo, o projeto aparece só com texto |
-| `site/ferramentas/` | `imagens.mjs` (imagens de compartilhamento) e `pdf.mjs` (`Vitor-Guedes-Portfolio.pdf`, um por idioma: PT na raiz, os outros em `en/`, `es/`, `it/` e `fr/`). O gerador não refaz nenhum dos dois: rode de novo quando os textos mudarem |
+| `site/ferramentas/` | `imagens.mjs` (imagens de compartilhamento e quadro da abertura), `filmes.mjs` (filmes 3D dos cases) e `pdf.mjs` (`Vitor-Guedes-Portfolio.pdf`, um por idioma: PT na raiz, os outros em `en/`, `es/`, `it/` e `fr/`). O gerador não refaz nenhum deles: rode de novo quando os textos mudarem |
 
 **Ligar um projeto:** preencha `site` e `repo` em `comum.yml`, ponha a tela em `site/projetos/`, gere e publique. Enquanto o projeto não tem Pages próprio, o build conferido pode ficar em `p/<slug>/`.
 
-**Desenho:** papel branco, tinta preta, cinza para o "antes" e azul só para resultado. Fonte Mona Sans, sem setas nem emoji (a fonte não tem esses sinais). Tema claro e escuro.
+**Desenho (decisão de Vitor em 28/12/2026):** fundo quase preto, texto branco quente, laranja só para resultado e destaque, cinza para o "antes", degradê granulado. Experiência e Liderança em papel claro. Tema único. Fonte Mona Sans; setas são SVG. O PDF sai em papel branco. Fotos de Vitor: só a do TCC. Logos sempre ao lado do nome da instituição, nunca em faixa separada.
+
+**3D:** `site/scripts/cena-*.js` (three.js local, carregado por `cenas.js` só quando a cena chega perto da tela): abertura, resultados, frentes e processo. Sem WebGL entra a imagem parada, e movimento reduzido é respeitado. Os filmes dos cases ficam em `site/filmes/` e saem de `site/ferramentas/filmes.mjs`: são animações autorais, não peças dos clientes.
+
+**Selo:** `© 2026 Vitor Guedes. Todos os direitos reservados.` e o símbolo VG em toda página, case e projeto.
 
 **Antes de publicar:** `python3 -m unittest discover -s testes` e `node testes/navegador.mjs <pasta>`.
 
@@ -39,9 +43,10 @@ Toda mudança de texto vale para as 5 línguas. Os testes conferem chaves, núme
 - Smart Fit: "60 pontos percentuais" (nunca "60%" nem "p.p."), 762 unidades (ou "700+"), "Olimpíadas de Paris 2024", nada de mascote Ginga, rostos ocultos.
 - McDonald's × Sabrina Carpenter × GRAMMYs: 6 indicações, fora do escopo do time dele, ~490 comentários não são resultado dele, "trendjacking". Sem fotos da Sabrina nem imagem oficial de marca.
 - ANT: "MVPs em desenvolvimento", dados simulados sempre rotulados. Quiz de cápsulas: sem vínculo com nenhuma marca (nada de Nestlé, Dolce Gusto, Nescafé, Moça etc.).
-- Ferramentas que NÃO podem aparecer: Cursor, v0, Bolt, Replit, Make, Zapier.
+- Ferramentas que NÃO podem aparecer: Cursor, v0, Bolt, Replit, Make, Zapier, Databricks, GPT e FastAPI. Tecnologia só entra se estiver no código do projeto citado: SQL e PostgreSQL só no Contraprova.
+- Prêmio Prisma: 08/2025 a 11/2025. Hoje são 20 projetos próprios. Não citar data de fim na Camila.
 - Cold Crew fora. Elife 04/2024–01/2025. Repositório do FlightS é privado ("em ajustes").
-- Agência Farol: agência de comunicação e marketing fundada por Vitor e mais sete colegas no primeiro semestre da faculdade; Vitor é cofundador e líder; a agência se apoia em IA generativa (pesquisa, conteúdo, copy, edição, dados, formulários, Claude Code). Exemplos e resultados virão do Vitor.
+- Agência Farol: agência de comunicação e marketing fundada por Vitor e mais sete colegas no primeiro semestre da faculdade; de 02/2023 a 11/2026; Vitor foi cofundador e líder; a agência se apoiava em IA generativa (pesquisa, conteúdo, copy, edição, dados, formulários, Claude Code). Exemplos e resultados virão do Vitor.
 - Não usar fotos de figuras públicas nem imagens oficiais de marcas achadas na web.
 
 ## Publicação

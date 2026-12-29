@@ -42,6 +42,10 @@ await pagina.evaluate((cases) => {
   bloco.innerHTML = cases.map((html) => `<div class="impresso">${html}</div>`).join("");
   document.querySelector("main").append(...bloco.children);
   if (notas) notas.style.breakAfter = "auto";
+  // A primeira página abre com o quadro da cena 3D.
+  const cena = document.querySelector(".cena-abertura");
+  const quadro = Object.assign(new Image(), { className: "impresso-capa", src: cena.dataset.capa, alt: cena.getAttribute("aria-label") });
+  document.querySelector(".abertura").prepend(quadro);
   // No papel, link interno não leva a lugar nenhum: fica só o texto.
   const site = document.querySelector('link[rel="canonical"]').href;
   document.querySelectorAll("a[href]").forEach((a) => {
@@ -53,15 +57,17 @@ await pagina.evaluate(async (desenho) => {
   await document.fonts.ready;
   await Promise.all([...document.images].map((img) => (img.complete ? 0 : new Promise((ok) => { img.onload = img.onerror = ok; }))));
   document.querySelectorAll("[data-campo]").forEach((campo) => window.desenharCampo(campo));
-  // O filtro de cinza do CSS faz o navegador gravar a foto sem compressão. Aqui ela já entra cinza, em JPEG.
-  await Promise.all([...document.querySelectorAll(".pb img")].map(async (img) => {
-    const largura = Math.min(img.naturalWidth, 1400);
+  // Filtro do CSS e WebP fazem o navegador gravar a imagem sem compressão. Aqui elas já entram em JPEG, e as fotos em cinza.
+  await Promise.all([...document.images].filter((img) => img.naturalWidth && img.getClientRects().length && !/\.svg/.test(img.src)).map(async (img) => {
+    const cinza = Boolean(img.closest(".pb"));
+    const largura = Math.min(img.naturalWidth, Math.round(img.getBoundingClientRect().width * 2.2));
     const tela = Object.assign(document.createElement("canvas"), { width: largura, height: Math.round(largura * img.naturalHeight / img.naturalWidth) });
     const pincel = tela.getContext("2d");
-    pincel.filter = "grayscale(1)";
+    pincel.fillStyle = "#fff";
+    pincel.fillRect(0, 0, tela.width, tela.height);
+    if (cinza) { pincel.filter = "grayscale(1)"; img.style.filter = "none"; }
     pincel.drawImage(img, 0, 0, tela.width, tela.height);
-    img.style.filter = "none";
-    img.src = tela.toDataURL("image/jpeg", 0.84);
+    img.src = tela.toDataURL("image/jpeg", 0.86);
     await img.decode();
   }));
 }, desenho);

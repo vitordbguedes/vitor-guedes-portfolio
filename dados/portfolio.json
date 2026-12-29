@@ -247,7 +247,7 @@
     "it": "A mesa compartilhada",
     "fr": "A mesa compartilhada"
    },
-   "url": "https://comer-fora-ia.vercel.app"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
   },
   {
    "id": "isca",
@@ -383,11 +383,11 @@
    "tema": "perfil",
    "aspecto": "contexto",
    "texto": {
-    "pt": "Mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
-    "en": "Vitor maintains nine AI projects: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit and crIAtiva.",
-    "es": "Mantiene nueve proyectos propios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit y crIAtiva.",
-    "it": "Porta avanti nove progetti propri di IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
-    "fr": "Vitor fait vivre neuf projets personnels d'IA : Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit et crIAtiva."
+    "pt": "Mantém 20 projetos próprios. O portfólio mostra uma seleção de nove: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
+    "en": "Vitor maintains 20 projects of his own. The portfolio shows a selection of nine: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit and crIAtiva.",
+    "es": "Mantiene 20 proyectos propios. El portafolio muestra una selección de nueve: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit y crIAtiva.",
+    "it": "Porta avanti 20 progetti propri. Il portfolio ne mostra una selezione di nove: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
+    "fr": "Vitor fait vivre 20 projets personnels. Le portfolio en montre une sélection de neuf : Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit et crIAtiva."
    },
    "estado": "declarado",
    "fonte": {
@@ -1514,13 +1514,17 @@
    "tema": "premio-prisma",
    "aspecto": "contexto",
    "texto": {
-    "pt": "O Prêmio Prisma é um prêmio universitário. Na primeira edição, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar.",
-    "en": "Prêmio Prisma is a university award. In its first edition, it needed industry professionals to agree to judge and speak with no track record to show.",
-    "es": "Prêmio Prisma es un premio universitario. En su primera edición, necesitaba que profesionales del mercado aceptaran ser jurados y ponentes sin historial para mostrar.",
-    "it": "Prêmio Prisma è un premio universitario. Alla prima edizione, aveva bisogno che professionisti del settore accettassero di giudicare e di parlare senza una storia da mostrare.",
-    "fr": "Prêmio Prisma est un prix universitaire. Pour sa première édition, il avait besoin que des professionnels du secteur acceptent de juger et d'intervenir sans historique à montrer."
+    "pt": "O Prêmio Prisma é um prêmio universitário. Na primeira edição, de agosto a novembro de 2025, precisava que profissionais do mercado aceitassem julgar e palestrar sem histórico para mostrar.",
+    "en": "Prêmio Prisma is a university award. In its first edition, from August to November 2025, it needed industry professionals to agree to judge and speak with no track record to show.",
+    "es": "Prêmio Prisma es un premio universitario. En su primera edición, de agosto a noviembre de 2025, necesitaba que profesionales del mercado aceptaran ser jurados y ponentes sin historial para mostrar.",
+    "it": "Prêmio Prisma è un premio universitario. Alla prima edizione, da agosto a novembre 2025, aveva bisogno che professionisti del settore accettassero di giudicare e di parlare senza una storia da mostrare.",
+    "fr": "Prêmio Prisma est un prix universitaire. Pour sa première édition, d'août à novembre 2025, il avait besoin que des professionnels du secteur acceptent de juger et d'intervenir sans historique à montrer."
    },
    "estado": "declarado",
+   "periodo": {
+    "inicio": "2025-08",
+    "fim": "2025-11"
+   },
    "fonte": {
     "pt": "Relato de Vitor",
     "en": "Vitor's account",
@@ -1581,11 +1585,11 @@
    "tema": "premio-prisma",
    "aspecto": "resultado",
    "texto": {
-    "pt": "Uma das relações construídas no prêmio originou o trabalho atual de Vitor em brand strategy.",
-    "en": "One of the relationships built at the award led to Vitor's current work in brand strategy.",
-    "es": "Una de las relaciones construidas en el premio dio origen al trabajo actual de Vitor en brand strategy.",
-    "it": "Una delle relazioni nate al premio ha dato origine al lavoro attuale di Vitor in brand strategy.",
-    "fr": "L'une des relations nées lors du prix est à l'origine du travail actuel de Vitor en brand strategy."
+    "pt": "Uma das relações construídas no prêmio originou o trabalho de Vitor em brand strategy.",
+    "en": "One of the relationships built at the award led to Vitor's work in brand strategy.",
+    "es": "Una de las relaciones construidas en el premio dio origen al trabajo de Vitor en brand strategy.",
+    "it": "Una delle relazioni nate al premio ha dato origine al lavoro di Vitor in brand strategy.",
+    "fr": "L'une des relations nées lors du prix est à l'origine du travail de Vitor en brand strategy."
    },
    "estado": "declarado",
    "fonte": {
@@ -1832,13 +1836,17 @@
    "tema": "farol",
    "aspecto": "papel",
    "texto": {
-    "pt": "Vitor cofundou e lidera a Agência Farol, criada com sete colegas no primeiro semestre da faculdade.",
-    "en": "Vitor co-founded and leads Agência Farol, created with seven classmates in the first semester of university.",
-    "es": "Vitor cofundó y lidera Agência Farol, creada con siete compañeros en el primer semestre de la universidad.",
-    "it": "Vitor ha cofondato e guida Agência Farol, creata con sette compagni nel primo semestre di università.",
-    "fr": "Vitor a cofondé et dirige l'Agência Farol, créée avec sept camarades dès le premier semestre d'université."
+    "pt": "Vitor cofundou a Agência Farol com sete colegas no primeiro semestre da faculdade e a liderou de fevereiro de 2023 a novembro de 2026.",
+    "en": "Vitor co-founded Agência Farol with seven classmates in the first semester of university and led it from February 2023 to November 2026.",
+    "es": "Vitor cofundó Agência Farol con siete compañeros en el primer semestre de la universidad y la lideró de febrero de 2023 a noviembre de 2026.",
+    "it": "Vitor ha cofondato Agência Farol con sette compagni nel primo semestre di università e l'ha guidata da febbraio 2023 a novembre 2026.",
+    "fr": "Vitor a cofondé l'Agência Farol avec sept camarades dès le premier semestre d'université et l'a dirigée de février 2023 à novembre 2026."
    },
    "estado": "declarado",
+   "periodo": {
+    "inicio": "2023-02",
+    "fim": "2026-11"
+   },
    "fonte": {
     "pt": "Relato de Vitor",
     "en": "Vitor's account",
@@ -1853,11 +1861,11 @@
    "tema": "farol",
    "aspecto": "resultado",
    "texto": {
-    "pt": "A Agência Farol tem oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição.",
-    "en": "Agência Farol has eight members and has served nine clients, with generative AI from research to editing.",
-    "es": "Agência Farol tiene ocho integrantes y atendió a nueve clientes, con IA generativa de la investigación a la edición.",
-    "it": "Agência Farol ha otto membri e ha seguito nove clienti, con IA generativa dalla ricerca all'editing.",
-    "fr": "L'Agência Farol compte huit membres et a servi neuf clients, avec l'IA générative de la recherche au montage."
+    "pt": "A Agência Farol tinha oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição.",
+    "en": "Agência Farol had eight members and served nine clients, with generative AI from research to editing.",
+    "es": "Agência Farol tenía ocho integrantes y atendió a nueve clientes, con IA generativa de la investigación a la edición.",
+    "it": "Agência Farol aveva otto membri e ha seguito nove clienti, con IA generativa dalla ricerca all'editing.",
+    "fr": "L'Agência Farol comptait huit membres et a servi neuf clients, avec l'IA générative de la recherche au montage."
    },
    "estado": "medido",
    "valor": {
@@ -2058,11 +2066,11 @@
    "tema": "competencias",
    "aspecto": "ferramenta",
    "texto": {
-    "pt": "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI e Excel avançado.",
-    "en": "Data: KPIs, root cause and action plans, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI and advanced Excel.",
-    "es": "Datos: KPIs, causa raíz y plan de acción, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI y Excel avanzado.",
-    "it": "Dati: KPI, causa radice e piano d'azione, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI ed Excel avanzato.",
-    "fr": "Données : KPI, cause racine et plan d'action, Google Analytics, Meta Business Suite, Buzzmonitor, Python, SQL, Power BI et Excel avancé."
+    "pt": "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI e Excel avançado.",
+    "en": "Data: KPIs, root cause and action plans, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI and advanced Excel.",
+    "es": "Datos: KPIs, causa raíz y plan de acción, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI y Excel avanzado.",
+    "it": "Dati: KPI, causa radice e piano d'azione, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI ed Excel avanzato.",
+    "fr": "Données : KPI, cause racine et plan d'action, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI et Excel avancé."
    },
    "estado": "declarado",
    "fonte": {
@@ -2079,11 +2087,11 @@
    "tema": "competencias",
    "aspecto": "ferramenta",
    "texto": {
-    "pt": "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
-    "en": "AI and product: product specification and business rules, building with Claude Code, LLMs via API (Claude, GPT and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
-    "es": "IA y producto: especificación de producto y regla de negocio, construcción con Claude Code, LLMs vía API (Claude, GPT y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
-    "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con Claude Code, LLM via API (Claude, GPT e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
-    "fr": "IA et produit : spécification produit et règle métier, construction avec Claude Code, LLM via API (Claude, GPT et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
+    "pt": "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
+    "en": "AI and product: product specification and business rules, building with Claude Code, LLMs via API (Claude and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
+    "es": "IA y producto: especificación de producto y regla de negocio, construcción con Claude Code, LLMs vía API (Claude y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
+    "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con Claude Code, LLM via API (Claude e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
+    "fr": "IA et produit : spécification produit et règle métier, construction avec Claude Code, LLM via API (Claude et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
    },
    "estado": "declarado",
    "fonte": {
@@ -2163,11 +2171,11 @@
    "tema": "contraprova",
    "aspecto": "resumo",
    "texto": {
-    "pt": "Contraprova é um produto em n8n, Python e SQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
-    "en": "Contraprova is a product built with n8n, Python and SQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
-    "es": "Contraprova es un producto en n8n, Python y SQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
-    "it": "Contraprova è un prodotto in n8n, Python e SQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
-    "fr": "Contraprova est un produit construit avec n8n, Python et SQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
+    "pt": "Contraprova é um produto em n8n, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
+    "en": "Contraprova is a product built with n8n, SQL and PostgreSQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
+    "es": "Contraprova es un producto en n8n, SQL y PostgreSQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
+    "it": "Contraprova è un prodotto in n8n, SQL e PostgreSQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
+    "fr": "Contraprova est un produit construit avec n8n, SQL et PostgreSQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
    },
    "estado": "declarado",
    "fonte": {
@@ -2303,7 +2311,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://comer-fora-ia.vercel.app"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
   },
   {
    "id": "comer-fora-ia.acao.regras",
@@ -2324,7 +2332,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://comer-fora-ia.vercel.app"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
   },
   {
    "id": "comer-fora-ia.limite.independente",
@@ -2345,7 +2353,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://comer-fora-ia.vercel.app"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
   },
   {
    "id": "isca.resumo.produto",
