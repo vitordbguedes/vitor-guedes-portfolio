@@ -4,18 +4,16 @@
 
 ui:
   nome: Bit
-  papel: Responde sobre a carreira e a formação de Vitor
   fechar: Fechar
   recomecar: Recomeçar a conversa
   enviar: Enviar
   campo: Sua pergunta
   exemplo: Pergunte sobre a carreira de Vitor
-  nota: Respostas tiradas só do que está publicado neste portfólio.
   temas: Temas
   sugestoes: Perguntas sugeridas
   voce: Você
   digitando: Bit está escrevendo
-  ola: "Oi, eu sou o Bit. Respondo sobre a carreira e a formação de Vitor: foco profissional, experiência, cases, projetos, estudos, idiomas e competências. Escolha uma pergunta ou escreva a sua."
+  ola: "Oi! Eu sou o Bit, assistente do Vitor."
   oi: "Oi! Pode perguntar sobre o foco, a experiência, os cases, os projetos, a formação, os idiomas ou as competências de Vitor."
   obrigado: "De nada. Se quiser falar com Vitor, é só usar um destes canais."
   talvez: "Não tenho certeza se entendi. Você quis dizer:"
@@ -50,7 +48,7 @@ itens:
   # ---------------------------------------------------------------- foco e posicionamento
   resumo:
     q: Quem é o Vitor?
-    a: "Vitor Guedes é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Mantém 20 projetos próprios; o portfólio mostra uma seleção de nove."
+    a: "Vitor é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas: transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam. Mantém 20 projetos próprios; o portfólio mostra uma seleção de nove."
     variantes: [Quem é Vitor Guedes, Me fala sobre o Vitor, Qual o perfil profissional dele, Faz um resumo da carreira dele]
     chaves: [quem é, perfil, resumo, apresentação, sobre ele, apresente, profissional de marketing]
   hoje:
@@ -243,7 +241,7 @@ itens:
   # ---------------------------------------------------------------- formação
   curso:
     q: Qual é a formação dele?
-    a: "A formação de Vitor é o bacharelado em Comunicação Social, Publicidade e Propaganda no Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026. O TCC teve nota 10 e distinção."
+    a: "A formação de Vitor é o bacharelado em Publicidade e Propaganda no Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026. O TCC teve nota 10 e distinção."
     variantes: [O que ele estudou, Qual faculdade ele fez, Onde ele estudou, Qual é o curso dele]
     chaves: [formação, faculdade, graduação, curso, universidade, estudou, estudos, unijorge, publicidade, bacharelado, diploma, formado, se formou]
   tcc:

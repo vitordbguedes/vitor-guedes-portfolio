@@ -470,7 +470,7 @@ construo:
   titulo: "Cómo construyo"
   escolher: "Elegir la etapa"
   texto: "Del problema a la métrica, en ocho pasos. La herramienta solo entra cuando la regla de negocio está clara."
-  cena: "Animación 3D: un producto se arma en ocho estaciones, del problema a la métrica."
+  cena: "Animación 3D: los mismos cubos forman la figura de cada etapa, de la alerta del problema a la flecha de la métrica."
   etapas: [[Problema, "lo que hoy sale caro y para quién"], [Datos, "lo que existe y lo que falta medir"], ["Regla de negocio", "criterio de éxito, riesgo y límite"], ["Regla en código", "score, ranking y restricciones auditables"], ["IA en el lenguaje", "el modelo interpreta y escribe"], ["Prueba y evaluación", "casos reales y fallas previstas"], [Deploy, "en producción, versionado y con alternativa"], [Métrica, "el número que dice si valió la pena"]]
   principios: Principios
 
@@ -573,8 +573,8 @@ lideranca:
 
 formacao:
   titulo: Formación
-  curso: "Grado en Comunicación Social, Publicidad y Propaganda"
-  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 a 2026"
+  curso: "Grado en Publicidad y Propaganda"
+  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 — 2026"
   tcc_titulo: "Trabajo final con nota 10 y distinción"
   tcc_texto: "Plan estratégico de comunicación y marketing de Barraca do Lôro, hecho con Agência Farol. Lideré cuatro de los cinco frentes: investigación, comunicación y campaña, medios y promoción de ventas. Fue la primera distinción otorgada a un trabajo final de la carrera desde 2022."
   tcc_foto: "Equipo de Agência Farol y tribunal el día de la aprobación, con el acta en las manos"

@@ -32,3 +32,7 @@ Baixados em 28/12/2026. Todos são marcas registradas das respectivas instituiç
 ## Outros
 
 - `preview.png`: folha de contato gerada localmente (render com Chrome headless + Pillow). As variantes brancas aparecem sobre fundo escuro para ficarem visíveis.
+
+## No site (29/12/2026)
+
+`site/imagens/logo-*.png` são os arquivos acima recortados, sem fundo e em versão para fundo escuro: o que era preto, cinza, azul, verde ou bordô ficou branco, e as cores de destaque ficaram.

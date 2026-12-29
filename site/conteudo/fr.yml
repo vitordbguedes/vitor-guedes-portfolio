@@ -470,7 +470,7 @@ construo:
   titulo: "Comment je construis"
   escolher: "Choisir l'étape"
   texto: "Du problème à la métrique, en huit étapes. L'outil n'intervient qu'une fois la règle métier claire."
-  cena: "Animation 3D : un produit est assemblé en huit stations, du problème à la métrique."
+  cena: "Animation 3D : les mêmes cubes forment la figure de chaque étape, de l'alerte du problème à la flèche de la métrique."
   etapas: [[Problème, "ce qui coûte cher aujourd'hui, et à qui"], [Données, "ce qui existe et ce qu'il reste à mesurer"], ["Règle métier", "critère de succès, risque et limites"], ["Règle dans le code", "score, classement et contraintes auditables"], ["IA pour le langage", "le modèle interprète et rédige"], ["Tests et évaluation", "cas réels et échecs prévus"], [Déploiement, "en ligne, versionné, avec alternative"], [Métrique, "le chiffre qui dit si cela valait la peine"]]
   principios: Principes
 
@@ -573,8 +573,8 @@ lideranca:
 
 formacao:
   titulo: Formation
-  curso: "Licence en Communication sociale, Publicité"
-  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), de 2023 à 2026"
+  curso: "Licence en Publicité"
+  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 — 2026"
   tcc_titulo: "Mémoire de fin d'études noté 10 sur 10, avec distinction"
   tcc_texto: "Plan stratégique de communication et de marketing de Barraca do Lôro, réalisé avec Agência Farol. J'ai dirigé quatre des cinq volets : recherche, communication et campagne, médias et promotion des ventes. C'était la première distinction accordée à un mémoire de la formation depuis 2022."
   tcc_foto: "L'équipe d'Agência Farol et le jury le jour de la validation, le procès-verbal en main"

@@ -470,7 +470,7 @@ construo:
   titulo: "Come costruisco"
   escolher: "Scegli la fase"
   texto: "Dal problema alla metrica, in otto passaggi. Lo strumento entra solo quando la regola di business è chiara."
-  cena: "Animazione 3D: un prodotto viene assemblato in otto stazioni, dal problema alla metrica."
+  cena: "Animazione 3D: gli stessi cubi formano la figura di ogni tappa, dall'allerta del problema alla freccia della metrica."
   etapas: [[Problema, "cosa costa caro oggi, e a chi"], [Dati, "cosa esiste e cosa manca da misurare"], ["Regola di business", "criterio di successo, rischio e limiti"], ["Regola nel codice", "score, ranking e vincoli verificabili"], ["IA nel linguaggio", "il modello interpreta e scrive"], ["Test e valutazione", "casi reali e errori previsti"], [Deploy, "online, versionato e con alternativa"], [Metrica, "il numero che dice se ne è valsa la pena"]]
   principios: Principi
 
@@ -573,8 +573,8 @@ lideranca:
 
 formacao:
   titulo: Formazione
-  curso: "Laurea in Comunicazione, Pubblicità e Marketing"
-  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), dal 2023 al 2026"
+  curso: "Laurea in Pubblicità"
+  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 — 2026"
   tcc_titulo: "Tesi con voto 10 su 10 e distinzione"
   tcc_texto: "Piano strategico di comunicazione e marketing di Barraca do Lôro, realizzato con Agência Farol. Ho guidato quattro dei cinque fronti: ricerca, comunicazione e campagna, media e promozione delle vendite. È stata la prima distinzione assegnata a una tesi del corso dal 2022."
   tcc_foto: "Il team di Agência Farol e la commissione il giorno dell'approvazione, con il verbale in mano"

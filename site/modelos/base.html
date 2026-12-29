@@ -44,7 +44,7 @@
 {% endfor %}
 {% endmacro %}
 <header class="topo">
-  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="Vitor Guedes">{{ ic.selo(true) }}</a>
+  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="Vitor Guedes">{{ ic.selo() }}</a>
   <nav class="secoes" aria-label="{{ t.nav.principal }}"><ul>{{ itens() }}</ul></nav>
   <nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav>
   <details class="gaveta">

@@ -75,3 +75,12 @@ Toda mudança de texto vale para as 5 línguas. Os testes conferem chaves, núme
 
 Cada projeto tem repositório público e site próprios: `contraprova`, `projeto-ant`, `pulse`, `comer-fora-ia` (A mesa compartilhada), `isca`, `quiz-de-capsulas`, `flights`, `bit` e `criativa`. O portfólio resume e aponta. O código antigo do ANT, do quiz e do assistente está no histórico deste repositório, antes de 27/12/2026 (pasta `src/`).
 A base de conhecimento em `api/src/kb.js` é a última gerada pelo site antigo.
+
+## Pedidos de Vitor em 29/12/2026, à tarde
+
+- **Nome completo** só no rodapé (logo e copyright), no título da aba e nas imagens de compartilhamento. No topo e nos cases fica só o símbolo; no Bit, "Vitor".
+- **Símbolo:** disco com o V vazado e o G na barra da direita. O desenho está em `site/modelos/icones.html` e `site/imagens/icone.svg`.
+- **Como eu construo:** `cena-processo.js` tem uma figura por etapa, e a volta inteira dura 5,8 s (tempos em `site.js` e `site.css`).
+- **Formação:** "Bacharelado em Publicidade e Propaganda" em uma linha, universidade e "2023 — 2026" na de baixo. É o único travessão do site.
+- **Logos de instituições:** PNG recortado, sem caixa branca.
+- **Bit:** sem subtítulo nem nota; abre com "Oi! Eu sou o Bit, assistente do Vitor." (`ui.ola`) e o convite do motor.

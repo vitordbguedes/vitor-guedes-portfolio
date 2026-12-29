@@ -188,6 +188,7 @@ h2 { font-size: clamp(2.2rem, 1.5rem + 2vw, 3.5rem); font-weight: 600; line-heig
 .topo a { text-decoration: none; }
 .topo ul { display: flex; }
 .topo .marca { display: flex; align-items: center; margin-right: 14px; color: var(--tinta); font-size: 16.5px; }
+.topo .marca .selo svg { width: 30px; height: 30px; }
 .topo .secoes a { display: block; padding: 9px 13px; border-radius: 999px; transition: background .2s, color .2s; }
 .topo .secoes a:hover { color: var(--tinta); }
 .topo .secoes a[aria-current] { background: rgb(244 242 238 / .12); color: var(--tinta); }
@@ -312,7 +313,8 @@ sup a:hover { color: var(--brasa); text-decoration: underline; }
 .etapas li:last-child { border-bottom: 1px solid var(--linha); }
 .etapas li::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--brasa); transform: scaleX(0); transform-origin: 0 0; }
 .etapas li.ativa::before { transform: none; }
-.etapas.corre li.ativa::before { animation: correr 3.6s linear both; }
+.etapas.corre li.ativa::before { animation: correr .65s linear both; }
+.etapas.corre li.ativa:last-child::before { animation-duration: 1.25s; }
 @keyframes correr { from { transform: scaleX(0); } }
 .etapas button { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 8px; align-content: center; padding: 11px 0 12px; border: 0; background: none; color: var(--apoio); font-size: 16px; line-height: 1.4; text-align: left; cursor: pointer; transition: color .3s; }
 .etapas b { font-size: 19px; font-weight: 600; letter-spacing: -.02em; color: var(--texto); transition: color .3s; }
@@ -407,9 +409,10 @@ sup a:hover { color: var(--brasa); text-decoration: underline; }
 
 /* ------------------------------------------------------------ formação */
 
-.curso { display: flex; align-items: center; gap: 14px 20px; }
+.curso { display: flex; align-items: center; gap: 14px 28px; }
+.secao > header > .curso { max-width: none; }
 .curso span { text-align: left; }
-.logo { box-sizing: content-box; width: auto; height: 24px; padding: 10px 14px; border-radius: 10px; background: #fff; object-fit: contain; }
+.logo { width: auto; height: 34px; object-fit: contain; }
 .formacao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 72px) clamp(32px, 5vw, 72px); align-items: start; }
 .formacao h3 { margin-bottom: 12px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
 .formacao .idiomas-titulo { margin-top: 48px; }
@@ -418,16 +421,15 @@ sup a:hover { color: var(--brasa); text-decoration: underline; }
 figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height: 1.5; }
 .bolsas { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px 28px; align-items: start; }
 .bolsas h3 { grid-column: 1 / -1; margin: 0; }
-.logos-linha { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.logos-linha .logo { max-width: 130px; }
+.logos-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 24px; }
 .carta a { display: block; border-radius: 10px; overflow: hidden; background: #fff; transition: transform .5s var(--suave); }
 .carta a:hover { transform: translateY(-4px) rotate(-1deg); }
 .pares li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linha); line-height: 1.4; }
 .pares li > b, .pares li > span:not(.logos) { grid-column: 2; }
 .pares li > b { align-self: end; font-weight: 600; }
 .pares li > span:not(.logos) { align-self: start; color: var(--apoio); font-size: 15px; }
-.pares .logos { grid-row: 1 / 3; grid-column: 1; display: grid; gap: 6px; justify-items: stretch; }
-.pares .logo { box-sizing: border-box; width: 124px; height: 44px; padding: 10px 14px; }
+.pares .logos { grid-row: 1 / 3; grid-column: 1; display: grid; gap: 14px; justify-items: start; }
+.pares .logo { width: 116px; height: auto; max-height: 38px; object-position: left; }
 .idiomas-lista li { grid-template-columns: minmax(0, 1fr) auto; }
 .idiomas-lista li > b, .idiomas-lista li > span:not(.logos) { grid-column: 1; }
 .idiomas-lista .logos { grid-column: 2; }
@@ -562,6 +564,7 @@ figcaption { margin-top: 12px; color: var(--apoio); font-size: 14px; line-height
 @media (max-width: 1120px) {
   .topo { width: calc(100% - 40px); padding-left: 22px; }
   .topo .marca { margin-right: auto; }
+  .curso { flex-direction: column; align-items: flex-start; }
   .topo .secoes { display: none; }
   .topo .idiomas { border: 0; }
   .gaveta { display: block; }

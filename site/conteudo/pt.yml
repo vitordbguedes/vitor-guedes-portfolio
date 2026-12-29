@@ -468,7 +468,7 @@ construo:
   titulo: "Como eu construo"
   escolher: "Escolher a etapa"
   texto: "Do problema à métrica, em oito etapas. A ferramenta só entra depois que a regra de negócio está clara."
-  cena: "Animação 3D: um produto é montado em oito estações, do problema à métrica."
+  cena: "Animação 3D: os mesmos cubos formam a figura de cada etapa, do alerta do problema à seta da métrica."
   etapas: [[Problema, "o que custa caro hoje e para quem"], [Dados, "o que existe e o que falta medir"], ["Regra de negócio", "critério de sucesso, risco e limite"], ["Regra em código", "score, ranking e restrição auditáveis"], ["IA na linguagem", "o modelo interpreta e escreve"], ["Teste e avaliação", "casos reais e falhas previstas"], [Deploy, "no ar, versionado e com alternativa"], [Métrica, "o número que diz se valeu"]]
   principios: Princípios
 
@@ -571,8 +571,8 @@ lideranca:
 
 formacao:
   titulo: Formação
-  curso: "Bacharelado em Comunicação Social, Publicidade e Propaganda"
-  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 a 2026"
+  curso: "Bacharelado em Publicidade e Propaganda"
+  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 — 2026"
   tcc_titulo: "TCC com nota 10 e distinção"
   tcc_texto: "Planejamento estratégico de comunicação e marketing da Barraca do Lôro, feito com a Agência Farol. Liderei quatro das cinco frentes: pesquisa, comunicação e campanha, mídia e promoção de vendas. Foi a primeira distinção dada a um TCC do curso desde 2022."
   tcc_foto: "Equipe da Agência Farol e banca no dia da aprovação, com a ata em mãos"

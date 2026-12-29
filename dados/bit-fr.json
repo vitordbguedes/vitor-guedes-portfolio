@@ -3,18 +3,16 @@
  "idioma": "fr",
  "ui": {
   "nome": "Bit",
-  "papel": "Répond sur la carrière et la formation de Vitor",
   "fechar": "Fermer",
   "recomecar": "Recommencer la conversation",
   "enviar": "Envoyer",
   "campo": "Ta question",
   "exemplo": "Pose une question sur la carrière de Vitor",
-  "nota": "Réponses tirées uniquement de ce qui est publié dans ce portfolio.",
   "temas": "Thèmes",
   "sugestoes": "Questions suggérées",
   "voce": "Toi",
   "digitando": "Bit est en train d’écrire",
-  "ola": "Bonjour, je suis Bit. Je réponds sur la carrière et la formation de Vitor : positionnement, expérience, cas, projets, études, langues et compétences. Choisis une question ou écris la tienne.",
+  "ola": "Bonjour ! Je suis Bit, l’assistant de Vitor.",
   "oi": "Bonjour ! Tu peux poser des questions sur le positionnement, l’expérience, les cas, les projets, la formation, les langues ou les compétences de Vitor.",
   "obrigado": "Avec plaisir. Si tu veux parler à Vitor, tu peux utiliser l’un de ces canaux.",
   "talvez": "Je ne suis pas sûr d’avoir compris. Tu voulais dire :",
@@ -135,7 +133,7 @@
   {
    "id": "resumo",
    "q": "Qui est Vitor ?",
-   "a": "Vitor Guedes est professionnel du marketing, centré sur le digital, la technologie et le produit. Il travaille là où se rencontrent l’IA, la MarTech, le business et les données, sans perdre de vue l’impact sur les personnes : il transforme les données clients en décisions business et construit avec l’IA les outils qui manquent. Il fait vivre 20 projets personnels ; le portfolio en présente une sélection de neuf.",
+   "a": "Vitor est professionnel du marketing, centré sur le digital, la technologie et le produit. Il travaille là où se rencontrent l’IA, la MarTech, le business et les données, sans perdre de vue l’impact sur les personnes : il transforme les données clients en décisions business et construit avec l’IA les outils qui manquent. Il fait vivre 20 projets personnels ; le portfolio en présente une sélection de neuf.",
    "variantes": [
     "Qui est Vitor Guedes",
     "Parle-moi de Vitor",
@@ -1198,7 +1196,7 @@
   {
    "id": "curso",
    "q": "Quelle est sa formation ?",
-   "a": "La formation de Vitor est une licence en Communication sociale, Publicité, au Centro Universitário Jorge Amado (UNIJORGE), de 2023 à 2026. Son mémoire a été noté 10 avec distinction.",
+   "a": "La formation de Vitor est une licence en Publicité, au Centro Universitário Jorge Amado (UNIJORGE), de 2023 à 2026. Son mémoire a été noté 10 avec distinction.",
    "variantes": [
     "Qu'a-t-il étudié",
     "Dans quelle université est-il allé",

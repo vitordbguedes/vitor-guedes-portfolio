@@ -470,7 +470,7 @@ construo:
   titulo: "How I build"
   escolher: "Choose the step"
   texto: "From problem to metric, in eight steps. The tool only comes in once the business rule is clear."
-  cena: "3D animation: a product is assembled across eight stations, from problem to metric."
+  cena: "3D animation: the same cubes form a figure for each step, from the problem's warning sign to the metric's arrow."
   etapas: [[Problem, "what is expensive today, and for whom"], [Data, "what exists and what still needs measuring"], ["Business rule", "success criterion, risk and limits"], ["Rule in code", "auditable score, ranking and constraints"], ["AI for language", "the model interprets and writes"], ["Testing and evaluation", "real cases and expected failures"], [Deploy, "live, versioned, with a fallback"], [Metric, "the number that says if it was worth it"]]
   principios: Principles
 
@@ -573,8 +573,8 @@ lideranca:
 
 formacao:
   titulo: Education
-  curso: "Bachelor's degree in Communications, Advertising and Marketing"
-  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 to 2026"
+  curso: "Bachelor's degree in Advertising"
+  instituicao: "Centro Universitário Jorge Amado (UNIJORGE), 2023 — 2026"
   tcc_titulo: "Capstone project graded 10/10, with distinction"
   tcc_texto: "Communications and marketing strategy plan for Barraca do Lôro, developed with Agência Farol. I led four of the five workstreams: research, communication and campaign, media, and sales promotion. It was the program's first capstone distinction since 2022."
   tcc_foto: "The Agência Farol team and the examining board on approval day, holding the signed minutes"

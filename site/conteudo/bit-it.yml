@@ -2,18 +2,16 @@
 
 ui:
   nome: Bit
-  papel: Risponde sulla carriera e sulla formazione di Vitor
   fechar: Chiudi
   recomecar: Ricomincia la conversazione
   enviar: Invia
   campo: La tua domanda
   exemplo: Chiedi della carriera di Vitor
-  nota: Risposte prese solo da ciò che è pubblicato in questo portfolio.
   temas: Temi
   sugestoes: Domande suggerite
   voce: Tu
   digitando: Bit sta scrivendo
-  ola: "Ciao, sono Bit. Rispondo sulla carriera e sulla formazione di Vitor: focus professionale, esperienza, casi, progetti, studi, lingue e competenze. Scegli una domanda o scrivi la tua."
+  ola: "Ciao! Sono Bit, l'assistente di Vitor."
   oi: "Ciao! Puoi chiedere del focus, dell'esperienza, dei casi, dei progetti, della formazione, delle lingue o delle competenze di Vitor."
   obrigado: "Di niente. Se vuoi parlare con Vitor, puoi usare uno di questi canali."
   talvez: "Non sono sicuro di aver capito. Intendevi:"
@@ -46,7 +44,7 @@ termos:
 itens:
   resumo:
     q: Chi è Vitor?
-    a: "Vitor Guedes è un professionista del marketing con focus su digitale, tecnologia e prodotto. Lavora dove si incontrano IA, MarTech, business e dati, senza perdere di vista l'impatto sulle persone: trasforma i dati dei clienti in decisioni di business e costruisce con l'IA gli strumenti che mancano. Porta avanti 20 progetti propri; il portfolio ne mostra una selezione di nove."
+    a: "Vitor è un professionista del marketing con focus su digitale, tecnologia e prodotto. Lavora dove si incontrano IA, MarTech, business e dati, senza perdere di vista l'impatto sulle persone: trasforma i dati dei clienti in decisioni di business e costruisce con l'IA gli strumenti che mancano. Porta avanti 20 progetti propri; il portfolio ne mostra una selezione di nove."
     variantes: [Chi è Vitor Guedes, Parlami di Vitor, Qual è il suo profilo professionale, Fammi un riassunto della sua carriera]
     chaves: [chi è, profilo, riassunto, presentazione, su di lui, presentami, professionista del marketing]
   hoje:
@@ -235,7 +233,7 @@ itens:
 
   curso:
     q: Qual è la sua formazione?
-    a: "La formazione di Vitor è la laurea in Comunicazione, Pubblicità e Marketing al Centro Universitário Jorge Amado (UNIJORGE), dal 2023 al 2026. La tesi ha avuto voto 10 e distinzione."
+    a: "La formazione di Vitor è la laurea in Pubblicità al Centro Universitário Jorge Amado (UNIJORGE), dal 2023 al 2026. La tesi ha avuto voto 10 e distinzione."
     variantes: [Che cosa ha studiato, Quale università ha fatto, Dove ha studiato, Qual è il suo corso di laurea]
     chaves: [formazione, università, laurea, corso di laurea, ha studiato, studi, unijorge, pubblicità, titolo di studio, laureato, si è laureato]
   tcc:

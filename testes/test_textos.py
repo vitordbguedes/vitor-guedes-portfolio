@@ -109,6 +109,9 @@ class Regras(unittest.TestCase):
         for idioma, itens in FOLHAS.items():
             for chave, texto in itens.items():
                 with self.subTest(idioma=idioma, chave=chave):
+                    # O travessão entre os anos da formação foi pedido por Vitor (29/12/2026).
+                    if chave == "formacao.instituicao":
+                        texto = texto.replace("2023\u00a0—\u00a02026", "")
                     self.assertFalse(set(str(texto)) & set(SINAIS))
 
     def test_detracao_em_pontos_percentuais(self):

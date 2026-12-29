@@ -56,7 +56,9 @@
   const oficina = um(".oficina");
   if (oficina) {
     const cena = um("[data-cena]", oficina), lista = um(".etapas", oficina), etapas = todos("li", lista);
-    let atual = 0, relogio = 0, solta = !calmo;
+    let atual = 0, relogio = 0, solta = !calmo, visivel = false;
+    // A volta inteira dura 5,8 s: sete etapas de 0,65 s e um respiro no resultado. O mesmo tempo está em site.css.
+    const PASSO = 650, FINAL = 1250;
     const ir = (n) => {
       atual = (n + etapas.length) % etapas.length;
       cena.dataset.etapa = atual;
@@ -65,11 +67,26 @@
         um("button", li).setAttribute("aria-pressed", String(i === atual));
       });
     };
-    const parar = () => { clearInterval(relogio); relogio = 0; lista.classList.remove("corre"); };
-    const andar = () => { if (solta && !relogio) { lista.classList.add("corre"); relogio = setInterval(() => ir(atual + 1), 3600); } };
-    etapas.forEach((li, i) => um("button", li).addEventListener("click", () => { solta = false; parar(); ir(i); }));
+    const parar = () => { clearTimeout(relogio); relogio = 0; lista.classList.remove("corre"); };
+    const andar = () => {
+      if (!solta || !visivel || relogio) return;
+      lista.classList.add("corre");
+      // A próxima troca conta da hora marcada, não da hora em que a anterior aconteceu: em aparelho lento a volta não estica.
+      let marca = performance.now();
+      const passo = () => {
+        marca = Math.max(marca + (atual === etapas.length - 1 ? FINAL : PASSO), performance.now() - PASSO);
+        relogio = setTimeout(() => { ir(atual + 1); passo(); }, Math.max(0, marca - performance.now()));
+      };
+      passo();
+    };
+    etapas.forEach((li, i) => {
+      um("button", li).addEventListener("click", () => { solta = false; parar(); ir(i); });
+      // Com o ponteiro em cima, a etapa fica na tela para ser lida. Ao sair da lista, a volta continua.
+      li.addEventListener("pointerenter", (evento) => { if (solta && evento.pointerType === "mouse") { parar(); ir(i); } });
+    });
+    lista.addEventListener("pointerleave", andar);
     ir(0);
-    if ("IntersectionObserver" in window) new IntersectionObserver(([item]) => (item.isIntersecting ? andar() : parar()), { threshold: .3 }).observe(oficina);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([item]) => { visivel = item.isIntersecting; if (visivel) andar(); else parar(); }, { threshold: .3 }).observe(oficina);
   }
 
   // Menu do celular: fecha ao escolher uma seção, ao tocar fora e com Esc.

@@ -98,8 +98,8 @@ const folhas = await pagina.evaluate(async (quadros) => {
   document.body.append(pdf); document.body.classList.add("montado");
   await Promise.all([...pdf.querySelectorAll("img")].map((img) => img.decode().catch(() => 0)));
 
-  // WebP entra sem compressão no PDF: tudo que não é SVG vira JPEG, no tamanho em que aparece.
-  await Promise.all([...pdf.querySelectorAll("img")].filter((img) => img.naturalWidth && !/^data:|\.svg/.test(img.src)).map(async (img) => {
+  // WebP entra sem compressão no PDF: tudo que não é SVG vira JPEG, no tamanho em que aparece. As logos são PNG sem fundo e ficam como estão.
+  await Promise.all([...pdf.querySelectorAll("img")].filter((img) => img.naturalWidth && !img.classList.contains("logo") && !/^data:|\.svg/.test(img.src)).map(async (img) => {
     const l = Math.min(img.naturalWidth, Math.round(img.getBoundingClientRect().width * 1.8)), t = el("canvas"); t.width = l; t.height = Math.round(l * img.naturalHeight / img.naturalWidth);
     const p = t.getContext("2d"); p.fillStyle = "#fff"; p.fillRect(0, 0, t.width, t.height); p.drawImage(img, 0, 0, t.width, t.height); img.src = t.toDataURL("image/jpeg", .84); await img.decode();
   }));
@@ -107,7 +107,7 @@ const folhas = await pagina.evaluate(async (quadros) => {
   // Texto maior que a página encolhe até caber.
   const todas = [...pdf.children];
   return todas.map((f, i) => {
-    if (i && !f.classList.contains("ultima")) f.append(el("p", "numero-folha", el("span", "", "Vitor Guedes"), el("span", "", `${i + 1} / ${todas.length}`)));
+    if (i && !f.classList.contains("ultima")) f.append(el("p", "numero-folha", el("span", "", `${i + 1} / ${todas.length}`)));
     const d = $(".dentro", f); if (!d) return "capa";
     const area = 1754 - 72 - ($(".fecho", f)?.offsetHeight ?? 60) - 24; let z = 1;
     while (d.getBoundingClientRect().height > area && z > .7) { z -= .01; d.style.zoom = z; }

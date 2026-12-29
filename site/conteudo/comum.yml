@@ -130,16 +130,17 @@ projetos:
       repo: https://github.com/vitordbguedes/criativa
 
 # Logos das instituições, mostrados ao lado do nome onde ele aparece na formação.
+# PNG recortado, sem fundo, na versão para fundo escuro.
 logos:
-  unijorge: {arquivo: logo-unijorge.svg, l: 160, a: 40, nome: "UNIJORGE"}
-  stac: {arquivo: logo-stac.png, l: 640, a: 141, nome: "St. Thomas Aquinas College"}
-  laverne: {arquivo: logo-laverne.svg, l: 101, a: 36, nome: "University of La Verne"}
-  santander: {arquivo: logo-santander.svg, l: 235, a: 22, nome: "Santander Open Academy"}
-  miami: {arquivo: logo-miami.svg, l: 250, a: 120, nome: "University of Miami"}
-  fasouza: {arquivo: logo-fasouza.png, l: 640, a: 128, nome: "FaSouza"}
-  fundacao-bradesco: {arquivo: logo-fundacao-bradesco.svg, l: 220, a: 34, nome: "Fundação Bradesco"}
-  udemy: {arquivo: logo-udemy.svg, l: 102, a: 38, nome: "Udemy"}
-  ef: {arquivo: logo-ef.svg, l: 103, a: 24, nome: "EF SET"}
+  unijorge: {arquivo: logo-unijorge.png, l: 600, a: 150, nome: "UNIJORGE"}
+  stac: {arquivo: logo-stac.png, l: 600, a: 132, nome: "St. Thomas Aquinas College"}
+  laverne: {arquivo: logo-laverne.png, l: 600, a: 209, nome: "University of La Verne"}
+  santander: {arquivo: logo-santander.png, l: 600, a: 56, nome: "Santander Open Academy"}
+  miami: {arquivo: logo-miami.png, l: 600, a: 286, nome: "University of Miami"}
+  fasouza: {arquivo: logo-fasouza.png, l: 600, a: 120, nome: "FaSouza"}
+  fundacao-bradesco: {arquivo: logo-fundacao-bradesco.png, l: 600, a: 87, nome: "Fundação Bradesco"}
+  udemy: {arquivo: logo-udemy.png, l: 600, a: 223, nome: "Udemy"}
+  ef: {arquivo: logo-ef.png, l: 600, a: 140, nome: "EF SET"}
 # certificados segue a ordem de formacao.certificados; ingles vai na linha do idioma com o teste EF.
 formacao_logos:
   curso: [unijorge]

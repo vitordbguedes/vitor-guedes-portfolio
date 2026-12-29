@@ -9,7 +9,7 @@
     <h1>{{ k.titulo }}</h1>
     <p class="case-resumo">{{ k.descricao }}</p>
     <p class="chave"><b class="numero">{{ k.chave_valor }}</b><span>{{ k.chave_texto }}</span></p>
-    <p class="assinado">{{ ic.selo(true) }}<span>{{ t.rodape.case_autoral }}</span></p>
+    <p class="assinado">{{ ic.selo() }}<span>{{ t.rodape.case_autoral }}</span></p>
   </header>
   <figure class="case-filme"><span class="moldura">{{ ic.filme(id, raiz, t) }}</span><figcaption>{{ t.cases.filme }}</figcaption></figure>
 

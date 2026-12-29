@@ -6,7 +6,7 @@
   const script = document.currentScript;
   if (!script || window.Bit) return;
   const { dados: enderecoDados = "", raiz = "", estilo = "", rotulo = "Bit", contato = "#contact", motor: enderecoMotor = `${raiz}p/bit/motor.js` } = script.dataset;
-  const CHAVE = "vg-bit-conversa";
+  const CHAVE = "vg-bit-conversa-2";
   const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
   const toque = matchMedia("(hover: none)");
   const celular = matchMedia("(max-width: 600px)");
@@ -51,10 +51,10 @@
     <button type="button" class="bit-lancar" aria-haspopup="dialog" aria-expanded="false" aria-controls="bit-painel">
       <span class="bit-rotulo" aria-hidden="true"></span>${ROBO}
     </button>
-    <section class="bit-painel" id="bit-painel" role="dialog" aria-modal="false" aria-labelledby="bit-nome" aria-describedby="bit-papel">
+    <section class="bit-painel" id="bit-painel" role="dialog" aria-modal="false" aria-labelledby="bit-nome">
       <header class="bit-topo">
         <span class="bit-avatar">${ROBO}</span>
-        <div class="bit-quem"><h2 id="bit-nome">Bit</h2><p id="bit-papel"></p></div>
+        <div class="bit-quem"><h2 id="bit-nome">Bit</h2></div>
         <button type="button" class="bit-botao" data-acao="recomecar">${ICONES.recomecar}</button>
         <button type="button" class="bit-botao" data-acao="fechar">${ICONES.fechar}</button>
       </header>
@@ -64,7 +64,6 @@
         <input id="bit-pergunta" type="text" maxlength="300" enterkeyhint="send" spellcheck="true">
         <button type="submit" class="bit-enviar">${ICONES.enviar}</button>
       </form>
-      <p class="bit-nota"></p>
     </section>`;
   const lancar = um(".bit-lancar", raizBit);
   const painel = um(".bit-painel", raizBit);
@@ -114,11 +113,17 @@
     return scriptDoMotor;
   }
 
-  const falaDele = (fala) => ({ de: "bit", desfecho: fala.outcome, texto: fala.text, convite: fala.next, links: fala.links, fontes: fala.sources });
+  // Nome completo só no rodapé do site: na conversa, Bit diz "Vitor".
+  const curto = (texto) => texto && texto.replaceAll("Vitor Guedes", "Vitor");
+  const falaDele = (fala) => ({
+    de: "bit", desfecho: fala.outcome, texto: curto(fala.text), convite: curto(fala.next),
+    links: fala.links, fontes: fala.sources.map((fonte) => ({ ...fonte, text: curto(fonte.text) })),
+  });
 
-  function comecar(idioma) {
+  // Saudação curta, do banco do site, e o convite que o motor abriu.
+  function comecar(idioma, textos) {
     estado.idioma = idioma;
-    estado.mensagens = [falaDele(motor.open())];
+    estado.mensagens = [{ ...falaDele(motor.open()), texto: textos.ola, links: [], fontes: [] }];
     guardarConversa();
   }
 
@@ -135,7 +140,7 @@
         // A conversa guardada só continua no idioma em que começou.
         const continua = estado.idioma === idioma && estado.memoria && estado.mensagens.length;
         motor = await fabrica.criar(idioma, continua ? estado.memoria : undefined);
-        if (!continua) comecar(idioma);
+        if (!continua) comecar(idioma, json.ui);
         banco = json;
         aplicarTextos();
         return banco;
@@ -200,7 +205,6 @@
   function aplicarTextos() {
     const textos = ui();
     um("#bit-nome", raizBit).textContent = textos.nome;
-    um("#bit-papel", raizBit).textContent = textos.papel;
     for (const [acao, nome] of [["recomecar", textos.recomecar], ["fechar", textos.fechar]]) {
       const botao = um(`[data-acao="${acao}"]`, raizBit);
       botao.setAttribute("aria-label", nome);
@@ -209,7 +213,6 @@
     um("label", formulario).textContent = textos.campo;
     campo.placeholder = textos.exemplo;
     um(".bit-enviar", formulario).setAttribute("aria-label", textos.enviar);
-    um(".bit-nota", raizBit).textContent = textos.nota;
     desenharConversa();
   }
 
@@ -357,7 +360,7 @@
 
   function recomecar() {
     if (!motor || ocupado) return;
-    comecar(estado.idioma);
+    comecar(estado.idioma, ui());
     desenharConversa();
     campo.value = "";
     campo.focus({ preventScroll: true });

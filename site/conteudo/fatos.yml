@@ -47,7 +47,7 @@ fontes:
 fatos:
   # ---------------------------------------------------------------- perfil
   - id: perfil.resumo.atuacao
-    texto: {pt: "Vitor Guedes é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas."}
+    texto: {pt: "Vitor é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas."}
   - id: perfil.resumo.tese
     texto: {pt: "Transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam."}
   - id: perfil.contexto.hoje
@@ -306,7 +306,7 @@ fatos:
   # ---------------------------------------------------------------- formação e competências
   - id: formacao.resumo.curso
     periodo: [2023, 2026]
-    texto: {pt: "Bacharelado em Comunicação Social, Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026."}
+    texto: {pt: "Bacharelado em Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026."}
   - id: formacao.resultado.tcc
     estado: medido
     valor: {numero: 10, unidade: nota do TCC}

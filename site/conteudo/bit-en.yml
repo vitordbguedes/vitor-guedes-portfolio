@@ -2,18 +2,16 @@
 
 ui:
   nome: Bit
-  papel: Answers questions about Vitor's career and education
   fechar: Close
   recomecar: Start over
   enviar: Send
   campo: Your question
   exemplo: Ask about Vitor's career
-  nota: Answers come only from what is published in this portfolio.
   temas: Topics
   sugestoes: Suggested questions
   voce: You
   digitando: Bit is typing
-  ola: "Hi, I'm Bit. I answer questions about Vitor's career and education: professional focus, experience, cases, projects, studies, languages and skills. Pick a question or type your own."
+  ola: "Hi! I'm Bit, Vitor's assistant."
   oi: "Hi! You can ask about Vitor's focus, experience, cases, projects, education, languages or skills."
   obrigado: "You're welcome. If you'd like to talk to Vitor, any of these channels works."
   talvez: "I'm not sure I got that. Did you mean:"
@@ -46,7 +44,7 @@ termos:
 itens:
   resumo:
     q: Who is Vitor?
-    a: "Vitor Guedes is a marketing professional focused on digital, technology and product. He works where AI, MarTech, business and data meet, without losing sight of the impact on people: he turns customer data into business decisions and uses AI to build the tools that are missing. He maintains 20 projects of his own; the portfolio shows a selection of nine."
+    a: "Vitor is a marketing professional focused on digital, technology and product. He works where AI, MarTech, business and data meet, without losing sight of the impact on people: he turns customer data into business decisions and uses AI to build the tools that are missing. He maintains 20 projects of his own; the portfolio shows a selection of nine."
     variantes: [Who is Vitor Guedes, Tell me about Vitor, What is his professional profile, Give me a summary of his career]
     chaves: [who is, profile, summary, introduction, about him, introduce, background, marketing professional]
   hoje:
@@ -235,7 +233,7 @@ itens:
 
   curso:
     q: What is his education?
-    a: "Vitor's education is a bachelor's degree in Communications, Advertising and Marketing at Centro Universitário Jorge Amado (UNIJORGE), from 2023 to 2026. His capstone project was graded 10 with distinction."
+    a: "Vitor's education is a bachelor's degree in Advertising at Centro Universitário Jorge Amado (UNIJORGE), from 2023 to 2026. His capstone project was graded 10 with distinction."
     variantes: [What did he study, Which college did he go to, Where did he study, What is his degree]
     chaves: [education, college, university, degree, bachelor, studied, studies, unijorge, advertising, major, diploma, graduated, graduate]
   tcc:
