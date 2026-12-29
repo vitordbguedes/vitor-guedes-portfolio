@@ -1,4 +1,4 @@
-const CACHE = 'isca-casco-v1'
+const CACHE = 'isca-casco-v2'
 const COMPARTILHADO = 'isca-compartilhado'
 const CASCO = ['./', './index.html', './icone.svg', './manifest.webmanifest']
 

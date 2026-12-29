@@ -209,7 +209,7 @@ itens:
     chaves: [mesa compartilhada, a mesa compartilhada, shared table, comer fora, ifood, restaurant, group order, allergy]
   isca:
     q: What is Isca?
-    a: "Isca reads suspicious messages and shows what they ask for, which triggers they use and what can't be verified. For brands, it checks whether their own campaign looks like a scam. It's under construction, with real, public data."
+    a: "Isca reads suspicious messages and shows what they ask for, which triggers they use and what can't be verified. For brands, it checks whether their own campaign looks like a scam. It is an MVP in development, measured on real messages."
     variantes: [What is Isca for, How does Isca work]
     chaves: [isca, scam, scams, phishing, suspicious message, fraud]
   quiz-de-capsulas:

@@ -1078,7 +1078,7 @@
   {
    "id": "isca",
    "q": "Qu’est-ce que Isca ?",
-   "a": "Isca lit les messages suspects et montre ce qu’ils demandent, les leviers qu’ils utilisent et ce qui ne peut pas être vérifié. Pour les marques, il vérifie si leur propre campagne ressemble à une arnaque. Il est en construction, avec des données réelles et publiques.",
+   "a": "Isca lit les messages suspects et montre ce qu’ils demandent, les leviers qu’ils utilisent et ce qui ne peut pas être vérifié. Pour les marques, il vérifie si leur propre campagne ressemble à une arnaque. C’est un MVP en développement, mesuré sur des messages réels.",
    "variantes": [
     "À quoi sert Isca",
     "Comment fonctionne Isca"

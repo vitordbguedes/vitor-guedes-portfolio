@@ -209,7 +209,7 @@ itens:
     chaves: [mesa compartilhada, a mesa compartilhada, mesa compartida, comer fora, ifood, restaurante, pedido en grupo, alergia]
   isca:
     q: ¿Qué es Isca?
-    a: "Isca lee mensajes sospechosos y muestra qué piden, qué gatillos usan y qué no se puede comprobar. Para las marcas, verifica si su propia campaña parece una estafa. Está en construcción, con datos reales y públicos."
+    a: "Isca lee mensajes sospechosos y muestra qué piden, qué gatillos usan y qué no se puede comprobar. Para las marcas, verifica si su propia campaña parece una estafa. Es un MVP en desarrollo, medido con mensajes reales."
     variantes: [Para qué sirve Isca, Cómo funciona Isca]
     chaves: [isca, estafa, estafas, phishing, mensaje sospechoso, fraude]
   quiz-de-capsulas:

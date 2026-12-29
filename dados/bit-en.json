@@ -1075,7 +1075,7 @@
   {
    "id": "isca",
    "q": "What is Isca?",
-   "a": "Isca reads suspicious messages and shows what they ask for, which triggers they use and what can’t be verified. For brands, it checks whether their own campaign looks like a scam. It’s under construction, with real, public data.",
+   "a": "Isca reads suspicious messages and shows what they ask for, which triggers they use and what can’t be verified. For brands, it checks whether their own campaign looks like a scam. It is an MVP in development, measured on real messages.",
    "variantes": [
     "What is Isca for",
     "How does Isca work"

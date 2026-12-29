@@ -86,20 +86,20 @@ projetos:
       nome: A mesa compartilhada
       estado: prototipo_independente
       dados: ficticios
-      stack: [React, TypeScript, Vite]
+      stack: [TypeScript, React, Three.js, Vite]
       site: p/mesa-compartilhada/
       jogo: https://comer-fora-ia.vercel.app/
     isca:
       nome: Isca
-      estado: construcao
-      dados: publicos
-      stack: [React, TypeScript, Vite, Tesseract.js]
+      estado: mvp
+      dados: reais
+      stack: [TypeScript, React, Three.js, scikit-learn, Tesseract, MCP]
       site: p/isca/
     quiz-de-capsulas:
       nome: Quiz de Cápsulas
       estado: prototipo
       dados: simulados
-      stack: [React, TypeScript, Vite, Canvas]
+      stack: [TypeScript, React, Three.js, Canvas]
       site: p/quiz-de-capsulas/
     flights:
       nome: FlightS

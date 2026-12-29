@@ -1073,7 +1073,7 @@
   {
    "id": "isca",
    "q": "O que é o Isca?",
-   "a": "Isca lê mensagens suspeitas e mostra o que elas pedem, que gatilho usam e o que não dá para comprovar. Para marcas, confere se a própria campanha parece golpe. Está em construção, com dados reais e públicos.",
+   "a": "Isca lê mensagens suspeitas e mostra o que elas pedem, que gatilho usam e o que não dá para comprovar. Para marcas, confere se a própria campanha parece golpe. É um MVP em desenvolvimento, medido com mensagens reais.",
    "variantes": [
     "Para que serve o Isca",
     "Como funciona o Isca"
