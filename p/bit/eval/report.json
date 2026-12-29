@@ -268,7 +268,7 @@
    "top1": 0.7463
   },
   "noVectors": {
-   "threshold": 0.352,
+   "threshold": 0.353,
    "accuracy": 0.7868,
    "answered": 0.7902,
    "risk": 0.1518,
@@ -787,11 +787,11 @@
   },
   {
    "threshold": 0.525,
-   "accuracy": 0.8172,
-   "answered": 0.8302,
-   "risk": 0.102,
+   "accuracy": 0.8208,
+   "answered": 0.8349,
+   "risk": 0.1015,
    "invention": 0.2239,
-   "coverage": 0.7025
+   "coverage": 0.7061
   },
   {
    "threshold": 0.55,
@@ -987,7 +987,7 @@
    {
     "from": 0.6,
     "n": 7,
-    "confidence": 0.6259,
+    "confidence": 0.626,
     "right": 0.8571
    },
    {
@@ -1057,7 +1057,7 @@
   "held": 15
  },
  "latency": {
-  "p50": 1.69,
-  "p95": 4.56
+  "p50": 1.21,
+  "p95": 2.69
  }
 }
