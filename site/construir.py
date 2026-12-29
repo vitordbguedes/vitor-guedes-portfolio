@@ -440,7 +440,7 @@ def escrever(caminho, texto):
 def copiar_arquivos(destino, extras=()):
     """Copia estilos, scripts, fontes e imagens. Devolve a versão usada para renovar o cache.
 
-    A versão resume estilos, scripts e os textos em `extras` (as respostas do Bit).
+    A versão resume estilos, scripts, o ícone e os textos em `extras` (as respostas do Bit).
     As pastas de imagens são só do gerador: o que saiu de site/ também sai de lá.
     """
     pastas = {"estilos": "css", "scripts": "js", "fontes": "fonts", "imagens": "img", "projetos": "projetos", "filmes": "filmes"}
@@ -456,7 +456,7 @@ def copiar_arquivos(destino, extras=()):
             alvo = destino / "assets" / nome / arquivo.name
             alvo.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(arquivo, alvo)
-            if origem in ("estilos", "scripts"):
+            if origem in ("estilos", "scripts") or arquivo.name == "icone.svg":
                 resumo.update(arquivo.read_bytes())
     for texto in extras:
         resumo.update(texto.encode("utf-8"))
