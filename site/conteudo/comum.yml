@@ -107,7 +107,8 @@ projetos:
       estado: prototipo
       dados: simulados
       stack: [TypeScript, React, Three.js, Canvas]
-      site: https://vitordbguedes.github.io/quiz-de-capsulas/
+      site: p/quiz-de-capsulas/
+      teste: p/quiz-de-capsulas/#uso
       repo: https://github.com/vitordbguedes/quiz-de-capsulas
     flights:
       nome: FlightS
@@ -131,6 +132,7 @@ projetos:
       dados: ficticios
       stack: [TypeScript, React, Three.js, Astro, Python, SigLIP 2]
       site: https://vitordbguedes.github.io/criativa/
+      teste: https://vitordbguedes.github.io/criativa/#ferramenta
       repo: https://github.com/vitordbguedes/criativa
 
 # Logos das instituições, mostrados ao lado do nome onde ele aparece na formação.

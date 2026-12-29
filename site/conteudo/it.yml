@@ -393,6 +393,8 @@ projetos:
     contraprova: "Provare con i miei dati"
     pulse: "Provare con i miei numeri"
     flights: "Usare per il mio viaggio"
+    quiz-de-capsulas: "Usare le capsule che ho"
+    criativa: "Usare il mio brief e le mie foto"
   estado: Stato
   dados: Dati
   stack: Stack

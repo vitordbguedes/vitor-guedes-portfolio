@@ -391,6 +391,8 @@ projetos:
     contraprova: "Testar com a minha planilha"
     pulse: "Testar com os meus números"
     flights: "Usar na minha viagem"
+    quiz-de-capsulas: "Usar as cápsulas que eu tenho"
+    criativa: "Usar o meu briefing e as minhas fotos"
   estado: Estado
   dados: Dados
   stack: Stack

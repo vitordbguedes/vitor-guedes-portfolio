@@ -393,6 +393,8 @@ projetos:
     contraprova: "Try it with my spreadsheet"
     pulse: "Try it with my numbers"
     flights: "Use it for my trip"
+    quiz-de-capsulas: "Use the capsules I have"
+    criativa: "Use my own brief and photos"
   estado: Status
   dados: Data
   stack: Stack
