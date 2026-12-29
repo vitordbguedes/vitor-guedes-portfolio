@@ -84,3 +84,5 @@ A base de conhecimento em `api/src/kb.js` é a última gerada pelo site antigo.
 - **Formação:** "Bacharelado em Publicidade e Propaganda" em uma linha, universidade e "2023 — 2026" na de baixo. É o único travessão do site.
 - **Logos de instituições:** PNG recortado, sem caixa branca.
 - **Bit:** sem subtítulo nem nota; abre com "Oi! Eu sou o Bit, assistente do Vitor." (`ui.ola`) e o convite do motor.
+- **Teste no card:** o campo `teste` em `comum.yml` leva à parte do projeto que aceita os dados de quem visita; o texto do botão fica em `projetos.testes`, nas cinco línguas.
+- **`p/`:** só `bit`, `contraprova` e `pulse` têm build ali. As outras pastas redirecionam para o endereço próprio do projeto.

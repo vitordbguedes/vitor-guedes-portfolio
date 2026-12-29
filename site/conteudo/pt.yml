@@ -386,6 +386,11 @@ projetos:
   jogar: "Jogar o Comer Fora"
   conversa: "Conversa"
   conversar: "Falar com o Bit"
+  teste: "Teste"
+  testes:
+    contraprova: "Testar com a minha planilha"
+    pulse: "Testar com os meus números"
+    flights: "Usar na minha viagem"
   estado: Estado
   dados: Dados
   stack: Stack
@@ -423,7 +428,7 @@ projetos:
     isca: ["86,6%", "de 201 golpes reais por SMS receberam alerta, em validação"]
     quiz-de-capsulas: ["88%", "das pessoas simuladas gostam da cápsula indicada; num sorteio seriam 20%"]
   itens:
-    contraprova: "Quando um indicador muda, o fluxo no n8n acha onde e por quê, tenta derrubar a própria explicação e só então pede uma decisão."
+    contraprova: "Leve a sua planilha: o motor acha onde e por que o indicador mudou e tenta derrubar a própria explicação. No n8n, só então pede uma decisão."
     projeto-ant: "Três ferramentas de apoio à decisão que nasceram do case da Smart Fit: risco de execução de campanha, causa raiz da detração e auditoria de recomendações."
     pulse: "Lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira."
     comer-fora-ia: "Uma IA anfitriã para pedidos em grupo no restaurante. Alergia e restrição são tratadas por regras em código, sem depender do modelo. Conceito pensado para o iFood."

@@ -62,6 +62,7 @@ def carregar():
         projeto.setdefault("site", "")
         projeto.setdefault("repo", "")
         projeto.setdefault("jogo", "")
+        projeto.setdefault("teste", "")
         projeto["tela"] = (AQUI / "projetos" / f"{id_}.webp").exists()
     return comum, textos
 
@@ -116,7 +117,8 @@ class Enderecos:
 def endereco_projeto(site, idioma, raiz):
     """Site próprio fica como está; caminho deste repositório ganha o prefixo. O idioma vai junto."""
     destino = site if "://" in site else raiz + site
-    return f"{destino}{'&' if '?' in destino else '?'}lang={idioma}"
+    destino, _, ancora = destino.partition("#")
+    return f"{destino}{'&' if '?' in destino else '?'}lang={idioma}{'#' + ancora if ancora else ''}"
 
 
 # ---------------------------------------------------------------- páginas

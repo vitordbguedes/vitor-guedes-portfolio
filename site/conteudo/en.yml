@@ -388,6 +388,11 @@ projetos:
   jogar: "Play Comer Fora"
   conversa: "Chat"
   conversar: "Talk to Bit"
+  teste: "Try it"
+  testes:
+    contraprova: "Try it with my spreadsheet"
+    pulse: "Try it with my numbers"
+    flights: "Use it for my trip"
   estado: Status
   dados: Data
   stack: Stack
@@ -425,7 +430,7 @@ projetos:
     isca: ["86.6%", "of 201 real scam texts raised an alert, in validation"]
     quiz-de-capsulas: ["88%", "of the simulated people like the recommended capsule; at random it would be 20%"]
   itens:
-    contraprova: "When a metric moves, the n8n workflow finds where and why, tries to break its own explanation, and only then asks for a decision."
+    contraprova: "Bring your spreadsheet: the engine finds where and why the metric changed and tries to break its own explanation. In n8n, only then does it ask for a decision."
     projeto-ant: "Three decision-support tools born from the Smart Fit case: campaign execution risk, root cause of detraction and an audit of recommendations."
     pulse: "Reads the week's indicators, separates what changed from what is noise and writes the Monday report."
     comer-fora-ia: "An AI host for group orders at restaurants. Allergies and restrictions are handled by rules in code, without depending on the model. A concept designed for iFood."

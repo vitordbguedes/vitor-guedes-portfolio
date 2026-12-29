@@ -71,6 +71,8 @@ projetos:
       dados: publicos
       stack: [n8n, JavaScript, SQL, PostgreSQL, Three.js]
       site: p/contraprova/
+      teste: p/contraprova/#seus-dados
+      repo: https://github.com/vitordbguedes/contraprova
     projeto-ant:
       nome: Projeto ANT
       estado: mvp
@@ -84,6 +86,7 @@ projetos:
       dados: simulados
       stack: [n8n, TypeScript, Claude via API]
       site: p/pulse/
+      teste: p/pulse/#relatorio
     comer-fora-ia:
       nome: A mesa compartilhada
       estado: prototipo_independente
@@ -112,6 +115,7 @@ projetos:
       dados: simulados
       stack: [Python, GitHub Actions, Gemini, Telegram]
       site: https://vitordbguedes.github.io/flights/
+      teste: https://vitordbguedes.github.io/flights/#minha-viagem
       repo: https://github.com/vitordbguedes/flights
     bit:
       nome: Bit

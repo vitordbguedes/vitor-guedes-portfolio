@@ -100,6 +100,11 @@ class Links(unittest.TestCase):
                 with self.subTest(pagina=nome, link=href):
                     self.assertTrue(arquivo.exists(), "arquivo não existe")
                     if ancora:
+                        if relativo.startswith("p/"):  # build de projeto: o id pode nascer no JavaScript
+                            pasta = arquivo if arquivo.is_dir() else arquivo.parent
+                            fontes = [f for f in pasta.rglob("*") if f.suffix in (".html", ".js")]
+                            self.assertTrue(any(ancora in f.read_text(encoding="utf-8") for f in fontes), ancora)
+                            continue
                         self.assertIn(ancora, PAGINAS[relativo].ids)
 
     def test_telefone_so_na_pagina_que_leva_ao_whatsapp(self):

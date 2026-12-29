@@ -1,1 +1,0 @@
-function e(e,t){return`./acervo/${t===`small`?`p`:`g`}/${e}.webp`}function t(e){return`./dados/${e}.json`}export{e as n,t};

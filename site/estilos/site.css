@@ -353,6 +353,8 @@ sup a:hover { color: var(--brasa); text-decoration: underline; }
 .projeto dt { color: var(--apoio); }
 .projeto button.jogo { padding: 0; border: 0; background: none; cursor: pointer; }
 .projeto .repo, .projeto .jogo { position: relative; z-index: 3; overflow-wrap: anywhere; }
+.projeto .jogo { white-space: normal; text-align: left; }
+.projeto .jogo .seta { flex: none; }
 
 /* ------------------------------------------------------------ experiência e liderança, sobre papel claro */
 
