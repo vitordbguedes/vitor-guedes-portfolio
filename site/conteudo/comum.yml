@@ -88,6 +88,7 @@ projetos:
       dados: ficticios
       stack: [TypeScript, React, Three.js, Vite]
       site: p/mesa-compartilhada/
+      repo: https://github.com/vitordbguedes/mesa-compartilhada
       jogo: https://comer-fora-ia.vercel.app/
     isca:
       nome: Isca
