@@ -1,0 +1,427 @@
+{
+  "id": "contraprova1Vigia",
+  "name": "Contraprova 1 · Vigia",
+  "active": false,
+  "nodes": [
+    {
+      "id": "contraprova1Vigia-nota",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -290
+      ],
+      "parameters": {
+        "content": "## 1 · Vigia\nToda segunda-feira lê seis indicadores do negócio. O que saiu da faixa vai para a investigação. O webhook roda qualquer semana do passado, sem olhar o futuro.",
+        "width": 520,
+        "height": 140,
+        "color": 7
+      }
+    },
+    {
+      "id": "contraprova1Vigia-1",
+      "name": "Toda segunda, 7h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-2",
+      "name": "Rodar uma semana",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "contraprova/rodar",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "contraprova-rodar",
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-3",
+      "name": "Qual semana?",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select coalesce($1::int, contraprova.semana_atual()) as semana",
+        "options": {
+          "queryReplacement": "={{ [$json.body?.semana ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        230,
+        100
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-4",
+      "name": "Pedidos como se conhecia",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select negocio.colunas($1::int * 7 + 6, greatest(0, $1::int - 30) * 7) as base, contraprova.memoria() as memoria, $1::int as semana",
+        "options": {
+          "queryReplacement": "={{ [$json.semana] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        460,
+        100
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-5",
+      "name": "Ler as seis cartas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Gerado de motor/ por fluxos/montar.mjs. O que este nó faz está na última função.\nvar NULO = { Int16Array: -32768, Int32Array: -2147483648, Uint8Array: 255, Uint16Array: 65535 };\nvar NULO16 = NULO.Int16Array;\nvar COLUNAS = [\n  { nome: \"valor\", tipo: Int32Array },\n  // centavos\n  { nome: \"pago\", tipo: Int32Array },\n  // centavos\n  { nome: \"diaCompra\", tipo: Int16Array },\n  { nome: \"diaAprovacao\", tipo: Int16Array },\n  { nome: \"diaPostagem\", tipo: Int16Array },\n  { nome: \"diaEntrega\", tipo: Int16Array },\n  { nome: \"diaPrometido\", tipo: Int16Array },\n  { nome: \"hAprovacao\", tipo: Int16Array },\n  { nome: \"hPostagem\", tipo: Int16Array },\n  { nome: \"hEntrega\", tipo: Int16Array },\n  { nome: \"diaNotaEnviada\", tipo: Int16Array },\n  { nome: \"diaNota\", tipo: Int16Array },\n  { nome: \"loja\", tipo: Uint16Array },\n  { nome: \"uf\", tipo: Uint8Array },\n  { nome: \"ufLoja\", tipo: Uint8Array },\n  { nome: \"categoria\", tipo: Uint8Array },\n  { nome: \"pagamento\", tipo: Uint8Array },\n  { nome: \"itens\", tipo: Uint8Array },\n  { nome: \"nota\", tipo: Uint8Array }\n];\nfunction lerColunas(json) {\n  const base = { n: json.n };\n  for (const { nome, tipo } of COLUNAS) {\n    const coluna = new tipo(json.n), nulo = NULO[\n            tipo.name\n    ];\n    for (let i = 0; i < json.n; i++) coluna[i] = json[nome][i] ?? nulo;\n    base[nome] = coluna;\n  }\n  return base;\n}\nvar DIA_ZERO = Date.UTC(2017, 0, 2);\n\nfunction mediana(v) {\n  if (!v.length) return NaN;\n  const s = [...v].sort((a, b) => a - b);\n  const m = s.length >> 1;\n  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;\n}\nfunction desvioPelaAmplitude(v) {\n  const r = [];\n  for (let i = 1; i < v.length; i++) r.push(Math.abs(v[i] - v[i - 1]));\n  return r.length ? mediana(r) / 0.954 : 0;\n}\nfunction desvioPelaMediana(v) {\n  const m = mediana(v);\n  return 1.4826 * mediana(v.map((x) => Math.abs(x - m)));\n}\nfunction inclinacao(x, y) {\n  const s = [];\n  for (let i = 0; i < x.length; i++)\n    for (let j = i + 1; j < x.length; j++) if (x[j] !== x[i]) s.push((y[j] - y[i]) / (x[j] - x[i]));\n  return s.length ? mediana(s) : 0;\n}\nfunction verossimilhanca(casos, esperados) {\n  const b = Math.max(esperados, 0.5);\n  return casos > 0 ? casos * Math.log(casos / b) + b - casos : b;\n}\n\nvar N16 = NULO.Int16Array;\nvar METRICAS = {\n  pedidos: {\n    nome: \"pedidos\",\n    tipo: \"soma\",\n    frente: \"vendas\",\n    dia: \"diaCompra\",\n    melhor: \"sobe\",\n    piso: 0.1,\n    recortes: true,\n    parcela: () => 1\n  },\n  receita: {\n    nome: \"receita\",\n    tipo: \"soma\",\n    frente: \"vendas\",\n    dia: \"diaCompra\",\n    melhor: \"sobe\",\n    piso: 0.1,\n    recortes: true,\n    parcela: (b, i) => b.valor[i] / 100\n  },\n  aprovacao: {\n    nome: \"aprovacao\",\n    tipo: \"taxa\",\n    frente: \"pagamento\",\n    dia: \"diaAprovacao\",\n    melhor: \"desce\",\n    piso: 0.03,\n    recortes: true,\n    parcela: (b, i) => b.hAprovacao[i] > 24 ? 1 : 0\n  },\n  tempo: {\n    nome: \"tempo\",\n    tipo: \"media\",\n    frente: \"entrega\",\n    dia: \"diaEntrega\",\n    melhor: \"desce\",\n    piso: 1,\n    parcela: (b, i) => b.hEntrega[i] / 24\n  },\n  atraso: {\n    nome: \"atraso\",\n    tipo: \"taxa\",\n    frente: \"entrega\",\n    dia: \"diaEntrega\",\n    melhor: \"desce\",\n    piso: 0.02,\n    recortes: true,\n    parcela: (b, i) => b.diaEntrega[i] > b.diaPrometido[i] ? 1 : 0\n  },\n  detracao: {\n    nome: \"detracao\",\n    tipo: \"taxa\",\n    frente: \"cliente\",\n    dia: \"diaNota\",\n    melhor: \"desce\",\n    piso: 0.025,\n    recortes: true,\n    parcela: (b, i) => b.nota[i] <= 2 ? 1 : 0\n  }\n};\nvar NOMES = (\n    Object.keys(METRICAS)\n);\nfunction linhasPorSemana(base, metrica) {\n  const dia = base[metrica.dia];\n  const mapa = /* @__PURE__ */ new Map();\n  for (let i = 0; i < base.n; i++) {\n    const d = dia[i];\n    if (d === N16 || d < 0) continue;\n    const s = Math.floor(d / 7);\n    const l = mapa.get(s);\n    if (l) l.push(i);\n    else mapa.set(s, [i]);\n  }\n  return mapa;\n}\nfunction serieSemanal(base, metrica, ate, conta = () => true) {\n  const porSemana = linhasPorSemana(base, metrica);\n  const serie = [];\n  for (let s = 0; s <= ate; s++) {\n    let numerador = 0, quadrados = 0;\n    const linhas = (porSemana.get(s) ?? []).filter(conta);\n    for (const i of linhas) {\n      const v = metrica.parcela(base, i);\n      numerador += v;\n      quadrados += v * v;\n    }\n    serie.push({ semana: s, numerador, denominador: linhas.length, quadrados });\n  }\n  return serie;\n}\nvar valorDe = (m, p) => m.tipo === \"soma\" ? p.numerador : p.denominador ? p.numerador / p.denominador : NaN;\n\nvar JANELA = 8;\nvar JANELA_DO_RUIDO = 16;\nvar ALCANCE = 30;\nvar LARGURA = 3;\nvar TENDENCIA = 0.5;\nvar PROJECAO = 2;\nvar ERRO_DO_CENTRO = Math.sqrt(1 + Math.PI / 2 / JANELA);\nfunction lerSemana(metrica, serie, semana, foras = /* @__PURE__ */ new Set()) {\n  if (!serie[semana] || metrica.tipo !== \"soma\" && !serie[semana].denominador) return null;\n  const normais = [];\n  for (let s = semana - 1; s >= Math.max(0, semana - ALCANCE) && normais.length < JANELA_DO_RUIDO; s--)\n    if (!foras.has(s) && serie[s].denominador >= 30) normais.unshift(s);\n  const referencia = normais.slice(-JANELA);\n  if (referencia.length < JANELA) return null;\n  const escala = ESCALAS[metrica.tipo](metrica, serie, semana, referencia);\n  const y = normais.map((s) => escala.ler(s));\n  const passo = Math.min(semana, normais[normais.length - 1] + PROJECAO);\n  const b = metrica.tipo === \"soma\" ? inclinacao(referencia, y.slice(-JANELA)) * TENDENCIA : 0;\n  const centro = metrica.tipo === \"soma\" ? mediana(referencia.map((s) => escala.ler(s) + b * (passo - s))) : mediana(referencia.map((s) => escala.ler(s)));\n  const z = normais.map((s, k) => (y[k] - centro - b * (s - passo)) / escala.erro(s, centro));\n  const vaivem = Math.max(desvioPelaAmplitude(z), desvioPelaMediana(z.slice(-JANELA)));\n  const desvio = escala.erro(semana, centro) * Math.max(escala.minimo, vaivem) * ERRO_DO_CENTRO;\n  const valor = valorDe(metrica, serie[semana]);\n  const esperado = escala.voltar(centro);\n  const desvios = (escala.ler(semana) - centro) / desvio;\n  const distancia = metrica.tipo === \"soma\" ? Math.abs(valor / esperado - 1) : Math.abs(valor - esperado);\n  const sentido = desvios >= 0 ? \"acima\" : \"abaixo\";\n  return {\n    semana,\n    valor,\n    esperado,\n    inferior: escala.voltar(centro - LARGURA * desvio),\n    superior: escala.voltar(centro + LARGURA * desvio),\n    desvios,\n    sentido,\n    referencia,\n    normais,\n    fora: Math.abs(desvios) > LARGURA && distancia >= metrica.piso,\n    ruim: sentido === \"acima\" === (metrica.melhor === \"desce\")\n  };\n}\nfunction reler(metrica, serie, leitura) {\n  const normais = new Set(leitura.normais);\n  const foras = new Set(serie.map((_, s) => s).filter((s) => !normais.has(s)));\n  return lerSemana(metrica, serie, leitura.semana, foras);\n}\nvar ESCALAS = {\n  soma: (_, serie, _s, ref) => {\n    const porUnidade = mediana(ref.map((s) => serie[s].quadrados / serie[s].numerador));\n    const chao = (\n            (s) => Math.max(serie[s].numerador, porUnidade / 2)\n    );\n    return {\n      ler: (s) => Math.log(chao(s)),\n      voltar: Math.exp,\n      // numa queda, o acaso que conta é o do volume esperado: o que sobrou é pequeno demais para medir\n      erro: (s, centro) => Math.sqrt(porUnidade / Math.max(chao(s), Math.exp(centro))),\n      minimo: 1\n    };\n  },\n  taxa: (m, serie) => ({\n    ler: (s) => valorDe(m, serie[s]),\n    voltar: (y) => Math.min(1, Math.max(0, y)),\n    erro: (s, centro) => {\n      const p = Math.min(0.995, Math.max(centro, 5e-3));\n      return Math.sqrt(p * (1 - p) / serie[s].denominador);\n    },\n    minimo: 1\n  }),\n  media: (m, serie, _s, ref) => {\n    const espalhamento = mediana(ref.map((s) => {\n      const p = serie[s], media = p.numerador / p.denominador;\n      return Math.sqrt(Math.max(0, p.quadrados / p.denominador - media * media));\n    }));\n    return {\n      ler: (s) => valorDe(m, serie[s]),\n      voltar: (y) => Math.max(0, y),\n      erro: (s) => espalhamento / Math.sqrt(serie[s].denominador),\n      minimo: 1\n    };\n  }\n};\n\nvar N162 = NULO.Int16Array;\n\nvar N163 = NULO.Int16Array;\nvar PARTE_IMPOSSIVEL = 1 / 3;\n\nvar MAX_CONJUNTO = 5;\nvar APOIO = 30;\nvar EXPLICA_MINIMO = 0.5;\nvar CONTAGIO_MAXIMO = 1 / 3;\nvar CONFIANCA = 1.64;\nvar FORCA_MINIMA = 8;\nvar CHAVE = {\n  uf: (b, i) => b.uf[i],\n  ufLoja: (b, i) => b.ufLoja[i],\n  rota: (b, i) => b.uf[i] === b.ufLoja[i] ? 0 : 1,\n  categoria: (b, i) => b.categoria[i],\n  loja: (b, i) => b.loja[i],\n  pagamento: (b, i) => b.pagamento[i]\n};\nvar DIMENSOES = (\n    Object.keys(CHAVE)\n);\nfunction celulasDe(base, metrica, chave, agora, antes, esperadoTotal) {\n  const semanas = antes.length;\n  const mapa = /* @__PURE__ */ new Map();\n  const abre = (\n        (v) => {\n      let r = mapa.get(v);\n      if (!r) mapa.set(v, r = { n1: 0, c1: 0, n0: Array(semanas).fill(0), c0: Array(semanas).fill(0), q0: 0 });\n      return r;\n    }\n  );\n  let N1 = 0, C1 = 0, N0 = 0, C0 = 0, Q0 = 0;\n  for (const i of agora) {\n    const r = abre(chave(i)), x = metrica.parcela(base, i);\n    r.n1++;\n    r.c1 += x;\n    N1++;\n    C1 += x;\n  }\n  antes.forEach((linhas, k) => {\n    for (const i of linhas) {\n      const r = abre(chave(i)), x = metrica.parcela(base, i);\n      r.n0[k]++;\n      r.c0[k] += x;\n      r.q0 += x * x;\n      N0++;\n      C0 += x;\n      Q0 += x * x;\n    }\n  });\n  if (!N0 || !N1) return null;\n  const volume = metrica.tipo === \"soma\";\n  const media0 = C0 / N0;\n  const total = esperadoTotal ?? (volume ? C0 / semanas : media0);\n  const ajuste = volume ? total / (C0 / semanas) : total / media0;\n  const variancia1 = Math.max(1e-9, Q0 / N0 - (metrica.tipo === \"media\" ? media0 * media0 : 0));\n  const celulas = [];\n  let soma = 0, graus = 0;\n  for (const [valor, r] of mapa) {\n    const n0 = r.n0.reduce((a, b) => a + b, 0), c0 = r.c0.reduce((a, b) => a + b, 0);\n    let esperado, variancia;\n    if (volume) {\n      esperado = c0 / semanas * ajuste;\n      variancia = metrica.nome === \"pedidos\" ? Math.max(esperado, 0.5) : Math.max(n0 / semanas * ajuste * (r.q0 + APOIO * variancia1) / (n0 + APOIO), 0.5 * variancia1);\n    } else {\n      const taxa = (c0 + APOIO * media0) / (n0 + APOIO) * ajuste;\n      esperado = r.n1 * taxa;\n      variancia = metrica.tipo === \"taxa\" ? Math.max(esperado * (1 - Math.min(0.95, taxa)), 0.25) : Math.max(r.n1 * variancia1, 1e-9);\n    }\n    if (n0 / semanas >= 3) {\n      const m = volume ? c0 / semanas : c0 / n0;\n      for (let k = 0; k < semanas; k++) {\n        const e = volume ? m : m * r.n0[k];\n        const v = metrica.nome === \"receita\" ? r.q0 / semanas : metrica.tipo === \"media\" ? r.n0[k] * variancia1 : Math.max(e, 0.25);\n        if (!v) continue;\n        soma += (r.c0[k] - e) ** 2 / v;\n        graus += 1 - 1 / semanas;\n      }\n    }\n    celulas.push({ valor, observado: r.c1, esperado, variancia, n: r.n1, n0, forca: 0 });\n  }\n  return { celulas, dispersao: Math.max(1, graus ? soma / graus : 1), N1, C1, total };\n}\nfunction varrer(base, metrica, leitura, dimensao, agora, antes, esperadoTotal, minimo) {\n  const r = celulasDe(base, metrica, (i) => CHAVE[dimensao](base, i), agora, antes, esperadoTotal);\n  if (!r) return null;\n  const { celulas, dispersao, N1, C1, total } = r;\n  const volume = metrica.tipo === \"soma\";\n  const sobe = leitura.sentido === \"acima\";\n  const poisson = metrica.nome === \"pedidos\" || metrica.tipo === \"taxa\";\n  const forca = (\n        (c2, b2, v2) => {\n      if (sobe ? c2 <= b2 : c2 >= b2) return 0;\n      return (poisson ? verossimilhanca(c2, b2) : (c2 - b2) ** 2 / (2 * v2)) / dispersao;\n    }\n  );\n  for (const c2 of celulas) c2.forca = forca(c2.observado, c2.esperado, c2.variancia);\n  const multa = Math.log(Math.max(2, celulas.length));\n  const razao = (\n        (c2) => (c2.observado - c2.esperado) / c2.variancia\n  );\n  const candidatos = celulas.filter((c2) => c2.forca > 1);\n  const filas = [\n    [...candidatos].sort((a, b2) => sobe ? razao(b2) - razao(a) : razao(a) - razao(b2)),\n    [...candidatos].sort((a, b2) => b2.forca - a.forca)\n  ];\n  let melhor = { forca: 0, conjunto: (\n        []\n  ) };\n  for (const fila of filas) {\n    let c2 = 0, b2 = 0, v2 = 0;\n    fila.slice(0, MAX_CONJUNTO).forEach((x, j) => {\n      c2 += x.observado;\n      b2 += x.esperado;\n      v2 += x.variancia;\n      const f = forca(c2, b2, v2) - multa * (j + 1);\n      if (f > melhor.forca) melhor = { forca: f, conjunto: fila.slice(0, j + 1) };\n    });\n  }\n  const soma = (\n        (k, l) => l.reduce((s, x) => s + x[k], 0)\n  );\n  const B = soma(\"esperado\", celulas), V = soma(\"variancia\", celulas);\n  const c = soma(\"observado\", melhor.conjunto), b = soma(\"esperado\", melhor.conjunto), v = soma(\"variancia\", melhor.conjunto);\n  const desvio = C1 - (volume ? B : total * N1);\n  const passo = c / Math.max(b, B * 1e-6) - 1;\n  const erro = Math.sqrt(Math.max(1e-9, (V - v) * dispersao));\n  const folga = C1 - c - (B - b);\n  const poder = melhor.conjunto.length ? Math.abs((B - b) * passo) / erro : 0;\n  const contagio = poder ? folga / ((B - b) * passo) : 0;\n  const parado = poder >= LARGURA && contagio + CONFIANCA / poder <= CONTAGIO_MAXIMO;\n  const resto = { observado: C1 - c, esperado: B - b, desvios: folga / erro, contagio, poder, parado };\n  const explica = desvio ? (c - b) / desvio : 0;\n  const localiza = parado && (leitura.fora ? melhor.forca > 0 && explica >= EXPLICA_MINIMO : melhor.forca >= minimo);\n  return {\n    dimensao,\n    conjunto: melhor.conjunto.map((x) => x.valor),\n    forca: melhor.forca,\n    geral: forca(C1, B, V),\n    explica,\n    peso: volume ? b / B : soma(\"n\", melhor.conjunto) / N1,\n    resto,\n    mistura: volume ? 0 : B / N1 - total,\n    dispersao,\n    celulas: celulas.sort((x, y) => y.forca - x.forca),\n    localiza\n  };\n}\nfunction filtrar(base, filtros) {\n  const testes = filtros.map((f) => ({ chave: CHAVE[f.dimensao], valores: new Set(f.valores) }));\n  return (i) => testes.every((t) => t.valores.has(t.chave(base, i)));\n}\nfunction acharOnde(base, metrica, leitura, { so = () => true, minimo = FORCA_MINIMA } = {}) {\n  const linhas = linhasPorSemana(base, metrica);\n  const agora = (linhas.get(leitura.semana) ?? []).filter(so);\n  const antes = leitura.referencia.map((s) => (linhas.get(s) ?? []).filter(so));\n  const passa = (\n        (a2, b2, total, dims) => (\n            dims.map((d) => varrer(base, metrica, leitura, d, a2, b2, total, minimo)).filter(Boolean).sort((x, y) => y.forca - x.forca)\n    )\n  );\n  const varreduras = passa(agora, antes, leitura.esperado, DIMENSOES);\n  const melhor = varreduras.find((v) => v.localiza);\n  const desvio = leitura.valor - leitura.esperado;\n  if (!melhor) {\n    const mistura = varreduras.find((v) => v.mistura / desvio >= EXPLICA_MINIMO);\n    if (mistura) return { escopo: \"mistura\", filtros: [{ dimensao: mistura.dimensao, valores: [] }], explica: mistura.mistura / desvio, peso: 1, resto: null, foco: null, varreduras };\n    const forte = varreduras.find((v) => v.dimensao !== \"loja\" && v.explica >= 0.3 && v.explica / v.peso >= 1.5);\n    return { escopo: \"geral\", filtros: [], explica: 1, peso: 1, resto: null, foco: forte ? { dimensao: forte.dimensao, valores: forte.conjunto } : null, varreduras };\n  }\n  const filtros = [{ dimensao: melhor.dimensao, valores: melhor.conjunto }];\n  let { explica, peso } = melhor;\n  const dentro = filtrar(base, filtros);\n  const a = agora.filter(dentro), b = antes.map((l) => l.filter(dentro));\n  const outras = DIMENSOES.filter((d) => d !== melhor.dimensao);\n  const novo = b.every((l) => l.length === 0);\n  const menor = novo ? dono(base, a, outras) : passa(a, b, null, outras).find((v) => v.resto.parado && v.forca > 0 && v.explica >= 0.6 && v.peso <= 0.7);\n  if (menor) {\n    filtros.push({ dimensao: menor.dimensao, valores: menor.conjunto });\n    explica *= menor.explica;\n    peso *= menor.peso;\n  }\n  return { escopo: \"localizada\", filtros, explica, peso, resto: melhor.resto, foco: null, varreduras };\n}\nfunction dono(base, linhas, dimensoes) {\n  for (\n    const dimensao of\n        [\"loja\", \"categoria\", \"uf\"]\n  ) {\n    if (!dimensoes.includes(dimensao)) continue;\n    const conta = /* @__PURE__ */ new Map();\n    for (const i of linhas) conta.set(CHAVE[dimensao](base, i), (conta.get(CHAVE[dimensao](base, i)) ?? 0) + 1);\n    const [valor, n] = [...conta].sort((a, b) => b[1] - a[1])[0];\n    if (n / linhas.length >= 0.8) return { dimensao, conjunto: [valor], explica: n / linhas.length, peso: 1 };\n  }\n  return null;\n}\n\nfunction vigiar(base, metrica, leitura) {\n  if (leitura.fora) return { nivel: \"total\", leitura, onde: acharOnde(base, metrica, leitura) };\n  if (!metrica.recortes) return null;\n  const paraRuim = { ...leitura, sentido: metrica.melhor === \"desce\" ? \"acima\" : \"abaixo\", ruim: true };\n  const onde = acharOnde(base, metrica, paraRuim);\n  if (onde.escopo !== \"localizada\") return null;\n  const propria = reler(metrica, serieSemanal(base, metrica, leitura.semana, filtrar(base, onde.filtros)), leitura);\n  return propria?.fora && propria.ruim ? { nivel: \"recorte\", leitura: propria, onde } : null;\n}\n\nvar N164 = NULO.Int16Array;\n\nfunction lerCartas(base, semana, foras) {\n  return NOMES.flatMap((nome) => {\n    const metrica = METRICAS[nome];\n    const leitura = lerSemana(metrica, serieSemanal(base, metrica, semana), semana, new Set(foras[nome]));\n    return leitura ? [{ metrica: nome, leitura, achado: vigiar(base, metrica, leitura) }] : [];\n  });\n}\n\nfunction esteNo() {\n  const { base: colunas, memoria, semana } = $input.first().json;\n  const lidas = lerCartas(lerColunas(colunas), semana, memoria.foras);\n  return lidas.map((l) => ({ json: { semana, ...l, abre: l.achado !== null } }));\n}\nreturn esteNo();\n"
+      },
+      "position": [
+        690,
+        100
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-6",
+      "name": "Guardar a leitura",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into contraprova.leituras\nselect $1::int, $2, (l->>'valor')::float8, (l->>'esperado')::float8, (l->>'inferior')::float8, (l->>'superior')::float8,\n       (l->>'desvios')::float8, (l->>'fora')::boolean, $4\nfrom (select $3::jsonb as l) x\non conflict (semana, metrica) do update set valor = excluded.valor, esperado = excluded.esperado, inferior = excluded.inferior,\n  superior = excluded.superior, desvios = excluded.desvios, fora = excluded.fora, nivel = excluded.nivel",
+        "options": {
+          "queryReplacement": "={{ [$json.semana, $json.metrica, JSON.stringify($json.leitura), $json.achado?.nivel ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        920,
+        -100
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-7",
+      "name": "Saiu da faixa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.abre }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "position": [
+        920,
+        100
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-8",
+      "name": "Investigar",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "contraprova2Invest",
+          "cachedResultName": "2 · Investigação"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "value": {
+            "semana": "={{ $json.semana }}",
+            "metrica": "={{ $json.metrica }}",
+            "leitura": "={{ $json.leitura }}",
+            "achado": "={{ $json.achado }}"
+          },
+          "schema": [
+            {
+              "id": "semana",
+              "displayName": "semana",
+              "type": "number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "metrica",
+              "displayName": "metrica",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "leitura",
+              "displayName": "leitura",
+              "type": "object",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "achado",
+              "displayName": "achado",
+              "type": "object",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1150,
+        40
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-9",
+      "name": "Juntar as seis",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "parameters": {
+        "mode": "append"
+      },
+      "position": [
+        1380,
+        120
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-10",
+      "name": "Atualizar os casos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Gerado de motor/ por fluxos/montar.mjs. O que este nó faz está na última função.\nvar NULO = { Int16Array: -32768, Int32Array: -2147483648, Uint8Array: 255, Uint16Array: 65535 };\nvar NULO16 = NULO.Int16Array;\nvar DIA_ZERO = Date.UTC(2017, 0, 2);\n\nvar N16 = NULO.Int16Array;\nvar METRICAS = {\n  pedidos: {\n    nome: \"pedidos\",\n    tipo: \"soma\",\n    frente: \"vendas\",\n    dia: \"diaCompra\",\n    melhor: \"sobe\",\n    piso: 0.1,\n    recortes: true,\n    parcela: () => 1\n  },\n  receita: {\n    nome: \"receita\",\n    tipo: \"soma\",\n    frente: \"vendas\",\n    dia: \"diaCompra\",\n    melhor: \"sobe\",\n    piso: 0.1,\n    recortes: true,\n    parcela: (b, i) => b.valor[i] / 100\n  },\n  aprovacao: {\n    nome: \"aprovacao\",\n    tipo: \"taxa\",\n    frente: \"pagamento\",\n    dia: \"diaAprovacao\",\n    melhor: \"desce\",\n    piso: 0.03,\n    recortes: true,\n    parcela: (b, i) => b.hAprovacao[i] > 24 ? 1 : 0\n  },\n  tempo: {\n    nome: \"tempo\",\n    tipo: \"media\",\n    frente: \"entrega\",\n    dia: \"diaEntrega\",\n    melhor: \"desce\",\n    piso: 1,\n    parcela: (b, i) => b.hEntrega[i] / 24\n  },\n  atraso: {\n    nome: \"atraso\",\n    tipo: \"taxa\",\n    frente: \"entrega\",\n    dia: \"diaEntrega\",\n    melhor: \"desce\",\n    piso: 0.02,\n    recortes: true,\n    parcela: (b, i) => b.diaEntrega[i] > b.diaPrometido[i] ? 1 : 0\n  },\n  detracao: {\n    nome: \"detracao\",\n    tipo: \"taxa\",\n    frente: \"cliente\",\n    dia: \"diaNota\",\n    melhor: \"desce\",\n    piso: 0.025,\n    recortes: true,\n    parcela: (b, i) => b.nota[i] <= 2 ? 1 : 0\n  }\n};\nvar NOMES = (\n    Object.keys(METRICAS)\n);\n\nvar JANELA = 8;\nvar ERRO_DO_CENTRO = Math.sqrt(1 + Math.PI / 2 / JANELA);\n\nvar N162 = NULO.Int16Array;\n\nvar N163 = NULO.Int16Array;\nvar PARTE_IMPOSSIVEL = 1 / 3;\n\nvar CONTAGIO_MAXIMO = 1 / 3;\nvar CHAVE = {\n  uf: (b, i) => b.uf[i],\n  ufLoja: (b, i) => b.ufLoja[i],\n  rota: (b, i) => b.uf[i] === b.ufLoja[i] ? 0 : 1,\n  categoria: (b, i) => b.categoria[i],\n  loja: (b, i) => b.loja[i],\n  pagamento: (b, i) => b.pagamento[i]\n};\nvar DIMENSOES = (\n    Object.keys(CHAVE)\n);\n\nvar N164 = NULO.Int16Array;\n\nvar PATAMAR = { vezes: 4, em: 5 };\nvar VOLTA = 2;\nfunction atualizar(memoria, semana, lidas, laudos) {\n  return lidas.map(({ metrica, leitura, achado }, k) => {\n    let caso = memoria.casos.find((c) => c.metrica === metrica && c.estado === \"aberto\") ?? null;\n    if (leitura.fora) memoria.foras[metrica].push(semana);\n    if (!achado) {\n      if (caso && ++caso.dentro >= VOLTA) fechar(caso, \"voltou\", semana);\n      return caso;\n    }\n    if (caso && caso.sentido !== achado.leitura.sentido) {\n      fechar(caso, \"voltou\", semana);\n      caso = null;\n    }\n    if (!caso) {\n      caso = { id: `${metrica}-${semana}`, metrica, sentido: achado.leitura.sentido, abriu: semana, estado: \"aberto\", fechou: null, semanas: [], dentro: 0, laudos: [], filtros: [], nivel: \"\" };\n      memoria.casos.push(caso);\n    }\n    const laudo = laudos[k];\n    caso.semanas.push(semana);\n    if (laudo) caso.laudos.push(laudo);\n    Object.assign(caso, { dentro: 0, filtros: achado.onde.filtros.filter((f) => f.valores.length), nivel: achado.nivel });\n    const recentes = caso.semanas.filter((s) => s > semana - PATAMAR.em);\n    if (achado.nivel === \"total\" && recentes.length >= PATAMAR.vezes) {\n      fechar(caso, \"novo_patamar\", semana);\n      memoria.foras[metrica] = memoria.foras[metrica].filter((s) => !recentes.includes(s));\n    }\n    return caso;\n  });\n}\nvar fechar = (caso, estado, semana) => Object.assign(caso, { estado, fechou: semana });\n\nfunction esteNo() {\n  const { memoria, semana } = $(\"Pedidos como se conhecia\").first().json;\n  const lidas = $(\"Ler as seis cartas\").all().map((i) => i.json);\n  const casos = atualizar(memoria, semana, lidas, lidas.map(() => null));\n  return [{ json: { semana, memoria, resumo: lidas.map((l, k) => ({ metrica: l.metrica, fora: l.leitura.fora, nivel: l.achado?.nivel ?? null, caso: casos[k]?.id ?? null, estado: casos[k]?.estado ?? null })) } }];\n}\nreturn esteNo();\n"
+      },
+      "position": [
+        1610,
+        120
+      ]
+    },
+    {
+      "id": "contraprova1Vigia-11",
+      "name": "Guardar os casos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select $2::int as semana, contraprova.guardar_memoria($1::jsonb) as casos_abertos",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json.memoria), $json.semana] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        1840,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Toda segunda, 7h": {
+      "main": [
+        [
+          {
+            "node": "Qual semana?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rodar uma semana": {
+      "main": [
+        [
+          {
+            "node": "Qual semana?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qual semana?": {
+      "main": [
+        [
+          {
+            "node": "Pedidos como se conhecia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedidos como se conhecia": {
+      "main": [
+        [
+          {
+            "node": "Ler as seis cartas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler as seis cartas": {
+      "main": [
+        [
+          {
+            "node": "Guardar a leitura",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Saiu da faixa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Saiu da faixa?": {
+      "main": [
+        [
+          {
+            "node": "Investigar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Juntar as seis",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Investigar": {
+      "main": [
+        [
+          {
+            "node": "Juntar as seis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar as seis": {
+      "main": [
+        [
+          {
+            "node": "Atualizar os casos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atualizar os casos": {
+      "main": [
+        [
+          {
+            "node": "Guardar os casos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "errorWorkflow": "contraprova9Falhas"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

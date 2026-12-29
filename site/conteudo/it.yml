@@ -416,7 +416,7 @@ projetos:
     texto: "Per seguire, rispondere e creare senza perdere il controllo."
   medidas:
     flights: ["6,5%", "in meno rispetto a comprare il primo giorno, nella media di 2 mila viaggi simulati"]
-    contraprova: ["99 mila", "ordini reali e pubblici nella base di prova"]
+    contraprova: ["98%", "di cause corrette quando dà un parere, su 1.650 problemi simulati su ordini reali"]
     projeto-ant: ["92,8%", "delle crisi simulate segnalate entro 3 giorni; una soglia fissa del 30% ne segnala il 36,1%"]
     comer-fora-ia: ["43", "regole decidono chi riceve ogni piatto, senza modello"]
     pulse: ["8%", "di falsi allarmi in settimane simulate senza cambiamenti; la regola del 20% dava 51%"]
@@ -425,7 +425,7 @@ projetos:
     isca: ["86,6%", "di 201 truffe reali via SMS hanno generato un avviso, in validazione"]
     quiz-de-capsulas: ["88%", "delle persone simulate apprezza la capsula consigliata; a caso sarebbe il 20%"]
   itens:
-    contraprova: "Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi."
+    contraprova: "Quando un indicatore cambia, il flusso n8n trova dove e perché, prova a smentire la propria spiegazione e solo allora chiede una decisione."
     projeto-ant: "Tre strumenti di supporto alla decisione nati dal caso Smart Fit: rischio di esecuzione di una campagna, causa radice della detrazione e audit delle raccomandazioni."
     pulse: "Legge gli indicatori della settimana, separa ciò che è cambiato dal rumore e scrive il report del lunedì."
     comer-fora-ia: "Un'IA che fa da padrona di casa per gli ordini di gruppo al ristorante. Allergie e restrizioni sono gestite da regole in codice, senza dipendere dal modello. Un concept pensato per iFood."

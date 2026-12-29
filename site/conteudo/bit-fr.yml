@@ -72,7 +72,7 @@ itens:
     chaves: [produits avec l'ia, llm via api, le modèle échoue, le modèle se trompe, solution de repli, fallback, règle dans le code, vérifiable, hallucination]
   foco-martech:
     q: Quelle est son expérience en MarTech et CRM ?
-    a: "En MarTech et CRM, le travail de Vitor commence par l'écoute du client et finit en processus. Chez Elife, il a fait du social listening, de l'analyse de sentiment et de la classification d'interactions dans Buzzmonitor pour huit marques de l'écosystème Smart Fit. Il a réécrit le protocole de réponse aux détracteurs dans le CRM, et les interactions traitées par analyste sont passées de 60 à 120 par jour. Dans le cas de refresh de marque, la lecture est venue de Meta Business Suite et de Google Analytics. Dans ses projets, il automatise avec n8n : Pulse rédige le rapport hebdomadaire et Contraprova enquête sur les indicateurs qui sortent de l'attendu."
+    a: "En MarTech, le travail de Vitor commence par l'écoute du client et finit en processus. Chez Elife, il a fait du social listening, de l'analyse de sentiment et de la classification d'interactions dans Buzzmonitor pour huit marques de l'écosystème Smart Fit. Il a réécrit le protocole de réponse aux détracteurs dans le CRM, et les interactions traitées par analyste sont passées de 60 à 120 par jour. Dans le cas de refresh de marque, la lecture est venue de Meta Business Suite et de Google Analytics. Dans ses projets, il automatise avec n8n : Pulse rédige le rapport hebdomadaire et Contraprova enquête sur les indicateurs qui sortent de l'attendu."
     variantes: [S'y connaît-il en MarTech, Sait-il utiliser un CRM, A-t-il travaillé avec le social listening, Fait-il du marketing automation]
     chaves: [martech, mar tech, technologie marketing, marketing automation, automatisation marketing, protocole de réponse, crm et social listening]
   foco-dados:
@@ -190,7 +190,7 @@ itens:
     chaves: [ia, intelligence artificielle, claude code, claude, llm, gpt, chatgpt, gemini, programmer, programme, vibe coding]
   contraprova:
     q: Qu'est-ce que Contraprova ?
-    a: "Quand un indicateur sort de l'attendu, Contraprova vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve. Il est en construction, fait avec n8n, SQL et PostgreSQL, sur une base réelle et publique d'e-commerce avec 99 mille commandes d'Olist."
+    a: "Quand un indicateur sort de l'attendu, Contraprova vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve. C'est un prototype qui tourne de bout en bout, fait avec n8n, JavaScript, SQL et PostgreSQL, sur une base réelle et publique d'e-commerce avec 99 mille commandes d'Olist. Sur 1 650 problèmes simulés à partir de ces commandes, il a trouvé la bonne cause dans 98 % des cas où il a rendu un avis."
     variantes: [À quoi sert Contraprova, Comment fonctionne Contraprova]
     chaves: [contraprova, indicateur hors de l'attendu, anomalie, olist, cause d'un indicateur]
   projeto-ant:

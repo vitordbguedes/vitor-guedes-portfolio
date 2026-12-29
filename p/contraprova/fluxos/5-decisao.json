@@ -1,0 +1,331 @@
+{
+  "id": "contraprova5Decisa",
+  "name": "Contraprova 5 · Decisão e ação",
+  "active": false,
+  "nodes": [
+    {
+      "id": "contraprova5Decisa-nota",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -370
+      ],
+      "parameters": {
+        "content": "## 5 · Decisão e ação\nNada muda na operação sem uma pessoa. O fluxo para aqui até alguém aprovar, ajustar ou recusar, e o motivo fica guardado.",
+        "width": 520,
+        "height": 140,
+        "color": 7
+      }
+    },
+    {
+      "id": "contraprova5Decisa-1",
+      "name": "Recebe o laudo",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "laudo_id",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-2",
+      "name": "Buscar o texto",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select l.id as laudo_id, l.texto, l.metrica, l.semana, l.laudo->'acao' as acao, nullif((select valor from contraprova.ajustes where chave = 'canal_url'), '') as canal_url from contraprova.laudos l where l.id = $1::int",
+        "options": {
+          "queryReplacement": "={{ [$json.laudo_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        230,
+        0
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-3",
+      "name": "Tem canal ligado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ !!$json.canal_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "position": [
+        460,
+        -160
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-4",
+      "name": "Avisar no canal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.canal_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.texto + \"\\n\\nDecidir: \" + $execution.resumeFormUrl }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        690,
+        -180
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-5",
+      "name": "Esperar a decisão",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Contraprova: decidir a ação",
+        "formDescription": "={{ $json.texto }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decisão",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "aprovar"
+                  },
+                  {
+                    "option": "ajustar"
+                  },
+                  {
+                    "option": "recusar"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Motivo",
+              "fieldType": "textarea",
+              "placeholder": "O que você viu que o fluxo não viu?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "webhookId": "contraprova-decidir",
+      "position": [
+        690,
+        40
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-6",
+      "name": "Guardar a decisão",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into contraprova.decisoes (laudo_id, decisao, motivo) values ($1::int, $2, $3) returning laudo_id, decisao",
+        "options": {
+          "queryReplacement": "={{ [$('Buscar o texto').first().json.laudo_id, $json['Decisão'], $json['Motivo'] || null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        920,
+        40
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-7",
+      "name": "Vai agir?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.decisao !== 'recusar' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "position": [
+        1150,
+        40
+      ]
+    },
+    {
+      "id": "contraprova5Decisa-8",
+      "name": "Abrir a ação",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into contraprova.acoes (laudo_id, area, acao, prazo_semana, numeros)\nselect id, laudo->'acao'->>'area', laudo->'acao'->>'acao', semana + 1 + ceil((laudo->'acao'->>'prazoDias')::int / 7.0)::int, laudo->'acao'->'numeros' from contraprova.laudos where id = $1::int\non conflict (laudo_id) do nothing returning id, area, acao, prazo_semana",
+        "options": {
+          "queryReplacement": "={{ [$json.laudo_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        1380,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Recebe o laudo": {
+      "main": [
+        [
+          {
+            "node": "Buscar o texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar o texto": {
+      "main": [
+        [
+          {
+            "node": "Tem canal ligado?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Esperar a decisão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem canal ligado?": {
+      "main": [
+        [
+          {
+            "node": "Avisar no canal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar a decisão": {
+      "main": [
+        [
+          {
+            "node": "Guardar a decisão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar a decisão": {
+      "main": [
+        [
+          {
+            "node": "Vai agir?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vai agir?": {
+      "main": [
+        [
+          {
+            "node": "Abrir a ação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "errorWorkflow": "contraprova9Falhas"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

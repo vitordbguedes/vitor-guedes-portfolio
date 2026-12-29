@@ -298,7 +298,7 @@
   {
    "id": "foco-martech",
    "q": "Qual é a experiência dele com MarTech e CRM?",
-   "a": "Em MarTech e CRM, o trabalho de Vitor começa na escuta do cliente e termina em processo. Na Elife, fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit. Reescreveu o protocolo de resposta ao detrator no CRM, e as interações tratadas por analista foram de 60 para 120 por dia. No case de refresh de marca, a leitura veio do Meta Business Suite e do Google Analytics. Nos projetos, automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado.",
+   "a": "Em MarTech, o trabalho de Vitor começa na escuta do cliente e termina em processo. Na Elife, fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit. Reescreveu o protocolo de resposta ao detrator no CRM, e as interações tratadas por analista foram de 60 para 120 por dia. No case de refresh de marca, a leitura veio do Meta Business Suite e do Google Analytics. Nos projetos, automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado.",
    "variantes": [
     "Ele entende de MarTech",
     "Ele sabe usar CRM",
@@ -975,7 +975,7 @@
   {
    "id": "contraprova",
    "q": "O que é o Contraprova?",
-   "a": "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. Está em construção, feito em n8n, SQL e PostgreSQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist.",
+   "a": "Quando um indicador sai do esperado, o Contraprova confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar. É um protótipo que roda de ponta a ponta, feito em n8n, JavaScript, SQL e PostgreSQL, sobre uma base real e pública de comércio eletrônico com 99 mil pedidos da Olist. Em 1.650 problemas simulados sobre esses pedidos, acertou a causa em 98% das vezes em que deu parecer.",
    "variantes": [
     "Para que serve o Contraprova",
     "Como funciona o Contraprova"

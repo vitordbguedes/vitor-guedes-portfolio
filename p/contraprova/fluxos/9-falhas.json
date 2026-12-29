@@ -1,0 +1,83 @@
+{
+  "id": "contraprova9Falhas",
+  "name": "Contraprova 9 · Falhas",
+  "active": false,
+  "nodes": [
+    {
+      "id": "contraprova9Falhas-nota",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -190
+      ],
+      "parameters": {
+        "content": "## 9 · Falhas\nSe qualquer fluxo quebrar, fica registrado onde e por quê.",
+        "width": 520,
+        "height": 140,
+        "color": 7
+      }
+    },
+    {
+      "id": "contraprova9Falhas-1",
+      "name": "Algum fluxo falhou",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "contraprova9Falhas-2",
+      "name": "Registrar a falha",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into contraprova.falhas (fluxo, no, mensagem, execucao) values ($1, $2, $3, $4)",
+        "options": {
+          "queryReplacement": "={{ [$json.workflow?.name ?? null, $json.execution?.lastNodeExecuted ?? null, ($json.execution?.error?.message ?? $json.trigger?.error?.message ?? '').slice(0, 500), String($json.execution?.id ?? '')] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        230,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Algum fluxo falhou": {
+      "main": [
+        [
+          {
+            "node": "Registrar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

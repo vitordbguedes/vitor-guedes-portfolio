@@ -1,0 +1,346 @@
+{
+  "id": "contraprova3VozCli",
+  "name": "Contraprova 3 · Voz do cliente",
+  "active": false,
+  "nodes": [
+    {
+      "id": "contraprova3VozCli-nota",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -310
+      ],
+      "parameters": {
+        "content": "## 3 · Voz do cliente\nA IA lê o que o cliente escreveu e diz o tema. Quando o tema é entrega, o banco confirma ou desmente.",
+        "width": 520,
+        "height": 140,
+        "color": 7
+      }
+    },
+    {
+      "id": "contraprova3VozCli-1",
+      "name": "Recebe o grupo",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "laudo_id",
+              "type": "number"
+            },
+            {
+              "name": "semana",
+              "type": "number"
+            },
+            {
+              "name": "filtros",
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-2",
+      "name": "Comentários do grupo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select *, $1::int as laudo_id from contraprova.comentarios($2::int, $3::jsonb, 24)",
+        "options": {
+          "queryReplacement": "={{ [$json.laudo_id, $json.semana, JSON.stringify($json.filtros)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "alwaysOutputData": true,
+      "position": [
+        230,
+        0
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-3",
+      "name": "Alguém comentou?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ !!$json.pedido_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-4",
+      "name": "De 8 em 8",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "parameters": {
+        "batchSize": 8,
+        "options": {}
+      },
+      "position": [
+        690,
+        -40
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-5",
+      "name": "Montar o pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Gerado de motor/ por fluxos/montar.mjs. O que este nó faz está na última função.\nvar TEMAS = (\n    [\"nao_recebeu\", \"atrasou\", \"veio_incompleto\", \"produto_errado\", \"produto_ruim\", \"atendimento\", \"elogio\", \"outro\"]\n);\nfunction pedirTemas(comentarios) {\n  return {\n    messages: [\n      { role: \"system\", content: [\n        \"Você lê comentários de clientes de lojas online e diz o tema principal de cada um.\",\n        \"nao_recebeu: o pedido não chegou. atrasou: chegou, mas depois do prazo. veio_incompleto: faltou item ou parte.\",\n        \"produto_errado: veio outro produto, cor ou tamanho. produto_ruim: defeito, quebrado ou qualidade baixa.\",\n        \"atendimento: queixa da loja, de resposta, troca ou cancelamento. elogio: só elogia. outro: nenhum desses.\",\n        \"Se houver mais de um tema, escolha o que mais incomodou. Responda na mesma ordem.\"\n      ].join(\"\\n\") },\n      { role: \"user\", content: comentarios.map((c, k) => `${k + 1}. ${c.replace(/\\s+/g, \" \").slice(0, 300)}`).join(\"\\n\") }\n    ],\n    max_tokens: 40 * comentarios.length,\n    response_format: { type: \"json_schema\", json_schema: { name: \"temas\", strict: true, schema: {\n      type: \"object\",\n      additionalProperties: false,\n      required: [\"temas\"],\n      properties: { temas: { type: \"array\", minItems: comentarios.length, maxItems: comentarios.length, items: { type: \"string\", enum: TEMAS } } }\n    } } }\n  };\n}\n\nfunction esteNo() {\n  const { ia_url, ia_modelo } = $input.first().json;\n  return [{ json: { ia_url, pedido: { model: ia_modelo, temperature: 0, ...pedirTemas($input.all().map((i) => i.json.comentario)) } } }];\n}\nreturn esteNo();\n"
+      },
+      "position": [
+        920,
+        120
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-6",
+      "name": "Dizer o tema",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.ia_url }}/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.pedido) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "contraprovaIa",
+          "name": "Chave do serviço de IA"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "position": [
+        1150,
+        120
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-7",
+      "name": "Conferir com o fato",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Gerado de motor/ por fluxos/montar.mjs. O que este nó faz está na última função.\nvar TEMAS = (\n    [\"nao_recebeu\", \"atrasou\", \"veio_incompleto\", \"produto_errado\", \"produto_ruim\", \"atendimento\", \"elogio\", \"outro\"]\n);\nfunction conferirTemas(resposta, lote) {\n  let temas = [];\n  try {\n    temas = JSON.parse(resposta.choices[0].message.content).temas;\n  } catch {\n  }\n  return lote.map((c, k) => {\n    const tema = TEMAS.includes(temas[k]) ? temas[k] : null;\n    const bate = tema === \"nao_recebeu\" ? !c.recebeu : tema === \"atrasou\" ? c.atrasou || !c.recebeu : null;\n    return { pedido_id: c.pedido_id, tema, bate };\n  }).filter((x) => x.tema);\n}\n\nfunction esteNo() {\n  const lote = $(\"De 8 em 8\").all().map((i) => i.json);\n  return conferirTemas($json, lote).map((json) => ({ json: { laudo_id: lote[0].laudo_id, ...json } }));\n}\nreturn esteNo();\n"
+      },
+      "position": [
+        1380,
+        120
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-8",
+      "name": "Guardar os temas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into contraprova.vozes values ($1::int, $2::int, $3, $4::boolean)\non conflict (laudo_id, pedido_id) do update set tema = excluded.tema, bate_com_o_fato = excluded.bate_com_o_fato",
+        "options": {
+          "queryReplacement": "={{ [$json.laudo_id, $json.pedido_id, $json.tema, $json.bate] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "position": [
+        1610,
+        120
+      ]
+    },
+    {
+      "id": "contraprova3VozCli-9",
+      "name": "Contar os temas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select coalesce(json_agg(t), '[]') as temas\nfrom (select tema, count(*)::int as clientes, count(*) filter (where bate_com_o_fato)::int as batem\n      from contraprova.vozes where laudo_id = $1::int group by 1 order by 2 desc) t",
+        "options": {
+          "queryReplacement": "={{ [$('Recebe o grupo').first().json.laudo_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "contraprovaPg",
+          "name": "Postgres da Contraprova"
+        }
+      },
+      "executeOnce": true,
+      "position": [
+        920,
+        -120
+      ]
+    }
+  ],
+  "connections": {
+    "Recebe o grupo": {
+      "main": [
+        [
+          {
+            "node": "Comentários do grupo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comentários do grupo": {
+      "main": [
+        [
+          {
+            "node": "Alguém comentou?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alguém comentou?": {
+      "main": [
+        [
+          {
+            "node": "De 8 em 8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contar os temas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "De 8 em 8": {
+      "main": [
+        [
+          {
+            "node": "Contar os temas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o pedido": {
+      "main": [
+        [
+          {
+            "node": "Dizer o tema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dizer o tema": {
+      "main": [
+        [
+          {
+            "node": "Conferir com o fato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir com o fato": {
+      "main": [
+        [
+          {
+            "node": "Guardar os temas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar os temas": {
+      "main": [
+        [
+          {
+            "node": "De 8 em 8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "errorWorkflow": "contraprova9Falhas"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

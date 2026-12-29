@@ -71,7 +71,7 @@ itens:
     chaves: [prodotti con l'ia, llm via api, il modello fallisce, il modello sbaglia, alternativa pronta, fallback, regola nel codice, verificabile, allucinazione]
   foco-martech:
     q: Che esperienza ha con MarTech e CRM?
-    a: "In MarTech e CRM, il lavoro di Vitor parte dall'ascolto del cliente e finisce in un processo. In Elife, ha fatto social listening, analisi del sentiment e classificazione delle interazioni in Buzzmonitor per otto marche dell'ecosistema Smart Fit. Ha riscritto il protocollo di risposta ai detrattori nel CRM, e le interazioni gestite per analista sono passate da 60 a 120 al giorno. Nel caso di refresh del brand, la lettura è venuta da Meta Business Suite e Google Analytics. Nei progetti, automatizza in n8n: Pulse scrive il report settimanale e Contraprova indaga gli indicatori che escono dall'atteso."
+    a: "In MarTech, il lavoro di Vitor parte dall'ascolto del cliente e finisce in un processo. In Elife, ha fatto social listening, analisi del sentiment e classificazione delle interazioni in Buzzmonitor per otto marche dell'ecosistema Smart Fit. Ha riscritto il protocollo di risposta ai detrattori nel CRM, e le interazioni gestite per analista sono passate da 60 a 120 al giorno. Nel caso di refresh del brand, la lettura è venuta da Meta Business Suite e Google Analytics. Nei progetti, automatizza in n8n: Pulse scrive il report settimanale e Contraprova indaga gli indicatori che escono dall'atteso."
     variantes: [Se ne intende di MarTech, Sa usare un CRM, Ha lavorato con il social listening, Fa marketing automation]
     chaves: [martech, mar tech, tecnologia per il marketing, marketing automation, protocollo di risposta, crm e social listening]
   foco-dados:
@@ -189,7 +189,7 @@ itens:
     chaves: [ia, intelligenza artificiale, claude code, claude, llm, gpt, chatgpt, gemini, programmare, programma, vibe coding]
   contraprova:
     q: Che cos'è Contraprova?
-    a: "Quando un indicatore esce dall'atteso, Contraprova verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi. È in costruzione, fatto in n8n, SQL e PostgreSQL, su una base reale e pubblica di e-commerce con 99 mila ordini di Olist."
+    a: "Quando un indicatore esce dall'atteso, Contraprova verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi. È un prototipo che funziona da un capo all'altro, fatto in n8n, JavaScript, SQL e PostgreSQL, su una base reale e pubblica di e-commerce con 99 mila ordini di Olist. Su 1.650 problemi simulati su quegli ordini, ha indicato la causa giusta nel 98% dei casi in cui ha dato un parere."
     variantes: [A che cosa serve Contraprova, Come funziona Contraprova]
     chaves: [contraprova, indicatore fuori dall'atteso, anomalia, olist, causa di un indicatore]
   projeto-ant:

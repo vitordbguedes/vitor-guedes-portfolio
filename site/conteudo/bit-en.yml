@@ -71,7 +71,7 @@ itens:
     chaves: [ai products, llm via api, model fails, model gets it wrong, fallback, rules in code, audit, hallucination]
   foco-martech:
     q: What is his experience with MarTech and CRM?
-    a: "In MarTech and CRM, Vitor's work starts with listening to the customer and ends in process. At Elife, he did social listening, sentiment analysis and interaction classification in Buzzmonitor for eight brands in the Smart Fit ecosystem. He rewrote the detractor response protocol in the CRM, and interactions handled per analyst went from 60 to 120 a day. In the brand refresh case, the reading came from Meta Business Suite and Google Analytics. In his projects, he automates in n8n: Pulse writes the weekly report and Contraprova investigates indicators that leave their expected range."
+    a: "In MarTech, Vitor's work starts with listening to the customer and ends in process. At Elife, he did social listening, sentiment analysis and interaction classification in Buzzmonitor for eight brands in the Smart Fit ecosystem. He rewrote the detractor response protocol in the CRM, and interactions handled per analyst went from 60 to 120 a day. In the brand refresh case, the reading came from Meta Business Suite and Google Analytics. In his projects, he automates in n8n: Pulse writes the weekly report and Contraprova investigates indicators that leave their expected range."
     variantes: [Does he know MarTech, Does he know how to use a CRM, Has he worked with social listening, Does he do marketing automation]
     chaves: [martech, mar tech, marketing technology, marketing automation, response protocol, crm and social listening]
   foco-dados:
@@ -189,7 +189,7 @@ itens:
     chaves: [ai, artificial intelligence, claude code, claude, llm, llms, gpt, chatgpt, gemini, coding, code, vibe coding]
   contraprova:
     q: What is Contraprova?
-    a: "When an indicator leaves its expected range, Contraprova checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve. It's under construction, built with n8n, SQL and PostgreSQL, on a real, public e-commerce dataset with 99 thousand Olist orders."
+    a: "When an indicator leaves its expected range, Contraprova checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve. It's a prototype that runs end to end, built with n8n, JavaScript, SQL and PostgreSQL, on a real, public e-commerce dataset with 99 thousand Olist orders. Across 1,650 problems simulated on those orders, it named the right cause in 98% of the cases where it gave a verdict."
     variantes: [What is Contraprova for, How does Contraprova work]
     chaves: [contraprova, indicator out of range, anomaly, olist, kpi cause]
   projeto-ant:

@@ -67,9 +67,9 @@ projetos:
   itens:
     contraprova:
       nome: Contraprova
-      estado: construcao
+      estado: prototipo
       dados: publicos
-      stack: [n8n, SQL, PostgreSQL, JavaScript]
+      stack: [n8n, JavaScript, SQL, PostgreSQL, Three.js]
       site: p/contraprova/
     projeto-ant:
       nome: Projeto ANT

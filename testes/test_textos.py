@@ -40,6 +40,8 @@ def folhas(valor, caminho=""):
 def numeros(texto):
     """Números de um texto, iguais em qualquer língua: 3,1 mil = 3.1k = 3,1 k."""
     texto = re.sub(r"\[n:[a-z]+\]", "", texto)
+    # Milhar: 1.650, 1,650 e 1 650 são o mesmo número.
+    texto = re.sub(r"(?<!\d)(?<!\d[.,])(\d{1,3})[.,\u00a0\u202f ](\d{3})(?!\d)", r"\1\2", texto)
     texto = re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", texto)
     return sorted(re.findall(r"\d+(?:\.\d+)?", texto))
 

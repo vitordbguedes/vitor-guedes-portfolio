@@ -416,7 +416,7 @@ projetos:
     texto: "To track, answer and create without losing control."
   medidas:
     flights: ["6.5%", "less than buying on the first day, averaged over 2 thousand simulated trips"]
-    contraprova: ["99K", "real, public orders in the test dataset"]
+    contraprova: ["98%", "right cause when it gives a verdict, across 1,650 problems simulated on real orders"]
     projeto-ant: ["92.8%", "of simulated crises flagged within 3 days; a fixed 30% limit flags 36.1%"]
     comer-fora-ia: ["43", "rules decide who gets each dish, with no model"]
     pulse: ["8%", "false alarms in simulated weeks with no change; the 20% rule gave 51%"]
@@ -425,7 +425,7 @@ projetos:
     isca: ["86.6%", "of 201 real scam texts raised an alert, in validation"]
     quiz-de-capsulas: ["88%", "of the simulated people like the recommended capsule; at random it would be 20%"]
   itens:
-    contraprova: "When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve."
+    contraprova: "When a metric moves, the n8n workflow finds where and why, tries to break its own explanation, and only then asks for a decision."
     projeto-ant: "Three decision-support tools born from the Smart Fit case: campaign execution risk, root cause of detraction and an audit of recommendations."
     pulse: "Reads the week's indicators, separates what changed from what is noise and writes the Monday report."
     comer-fora-ia: "An AI host for group orders at restaurants. Allergies and restrictions are handled by rules in code, without depending on the model. A concept designed for iFood."

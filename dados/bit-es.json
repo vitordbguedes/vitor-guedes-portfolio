@@ -298,7 +298,7 @@
   {
    "id": "foco-martech",
    "q": "¿Qué experiencia tiene con MarTech y CRM?",
-   "a": "En MarTech y CRM, el trabajo de Vitor empieza en la escucha del cliente y termina en proceso. En Elife, hizo social listening, análisis de sentimiento y clasificación de interacciones en Buzzmonitor para ocho marcas del ecosistema Smart Fit. Reescribió el protocolo de respuesta al detractor en el CRM, y las interacciones atendidas por analista pasaron de 60 a 120 al día. En el caso de refresh de marca, la lectura vino de Meta Business Suite y Google Analytics. En sus proyectos, automatiza en n8n: Pulse escribe el informe semanal y Contraprova investiga indicadores que salen de lo esperado.",
+   "a": "En MarTech, el trabajo de Vitor empieza en la escucha del cliente y termina en proceso. En Elife, hizo social listening, análisis de sentimiento y clasificación de interacciones en Buzzmonitor para ocho marcas del ecosistema Smart Fit. Reescribió el protocolo de respuesta al detractor en el CRM, y las interacciones atendidas por analista pasaron de 60 a 120 al día. En el caso de refresh de marca, la lectura vino de Meta Business Suite y Google Analytics. En sus proyectos, automatiza en n8n: Pulse escribe el informe semanal y Contraprova investiga indicadores que salen de lo esperado.",
    "variantes": [
     "Entiende de MarTech",
     "Sabe usar un CRM",
@@ -977,7 +977,7 @@
   {
    "id": "contraprova",
    "q": "¿Qué es Contraprova?",
-   "a": "Cuando un indicador sale de lo esperado, Contraprova verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe. Está en construcción, hecho en n8n, SQL y PostgreSQL, sobre una base real y pública de comercio electrónico con 99 mil pedidos de Olist.",
+   "a": "Cuando un indicador sale de lo esperado, Contraprova verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe. Es un prototipo que funciona de punta a punta, hecho en n8n, JavaScript, SQL y PostgreSQL, sobre una base real y pública de comercio electrónico con 99 mil pedidos de Olist. En 1.650 problemas simulados sobre esos pedidos, acertó la causa en el 98% de las veces en que dio un dictamen.",
    "variantes": [
     "Para qué sirve Contraprova",
     "Cómo funciona Contraprova"

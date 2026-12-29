@@ -107,7 +107,7 @@ textos:
   competencias.resumo.operacoes: "Operations e gestione: business case e influenza senza autorità, gestione degli stakeholder, gestione delle crisi e del rischio, processi, QA e SLA."
   metodo.resumo.habitos: "Vitor legge il contenuto prima del grafico, cerca la causa prima dell'azione, porta opzioni con rischio dichiarato, usa ciò che esiste prima di chiedere budget e trasforma la correzione in processo."
   metodo.resumo.ia: "Nei progetti, punteggi, ranking e regole di sicurezza stanno in codice verificabile. Il modello interpreta e scrive, e c'è un'alternativa pronta per quando fallisce."
-  contraprova.resumo.produto: "Contraprova è un prodotto in n8n, SQL e PostgreSQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi."
+  contraprova.resumo.produto: "Contraprova è un prodotto in n8n, JavaScript, SQL e PostgreSQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi."
   contraprova.contexto.dados: "Contraprova usa una base reale e pubblica di e-commerce, con 99 mila ordini di Olist."
   projeto-ant.resumo.produto: "Projeto ANT riunisce tre strumenti di supporto alla decisione nati dal caso Smart Fit: rischio di esecuzione di una campagna, causa radice della detrazione e audit delle raccomandazioni."
   projeto-ant.limite.estado: "Projeto ANT è un insieme di MVP in sviluppo, con dati simulati. Non ha utenti in produzione né risultati validati."

@@ -337,7 +337,7 @@ fatos:
 
   # ---------------------------------------------------------------- projetos
   - id: contraprova.resumo.produto
-    texto: {pt: "Contraprova é um produto em n8n, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar."}
+    texto: {pt: "Contraprova é um produto em n8n, JavaScript, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar."}
   - id: contraprova.contexto.dados
     texto: {pt: "Contraprova usa uma base real e pública de comércio eletrônico, com 99 mil pedidos da Olist."}
   - id: projeto-ant.resumo.produto
