@@ -21,11 +21,15 @@ https://vitordbguedes.github.io/vitor-guedes-portfolio/
 
 **Ligar um projeto:** preencha `site` e `repo` em `comum.yml`, ponha a tela em `site/projetos/`, gere e publique. Enquanto o projeto não tem Pages próprio, o build conferido pode ficar em `p/<slug>/`.
 
-**Desenho (decisão de Vitor em 28/12/2026):** fundo quase preto, texto branco quente, laranja só para resultado e destaque, cinza para o "antes", degradê granulado. Experiência e Liderança em papel claro. Tema único. Fonte Mona Sans; setas são SVG. O PDF sai em papel branco. Fotos de Vitor: só a do TCC. Logos sempre ao lado do nome da instituição, nunca em faixa separada.
+**Desenho (decisão de Vitor em 28/12/2026):** fundo quase preto, texto branco quente, laranja só para resultado e destaque, cinza para o "antes", degradê granulado. Experiência e Liderança em papel claro. Tema único. Fonte Mona Sans; setas são SVG. O PDF tem o mesmo visual do site: `pdf.mjs` fotografa as cenas 3D e monta páginas A4 com `pdf.css`; a página que passa do tamanho encolhe até caber. Fotos de Vitor: só a do TCC. Logos sempre ao lado do nome da instituição, nunca em faixa separada.
 
 **3D:** `site/scripts/cena-*.js` (three.js local, carregado por `cenas.js` só quando a cena chega perto da tela): abertura, resultados, frentes e processo. Sem WebGL entra a imagem parada, e movimento reduzido é respeitado. Os filmes dos cases ficam em `site/filmes/` e saem de `site/ferramentas/filmes.mjs`: são animações autorais, não peças dos clientes.
 
 **Selo:** `© 2026 Vitor Guedes. Todos os direitos reservados.` e o símbolo VG em toda página, case e projeto.
+
+**Malha (29/12/2026):** uma só no site todo: nome em 1/3, texto em 2/3 (`--malha`), linha fina por cima de cada seção, tudo alinhado à esquerda. Justificado só em coluna longa (Sobre e texto dos cases). Foto do TCC sempre em cor.
+
+**Foco dos textos (Vitor, 29/12/2026):** tech, IA, MarTech, business, data, produto, operações e estratégia. Não direcionar para CRM, copy ou branding (ficam só nos cargos, que são fatos). Título da abertura em inglês nas 5 línguas. Impacto logo de cara, sem repetir frase ao longo da página. No Sobre, "Sou Vitor", sem sobrenome. Na Agência Farol, 9 clientes vem antes dos 8 integrantes.
 
 **Antes de publicar:** `python3 -m unittest discover -s testes` e `node testes/navegador.mjs <pasta>`.
 

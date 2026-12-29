@@ -1,0 +1,117 @@
+/* Folha do PDF: o mesmo desenho do site, montado em páginas A4 (1240 x 1754 pontos de tela). Entra por pdf.mjs. */
+@page { size: A4; margin: 0; }
+html, body { background: var(--papel); }
+html { scroll-behavior: auto; }
+body { overflow: visible; font-size: 17px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body > :not(#pdf), .aba, .copiar, .em-tela, .mais .seta, .autoria { display: none !important; }
+#pdf { --margem: 72px; --vao: 32px; }
+.folha { position: relative; width: 1240px; height: 1754px; padding: 72px 72px 84px; overflow: hidden; break-after: page; background: var(--papel); color: var(--texto); }
+.folha:last-child { break-after: auto; }
+.dentro { display: flex; flex-direction: column; gap: 52px; }
+.numero-folha { position: absolute; left: 72px; right: 72px; bottom: 32px; display: flex; justify-content: space-between; color: var(--apoio); font-size: 14px; }
+.folha *, .folha *::before { animation: none !important; transition: none !important; }
+
+.folha .secao { margin: 0; padding: 0; }
+.folha .secao > header { margin-bottom: 36px; padding-top: 24px; }
+.folha .secao > header > p { padding-top: .35em; font-size: 18px; line-height: 1.5; }
+.folha .secao > header > .sobre-abre { padding-top: 0; font-size: 31px; line-height: 1.22; }
+.folha h2 { font-size: 46px; }
+.foto-cena { display: block; width: 100%; border-radius: 24px; }
+
+/* capa */
+.capa-folha { padding: 0; background: #0b0b0c; }
+.capa-folha > .foto-cena { position: absolute; inset: 0; height: 100%; border-radius: 0; object-fit: cover; }
+.capa-folha > .selo { position: absolute; left: 72px; top: 72px; color: var(--tinta); font-size: 30px; }
+.capa-folha .fala { position: absolute; left: 72px; right: 72px; top: 190px; padding: 0; }
+.capa-folha h1 { margin-bottom: 30px; font-size: 76px; }
+.capa-folha .abertura-texto { max-width: 35em; margin: 0; color: var(--tinta); font-size: 21px; line-height: 1.55; }
+.capa-folha .impacto { position: absolute; left: 72px; right: 72px; bottom: 150px; }
+.capa-folha .impacto .numero { font-size: 50px; }
+.capa-folha .impacto span { font-size: 16.5px; color: var(--tinta); }
+.capa-canais { position: absolute; left: 72px; right: 72px; bottom: 60px; display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--linha-forte); color: var(--tinta); font-size: 16px; }
+.capa-canais a { text-decoration: none; }
+/* quadro da cena, na hora da foto */
+.retrato-capa .abertura { display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; width: 1240px; height: 1754px; min-height: 0; max-height: none; margin: 0; padding: 0; border-radius: 0; background: #0b0b0c; }
+.retrato-capa .abertura > :is(.fala, .impacto) { display: none; }
+.retrato-capa .abertura-palco { grid-column: 1; grid-row: 1; margin: 610px 130px 330px; height: auto; }
+
+/* onde eu atuo */
+.folha .pilares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--vao); }
+.folha .pilares > li { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 24px; align-items: center; min-height: 0; padding: 0; border: 0; }
+.folha .pilares .foto-cena { height: 318px; object-fit: cover; }
+.folha .pilares h3, .folha .cena-vem + .pilares > li:not(.ativa) h3 { margin: 4px 0 10px; color: var(--tinta); font-size: 36px; }
+.folha .pilares > li p:not(.provas) { font-size: 16.5px; line-height: 1.48; }
+.folha .provas { margin-top: 12px; font-size: 14.5px; }
+
+/* resultados e processo */
+.folha .bancada { margin: 0 -8px; overflow: visible; }
+.folha .bancada > .foto-cena { border-radius: 0; }
+.folha .paineis .barras { display: none; }
+.folha .fatos { margin-top: 36px; padding-top: 26px; }
+.folha .oficina { gap: 0 40px; }
+.folha .oficina > .foto-cena { height: 100%; object-fit: cover; }
+.folha .etapas li::before { display: none; }
+.folha .etapas button { padding: 8px 0 9px; color: var(--apoio); }
+.folha .etapas li b { color: var(--tinta); font-size: 18px; }
+
+/* cases */
+.case-folha { padding-top: 24px; border-top: 1px solid var(--linha-forte); }
+.case-folha .case-cima { display: grid; grid-template-columns: var(--malha); gap: 0 var(--vao); align-items: end; margin-bottom: 26px; }
+.case-folha .case-titulo { margin: 0; font-size: 36px; text-wrap: balance; }
+.case-folha .origem { margin-bottom: 8px; }
+.case-folha .chave { display: grid; gap: 8px; margin: 0; }
+.case-folha .chave .numero { font-size: 62px; line-height: .9; }
+.folga .case-partes { gap: 18px; font-size: 18px; }
+.folga .case-partes h4 { font-size: 19px; }
+.case-folha .chave span { color: var(--texto); font-size: 17px; }
+.case-meio-folha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--vao); align-items: stretch; }
+.case-meio-folha > .foto-cena { height: 100%; min-height: 330px; object-fit: cover; }
+.case-partes { display: grid; gap: 14px; align-content: start; font-size: 16px; line-height: 1.5; }
+.case-partes h4 { margin-bottom: 3px; font-size: 17px; font-weight: 600; }
+.case-folha .mais { margin-top: 2px; font-size: 16px; text-decoration: underline; text-decoration-color: var(--brasa); text-underline-offset: .3em; }
+.case-folha.inteiro .case-meio-folha { grid-template-columns: 1fr; gap: 28px; }
+.case-folha.inteiro .foto-cena { height: 560px; }
+.case-folha.inteiro .case-partes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--vao); }
+.case-folha.inteiro .case-partes .mais { grid-column: 1 / -1; }
+.case-folha .caminho figcaption { display: none; }
+.case-folha .caminho { margin: 6px 0 0; }
+
+/* projetos */
+.folha .grupo + .grupo { margin-top: 34px; }
+.folha .grupo-nome { margin-bottom: 18px; padding-top: 16px; }
+.folha .grupo-nome h3 { font-size: 26px; }
+.folha .projeto .moldura { margin-bottom: 14px; border-radius: 16px; }
+.folha .projeto .moldura > img { filter: none; }
+.folha .projeto h4 { margin-bottom: 6px; font-size: 21px; }
+.folha .projeto > p { margin-bottom: 12px; font-size: 15px; line-height: 1.45; }
+.folha .projeto .medida { font-size: 13.5px; }
+.folha .projeto dl { font-size: 13.5px; }
+.folha .projeto dl div { padding: 5px 0; }
+
+/* papel claro */
+.folha.clara { margin: 0; padding: 72px 72px 84px; border-radius: 0; background: var(--papel); }
+.folha .cargos > li { padding: 30px 0 38px; }
+.folha .cargos > li:first-child { padding-top: 0; }
+.folha .cargo-lista li { padding: 9px 0; }
+.folha .cargo-metricas { margin: 18px 0 20px; }
+
+.folha .competencias > div { padding: 24px 0 26px; }
+.folha .competencias > div:first-child { padding-top: 0; }
+.folha .competencias ul { gap: 15px var(--vao); }
+.folha .formacao { gap: 40px var(--vao); }
+.folha .sobre > div { padding: 22px 0; }
+.folha .principios { margin: 0; padding-top: 24px; border-top-color: var(--linha-forte); }
+.folha .principios h3 { font-size: 30px; }
+.folha .metodo { gap: 26px var(--vao); }
+
+.bloco-claro { margin: 0; padding: 40px 44px 44px; border-radius: 40px; background: var(--papel); }
+.bloco-claro .secao > header { margin-bottom: 26px; padding-top: 0; border-top: 0; }
+.bloco-claro .numeros { min-height: 104px; margin-bottom: 16px; }
+.bloco-claro article { font-size: 16px; }
+.folha .contato { grid-template-columns: minmax(0, 1fr); padding: 30px 44px; background: radial-gradient(70% 160% at 104% 110%, #17536b 0%, #0f3444 30%, transparent 66%), radial-gradient(70% 160% at -4% 130%, #c53212 0%, #4a0f0a 40%, transparent 66%), var(--fundo); }
+.folha .canais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--vao); }
+.folha .canais li + li { border-top: 0; }
+.fecho { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 72px 44px; border-radius: 48px 48px 0 0; background: linear-gradient(transparent 40%, rgb(11 11 12 / .2)), var(--termico), var(--fundo); }
+.fecho .direitos { margin: 0; padding: 0; border: 0; font-size: 15px; }
+.fecho .rodape-marca { margin-top: 18px; font-size: 198px; }
+.folha .projeto h4 a { text-decoration: underline; text-decoration-color: var(--brasa); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }

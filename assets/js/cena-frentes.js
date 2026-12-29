@@ -8,37 +8,6 @@ const matiz = (h) => h < .5 ? cor.copy(PETROLEO).lerp(AREIA, limitar(h * 2)) : c
 const pinta = () => new THREE.MeshPhysicalMaterial({ color: "#fff", roughness: .42, clearcoat: .6, clearcoatRoughness: .28 });
 const chega = (k, i, n) => encaixa(limitar(k * 2.1 - i / n * 1.1));
 
-/* Digital: um tambor de publicações gira diante do aparelho; a da vez vem para a frente. */
-function digital(mat) {
-  const g = new THREE.Group(), r = sorteio(8);
-  const fone = new THREE.Group(); g.add(fone);
-  fone.add(malha(bloco(2.7, 5.2, .3, { raio: .42, quina: .08 }), mat.metal), malha(bloco(2.54, 5.04, .1, { raio: .36, quina: .03 }), mat.ceramica, 0, 0, .13));
-  const pecas = Array.from({ length: 9 }, (_, i) => {
-    const arte = tela(512, 360, (ctx, l, a) => {
-      const tons = [["#ff6a33", "#5a120a"], ["#17697a", "#0c2430"], ["#d9c9a4", "#b5472a"], ["#1c1c1f", "#3a3734"]][i % 4];
-      const d = ctx.createLinearGradient(0, a, l, 0); d.addColorStop(0, tons[0]); d.addColorStop(1, tons[1]); ctx.fillStyle = d; ctx.fillRect(0, 0, l, a);
-      ctx.fillStyle = "rgb(255 255 255 / .9)";
-      if (i % 3 === 0) { ctx.beginPath(); ctx.arc(l * .5, a * .46, 58, 0, 7); ctx.fill(); ctx.fillStyle = tons[1]; ctx.beginPath(); ctx.moveTo(l * .47, a * .37); ctx.lineTo(l * .56, a * .46); ctx.lineTo(l * .47, a * .55); ctx.fill(); }
-      else if (i % 3 === 1) for (let k = 0; k < 7; k++) { const h = 50 + r() * 190; ctx.beginPath(); ctx.roundRect(60 + k * 58, a - 40 - h, 36, h, 8); ctx.fill(); }
-      else for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.roundRect(56, 80 + k * 58, l * (.75 - k * .13), 26, 13); ctx.fill(); }
-    });
-    const p = new THREE.Group();
-    p.add(malha(bloco(2.16, 1.56, .12, { raio: .2, quina: .04 }), i % 4 === 3 ? mat.grafite : mat.areia));
-    const f = malha(bloco(1.98, 1.38, .02, { raio: .13, quina: .004 }), new THREE.MeshStandardMaterial({ map: textura(arte, { cor: true }), roughness: .5 }), 0, 0, .065);
-    const uv = f.geometry.attributes.uv, ps = f.geometry.attributes.position; for (let k = 0; k < uv.count; k++) uv.setXY(k, ps.getX(k) / 1.98 + .5, ps.getY(k) / 1.38 + .5);
-    p.add(f); g.add(p); return p;
-  });
-  g.rotation.y = -.42;
-  return { g, passo(t, k) {
-    pecas.forEach((p, i) => {
-      const a = ((i / pecas.length + t * .035) % 1) * TAU, z = Math.cos(a), frente = suave((z + .1) / 1.1);
-      p.position.set(.1 + frente * .25, Math.sin(a) * 2.2, -1 + z * 2 * k); p.rotation.x = -Math.sin(a) * .85;
-      p.visible = z > -.35; p.scale.setScalar(Math.max(.001, k * mistura(.62, 1, frente) * limitar((z + .35) * 4)));
-    });
-    fone.position.set(-.1, 0, -.55); fone.rotation.y = .06 * Math.sin(t * .5);
-  } };
-}
-
 /* Tech: chaves de metal e, entre elas, o código que se escreve linha por linha. */
 function tech(mat) {
   const g = new THREE.Group(), r = sorteio(31);
@@ -156,8 +125,8 @@ function data(mat) {
   } };
 }
 
-/* Impacto em gente: a decisão começa em uma pessoa e chega em todas. */
-function gente(mat) {
+/* Operações: o protocolo começa em um posto e chega em todos. */
+function operacoes(mat) {
   const g = new THREE.Group(), lugares = [[0, 0]]; [[7, 1.12], [13, 2.05], [19, 2.95]].forEach(([n, R], c) => { for (let i = 0; i < n; i++) { const a = i / n * TAU + c * .4; lugares.push([Math.cos(a) * R, Math.sin(a) * R]); } });
   const corpo = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.22, .42, 10, 28), pinta(), lugares.length), cabeca = new THREE.InstancedMesh(new THREE.SphereGeometry(.19, 28, 20), pinta(), lugares.length);
   for (const m of [corpo, cabeca]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); }
@@ -177,9 +146,30 @@ function gente(mat) {
   } };
 }
 
+/* Estratégia: três caminhos saem do mesmo ponto; um deles é escolhido e leva até o fim. */
+function estrategia(mat) {
+  const g = new THREE.Group(), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  g.add(malha(bloco(6.2, 4.6, .3, { raio: .4, quina: .07, deitado: true }), mat.ceramica, 0, -.3, 0));
+  for (let i = 0; i < 7; i++) g.add(malha(new THREE.BoxGeometry(.018, .012, 4.1), mat.metalEscuro, -2.7 + i * .9, -.13, 0, { sombra: false }));
+  const rotas = [[V(-2.5, .1, .2), V(-1.5, .12, -.5), V(-.4, .16, -1.55), V(1, .2, -1.5), V(2.3, .25, -1.6)], [V(-2.5, .1, .2), V(-1.3, .16, .25), V(-.1, .5, -.35), V(1.1, 1.05, .1), V(2.3, 1.7, 0)], [V(-2.5, .1, .2), V(-1.6, .12, .9), V(-.5, .14, 1.6), V(.9, .16, 1.2), V(2.3, .2, 1.6)]]
+    .map((pts, i) => { const curva = new THREE.CatmullRomCurve3(pts), tubo = malha(new THREE.TubeGeometry(curva, 120, i === 1 ? .1 : .065, 14), i === 1 ? mat.laranja : mat.metal); g.add(tubo); return { curva, tubo, n: tubo.geometry.index.count }; });
+  const marcos = rotas.flatMap(({ curva }, i) => [.34, .67].map((u) => { const p = curva.getPointAt(u), m = malha(new THREE.SphereGeometry(i === 1 ? .2 : .15, 28, 20), i === 1 ? mat.areia : mat.petroleo, p.x, p.y, p.z); g.add(m); return m; }));
+  const fins = rotas.map(({ curva }, i) => { const p = curva.getPointAt(1), a = p.y + .15, c = new THREE.Group(); c.position.set(p.x + .15, -.15, p.z);
+    c.add(malha(new THREE.CylinderGeometry(.5, .56, a, 56), i === 1 ? mat.cobre : mat.grafite, 0, a / 2, 0), malha(new THREE.CylinderGeometry(.44, .44, .1, 56), i === 1 ? mat.brasa : mat.metalEscuro, 0, a + .04, 0, { sombra: i !== 1 })); g.add(c); return c; });
+  const inicio = malha(new THREE.CylinderGeometry(.42, .5, .34, 56), mat.areia, -2.55, 0, .2); g.add(inicio);
+  const brilho = halo("#ff5a1f", 2.4, .6); brilho.position.set(2.45, 2.1, 0); g.add(brilho);
+  const bola = malha(new THREE.SphereGeometry(.17, 28, 20), mat.brasa, 0, 0, 0, { sombra: false }); bola.add(halo("#ff6a2a", 1.3, .8)); g.add(bola);
+  return { g, passo(t, k) {
+    g.rotation.set(.16, -.38 + Math.sin(t * .28) * .18, 0); g.position.y = -.4; g.scale.setScalar(.84);
+    rotas.forEach(({ tubo, n }, i) => tubo.geometry.setDrawRange(0, Math.floor(n / 6 * limitar(k * 1.7 - .5 - (i === 1 ? .2 : 0))) * 6));
+    marcos.forEach((m, i) => m.scale.setScalar(Math.max(.001, limitar(k * 5 - 3.4 - (i % 2) * .4)))); fins.forEach((c, i) => { c.scale.y = Math.max(.001, chega(k, i, 3)); });
+    const u = suave((t * .2) % 1); rotas[1].curva.getPointAt(u, bola.position); bola.position.y += .22; bola.visible = k > .9; brilho.material.opacity = k * (.35 + .35 * u);
+  } };
+}
+
 async function criar({ cena, camera, mat, quadro }) {
   luzes(cena, { sombra: 12 });
-  const pecas = [digital, tech, produto, ia, martech, business, data, gente].map((f) => { const casca = new THREE.Group(), p = f(mat); casca.add(p.g); cena.add(casca); return { ...p, casca }; });
+  const pecas = [tech, ia, produto, martech, data, business, operacoes, estrategia].map((f) => { const casca = new THREE.Group(), p = f(mat); casca.add(p.g); cena.add(casca); return { ...p, casca }; });
   const fundo = cena.children.find((m) => m.renderOrder === -10).material.uniforms;
   let atual = Number(quadro.dataset.etapa || 0);
   return ({ t, dt, ponteiro, l, a }) => {

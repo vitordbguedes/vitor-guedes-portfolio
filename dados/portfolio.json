@@ -169,11 +169,11 @@
    "id": "refresh-de-marca",
    "tipo": "case",
    "nome": {
-    "pt": "Refresh de marca e rotina de dados",
-    "en": "Brand refresh and data routine",
-    "es": "Refresh de marca y rutina de datos",
-    "it": "Brand refresh e routine dei dati",
-    "fr": "Refresh de marque et routine de données"
+    "pt": "Performance e rotina de dados",
+    "en": "Performance and data routine",
+    "es": "Performance y rutina de datos",
+    "it": "Performance e routine dei dati",
+    "fr": "Performance et routine de données"
    },
    "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/refresh-de-marca/"
   },
@@ -542,11 +542,11 @@
    "tema": "foco",
    "aspecto": "ferramenta",
    "texto": {
-    "pt": "Em MarTech e CRM, Vitor fez social listening e análise de sentimento no Buzzmonitor para oito marcas do ecossistema Smart Fit e reescreveu o protocolo de resposta ao detrator no CRM; as interações tratadas por analista foram de 60 para 120 por dia. Lê performance no Meta Business Suite e no Google Analytics e automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado.",
-    "en": "In MarTech and CRM, Vitor ran social listening and sentiment analysis in Buzzmonitor for eight brands in the Smart Fit ecosystem and rewrote the CRM response protocol for detractors; interactions handled per analyst went from 60 to 120 a day. He reads performance in Meta Business Suite and Google Analytics and automates in n8n: Pulse writes the weekly report and Contraprova investigates an indicator that moves off track.",
-    "es": "En MarTech y CRM, Vitor hizo social listening y análisis de sentimiento en Buzzmonitor para ocho marcas del ecosistema Smart Fit y reescribió el protocolo de respuesta al detractor en el CRM; las interacciones atendidas por analista pasaron de 60 a 120 por día. Lee el rendimiento en Meta Business Suite y Google Analytics y automatiza en n8n: Pulse escribe el informe semanal y Contraprova investiga el indicador que se sale de lo esperado.",
-    "it": "In MarTech e CRM, Vitor ha fatto social listening e analisi del sentiment su Buzzmonitor per otto marchi dell'ecosistema Smart Fit e ha riscritto il protocollo di risposta ai detrattori nel CRM; le interazioni gestite per analista sono passate da 60 a 120 al giorno. Legge le performance su Meta Business Suite e Google Analytics e automatizza in n8n: Pulse scrive il report settimanale e Contraprova indaga l'indicatore fuori dall'atteso.",
-    "fr": "En MarTech et CRM, Vitor a fait du social listening et de l'analyse de sentiment dans Buzzmonitor pour huit marques de l'écosystème Smart Fit et a réécrit le protocole de réponse aux détracteurs dans le CRM ; les interactions traitées par analyste sont passées de 60 à 120 par jour. Il lit la performance dans Meta Business Suite et Google Analytics et automatise dans n8n : Pulse rédige le rapport hebdomadaire et Contraprova enquête sur l'indicateur qui sort de l'attendu."
+    "pt": "Em MarTech, Vitor fez social listening e análise de sentimento no Buzzmonitor para oito marcas do ecossistema Smart Fit e reescreveu o protocolo de resposta ao detrator; as interações tratadas por analista foram de 60 para 120 por dia. Lê performance no Meta Business Suite e no Google Analytics e automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado.",
+    "en": "In MarTech, Vitor ran social listening and sentiment analysis in Buzzmonitor for eight brands in the Smart Fit ecosystem and rewrote the CRM response protocol for detractors; interactions handled per analyst went from 60 to 120 a day. He reads performance in Meta Business Suite and Google Analytics and automates in n8n: Pulse writes the weekly report and Contraprova investigates an indicator that moves off track.",
+    "es": "En MarTech, Vitor hizo social listening y análisis de sentimiento en Buzzmonitor para ocho marcas del ecosistema Smart Fit y reescribió el protocolo de respuesta al detractor en el CRM; las interacciones atendidas por analista pasaron de 60 a 120 por día. Lee el rendimiento en Meta Business Suite y Google Analytics y automatiza en n8n: Pulse escribe el informe semanal y Contraprova investiga el indicador que se sale de lo esperado.",
+    "it": "In MarTech, Vitor ha fatto social listening e analisi del sentiment su Buzzmonitor per otto marchi dell'ecosistema Smart Fit e ha riscritto il protocollo di risposta ai detrattori nel CRM; le interazioni gestite per analista sono passate da 60 a 120 al giorno. Legge le performance su Meta Business Suite e Google Analytics e automatizza in n8n: Pulse scrive il report settimanale e Contraprova indaga l'indicatore fuori dall'atteso.",
+    "fr": "En MarTech, Vitor a fait du social listening et de l'analyse de sentiment dans Buzzmonitor pour huit marques de l'écosystème Smart Fit et a réécrit le protocole de réponse aux détracteurs dans le CRM ; les interactions traitées par analyste sont passées de 60 à 120 par jour. Il lit la performance dans Meta Business Suite et Google Analytics et automatise dans n8n : Pulse rédige le rapport hebdomadaire et Contraprova enquête sur l'indicateur qui sort de l'attendu."
    },
    "estado": "declarado",
    "fonte": {
@@ -2204,11 +2204,11 @@
    "tema": "competencias",
    "aspecto": "resumo",
    "texto": {
-    "pt": "Estratégia e marketing: brand strategy e planejamento, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting.",
-    "en": "Strategy and marketing: brand strategy and planning, consumer insights and social listening, CRM and customer experience, trendjacking and brand safety, copywriting.",
-    "es": "Estrategia y marketing: brand strategy y planificación, consumer insights y social listening, CRM y customer experience, trendjacking y brand safety, copywriting.",
-    "it": "Strategia e marketing: brand strategy e pianificazione, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting.",
-    "fr": "Stratégie et marketing : brand strategy et planification, consumer insights et social listening, CRM et customer experience, trendjacking et brand safety, copywriting."
+    "pt": "Business e estratégia: business case, planejamento e priorização, consumer insights e social listening, customer experience, avaliação de cenário e de risco.",
+    "en": "Business and strategy: business cases, planning and prioritization, consumer insights and social listening, customer experience, scenario and risk assessment.",
+    "es": "Business y estrategia: business case, planificación y priorización, consumer insights y social listening, customer experience, evaluación de escenario y de riesgo.",
+    "it": "Business e strategia: business case, pianificazione e priorità, consumer insights e social listening, customer experience, valutazione di scenario e di rischio.",
+    "fr": "Business et stratégie : business case, planification et priorisation, consumer insights et social listening, customer experience, évaluation du contexte et du risque."
    },
    "estado": "declarado",
    "fonte": {
@@ -2624,11 +2624,11 @@
    "tema": "bit",
    "aspecto": "resumo",
    "texto": {
-    "pt": "Bit é o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta.",
-    "en": "Bit is the assistant that answers questions about Vitor's work and shows the passage that supports each answer.",
-    "es": "Bit es el asistente que responde sobre el trabajo de Vitor y muestra el fragmento que sustenta cada respuesta.",
-    "it": "Bit è l'assistente che risponde sul lavoro di Vitor e mostra il passaggio che sostiene ogni risposta.",
-    "fr": "Bit est l'assistant qui répond sur le travail de Vitor et montre l'extrait qui appuie chaque réponse."
+    "pt": "Bit é o robozinho deste site, o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta.",
+    "en": "Bit is the little robot on this site, the assistant that answers questions about Vitor's work and shows the passage that supports each answer.",
+    "es": "Bit es el robotito de este sitio, el asistente que responde sobre el trabajo de Vitor y muestra el fragmento que sustenta cada respuesta.",
+    "it": "Bit è il robottino di questo sito, l'assistente che risponde sul lavoro di Vitor e mostra il passaggio che sostiene ogni risposta.",
+    "fr": "Bit est le petit robot de ce site, l'assistant qui répond sur le travail de Vitor et montre l'extrait qui appuie chaque réponse."
    },
    "estado": "declarado",
    "fonte": {

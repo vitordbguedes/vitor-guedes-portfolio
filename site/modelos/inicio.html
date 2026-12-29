@@ -15,19 +15,18 @@
   </figure>
   <div class="abertura-palco" aria-hidden="true"></div>
   <div class="fala">
-    <p class="rotulo">{{ t.abertura.rotulo }}</p>
-    <h1>{{ t.abertura.titulo }}</h1>
+    <h1 lang="en">{% for linha in t.abertura.titulo %}<span>{{ linha }}</span>{{ ' ' if not loop.last }}{% endfor %}</h1>
     <p class="abertura-texto">{{ t.abertura.texto }}</p>
     <div class="acoes">
       <a class="botao" href="#cases">{{ t.abertura.cases }}{{ ic.seta() }}</a>
       <a class="botao vazado" href="#projects">{{ t.abertura.projetos }}</a>
     </div>
   </div>
-  <ol class="disciplinas">
-    {% for nome, texto in t.abertura.disciplinas %}
-    <li>{{ num(loop.index) }}<b>{{ nome }}</b><span>{{ texto }}</span></li>
+  <ul class="impacto">
+    {% for valor, texto in t.abertura.numeros %}
+    <li><b class="numero">{{ valor }}</b><span>{{ texto | notas }}</span></li>
     {% endfor %}
-  </ol>
+  </ul>
 </section>
 
 <section class="secao" id="focus" aria-labelledby="t-focus">
@@ -97,28 +96,21 @@
     <figure class="cena cena-processo" data-cena="processo" data-etapa="0" role="img" aria-label="{{ t.construo.cena }}"></figure>
     <ol class="etapas" aria-label="{{ t.construo.escolher }}">{% for a, b in t.construo.etapas %}<li{% if loop.first %} class="ativa"{% endif %}><button type="button" data-ir="{{ loop.index0 }}">{{ num(loop.index) }}<b>{{ a }}</b><span>{{ b }}</span></button></li>{% endfor %}</ol>
   </div>
-  <div class="camadas">
-    {% for camada in t.construo.camadas %}
-    <article>
-      <h3>{{ camada.nome }}</h3>
-      <ul>{% for x in camada['itens'] %}<li>{{ x }}</li>{% endfor %}</ul>
-    </article>
-    {% endfor %}
+  <div class="principios">
+    <h3>{{ t.construo.principios }}</h3>
+    <dl class="metodo">
+      {% for a, b in t.metodo.itens %}
+      <div><dt>{{ a }}</dt><dd>{{ b }}</dd></div>
+      {% endfor %}
+    </dl>
   </div>
-  <p class="ferramentas"><b>{{ t.abertura.stack }}</b> {% for s in c.stack %}<span>{{ s }}</span>{% endfor %}</p>
-  <h3 class="sub">{{ t.construo.principios }}</h3>
-  <dl class="metodo">
-    {% for a, b in t.metodo.itens %}
-    <div><dt>{{ a }}</dt><dd>{{ b }}</dd></div>
-    {% endfor %}
-  </dl>
 </section>
 
 <section class="secao" id="projects" aria-labelledby="t-projects">
   <header><h2 id="t-projects">{{ t.projetos.titulo }}</h2><p>{{ t.projetos.texto | notas }} {{ t.projetos['todos_no_ar' if todos_no_ar else 'entrando_no_ar'] }}</p></header>
   {% for g in t.projetos.grupos %}
   <div class="grupo">
-    <div class="grupo-nome">{{ num(loop.index) }}<h3>{{ g.nome }}</h3><p>{{ g.texto }}</p></div>
+    <div class="grupo-nome"><h3>{{ g.nome }}</h3><p>{{ g.texto }}</p></div>
     <div class="grupo-itens">
       {% for id in c.projetos.grupos[loop.index0] %}{% set p = projetos[id] %}
       <article class="projeto{{ '' if p.tela else ' so-texto' }}" id="p-{{ id }}">
@@ -131,6 +123,7 @@
           <div><dt>{{ t.projetos.dados }}</dt><dd>{{ t.projetos.tipos_dados[p.dados] }}</dd></div>
           {% if p.stack %}<div><dt>{{ t.projetos.stack }}</dt><dd>{{ p.stack | join(', ') }}</dd></div>{% endif %}
           {% if p.jogo %}<div><dt>{{ t.projetos.jogo }}</dt><dd><a class="mais jogo" href="{{ p.jogo | endereco_projeto(t.codigo, raiz) }}" target="_blank" rel="noopener">{{ t.projetos.jogar }}{{ ic.seta() }}</a></dd></div>{% endif %}
+          {% if p.conversa is defined %}<div class="em-tela"><dt>{{ t.projetos.conversa }}</dt><dd><button type="button" class="mais jogo" data-abrir-bit>{{ t.projetos.conversar }}{{ ic.seta() }}</button></dd></div>{% endif %}
           {% if p.repo %}<div><dt>{{ t.projetos.codigo }}</dt><dd><a class="repo" href="{{ p.repo }}">{{ p.repo | replace('https://github.com/', '') }}</a></dd></div>{% endif %}
         </dl>
       </article>
@@ -163,7 +156,7 @@
   <div class="lideranca">
     {% for l in t.lideranca.itens %}
     <article>
-      <p class="numero">{{ l.valor }} <small>{{ l.unidade }}</small></p>
+      <ul class="numeros">{% for valor, unidade in l.numeros %}<li><b class="numero">{{ valor }}</b><span>{{ unidade }}</span></li>{% endfor %}</ul>
       <h3>{{ l.onde }}</h3>
       <p class="cargo">{{ l.cargo }}{% if l.quando is defined %}<br>{{ l.quando }}{% endif %}</p>
       <p>{{ l.texto }}</p>
@@ -180,7 +173,7 @@
   <div class="competencias">
     {% for g in t.competencias.grupos %}
     <div>
-      <div class="competencia-nome">{{ num(loop.index) }}<h3>{{ g.nome }}</h3><p class="resumo">{{ g.resumo }}</p></div>
+      <div class="competencia-nome"><h3>{{ g.nome }}</h3><p class="resumo">{{ g.resumo }}</p></div>
       <ul>
         {% for nome, onde in g['itens'] %}
         <li><b>{{ nome }}</b><span>{% for o in onde %}{{ prova(o) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
@@ -196,7 +189,7 @@
   <header><h2 id="t-education">{{ t.formacao.titulo }}</h2><p class="curso">{% for id in c.formacao_logos.curso %}{{ logo(id) }}{% endfor %}<span>{{ t.formacao.curso }}<br>{{ t.formacao.instituicao }}</span></p></header>
   <div class="formacao">
     <div class="tcc">
-      <figure class="pb"><img src="{{ raiz }}assets/img/tcc.jpg" width="1400" height="1084" alt="{{ t.formacao.tcc_foto }}" loading="lazy"><figcaption>{{ t.formacao.tcc_legenda }}</figcaption></figure>
+      <figure class="retrato"><img src="{{ raiz }}assets/img/tcc.jpg" width="1400" height="1084" alt="{{ t.formacao.tcc_foto }}" loading="lazy"><figcaption>{{ t.formacao.tcc_legenda }}</figcaption></figure>
       <div><h3>{{ t.formacao.tcc_titulo }}</h3><p>{{ t.formacao.tcc_texto }}</p></div>
     </div>
     <div>
@@ -216,10 +209,12 @@
 </section>
 
 <section class="secao" id="about" aria-labelledby="t-about">
-  <header><h2 id="t-about">{{ t.sobre.titulo }}</h2></header>
-  <div class="sobre">
-    <div class="sobre-texto">{% for p in t.sobre.texto %}<p>{{ p }}</p>{% endfor %}</div>
-  </div>
+  <header><h2 id="t-about">{{ t.sobre.titulo }}</h2><p class="sobre-abre">{{ t.sobre.abre }}</p></header>
+  <dl class="sobre">
+    {% for nome, texto in t.sobre.linhas %}
+    <div><dt>{{ nome }}</dt><dd>{{ texto }}</dd></div>
+    {% endfor %}
+  </dl>
 </section>
 
 <section class="secao" id="contact" aria-labelledby="t-contact">

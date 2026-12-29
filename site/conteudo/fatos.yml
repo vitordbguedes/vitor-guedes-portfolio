@@ -70,7 +70,7 @@ fatos:
   - id: foco.acao.ia
     texto: {pt: "Nos produtos com IA, Vitor usa LLMs via API (Claude ou Gemini) e constrói com agentes de IA. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução."}
   - id: foco.ferramenta.martech
-    texto: {pt: "Em MarTech e CRM, Vitor fez social listening e análise de sentimento no Buzzmonitor para oito marcas do ecossistema Smart Fit e reescreveu o protocolo de resposta ao detrator no CRM; as interações tratadas por analista foram de 60 para 120 por dia. Lê performance no Meta Business Suite e no Google Analytics e automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado."}
+    texto: {pt: "Em MarTech, Vitor fez social listening e análise de sentimento no Buzzmonitor para oito marcas do ecossistema Smart Fit e reescreveu o protocolo de resposta ao detrator; as interações tratadas por analista foram de 60 para 120 por dia. Lê performance no Meta Business Suite e no Google Analytics e automatiza em n8n: o Pulse escreve o relatório semanal e o Contraprova investiga indicador fora do esperado."}
   - id: foco.acao.dados
     texto: {pt: "Para Vitor, dado serve para decidir: o caminho é KPI, causa raiz e plano de ação. No refresh de marca, 8,7 exibições por conta alcançada mostraram público repetido, e não falta de post. Trabalha com SQL, Python, Power BI, Excel avançado, Google Analytics e Meta Business Suite."}
   - id: foco.acao.negocio
@@ -323,7 +323,7 @@ fatos:
   - id: idiomas.resumo.niveis
     texto: {pt: "Inglês fluente, C2, com 100% no EF English Test. Espanhol intermediário, B1. Francês e italiano básicos, A1."}
   - id: competencias.resumo.estrategia
-    texto: {pt: "Estratégia e marketing: brand strategy e planejamento, consumer insights e social listening, CRM e customer experience, trendjacking e brand safety, copywriting."}
+    texto: {pt: "Business e estratégia: business case, planejamento e priorização, consumer insights e social listening, customer experience, avaliação de cenário e de risco."}
   - id: competencias.ferramenta.dados
     texto: {pt: "Dados: KPIs, causa raiz e plano de ação, Google Analytics, Meta Business Suite, Buzzmonitor, SQL, PostgreSQL, Python, Power BI e Excel avançado."}
   - id: competencias.ferramenta.ia
@@ -369,7 +369,7 @@ fatos:
   - id: flights.contexto.origem
     texto: {pt: "FlightS nasceu para uso próprio, na compra de uma passagem com data e turno específicos, e depois foi aberto a qualquer rota."}
   - id: bit.resumo.produto
-    texto: {pt: "Bit é o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta."}
+    texto: {pt: "Bit é o robozinho deste site, o assistente que responde sobre o trabalho de Vitor e mostra o trecho que sustenta cada resposta."}
   - id: criativa.resumo.produto
     texto: {pt: "crIAtiva lê um briefing e mostra o que ele pede em imagem, com o motivo de cada escolha. É um protótipo, com briefings fictícios."}
 

@@ -113,6 +113,7 @@ projetos:
       dados: portfolio
       stack: [TypeScript, React, Three.js, Vite]
       site: p/bit/
+      conversa: true
     criativa:
       nome: crIAtiva
       estado: prototipo
@@ -138,5 +139,3 @@ formacao_logos:
   certificados: [[santander], [santander, miami], [fasouza], [fundacao-bradesco], [udemy]]
   ingles: [ef]
 
-# Ferramentas em uso nos cases e projetos, listadas em Como eu construo.
-stack: [Claude Code, Claude, Gemini, n8n, SQL, PostgreSQL, Python, React, TypeScript, Vite, GitHub Actions, APIs REST, Buzzmonitor, Meta Business Suite, Google Analytics, Power BI, Excel, three.js]
