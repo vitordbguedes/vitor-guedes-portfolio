@@ -79,6 +79,7 @@ projetos:
       dados: simulados
       stack: [React, TypeScript, Three.js]
       site: https://vitordbguedes.github.io/projeto-ant/
+      teste: https://vitordbguedes.github.io/projeto-ant/#minha
       repo: https://github.com/vitordbguedes/projeto-ant
     pulse:
       nome: Pulse
@@ -86,7 +87,7 @@ projetos:
       dados: simulados
       stack: [n8n, TypeScript, Claude via API]
       site: p/pulse/
-      teste: p/pulse/#relatorio
+      teste: p/pulse/#usar
     comer-fora-ia:
       nome: A mesa compartilhada
       estado: prototipo_independente

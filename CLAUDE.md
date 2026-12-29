@@ -78,11 +78,12 @@ A base de conhecimento em `api/src/kb.js` é a última gerada pelo site antigo.
 
 ## Pedidos de Vitor em 29/12/2026, à tarde
 
-- **Nome completo** só no rodapé (logo e copyright), no título da aba e nas imagens de compartilhamento. No topo e nos cases fica só o símbolo; no Bit, "Vitor".
+- **Nome completo** só no rodapé (logo e copyright), no título da aba (na página inicial, só o nome) e nas imagens de compartilhamento. No topo e nos cases fica só o símbolo; no Bit, "Vitor".
 - **Símbolo:** disco com o V vazado e o G na barra da direita. O desenho está em `site/modelos/icones.html` e `site/imagens/icone.svg`.
-- **Como eu construo:** `cena-processo.js` tem uma figura por etapa, e a volta inteira dura 5,8 s (tempos em `site.js` e `site.css`).
+- **Como eu construo:** `cena-processo.js` tem uma figura por etapa, e a volta inteira dura 11 s (tempos em `site.js` e `site.css`).
 - **Formação:** "Bacharelado em Publicidade e Propaganda" em uma linha, universidade e "2023 — 2026" na de baixo. É o único travessão do site.
 - **Logos de instituições:** PNG recortado, sem caixa branca.
 - **Bit:** sem subtítulo nem nota; abre com "Oi! Eu sou o Bit, assistente do Vitor." (`ui.ola`) e o convite do motor.
 - **Teste no card:** o campo `teste` em `comum.yml` leva à parte do projeto que aceita os dados de quem visita; o texto do botão fica em `projetos.testes`, nas cinco línguas.
 - **`p/`:** só `bit`, `contraprova`, `isca`, `pulse` e `quiz-de-capsulas` têm build ali. As outras pastas redirecionam para o endereço próprio do projeto.
+- **Barra de atalhos:** fechada, é só o disco da logo; com o ponteiro (ou o foco do teclado) ela se estende para os dois lados sem tirar a logo do lugar, e o clique leva ao início. Em tela estreita ou de toque, o disco abre a gaveta.

@@ -49,6 +49,13 @@ async function teste(nome, corpo, { em = navegador, ...opcoes } = {}) {
   } finally { await contexto.close(); }
 }
 
+// A barra só mostra os links com o ponteiro sobre o disco.
+const pelaBarra = async (pagina, link) => {
+  await pagina.mouse.move(5, 500);
+  await pagina.hover(".topo .marca");
+  await pagina.click(".topo " + link);
+};
+
 await teste("nenhuma página rola para o lado, de 320 a 1920 px", async (pagina) => {
   for (const idioma of IDIOMAS) for (const caminho of PAGINAS) {
     await pagina.goto(BASE + idioma + caminho);
@@ -158,13 +165,29 @@ await teste("o menu do celular abre, leva à seção e fecha", async (pagina) =>
   assert.equal(await pagina.$eval(".gaveta", (g) => g.open), false);
 }, { viewport: { width: 390, height: 844 }, hasTouch: true });
 
+await teste("a barra é só o disco, abre com o ponteiro sem tirar a logo do lugar e fecha ao sair", async (pagina) => {
+  await pagina.goto(BASE);
+  const largura = () => pagina.$eval(".topo", (e) => Math.round(e.getBoundingClientRect().width));
+  const centro = () => pagina.$eval(".topo .marca", (e) => { const r = e.getBoundingClientRect(); return Math.round(r.x + r.width / 2); });
+  const antes = await centro();
+  assert.equal(await largura(), 60);
+  await pagina.hover(".topo .marca");
+  await pagina.waitForFunction(() => document.querySelector(".topo").getBoundingClientRect().width > 700);
+  await pagina.waitForTimeout(700);
+  assert.ok(Math.abs(await centro() - antes) <= 1, "a logo saiu do lugar");
+  await pagina.click('.topo .secoes a[href="#education"]');
+  assert.ok(pagina.url().endsWith("#education"));
+  await pagina.mouse.move(640, 700);
+  await pagina.waitForFunction(() => Math.round(document.querySelector(".topo").getBoundingClientRect().width) === 60);
+}, { viewport: { width: 1280, height: 800 } });
+
 await teste("trocar de idioma mantém a página e a seção", async (pagina) => {
   await pagina.goto(BASE + "cases/smart-fit/");
-  await pagina.click('.idiomas a[lang="fr"]');
+  await pelaBarra(pagina, '.idiomas a[lang="fr"]');
   await pagina.waitForURL("**/fr/cases/smart-fit/");
   assert.equal(await pagina.evaluate(() => localStorage.getItem("vg-lang")), "fr");
   await pagina.goto(BASE + "en/#projects");
-  await pagina.click('.idiomas a[lang="it"]');
+  await pelaBarra(pagina, '.idiomas a[lang="it"]');
   await pagina.waitForURL("**/it/#projects");
 });
 
@@ -173,7 +196,7 @@ await teste("quem já escolheu um idioma cai nele; português continua acessíve
   await pagina.goto("about:blank");
   await pagina.goto(BASE);
   await pagina.waitForURL("**/en/");
-  await pagina.click('.idiomas a[data-idioma-alvo="pt"]');
+  await pelaBarra(pagina, '.idiomas a[data-idioma-alvo="pt"]');
   await pagina.waitForURL(BASE);
   assert.equal(await pagina.$eval("body", (b) => b.dataset.idioma), "pt");
 });

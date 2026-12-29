@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ titulo }}</title>
+<title>{{ titulo if pagina else "Vitor Guedes" }}</title>
 {% if previa %}<meta name="claude:search" content="{{ t.meta.descricao }}">
 {% endif %}<meta name="description" content="{{ descricao }}">
 <meta name="author" content="{{ t.meta.autor }}">
@@ -22,8 +22,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{{ raiz }}assets/img/icone.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ raiz }}assets/img/icone-180.png">
+<link rel="icon" href="{{ raiz }}assets/img/icone.svg?v={{ versao }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ raiz }}assets/img/icone-180.png?v={{ versao }}">
 <link rel="preload" href="{{ raiz }}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ raiz }}assets/css/site.css?v={{ versao }}">
 {% block cabeca %}{% endblock %}
@@ -33,8 +33,9 @@
 {% import "icones.html" as ic %}
 {{ ic.sprite() }}
 {% set inicio = '' if not pagina else ir(t.codigo, '') %}
-{% macro itens() %}
-{% for alvo, chave in [('focus', 'atuacao'), ('impact', 'resultados'), ('cases', 'cases'), ('projects', 'projetos'), ('experience', 'experiencia'), ('contact', 'contato')] %}
+{% set secoes = [('focus', 'atuacao'), ('impact', 'resultados'), ('cases', 'cases'), ('projects', 'projetos'), ('experience', 'experiencia'), ('education', 'formacao'), ('contact', 'contato')] %}
+{% macro itens(lista) %}
+{% for alvo, chave in lista %}
 <li><a href="{{ inicio }}#{{ alvo }}">{{ t.nav[chave] }}</a></li>
 {% endfor %}
 {% endmacro %}
@@ -43,14 +44,15 @@
 <li><a href="{{ ir(l, pagina) }}" lang="{{ textos[l].html }}" hreflang="{{ textos[l].html }}" data-idioma-alvo="{{ l }}" title="{{ textos[l].nome_idioma }}"{% if l == t.codigo %} aria-current="true"{% endif %}>{{ l | upper }}</a></li>
 {% endfor %}
 {% endmacro %}
+{# Fechada, a barra é só o disco. Com ponteiro ela se estende para os dois lados; no toque, o disco abre a gaveta. #}
 <header class="topo">
-  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="Vitor Guedes">{{ ic.selo() }}</a>
-  <nav class="secoes" aria-label="{{ t.nav.principal }}"><ul>{{ itens() }}</ul></nav>
-  <nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav>
+  <nav class="secoes lado" aria-label="{{ t.nav.principal }}"><ul>{{ itens(secoes[:5]) }}</ul></nav>
+  <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="{{ t.nav.inicio }}">{{ ic.selo() }}</a>
+  <div class="secoes lado"><div><ul>{{ itens(secoes[5:]) }}</ul><nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav></div></div>
   <details class="gaveta">
-    <summary>{{ t.nav.menu }}</summary>
+    <summary aria-label="{{ t.nav.menu }}">{{ ic.selo() }}</summary>
     <div>
-      <ul>{{ itens() }}</ul>
+      <ul><li><a href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}">{{ t.nav.inicio }}</a></li>{{ itens(secoes) }}</ul>
       <ul class="linha" aria-label="{{ t.nav.idioma }}">{{ idiomas() }}</ul>
     </div>
   </details>

@@ -100,7 +100,7 @@ itens:
     chaves: [camila, agência atual, cargo atual, emprego atual, empresa atual, onde trabalha, régua de conteúdo, relatório de performance, ativos por mês, três contas]
   como-entrou:
     q: Como ele conseguiu cada trabalho?
-    a: "Na Elife, Vitor entrou na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado. O trabalho em brand strategy nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
+    a: "Na Elife, Vitor entrou na quarta candidatura. Entre uma e outra, estudou e se desenvolveu por conta própria até entrar. O trabalho em brand strategy nasceu de uma das relações que ele construiu no Prêmio Prisma, onde cuidou dos dez jurados e palestrantes. O portfólio não conta como ele chegou à Agência Hoom Interativa; essa vale perguntar direto a ele."
     variantes: [Como ele entrou na Elife, Como ele chegou à Camila, Como ele foi contratado, Como ele entrou na Hoom]
     chaves: [como entrou, como conseguiu, contratado, candidatura, quarta candidatura, contratação, chegou na camila, entrou na elife, processo seletivo]
   elife:

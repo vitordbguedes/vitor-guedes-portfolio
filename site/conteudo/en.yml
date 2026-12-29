@@ -18,6 +18,7 @@ nav:
   cases: Cases
   projetos: Projects
   experiencia: Experience
+  formacao: Education
   competencias: Skills
   sobre: About
   contato: Contact
@@ -390,6 +391,7 @@ projetos:
   conversar: "Talk to Bit"
   teste: "Try it"
   testes:
+    projeto-ant: "Set it up with my operation"
     isca: "Paste a message I received"
     contraprova: "Try it with my spreadsheet"
     pulse: "Try it with my numbers"

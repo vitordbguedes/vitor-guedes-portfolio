@@ -154,11 +154,17 @@ class Marcacao(unittest.TestCase):
         for campo in ("titulo", "descricao"):
             vistos = {}
             for nome, pagina in NORMAIS.items():
-                texto = pagina.titulo if campo == "titulo" else pagina.metas["description"]
+                # Na aba da página inicial fica só o nome, nas cinco línguas: o título que se compara é o de compartilhamento.
+                texto = pagina.metas["og:title"] if campo == "titulo" else pagina.metas["description"]
                 with self.subTest(campo=campo, pagina=nome):
                     self.assertTrue(texto.strip())
                     self.assertNotIn(texto, vistos)
                 vistos[texto] = nome
+
+    def test_aba_da_pagina_inicial_tem_so_o_nome(self):
+        for nome, pagina in NORMAIS.items():
+            if nome.count("/") <= 1 and nome.endswith("index.html"):
+                self.assertEqual(pagina.titulo, "Vitor Guedes", nome)
 
     def test_cada_pagina_aponta_as_cinco_linguas(self):
         for nome, pagina in NORMAIS.items():

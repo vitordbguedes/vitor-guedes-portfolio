@@ -18,6 +18,7 @@ nav:
   cases: Casos
   projetos: Proyectos
   experiencia: Experiencia
+  formacao: Formación
   competencias: Competencias
   sobre: "Sobre mí"
   contato: Contacto
@@ -390,6 +391,7 @@ projetos:
   conversar: "Hablar con Bit"
   teste: "Prueba"
   testes:
+    projeto-ant: "Armarlo con mi operación"
     isca: "Pegar el mensaje que recibí"
     contraprova: "Probar con mi planilla"
     pulse: "Probar con mis números"

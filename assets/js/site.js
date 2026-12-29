@@ -57,8 +57,8 @@
   if (oficina) {
     const cena = um("[data-cena]", oficina), lista = um(".etapas", oficina), etapas = todos("li", lista);
     let atual = 0, relogio = 0, solta = !calmo, visivel = false;
-    // A volta inteira dura 5,8 s: sete etapas de 0,65 s e um respiro no resultado. O mesmo tempo está em site.css.
-    const PASSO = 650, FINAL = 1250;
+    // A volta inteira dura 11 s: sete etapas de 1,3 s e um respiro no resultado. O mesmo tempo está em site.css.
+    const PASSO = 1300, FINAL = 1900;
     const ir = (n) => {
       atual = (n + etapas.length) % etapas.length;
       cena.dataset.etapa = atual;

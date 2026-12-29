@@ -150,19 +150,19 @@ async function criar({ cena, camera, mat, quadro }) {
     const parado = dt === 0 || CALMO, alvo = Number(quadro.dataset.etapa || 0);
     if (alvo !== etapa) { etapa = alvo; desde = t; }
     const s = parado ? 9 : Math.max(0, t - desde);   // segundos nesta etapa: a animação dela não depende da barra ao lado
-    peso.forEach((v, k) => { const fim = k === etapa ? 1 : 0; peso[k] = parado ? fim : mistura(v, fim, 1 - Math.exp(-dt * 13)); });
-    const varre = parado ? 12.6 : s < .55 ? mistura(-.8, 12.6, suave(s / .5)) : 5.9 + 6.7 * Math.cos((s - .55) * 2.2);
+    peso.forEach((v, k) => { const fim = k === etapa ? 1 : 0; peso[k] = parado ? fim : mistura(v, fim, 1 - Math.exp(-dt * 7.5)); });
+    const varre = parado ? 12.6 : s < 1 ? mistura(-.8, 12.6, suave(s / .95)) : 5.9 + 6.7 * Math.cos((s - 1) * 1.6);
 
     for (let i = 0; i < CUBOS; i++) {
       const f = F[etapa][i], v = agora[i], m = mudas[i];
       let [x, y, z] = f.p, e = f.e; c0.copy(f.c);
-      if (f.m === "falta") e *= 1 + .35 * Math.sin(s * 9 - f.y);
-      if (f.m === "passou") y += U * (.55 + .2 * Math.sin(s * 5));
-      if (f.m === "texto") e *= limitar((s - .12) * 34 - f.n * .8, .001);
+      if (f.m === "falta") e *= 1 + .35 * Math.sin(s * 6 - f.y);
+      if (f.m === "passou") y += U * (.55 + .2 * Math.sin(s * 3.6));
+      if (f.m === "texto") e *= limitar((s - .25) * 20 - f.n * .8, .001);
       if (f.m === "caso" && f.y < varre) c0.copy(f.n ? cor.v : cor.p).lerp(cor.e, f.n ? 0 : .35);
       if (f.m === "visto") { const k = suave((varre - f.y) / 1.5); e = Math.max(.001, k * f.e); z += (1 - k) * .8; }
-      if (f.m === "barra") y = BASE + f.y * U * mistura(.15, 1, suave(s * 3.4 - f.n * .22));
-      const k = parado ? 1 : 1 - Math.exp(-dt * (11 + m[0] * 9));
+      if (f.m === "barra") y = BASE + f.y * U * mistura(.15, 1, suave(s * 1.9 - f.n * .22));
+      const k = parado ? 1 : 1 - Math.exp(-dt * (5.5 + m[0] * 5));
       v.p[0] = mistura(v.p[0], x, k); v.p[1] = mistura(v.p[1], y, k); v.p[2] = mistura(v.p[2], z, k); v.e = mistura(v.e, e, k); v.c.lerp(c0, k);
       const longe = Math.min(1, Math.hypot(x - v.p[0], y - v.p[1]) * .7);
       o.position.set(v.p[0], v.p[1], v.p[2] + longe * (m[1] - .3) * .9); o.rotation.set(longe * m[1] * 2, longe * m[2] * 2, 0);
@@ -170,13 +170,13 @@ async function criar({ cena, camera, mat, quadro }) {
     }
     cubos.instanceMatrix.needsUpdate = true; cubos.instanceColor.needsUpdate = true; o.rotation.set(0, 0, 0);
 
-    const [w1, , w3, w4, w5, w6, w7, w8] = peso, pulso = .5 + .5 * Math.cos(s * 9), ver = (m, w) => { m.visible = w > .02; };
+    const [w1, , w3, w4, w5, w6, w7, w8] = peso, pulso = .5 + .5 * Math.cos(s * 6), ver = (m, w) => { m.visible = w > .02; };
     alarme.material.opacity = w1 * (.25 + .4 * pulso); luzA.intensity = w1 * (8 + 26 * pulso);
     ver(limite, w3); limite.position.y = BASE + (LIMITE - .28) * U + (1 - w3) * 3; limite.scale.setScalar(mistura(.8, 1, w3));
     ver(painel, w4); painel.position.y = .25 - (1 - w4) * .6; painel.scale.setScalar(Math.max(.001, w4));
     ver(nuc, w5); nuc.scale.setScalar(Math.max(.001, w5) * (1 + .07 * Math.sin(s * 7))); nuc.children[1].rotation.set(t * .8, t * 1.2, 0); luzN.intensity = 16 * w5;
     ver(leitor, w6); leitor.position.y = BASE + varre * U; leitor.scale.setScalar(Math.max(.001, w6));
-    const sobe = w7 * (parado ? .75 : mistura(-.1, .75, suave(s / .5)) + .07 * Math.sin(s * 6));
+    const sobe = w7 * (parado ? .75 : mistura(-.1, .75, suave(s / 1)) + .06 * Math.sin(s * 4));
     ver(fogo, w7); fogo.position.set(0, BASE - .15, 0); fogo.scale.set(w7, Math.max(.001, w7 * (.85 + .15 * Math.sin(t * 38))), w7);
     ver(medidor, w8); medidor.rotation.y = t * .1;
     for (let i = 0; i < Q; i++) {
