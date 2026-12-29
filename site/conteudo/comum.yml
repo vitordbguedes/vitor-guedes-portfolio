@@ -74,7 +74,7 @@ projetos:
       nome: Projeto ANT
       estado: mvp
       dados: simulados
-      stack: [React, TypeScript, Vite]
+      stack: [React, TypeScript, Three.js]
       site: p/projeto-ant/
     pulse:
       nome: Pulse
