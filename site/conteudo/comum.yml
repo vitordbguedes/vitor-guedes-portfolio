@@ -9,8 +9,9 @@ idiomas: [pt, en, es, it, fr]
 
 contato:
   email: vitordbguedes@gmail.com
-  whatsapp: "5571981937734"
-  whatsapp_texto: "+55 71 98193-7734"
+  # O número nunca aparece escrito: o site, o PDF e o Bit apontam para whatsapp/, e só essa página leva à conversa.
+  # Para trocar de número, mude esta linha e gere o site. Os PDFs não precisam ser refeitos.
+  whatsapp: https://wa.me/5571981937734
   linkedin: https://www.linkedin.com/in/vitormbguedes
   linkedin_texto: linkedin.com/in/vitormbguedes
   github: https://github.com/vitordbguedes
@@ -107,7 +108,8 @@ projetos:
       estado: mvp
       dados: simulados
       stack: [Python, GitHub Actions, Gemini, Telegram]
-      site: p/flights/
+      site: https://vitordbguedes.github.io/flights/
+      repo: https://github.com/vitordbguedes/flights
     bit:
       nome: Bit
       estado: prototipo

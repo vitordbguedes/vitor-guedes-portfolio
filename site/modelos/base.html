@@ -60,7 +60,7 @@
 </main>
 <footer class="rodape">
   <div class="rodape-linha">
-    {{ ic.canais(c, t) }}
+    {{ ic.canais(c, t, raiz, previa) }}
     <ul class="rodape-links">
       <li><a href="{{ inicio }}#notes">{{ t.nav.notas }}</a></li>
       {% if not previa %}<li><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.rodape.pdf }}</a></li>{% endif %}

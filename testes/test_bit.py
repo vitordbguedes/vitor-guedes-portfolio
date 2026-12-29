@@ -244,7 +244,7 @@ class Publicado(unittest.TestCase):
         for idioma, banco in PUBLICADOS.items():
             with self.subTest(idioma=idioma):
                 hrefs = {link["href"] for link in banco["redirecionar"]["contato"]}
-                self.assertEqual({"https://wa.me/5571981937734", "mailto:vitordbguedes@gmail.com",
+                self.assertEqual({"https://vitordbguedes.github.io/vitor-guedes-portfolio/whatsapp/", "mailto:vitordbguedes@gmail.com",
                                   "https://www.linkedin.com/in/vitormbguedes", "https://github.com/vitordbguedes"}, hrefs)
                 secoes = {link["href"].rpartition("#")[2] for link in banco["redirecionar"]["secoes"]}
                 self.assertEqual({"cases", "projects", "experience", "education", "contact"}, secoes)

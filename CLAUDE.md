@@ -57,6 +57,7 @@ Toda mudança de texto vale para as 5 línguas. Os testes conferem chaves, núme
 
 - Commits como `Claude <noreply@anthropic.com>`. Push direto na `main` publica (GitHub Pages).
 - Nunca commitar chaves de API, tokens ou senhas. Segredos ficam nos Secrets do GitHub / do provedor do back-end.
+- **Telefone (Vitor, 29/12/2026):** o número não é público e nunca aparece escrito em página, PDF, dados ou Bit. Só há o botão do WhatsApp, que passa por `whatsapp/` (número em `comum.yml`, `contato.whatsapp`, um lugar só). Vai virar um número comercial.
 - Formulário de e-mail: FormSubmit (`https://formsubmit.co/ajax/vitordbguedes@gmail.com`), precisa de ativação no Gmail do Vitor.
 
 ## FlightS e crIAtiva, primeiras versões, e API

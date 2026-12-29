@@ -52,7 +52,7 @@ const folhas = await pagina.evaluate(async (quadros) => {
   // Capa
   const capa = el("section", "folha capa-folha", imagem(quadros.capa), copia(".rodape .selo"), copia(".fala"), copia(".impacto"));
   $(".acoes", capa).remove();
-  const canais = el("p", "capa-canais"); document.querySelectorAll("#contact .canais li:not(.em-tela) a").forEach((a) => canais.append(a.cloneNode(true)));
+  const canais = el("p", "capa-canais"); document.querySelectorAll("#contact .canais li:not(.em-tela) a").forEach((a) => { const c = a.cloneNode(true); if (/whatsapp/.test(a.href)) c.textContent = "WhatsApp"; canais.append(c); });
   capa.append(canais); pdf.append(capa);
 
   // Onde eu atuo

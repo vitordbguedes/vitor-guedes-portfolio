@@ -22,9 +22,9 @@
 <video class="filme" muted loop playsinline preload="none" width="1056" height="660" poster="{{ raiz }}assets/filmes/{{ id }}.jpg" aria-hidden="true" tabindex="-1"><source src="{{ raiz }}assets/filmes/{{ id }}.webm" type="video/webm"><source src="{{ raiz }}assets/filmes/{{ id }}.mp4" type="video/mp4"></video>
 {% endmacro %}
 
-{% macro canais(c, t, classe='icones') %}
+{% macro canais(c, t, raiz, previa, classe='icones') %}
 <ul class="{{ classe }}" aria-label="{{ t.abertura.fale }}">
-  <li><a href="https://wa.me/{{ c.contato.whatsapp }}" target="_blank" rel="noopener" aria-label="{{ t.contato.canais.whatsapp }}" title="{{ t.contato.canais.whatsapp }}"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
+  <li><a href="{{ raiz }}whatsapp/{{ 'index.html' if previa }}" target="_blank" rel="noopener" aria-label="{{ t.contato.canais.whatsapp }}" title="{{ t.contato.canais.whatsapp }}"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
   <li><a href="mailto:{{ c.contato.email }}" aria-label="{{ t.contato.canais.email }}" title="{{ t.contato.canais.email }}"><svg aria-hidden="true"><use href="#i-email"/></svg></a></li>
   <li><a href="{{ c.contato.linkedin }}" target="_blank" rel="noopener" aria-label="{{ t.contato.canais.linkedin }}" title="{{ t.contato.canais.linkedin }}"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
   <li><a href="{{ c.contato.github }}" target="_blank" rel="noopener" aria-label="{{ t.contato.canais.github }}" title="{{ t.contato.canais.github }}"><svg aria-hidden="true"><use href="#i-github"/></svg></a></li>

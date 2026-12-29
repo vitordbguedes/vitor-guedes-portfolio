@@ -268,7 +268,7 @@ await teste("Bit abre, responde por sugestão e por texto com erro, recusa salá
   const recusa = await perguntar(pagina, "Quanto ele ganha na Camila?");
   assert.ok(recusa.includes(banco.ui.fora.slice(0, 30)));
   const links = await pagina.$$eval(".bit-ele:last-child a", (as) => as.map((a) => a.getAttribute("href")));
-  assert.ok(links.includes("https://wa.me/5571981937734") && links.includes("mailto:vitordbguedes@gmail.com"));
+  assert.ok(links.includes("https://vitordbguedes.github.io/vitor-guedes-portfolio/whatsapp/") && links.includes("mailto:vitordbguedes@gmail.com"));
   assert.ok(links.includes("#contact") && links.includes("#cases"));
 
   const talvez = await perguntar(pagina, "camila case");

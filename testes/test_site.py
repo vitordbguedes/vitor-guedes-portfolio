@@ -63,7 +63,7 @@ class Pagina(HTMLParser):
             self._em = ""
 
 
-PAGINAS = {a.relative_to(SITE).as_posix(): Pagina(a) for a in SITE.rglob("*.html")}
+PAGINAS = {a.relative_to(SITE).as_posix(): Pagina(a) for a in SITE.rglob("*.html") if a.parent.name != "whatsapp"}
 NORMAIS = {k: p for k, p in PAGINAS.items() if k != "404.html"}
 
 
@@ -101,6 +101,12 @@ class Links(unittest.TestCase):
                     self.assertTrue(arquivo.exists(), "arquivo não existe")
                     if ancora:
                         self.assertIn(ancora, PAGINAS[relativo].ids)
+
+    def test_telefone_so_na_pagina_que_leva_ao_whatsapp(self):
+        for arquivo in [*SITE.rglob("*.html"), *(SITE / "dados").glob("*.json")]:
+            if arquivo.parent.name != "whatsapp":
+                texto = re.sub(r"\D", "", re.sub(r"<(svg|style)[^>]*>.*?</\1>", "", arquivo.read_text(encoding="utf-8"), flags=re.S))
+                self.assertNotIn("71981937734", texto, arquivo)
 
     def test_link_externo_so_com_https(self):
         for nome, pagina in PAGINAS.items():

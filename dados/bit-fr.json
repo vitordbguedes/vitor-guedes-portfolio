@@ -1142,7 +1142,7 @@
    ],
    "links": [
     {
-     "href": "p/flights/?lang=fr",
+     "href": "https://vitordbguedes.github.io/flights/?lang=fr",
      "texto": "Ouvrir FlightS"
     }
    ]
@@ -1541,7 +1541,7 @@
   {
    "id": "contato",
    "q": "Comment parler à Vitor ?",
-   "a": "Par e-mail à vitordbguedes@gmail.com, sur WhatsApp au +55 71 98193-7734, sur LinkedIn ou avec le formulaire de la section Contact. Il répond en portugais, en anglais et en espagnol.",
+   "a": "Par e-mail à vitordbguedes@gmail.com, sur WhatsApp, sur LinkedIn ou avec le formulaire de la section Contact. Il répond en portugais, en anglais et en espagnol.",
    "variantes": [
     "Quel est son e-mail",
     "Quel est son WhatsApp",
@@ -1565,7 +1565,7 @@
      "texto": "E-mail"
     },
     {
-     "href": "https://wa.me/5571981937734",
+     "href": "https://vitordbguedes.github.io/vitor-guedes-portfolio/whatsapp/",
      "texto": "WhatsApp"
     },
     {
@@ -1767,7 +1767,7 @@
  "redirecionar": {
   "contato": [
    {
-    "href": "https://wa.me/5571981937734",
+    "href": "https://vitordbguedes.github.io/vitor-guedes-portfolio/whatsapp/",
     "texto": "WhatsApp"
    },
    {

@@ -598,6 +598,7 @@ contato:
   canais:
     email: E-mail
     whatsapp: WhatsApp
+    whatsapp_texto: "Abrir conversa"
     linkedin: LinkedIn
     github: GitHub
     pdf: PDF

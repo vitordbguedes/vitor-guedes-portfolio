@@ -270,7 +270,7 @@ def banco_do_bit(comum, textos, indice="", previa=False):
                 return {"href": href, "texto": ui["rotulo_projeto"].format(nome=projeto["nome"])}
             if tipo == "contato":
                 contato = comum["contato"]
-                href = {"email": f"mailto:{contato['email']}", "whatsapp": f"https://wa.me/{contato['whatsapp']}",
+                href = {"email": f"mailto:{contato['email']}", "whatsapp": f"{comum['endereco']}whatsapp/",
                         "linkedin": contato["linkedin"], "github": contato["github"]}[id_]
                 return {"href": href, "texto": t["contato"]["canais"][id_]}
             if alvo == "pdf":
@@ -392,6 +392,7 @@ def construir(destino, previa=False):
             escrever(arquivo, html)
             escritos.append(arquivo)
 
+    escrever(destino / "whatsapp" / "index.html", env.get_template("whatsapp.html").render(destino=comum["contato"]["whatsapp"]))
     if not previa:
         fatos = json.dumps(base_de_fatos(comum, textos), ensure_ascii=False, indent=1)
         escrever(destino / "dados" / "portfolio.json", fatos + "\n")

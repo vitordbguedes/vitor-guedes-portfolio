@@ -295,7 +295,7 @@
     "it": "FlightS",
     "fr": "FlightS"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
+   "url": "https://vitordbguedes.github.io/flights/"
   },
   {
    "id": "bit",
@@ -2596,7 +2596,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
+   "url": "https://vitordbguedes.github.io/flights/"
   },
   {
    "id": "flights.contexto.origem",
@@ -2617,7 +2617,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
+   "url": "https://vitordbguedes.github.io/flights/"
   },
   {
    "id": "bit.resumo.produto",
@@ -2687,11 +2687,11 @@
    "tema": "contato",
    "aspecto": "contato",
    "texto": {
-    "pt": "O WhatsApp de Vitor é +55 71 98193-7734.",
-    "en": "Vitor's WhatsApp is +55 71 98193-7734.",
-    "es": "El WhatsApp de Vitor es +55 71 98193-7734.",
-    "it": "Il WhatsApp di Vitor è +55 71 98193-7734.",
-    "fr": "Le WhatsApp de Vitor est +55 71 98193-7734."
+    "pt": "Para falar com Vitor pelo WhatsApp, use o botão da seção Contato.",
+    "en": "To talk to Vitor on WhatsApp, use the button in the Contact section.",
+    "es": "Para hablar con Vitor por WhatsApp, usa el botón de la sección Contacto.",
+    "it": "Per parlare con Vitor su WhatsApp, usa il pulsante nella sezione Contatti.",
+    "fr": "Pour parler à Vitor sur WhatsApp, utilisez le bouton de la section Contact."
    },
    "estado": "declarado",
    "fonte": {

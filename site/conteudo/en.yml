@@ -600,6 +600,7 @@ contato:
   canais:
     email: Email
     whatsapp: WhatsApp
+    whatsapp_texto: "Open chat"
     linkedin: LinkedIn
     github: GitHub
     pdf: PDF

@@ -314,7 +314,7 @@ itens:
   # ---------------------------------------------------------------- contato
   contato:
     q: Como falo com o Vitor?
-    a: "Pelo e-mail vitordbguedes@gmail.com, pelo WhatsApp +55 71 98193-7734, pelo LinkedIn ou pelo formulário da seção Contato. Ele responde em português, inglês e espanhol."
+    a: "Pelo e-mail vitordbguedes@gmail.com, pelo WhatsApp, pelo LinkedIn ou pelo formulário da seção Contato. Ele responde em português, inglês e espanhol."
     variantes: [Qual é o e-mail dele, Qual é o WhatsApp dele, Qual é o LinkedIn dele, Como entro em contato com ele]
     chaves: [contato, falar com, email, e-mail, whatsapp, linkedin, telefone, contatar, entrar em contato, mandar mensagem]
   vaga:

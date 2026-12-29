@@ -303,7 +303,7 @@ itens:
 
   contato:
     q: How can I contact Vitor?
-    a: "By email at vitordbguedes@gmail.com, on WhatsApp at +55 71 98193-7734, on LinkedIn or through the form in the Contact section. He replies in Portuguese, English and Spanish."
+    a: "By email at vitordbguedes@gmail.com, on WhatsApp, on LinkedIn or through the form in the Contact section. He replies in Portuguese, English and Spanish."
     variantes: [What is his email, What is his WhatsApp, What is his LinkedIn]
     chaves: [contact, reach, talk to, email, e-mail, whatsapp, linkedin, phone, get in touch, send a message]
   vaga:

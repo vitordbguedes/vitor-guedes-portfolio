@@ -222,7 +222,7 @@
   <div class="contato">
     <ul class="canais">
       <li><svg aria-hidden="true"><use href="#i-email"/></svg><b>{{ t.contato.canais.email }}</b><span><a href="mailto:{{ c.contato.email }}">{{ c.contato.email }}</a> <button type="button" class="copiar" data-copiar="{{ c.contato.email }}" data-feito="{{ t.contato.copiado }}">{{ t.contato.copiar }}</button></span></li>
-      <li><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><b>{{ t.contato.canais.whatsapp }}</b><span><a href="https://wa.me/{{ c.contato.whatsapp }}" target="_blank" rel="noopener">{{ c.contato.whatsapp_texto }}</a></span></li>
+      <li><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><b>{{ t.contato.canais.whatsapp }}</b><span><a href="{{ raiz }}whatsapp/{{ 'index.html' if previa }}" target="_blank" rel="noopener">{{ t.contato.canais.whatsapp_texto }}</a></span></li>
       <li><svg aria-hidden="true"><use href="#i-linkedin"/></svg><b>{{ t.contato.canais.linkedin }}</b><span><a href="{{ c.contato.linkedin }}" target="_blank" rel="noopener">{{ c.contato.linkedin_texto }}</a></span></li>
       <li><svg aria-hidden="true"><use href="#i-github"/></svg><b>{{ t.contato.canais.github }}</b><span><a href="{{ c.contato.github }}" target="_blank" rel="noopener">{{ c.contato.github_texto }}</a></span></li>
       {% if not previa %}<li class="em-tela"><b>{{ t.contato.canais.pdf }}</b><span><a href="{{ raiz }}{{ '' if t.codigo == 'pt' else t.codigo ~ '/' }}{{ c.pdf }}">{{ t.contato.canais.pdf_texto }}</a></span></li>{% endif %}

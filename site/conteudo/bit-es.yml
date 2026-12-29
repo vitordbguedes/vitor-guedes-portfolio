@@ -303,7 +303,7 @@ itens:
 
   contato:
     q: ¿Cómo hablo con Vitor?
-    a: "Por correo a vitordbguedes@gmail.com, por WhatsApp al +55 71 98193-7734, por LinkedIn o por el formulario de la sección Contacto. Responde en portugués, inglés y español."
+    a: "Por correo a vitordbguedes@gmail.com, por WhatsApp, por LinkedIn o por el formulario de la sección Contacto. Responde en portugués, inglés y español."
     variantes: [Cuál es su correo, Cuál es su WhatsApp, Cuál es su LinkedIn]
     chaves: [contacto, hablar con, correo, email, e-mail, whatsapp, linkedin, teléfono, contactar, escribirle]
   vaga:
