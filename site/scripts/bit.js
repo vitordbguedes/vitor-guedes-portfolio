@@ -219,7 +219,7 @@
       const item = elemento("li");
       const a = elemento("a", "", link.text);
       a.href = destino(link.href);
-      if (externo(destino(link.href)) && !link.href.startsWith("mailto:")) {
+      if ((externo(destino(link.href)) && !link.href.startsWith("mailto:")) || link.href.endsWith("/whatsapp/")) {
         a.target = "_blank";
         a.rel = "noopener";
       }
