@@ -46,4 +46,5 @@ jobs:
       - name: Larguras, menu, idiomas, formulário e endereços antigos
         run: |
           python3 site/construir.py --destino /tmp/site
+          cp -r p /tmp/site/p  # a conversa do Bit vem de p/bit/
           node testes/navegador.mjs /tmp/site
