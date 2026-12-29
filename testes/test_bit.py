@@ -260,7 +260,7 @@ class Publicado(unittest.TestCase):
                 self.assertNotIn('class="perguntar"', html)
 
     def test_projeto_bit_continua_no_portfolio(self):
-        self.assertEqual("p/bit/", COMUM["projetos"]["itens"]["bit"]["site"])
+        self.assertEqual("https://vitordbguedes.github.io/bit/", COMUM["projetos"]["itens"]["bit"]["site"])
         self.assertNotIn("embutir", COMUM["projetos"]["itens"]["bit"])
         self.assertTrue((RAIZ / "p" / "bit" / "index.html").exists())
 

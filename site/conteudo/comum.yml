@@ -76,7 +76,8 @@ projetos:
       estado: mvp
       dados: simulados
       stack: [React, TypeScript, Three.js]
-      site: p/projeto-ant/
+      site: https://vitordbguedes.github.io/projeto-ant/
+      repo: https://github.com/vitordbguedes/projeto-ant
     pulse:
       nome: Pulse
       estado: prototipo
@@ -88,7 +89,7 @@ projetos:
       estado: prototipo_independente
       dados: ficticios
       stack: [TypeScript, React, Three.js, Vite]
-      site: p/mesa-compartilhada/
+      site: https://vitordbguedes.github.io/mesa-compartilhada/
       repo: https://github.com/vitordbguedes/mesa-compartilhada
       jogo: https://comer-fora-ia.vercel.app/
     isca:
@@ -97,12 +98,14 @@ projetos:
       dados: reais
       stack: [TypeScript, React, Three.js, scikit-learn, Tesseract, MCP]
       site: p/isca/
+      repo: https://github.com/vitordbguedes/isca
     quiz-de-capsulas:
       nome: Quiz de Cápsulas
       estado: prototipo
       dados: simulados
       stack: [TypeScript, React, Three.js, Canvas]
       site: p/quiz-de-capsulas/
+      repo: https://github.com/vitordbguedes/quiz-de-capsulas
     flights:
       nome: FlightS
       estado: mvp
@@ -115,14 +118,16 @@ projetos:
       estado: prototipo
       dados: portfolio
       stack: [TypeScript, React, Three.js, Vite]
-      site: p/bit/
+      site: https://vitordbguedes.github.io/bit/
+      repo: https://github.com/vitordbguedes/bit
       conversa: true
     criativa:
       nome: crIAtiva
       estado: prototipo
       dados: ficticios
       stack: [TypeScript, React, Three.js, Astro, Python, SigLIP 2]
-      site: p/criativa/
+      site: https://vitordbguedes.github.io/criativa/
+      repo: https://github.com/vitordbguedes/criativa
 
 # Logos das instituições, mostrados ao lado do nome onde ele aparece na formação.
 logos:
