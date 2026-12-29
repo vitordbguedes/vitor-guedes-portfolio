@@ -1027,7 +1027,7 @@
   {
    "id": "pulse",
    "q": "What is Pulse?",
-   "a": "Pulse is an n8n workflow that reads the week’s indicators, separates what changed from what is noise and writes the Monday report. The workflow was tested with sample data.",
+   "a": "Pulse is an n8n workflow that reads the week’s indicators, separates what changed from what is noise and writes the Monday report. It is a prototype tested with sample and simulated data.",
    "variantes": [
     "What is Pulse for",
     "How does Pulse work"

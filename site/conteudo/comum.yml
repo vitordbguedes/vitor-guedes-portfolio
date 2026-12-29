@@ -78,9 +78,9 @@ projetos:
       site: p/projeto-ant/
     pulse:
       nome: Pulse
-      estado: testado
-      dados: exemplo
-      stack: [n8n, TypeScript, LLM via API]
+      estado: prototipo
+      dados: simulados
+      stack: [n8n, TypeScript, Claude via API]
       site: p/pulse/
     comer-fora-ia:
       nome: A mesa compartilhada

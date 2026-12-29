@@ -1026,7 +1026,7 @@
   {
    "id": "pulse",
    "q": "O que é o Pulse?",
-   "a": "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira. O fluxo foi testado com dados de exemplo.",
+   "a": "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira. É um protótipo testado com dados de exemplo e simulados.",
    "variantes": [
     "Para que serve o Pulse",
     "Como funciona o Pulse"

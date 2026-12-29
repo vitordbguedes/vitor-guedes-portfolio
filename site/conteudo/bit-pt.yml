@@ -206,7 +206,7 @@ itens:
     chaves: [ant, projeto ant, mvp, mvps, apoio à decisão, risco de campanha, causa raiz]
   pulse:
     q: O que é o Pulse?
-    a: "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira. O fluxo foi testado com dados de exemplo."
+    a: "Pulse é um fluxo em n8n que lê os indicadores da semana, separa o que mudou do que é ruído e escreve o relatório de segunda-feira. É um protótipo testado com dados de exemplo e simulados."
     variantes: [Para que serve o Pulse, Como funciona o Pulse]
     chaves: [pulse, relatório semanal, relatório de segunda, indicadores da semana, ruído]
   comer-fora-ia:

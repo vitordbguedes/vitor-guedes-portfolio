@@ -1030,7 +1030,7 @@
   {
    "id": "pulse",
    "q": "Qu’est-ce que Pulse ?",
-   "a": "Pulse est un flux n8n qui lit les indicateurs de la semaine, sépare ce qui a changé du bruit et rédige le rapport du lundi. Le flux a été testé avec des données d’exemple.",
+   "a": "Pulse est un flux n8n qui lit les indicateurs de la semaine, sépare ce qui a changé du bruit et rédige le rapport du lundi. C’est un prototype testé avec des données d’exemple et simulées.",
    "variantes": [
     "À quoi sert Pulse",
     "Comment fonctionne Pulse"

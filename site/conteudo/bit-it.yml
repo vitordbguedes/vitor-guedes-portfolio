@@ -199,7 +199,7 @@ itens:
     chaves: [ant, projeto ant, progetto ant, mvp, supporto alla decisione, rischio di campagna, causa radice]
   pulse:
     q: Che cos'è Pulse?
-    a: "Pulse è un flusso in n8n che legge gli indicatori della settimana, separa ciò che è cambiato dal rumore e scrive il report del lunedì. Il flusso è stato testato con dati di esempio."
+    a: "Pulse è un flusso in n8n che legge gli indicatori della settimana, separa ciò che è cambiato dal rumore e scrive il report del lunedì. È un prototipo testato con dati di esempio e simulati."
     variantes: [A che cosa serve Pulse, Come funziona Pulse]
     chaves: [pulse, report settimanale, report del lunedì, indicatori della settimana, rumore]
   comer-fora-ia:
