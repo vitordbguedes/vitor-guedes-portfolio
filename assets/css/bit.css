@@ -78,7 +78,7 @@
   transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .bit-lancar .bit-robo { width: 64px; height: 68px; transition: transform .35s cubic-bezier(.34, 1.4, .64, 1); }
-.bit-lancar:hover .bit-robo { transform: translateY(-3px); }
+@media (hover: hover) { .bit-lancar:hover .bit-robo { transform: translateY(-3px); } }
 .bit-lancar:active .bit-robo { transform: scale(.95); }
 .bit-lancar[aria-busy] { cursor: progress; }
 .bit-rotulo {
@@ -136,7 +136,7 @@
   color: var(--tinta);
   cursor: pointer;
 }
-.bit-botao:hover { border-color: var(--tinta); }
+@media (hover: hover) { .bit-botao:hover { border-color: var(--tinta); } }
 .bit-botao svg, .bit-enviar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ------------------------------------------------------------ conversa */
@@ -166,7 +166,7 @@
   font-weight: 560;
   text-decoration: none;
 }
-.bit-links a:hover { border-color: var(--brasa); }
+@media (hover: hover) { .bit-links a:hover { border-color: var(--brasa); } }
 .bit-ir {
   display: block;
   width: fit-content;
@@ -178,7 +178,7 @@
   line-height: 1.35;
   text-decoration: none;
 }
-.bit-ir:hover { background: var(--tinta); }
+@media (hover: hover) { .bit-ir:hover { background: var(--tinta); } }
 .bit-ir + p { margin-top: 10px; }
 .bit-sugestoes { display: flex; flex-wrap: wrap; gap: 7px; animation: bit-entra .3s .15s cubic-bezier(.22, 1, .36, 1) both; }
 .bit-sugestoes button {
@@ -193,7 +193,7 @@
   text-align: left;
   cursor: pointer;
 }
-.bit-sugestoes button:hover { border-color: var(--brasa); background: var(--fundo); }
+@media (hover: hover) { .bit-sugestoes button:hover { border-color: var(--brasa); background: var(--fundo); } }
 .bit-palavra { animation: bit-palavra .3s ease-out both; }
 .bit-digitando { display: flex; gap: 5px; padding: 14px 15px; }
 .bit-digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--apoio); animation: bit-ponto 1s ease-in-out infinite; }
@@ -221,12 +221,12 @@
 .bit-campo input:focus-visible { outline: 2px solid var(--brasa); outline-offset: 1px; }
 .bit-campo input::placeholder { color: var(--apoio); }
 .bit-enviar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: var(--tinta); color: var(--papel); cursor: pointer; }
-.bit-enviar:hover { background: var(--brasa); color: #fff; }
+@media (hover: hover) { .bit-enviar:hover { background: var(--brasa); color: #fff; } }
 .bit-campo[aria-busy] .bit-enviar { opacity: .5; cursor: progress; }
 
 /* ------------------------------------------------------------ celular: tela cheia */
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (max-width: 960px) and (max-height: 500px) {
   .bit { --bit-margem: max(12px, env(safe-area-inset-right)); --bit-base: max(12px, env(safe-area-inset-bottom)); }
   .bit-lancar .bit-robo { width: 56px; height: 60px; }
   .bit-rotulo { display: none; }
@@ -241,9 +241,35 @@
     box-shadow: none;
     transform: translateY(24px);
   }
-  .bit-topo { padding-top: max(12px, env(safe-area-inset-top)); }
+  .bit-topo { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left)); }
+  .bit-conversa { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+  .bit-campo { margin-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .bit-botao { width: 44px; height: 44px; }
+  .bit-sugestoes button, .bit-links a { min-height: 44px; }
+  .bit-links a { padding-block: 11px; }
   .bit-campo { margin-bottom: max(6px, env(safe-area-inset-bottom)); }
   html.bit-tela-cheia, html.bit-tela-cheia body { overflow: hidden; }
+}
+
+/* Celular deitado: topo mais baixo e perguntas em uma linha presa embaixo, sempre à mão. */
+@media (max-width: 960px) and (max-height: 500px) {
+  .bit-topo { padding-block: max(4px, env(safe-area-inset-top)) 4px; }
+  .bit-avatar { width: 34px; height: 36px; }
+  .bit-conversa { padding-block: 10px; }
+  .bit-campo { margin-top: 4px; }
+  .bit-sugestoes {
+    position: sticky;
+    bottom: -10px;
+    flex-wrap: nowrap;
+    margin-inline: -14px;
+    padding: 6px 14px 8px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    scrollbar-width: none;
+    background: var(--papel);
+  }
+  .bit-sugestoes::-webkit-scrollbar { display: none; }
+  .bit-sugestoes button { flex: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,7 +9,7 @@
   const CHAVE = "vg-bit-conversa-3";
   const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
   const toque = matchMedia("(hover: none)");
-  const celular = matchMedia("(max-width: 600px)");
+  const celular = matchMedia("(max-width: 600px), (max-width: 960px) and (max-height: 500px)");
   const um = (seletor, base = document) => base.querySelector(seletor);
 
   // ------------------------------------------------------------------ desenho
@@ -281,7 +281,7 @@
   function desenharConversa() {
     conversa.replaceChildren(...estado.mensagens.map(montar).filter(Boolean));
     sugerir();
-    conversa.scrollTop = conversa.scrollHeight;
+    descer();
   }
 
   // As palavras entram uma a uma; o texto inteiro já está no DOM para quem usa leitor de tela.
@@ -307,7 +307,12 @@
     return n * passo + 280;
   }
 
-  const descer = () => { conversa.scrollTop = conversa.scrollHeight; };
+  // Desce até o fim, mas sem passar da última pergunta: resposta maior que a tela começa a ser lida pelo começo.
+  const descer = () => {
+    const perguntas = conversa.querySelectorAll(".bit-voce");
+    const ultima = perguntas[perguntas.length - 1];
+    conversa.scrollTop = ultima ? ultima.offsetTop - conversa.offsetTop - 12 : conversa.scrollHeight;
+  };
 
   function acrescentar(mensagem, animar) {
     estado.mensagens.push(mensagem);
