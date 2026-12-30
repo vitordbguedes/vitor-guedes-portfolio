@@ -109,8 +109,8 @@ projetos:
       estado: prototipo
       dados: simulados
       stack: [TypeScript, React, Three.js, Canvas]
-      site: p/quiz-de-capsulas/
-      teste: p/quiz-de-capsulas/#uso
+      site: https://vitordbguedes.github.io/quiz-de-capsulas/
+      teste: https://vitordbguedes.github.io/quiz-de-capsulas/#uso
       repo: https://github.com/vitordbguedes/quiz-de-capsulas
     flights:
       nome: FlightS

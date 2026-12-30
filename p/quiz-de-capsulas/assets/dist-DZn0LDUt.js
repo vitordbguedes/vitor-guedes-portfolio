@@ -1,1 +1,0 @@
-export{n as encode}from"./dist-CdZz3uoa.js";

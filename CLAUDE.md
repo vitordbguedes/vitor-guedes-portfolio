@@ -85,6 +85,6 @@ A base de conhecimento em `api/src/kb.js` é a última gerada pelo site antigo.
 - **Logos de instituições:** PNG recortado, sem caixa branca.
 - **Bit:** sem subtítulo nem nota; abre com "Oi! Eu sou o Bit, assistente do Vitor." (`ui.ola`) e o convite do motor.
 - **Teste no card:** o campo `teste` em `comum.yml` leva à parte do projeto que aceita os dados de quem visita; o texto do botão fica em `projetos.testes`, nas cinco línguas.
-- **`p/`:** só `bit`, `contraprova`, `isca`, `pulse` e `quiz-de-capsulas` têm build ali. As outras pastas redirecionam para o endereço próprio do projeto.
+- **`p/`:** só `bit`, `contraprova`, `isca` e `pulse` têm build ali. As outras pastas redirecionam para o endereço próprio do projeto.
 - **Barra de atalhos:** fechada, é só o disco da logo; com o ponteiro (ou o foco do teclado) ela se estende para os dois lados sem tirar a logo do lugar, e o clique leva ao início. Em tela estreita ou de toque, o disco abre a gaveta.
 - **Logo:** duas peças planas em um disco. A massa sugere o G, e o V é o vão entre ela e a cunha. Os arquivos para os projetos são os mesmos da pasta `selo/` do projeto.
