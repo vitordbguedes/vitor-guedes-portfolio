@@ -48,7 +48,7 @@
 
 <section class="secao" id="impact" aria-labelledby="t-impact">
   <header><h2 id="t-impact">{{ t.resultados.titulo }}</h2><p>{{ t.resultados.texto }}</p></header>
-  <div class="bancada" tabindex="0" role="group" aria-labelledby="t-impact">
+  <div class="bancada" role="group" aria-labelledby="t-impact">
     <figure class="cena cena-resultados" data-cena="resultados" role="img" aria-label="{% for p in t.resultados.paineis %}{{ p.nome }}: {{ t.resultados.antes }} {{ p.antes }}, {{ t.resultados.depois }} {{ p.depois }}. {% endfor %}">
       <script type="application/json">{"paineis": [{% for p in t.resultados.paineis %}{% set v = c.paineis[loop.index0] %}{"antes": {{ v.antes }}, "depois": {{ v.depois }}, "teto": {{ v.teto }}, "rotulo_antes": {{ p.antes | tojson }}, "rotulo_depois": {{ p.depois | tojson }}}{{ ',' if not loop.last }}{% endfor %}]}</script>
     </figure>

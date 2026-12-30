@@ -39,7 +39,7 @@
   const atuacao = um(".atuacao");
   if (atuacao && "IntersectionObserver" in window) {
     const cena = um("[data-cena]", atuacao), frentes = todos(".pilares > li", atuacao);
-    const largo = matchMedia("(min-width: 941px)");
+    const largo = matchMedia("(min-width: 941px), (max-height: 500px) and (orientation: landscape)");
     const escolher = (li) => { cena.dataset.etapa = frentes.indexOf(li); frentes.forEach((f) => f.classList.toggle("ativa", f === li)); };
     const vigiar = () => {
       const faixa = largo.matches ? "-50% 0px -49% 0px" : "-70% 0px -29% 0px";
@@ -88,6 +88,15 @@
     ir(0);
     if ("IntersectionObserver" in window) new IntersectionObserver(([item]) => { visivel = item.isIntersecting; if (visivel) andar(); else parar(); }, { threshold: .3 }).observe(oficina);
   }
+
+  // No celular, a logo e o Bit saem da frente enquanto se desce a página e voltam ao subir. O CSS só usa isto em tela estreita ou de toque.
+  let altura = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY, andou = y - altura, fim = y + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (Math.abs(andou) < 8 || (andou < 0 && fim)) return;
+    altura = y;
+    document.documentElement.classList.toggle("desce", andou > 0 && y > 140 && !um(".gaveta[open]"));
+  }, { passive: true });
 
   // Menu do celular: fecha ao escolher uma seção, ao tocar fora e com Esc.
   const gaveta = um(".gaveta");

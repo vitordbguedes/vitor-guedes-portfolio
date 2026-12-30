@@ -1,5 +1,6 @@
 // Resultados: cinco pares de antes e depois numa bancada de medir. A altura de cada peça segue o dado, na escala
 // do próprio indicador, sempre a partir do zero. O texto de cada par fica na página, logo abaixo da sua coluna.
+// No celular em pé a bancada vira estante: uma prateleira por par, na altura do texto ao lado.
 import { THREE, CALMO, palco, luzes, bloco, malha, gravado, halo, tela, textura, encaixa, suave } from "./cena-base.js";
 
 const ALTO = 3.1, PASSO = 3.5;
@@ -16,13 +17,16 @@ async function criar({ cena, camera, mat, dados, quadro }) {
   chave.position.set(-6, 10, 7); brasa.position.set(9, 3, 2); brasa.intensity = 1.6;
   const N = dados.paineis.length, largura = N * PASSO;
   const mesa = new THREE.Group(); cena.add(mesa);
-  mesa.add(malha(bloco(largura + 8, 3.6, .5, { raio: .3, quina: .07, deitado: true }), mat.ceramica, 0, -.25, 0));
-  mesa.add(malha(bloco(largura + 8, 3.8, .1, { raio: .34, quina: .03, deitado: true }), mat.metalEscuro, 0, -.55, 0));
+  const longa = new THREE.Group(); mesa.add(longa);
+  longa.add(malha(bloco(largura + 8, 3.6, .5, { raio: .3, quina: .07, deitado: true }), mat.ceramica, 0, -.25, 0));
+  longa.add(malha(bloco(largura + 8, 3.8, .1, { raio: .34, quina: .03, deitado: true }), mat.metalEscuro, 0, -.55, 0));
   const tRegua = regua();
   const matRegua = new THREE.MeshStandardMaterial({ map: tRegua, transparent: true, roughness: .5, emissive: "#fff", emissiveMap: tRegua, emissiveIntensity: .35 });
   const gCaixa = (alt) => bloco(.92, .92, alt, { raio: .1, quina: .05, deitado: true });
+  const gTampo = bloco(3.5, 3, .3, { raio: .3, quina: .07, deitado: true }), gFundo = bloco(3.55, 3.1, .08, { raio: .34, quina: .03, deitado: true });
   const pares = dados.paineis.map((p, i) => {
-    const g = new THREE.Group(); g.position.x = (i - (N - 1) / 2) * PASSO; mesa.add(g);
+    const g = new THREE.Group(); mesa.add(g);
+    const prateleira = new THREE.Group(); prateleira.add(malha(gTampo, mat.ceramica, -.05, -.15, 0), malha(gFundo, mat.metalEscuro, -.05, -.34, 0)); g.add(prateleira);
     // Encaixe rebaixado, régua de aço e as duas peças.
     g.add(malha(bloco(2.9, 2, .05, { raio: .16, quina: .02, deitado: true }), mat.grafite, 0, .02, .1));
     const haste = malha(bloco(.26, ALTO + .5, .1, { raio: .04, quina: .02 }), mat.metalEscuro, -1.32, (ALTO + .5) / 2, -.55); g.add(haste);
@@ -46,15 +50,20 @@ async function criar({ cena, camera, mat, dados, quadro }) {
     const cursor = malha(bloco(.42, .09, .2, { raio: .03, quina: .015 }), mat.laranja, -1.32, 0, -.47); g.add(cursor);
     const mira = malha(new THREE.BoxGeometry(2.1, .012, .012), mat.brasa, -.25, 0, -.47, { sombra: false }); g.add(mira);
     const luz = halo("#ff5a1f", 2.6, .28); luz.position.set(.68, .2, .8); g.add(luz);
-    return { g, antes, depois, rA, rD, hA, hD, cursor, mira, luz, tomba: p.depois < p.antes };
+    return { g, prateleira, antes, depois, rA, rD, hA, hD, cursor, mira, luz, tomba: p.depois < p.antes };
   });
   let foco = -1;
   const irmaos = quadro.nextElementSibling ? [...quadro.nextElementSibling.children] : [];
   irmaos.forEach((el, i) => { el.addEventListener("pointerenter", () => { foco = i; }); el.addEventListener("pointerleave", () => { foco = -1; }); });
 
   return ({ t, dt, ponteiro, l, a }) => {
+    const emPe = a > l * 1.6, linha = emPe ? Math.max(5, 3.7 * a / N / l) : 0;
+    longa.visible = !emPe;
     pares.forEach((p, i) => {
-      const t0 = CALMO ? 9 : t - .2 - i * .22;
+      p.g.position.x = emPe ? 0 : (i - (N - 1) / 2) * PASSO; p.g.position.y = ((N - 1) / 2 - i) * linha; p.prateleira.visible = emPe;
+      // Na estante, cada par só começa quando a prateleira dele chega à tela.
+      if (emPe && p.desde === undefined && irmaos[i] && irmaos[i].getBoundingClientRect().top < innerHeight * .8) p.desde = t;
+      const t0 = CALMO ? 9 : emPe ? (p.desde === undefined ? 0 : t - p.desde) : t - .2 - i * .22;
       const kA = encaixa(t0 / .8), kD = encaixa((t0 - .9) / 1.1);
       // Quando o indicador cai, a peça nova começa na altura antiga e desce até a medida.
       const inicio = p.tomba ? p.hA / p.hD : .001;
@@ -69,6 +78,11 @@ async function criar({ cena, camera, mat, dados, quadro }) {
       p.g.position.z = p.vivo * .45; p.luz.material.opacity = (.2 + .35 * p.vivo) * suave((t0 - 1) / .8);
       p.rA.quaternion.copy(camera.quaternion); p.rD.quaternion.copy(camera.quaternion);
     });
+    if (emPe) {
+      const dist = N * linha / (2 * Math.tan(camera.fov * Math.PI / 360));
+      camera.position.set(0, 1.5 + dist * .2, dist * .98); camera.lookAt(0, 1.5, 0);
+      return;
+    }
     // Enquadramento: cada par cai exatamente sobre a sua coluna de texto.
     const meio = Math.tan(camera.fov * Math.PI / 360);
     const dist = largura / (2 * meio * camera.aspect) + .4;

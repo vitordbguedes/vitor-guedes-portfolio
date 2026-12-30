@@ -165,12 +165,34 @@ await teste("o menu do celular abre, leva à seção e fecha", async (pagina) =>
   assert.equal(await pagina.$eval(".gaveta", (g) => g.open), false);
 }, { viewport: { width: 390, height: 844 }, hasTouch: true });
 
+for (const [nome, width, height] of [["em pé", 390, 844], ["em pé, tela pequena", 320, 640], ["deitado", 844, 390], ["tablet", 768, 1024]]) {
+  await teste(`celular ${nome}: nada passa da tela, e a logo e o Bit saem da frente ao descer`, async (pagina) => {
+    await pagina.goto(BASE);
+    assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    // Os cinco resultados cabem na largura da tela, sem rolar para o lado.
+    assert.ok(await pagina.$$eval(".paineis article", (as) => as.length === 5 && as.every((a) => { const r = a.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })));
+    const disco = await pagina.$eval(".gaveta summary", (e) => { const r = e.getBoundingClientRect(); return [r.left, r.width]; });
+    assert.ok(disco[0] >= 4 && disco[0] <= 28 && disco[1] >= 44, `disco em ${disco}`);
+    const topo = () => pagina.$eval(".topo", (e) => e.getBoundingClientRect().bottom);
+    await pagina.evaluate(() => scrollTo({ top: 1200, behavior: "instant" }));
+    await pagina.waitForFunction(() => document.querySelector(".topo").getBoundingClientRect().bottom <= 0);
+    await pagina.evaluate(() => scrollTo({ top: 900, behavior: "instant" }));
+    await pagina.waitForFunction(() => document.querySelector(".topo").getBoundingClientRect().top >= 8);
+    assert.ok(await topo() > 40);
+    if (width > height) {
+      const [texto, cena] = await pagina.evaluate(() => [".fala", ".abertura-palco"].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.right]; }));
+      assert.ok(cena[0] >= texto[1] - 40, "deitado, a cena fica ao lado do texto");
+    }
+  }, { viewport: { width, height }, hasTouch: true, isMobile: true });
+}
+
 await teste("a barra é só o disco, abre com o ponteiro sem tirar a logo do lugar e fecha ao sair", async (pagina) => {
   await pagina.goto(BASE);
   const largura = () => pagina.$eval(".topo", (e) => Math.round(e.getBoundingClientRect().width));
   const centro = () => pagina.$eval(".topo .marca", (e) => { const r = e.getBoundingClientRect(); return Math.round(r.x + r.width / 2); });
   const antes = await centro();
-  assert.equal(await largura(), 60);
+  assert.equal(await largura(), 48);
+  assert.ok(await pagina.evaluate(() => document.querySelector(".topo").getBoundingClientRect().right <= document.querySelector(".fala h1").getBoundingClientRect().left), "o disco cobre o texto");
   await pagina.hover(".topo .marca");
   await pagina.waitForFunction(() => document.querySelector(".topo").getBoundingClientRect().width > 700);
   await pagina.waitForTimeout(700);
@@ -178,7 +200,7 @@ await teste("a barra é só o disco, abre com o ponteiro sem tirar a logo do lug
   await pagina.click('.topo .secoes a[href="#education"]');
   assert.ok(pagina.url().endsWith("#education"));
   await pagina.mouse.move(640, 700);
-  await pagina.waitForFunction(() => Math.round(document.querySelector(".topo").getBoundingClientRect().width) === 60);
+  await pagina.waitForFunction(() => Math.round(document.querySelector(".topo").getBoundingClientRect().width) === 48);
 }, { viewport: { width: 1280, height: 800 } });
 
 await teste("trocar de idioma mantém a página e a seção", async (pagina) => {

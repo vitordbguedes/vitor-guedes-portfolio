@@ -44,11 +44,13 @@
 <li><a href="{{ ir(l, pagina) }}" lang="{{ textos[l].html }}" hreflang="{{ textos[l].html }}" data-idioma-alvo="{{ l }}" title="{{ textos[l].nome_idioma }}"{% if l == t.codigo %} aria-current="true"{% endif %}>{{ l | upper }}</a></li>
 {% endfor %}
 {% endmacro %}
-{# Fechada, a barra é só o disco. Com ponteiro ela se estende para os dois lados; no toque, o disco abre a gaveta. #}
+{# Fechada, a barra é só o disco, no canto esquerdo. Com ponteiro ela se estende para a direita; no toque, o disco abre a gaveta. #}
 <header class="topo">
-  <nav class="secoes lado" aria-label="{{ t.nav.principal }}"><ul>{{ itens(secoes[:5]) }}</ul></nav>
   <a class="marca" href="{{ ir(t.codigo, '') if pagina else '#conteudo' }}" aria-label="{{ t.nav.inicio }}">{{ ic.selo() }}</a>
-  <div class="secoes lado"><div><ul>{{ itens(secoes[5:]) }}</ul><nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav></div></div>
+  <div class="lado"><div>
+    <nav class="secoes" aria-label="{{ t.nav.principal }}"><ul>{{ itens(secoes) }}</ul></nav>
+    <nav class="idiomas" aria-label="{{ t.nav.idioma }}"><ul>{{ idiomas() }}</ul></nav>
+  </div></div>
   <details class="gaveta">
     <summary aria-label="{{ t.nav.menu }}">{{ ic.selo() }}</summary>
     <div>
